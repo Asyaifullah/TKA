@@ -70,3 +70,7 @@ $lang['admin_flash_deactivated'] = 'deactivated';
 $lang['admin_flash_account_toggled'] = 'successfully';
 $lang['admin_flash_officer_deleted'] = 'successfully deleted.';
 $lang['admin_notif_type_label'] = 'Notification Type';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['admin_flash_notif_sent_count'] = 'Notification sent to %d companies.';
+$lang['operator_flash_letter_edit_status'] = 'Letter number can only be edited for fully approved submissions.';

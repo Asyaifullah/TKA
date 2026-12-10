@@ -378,9 +378,9 @@
                                         <?php if($t->status=='DRAFT'): ?>
                                             <a href="<?= base_url('user/detail_form/'.$t->id) ?>" class="btn-xs bx-lengkapi"><i class="fas fa-pen-fancy"></i> <?= $this->lang->line('dash_btn_complete') ?></a>
                                             <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-ganti"><i class="fas fa-file-upload"></i> <?= $this->lang->line('dash_btn_replace') ?></a>
-                                            <a href="<?= base_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" onclick="return confirm('<?= $this->lang->line('dash_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
+                                            <a href="<?= action_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" onclick="return confirm('<?= $this->lang->line('dash_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
                                         <?php elseif($t->status=='DITOLAK'): ?>
-                                            <a href="<?= base_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('dash_btn_fix') ?></a>
+                                            <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('dash_btn_fix') ?></a>
                                         <?php elseif($t->status=='SELESAI'): ?>
                                             <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('dash_btn_letter') ?></a>
                                         <?php elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])): ?>
@@ -437,9 +437,9 @@
                                 <?php if($t->status=='DRAFT'): ?>
                                     <a href="<?= base_url('user/detail_form/'.$t->id) ?>" class="btn-xs bx-lengkapi" title="<?= $this->lang->line('dash_btn_complete') ?>"><i class="fas fa-pen-fancy"></i></a>
                                     <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-ganti" title="<?= $this->lang->line('dash_btn_replace') ?>"><i class="fas fa-file-upload"></i></a>
-                                    <a href="<?= base_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" title="<?= $this->lang->line('common_delete') ?: 'Hapus' ?>" onclick="return confirm('<?= $this->lang->line('dash_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
+                                    <a href="<?= action_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" title="<?= $this->lang->line('common_delete') ?: 'Hapus' ?>" onclick="return confirm('<?= $this->lang->line('dash_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
                                 <?php elseif($t->status=='DITOLAK'): ?>
-                                    <a href="<?= base_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit" title="<?= $this->lang->line('dash_btn_fix') ?>"><i class="fas fa-wrench"></i></a>
+                                    <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit" title="<?= $this->lang->line('dash_btn_fix') ?>"><i class="fas fa-wrench"></i></a>
                                 <?php elseif($t->status=='SELESAI'): ?>
                                     <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_btn_letter') ?>" target="_blank"><i class="fas fa-download"></i></a>
                                 <?php elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])): ?>

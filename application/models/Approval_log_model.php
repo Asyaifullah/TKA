@@ -1,12 +1,15 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * Approval_log_model — riwayat persetujuan & penanda SLA.
+ * Tabel: approval_log
+ *
+ * Nilai kolom status:
+ *   'approve' / 'reject'  → keputusan pejabat
+ *   'MENUNGGU_*'          → penanda mulai antrian di level tsb + deadline SLA
+ */
 class Approval_log_model extends CI_Model {
-
-    public function __construct() {
-        parent::__construct();
-        $this->load->database();
-    }
 
     public function insert($data) {
         return $this->db->insert('approval_log', $data);
@@ -51,6 +54,7 @@ class Approval_log_model extends CI_Model {
         
         $data = [
             'tka_id'      => $tka_id,
+            'role'        => ROLE_BY_LEVEL[$level] ?? '',
             'level'       => $level,
             'status'      => $status,
             'user_id'     => $user_id,
@@ -60,6 +64,29 @@ class Approval_log_model extends CI_Model {
         ];
         $this->db->insert('approval_log', $data);
         return $this->db->insert_id();
+    }
+
+    /**
+     * Log SLA terbaru untuk beberapa TKA sekaligus pada satu level
+     * (dipakai daftar antrian approval; menggantikan 1 query per baris).
+     *
+     * @param  int[] $tka_ids
+     * @return array<int,object> [tka_id => log]
+     */
+    public function get_latest_sla_logs(array $tka_ids, $level, $status) {
+        if (empty($tka_ids)) {
+            return [];
+        }
+        $rows = $this->db->where_in('tka_id', array_map('intval', $tka_ids))
+                         ->where('level', (int) $level)
+                         ->where('status', $status)
+                         ->order_by('id', 'ASC')
+                         ->get('approval_log')->result();
+        $map = [];
+        foreach ($rows as $r) {
+            $map[(int) $r->tka_id] = $r; // baris terakhir (id terbesar) menang
+        }
+        return $map;
     }
 
     /**
@@ -88,25 +115,36 @@ class Approval_log_model extends CI_Model {
         $this->db->update('approval_log', ['escalated_at' => date('Y-m-d H:i:s')]);
     }
 
+    /**
+     * Penanda SLA yang MASIH AKTIF: TKA-nya masih berada di tahap yang sama.
+     * (Penanda tahap yang sudah lewat diabaikan agar tidak ada pengingat palsu.)
+     */
+    private function active_sla_logs() {
+        return $this->db->select('approval_log.*')
+                        ->from('approval_log')
+                        ->join('tka', 'tka.id = approval_log.tka_id AND tka.status = approval_log.status', 'inner', FALSE)
+                        ->where_in('approval_log.status', PENDING_STATUSES)
+                        ->where('approval_log.sla_deadline IS NOT NULL', NULL, FALSE);
+    }
+
     public function get_approaching_deadline() {
-        $this->db->where('warned_at IS NULL');
-        $this->db->where('sla_deadline IS NOT NULL');
-        $this->db->where('sla_deadline >', date('Y-m-d H:i:s'));
-        $this->db->where_in('status', ['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS']);
-        return $this->db->get('approval_log')->result();
+        return $this->active_sla_logs()
+                    ->where('approval_log.warned_at IS NULL', NULL, FALSE)
+                    ->where('approval_log.sla_deadline >', date('Y-m-d H:i:s'))
+                    ->get()->result();
     }
 
     public function get_new_overdue() {
-        $this->db->where('is_overdue', 0);
-        $this->db->where('sla_deadline IS NOT NULL');
-        $this->db->where('sla_deadline <', date('Y-m-d H:i:s'));
-        $this->db->where_in('status', ['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS']);
-        return $this->db->get('approval_log')->result();
+        return $this->active_sla_logs()
+                    ->where('approval_log.is_overdue', 0)
+                    ->where('approval_log.sla_deadline <', date('Y-m-d H:i:s'))
+                    ->get()->result();
     }
 
     public function get_not_escalated_overdue() {
-        $this->db->where('is_overdue', 1);
-        $this->db->where('escalated_at IS NULL');
-        return $this->db->get('approval_log')->result();
+        return $this->active_sla_logs()
+                    ->where('approval_log.is_overdue', 1)
+                    ->where('approval_log.escalated_at IS NULL', NULL, FALSE)
+                    ->get()->result();
     }
 }

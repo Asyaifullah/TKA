@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('dash_appr_title') ?> — <?= $role_display ?></title>
+    <title><?= $this->lang->line('dash_appr_title') ?> — <?= e($role_display) ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/shared.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -425,7 +425,7 @@
         <div class="topnav-actions">
             <div class="role-badge">
                 <i class="fas fa-user-check"></i>
-                <?= strtoupper($role) ?> — <?= $role_display ?>
+                <?= strtoupper($role) ?> — <?= e($role_display) ?>
             </div>
         </div>
     </header>
@@ -433,7 +433,7 @@
     <main class="page-content">
 
         <div class="page-header" style="margin-bottom:20px;">
-            <div class="page-title"><?= $this->lang->line('dash_appr_title') ?> <?= $role_display ?></div>
+            <div class="page-title"><?= $this->lang->line('dash_appr_title') ?> <?= e($role_display) ?></div>
             <div class="page-subtitle">
                 <?= $this->lang->line('dash_appr_welcome') ?> <strong><?= htmlspecialchars($this->session->userdata('nama')) ?></strong>.
                 <?= $this->lang->line('dash_appr_subtitle') ?>
@@ -555,7 +555,7 @@
                                 <td class="cell-no"><?= $no++ ?></td>
                                 <td data-label="Perusahaan">
                                     <div style="display:flex; align-items:center; gap:9px;">
-                                        <div class="co-avatar"><?= strtoupper(substr($t->perusahaan, 0, 2)) ?></div>
+                                        <div class="co-avatar"><?= e(strtoupper(substr($t->perusahaan, 0, 2))) ?></div>
                                         <span class="cell-name"><?= htmlspecialchars($t->perusahaan) ?></span>
                                     </div>
                                 </td>

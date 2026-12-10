@@ -685,13 +685,13 @@
                             <td style="text-align:center;"><?= $no++ ?></td>
                             <td>
                                 <div class="officer-cell">
-                                    <div class="off-avatar"><?= $init ?></div>
+                                    <div class="off-avatar"><?= e($init) ?></div>
                                     <div>
                                         <div class="off-name" data-field="nama">
                                             <?= htmlspecialchars($u->nama) ?>
                                             <?php if($is_self): ?><span class="self-tag">ANDA</span><?php endif; ?>
                                         </div>
-                                        <div class="off-nip" data-field="nip">NIP: <?= $u->nip ?? '-' ?></div>
+                                        <div class="off-nip" data-field="nip">NIP: <?= e($u->nip ?? '-') ?></div>
                                     </div>
                                 </div>
                             </td>
@@ -707,19 +707,19 @@
                                     <?php if($is_self): ?>
                                         <span class="act-btn ab-disabled" title="Tidak dapat reset sendiri"><i class="fas fa-key"></i></span>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset Password" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
+                                        <a href="<?= action_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset Password" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
                                     <?php endif; ?>
                                     <?php if($is_self): ?>
                                         <span class="act-btn ab-disabled"><i class="fas fa-ban"></i></span>
                                     <?php elseif($isActive): ?>
-                                        <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan petugas ini?')"><i class="fas fa-ban"></i></a>
+                                        <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan petugas ini?')"><i class="fas fa-ban"></i></a>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan petugas ini?')"><i class="fas fa-check"></i></a>
+                                        <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan petugas ini?')"><i class="fas fa-check"></i></a>
                                     <?php endif; ?>
                                     <?php if($is_self || $u->id==1): ?>
                                         <span class="act-btn ab-disabled" title="Tidak dapat dihapus"><i class="fas fa-lock"></i></span>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus petugas ini?')"><i class="fas fa-trash"></i></a>
+                                        <a href="<?= action_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus petugas ini?')"><i class="fas fa-trash"></i></a>
                                     <?php endif; ?>
                                 </div>
                             </td>
@@ -743,13 +743,13 @@
                 <div class="officer-card" data-search="<?= htmlspecialchars($sv) ?>">
                     <div class="oc-top">
                         <div style="display:flex;gap:10px;flex:1;align-items:flex-start;">
-                            <div class="off-avatar" style="width:40px;height:40px;"><?= $init ?></div>
+                            <div class="off-avatar" style="width:40px;height:40px;"><?= e($init) ?></div>
                             <div class="oc-info">
                                 <div class="oc-name">
                                     <?= htmlspecialchars($u->nama) ?>
                                     <?php if($is_self): ?><span class="self-tag">ANDA</span><?php endif; ?>
                                 </div>
-                                <div class="oc-nip">NIP: <?= $u->nip ?? '-' ?></div>
+                                <div class="oc-nip">NIP: <?= e($u->nip ?? '-') ?></div>
                             </div>
                         </div>
                         <span class="sts-badge <?= $isActive ? 'sts-aktif' : 'sts-nonaktif' ?>">
@@ -768,19 +768,19 @@
                         <?php if($is_self): ?>
                             <span class="act-btn ab-disabled"><i class="fas fa-key"></i></span>
                         <?php else: ?>
-                            <a href="<?= base_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
+                            <a href="<?= action_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
                         <?php endif; ?>
                         <?php if($is_self): ?>
                             <span class="act-btn ab-disabled"><i class="fas fa-ban"></i></span>
                         <?php elseif($isActive): ?>
-                            <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" onclick="return confirm('Nonaktifkan?')"><i class="fas fa-ban"></i></a>
+                            <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" onclick="return confirm('Nonaktifkan?')"><i class="fas fa-ban"></i></a>
                         <?php else: ?>
-                            <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" onclick="return confirm('Aktifkan?')"><i class="fas fa-check"></i></a>
+                            <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" onclick="return confirm('Aktifkan?')"><i class="fas fa-check"></i></a>
                         <?php endif; ?>
                         <?php if($is_self || $u->id==1): ?>
                             <span class="act-btn ab-disabled"><i class="fas fa-lock"></i></span>
                         <?php else: ?>
-                            <a href="<?= base_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" onclick="return confirm('Hapus?')"><i class="fas fa-trash"></i></a>
+                            <a href="<?= action_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" onclick="return confirm('Hapus?')"><i class="fas fa-trash"></i></a>
                         <?php endif; ?>
                     </div>
                 </div>

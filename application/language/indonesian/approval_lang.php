@@ -30,3 +30,9 @@ $lang['approval_role_sekdis'] = 'Sekretaris Dinas';
 $lang['approval_role_kadis'] = 'Kepala Dinas';
 $lang['approval_level'] = 'Level';
 $lang['approval_of_stages'] = 'dari 4 tahap persetujuan';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['approval_flash_approve_success'] = 'Pengajuan berhasil disetujui.';
+$lang['approval_flash_notif_read'] = 'Notifikasi ditandai sudah dibaca.';
+$lang['approval_flash_reject_note_empty'] = 'Catatan alasan penolakan wajib diisi.';
+$lang['approval_flash_reject_success'] = 'Pengajuan berhasil ditolak.';

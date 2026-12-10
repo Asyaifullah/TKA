@@ -114,3 +114,9 @@ $lang['dash_appr_no_pending'] = 'Tidak ada pengajuan yang perlu diproses saat in
 $lang['dash_appr_submission_date'] = 'Tanggal Pengajuan';
 $lang['dash_appr_btn_process'] = 'Proses';
 $lang['dash_appr_chart_label'] = 'Pengajuan';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['dash_verify_kasi'] = 'Verifikasi Kasi';
+$lang['dash_verify_kabid'] = 'Verifikasi Kabid';
+$lang['dash_verify_sekdis'] = 'Verifikasi Sekdis';
+$lang['dash_verify_kadis'] = 'Verifikasi Kadis';

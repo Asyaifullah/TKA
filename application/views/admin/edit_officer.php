@@ -600,7 +600,7 @@
         <div class="officer-hero">
 
             <div class="officer-avatar">
-                <?= $initials ?>
+                <?= e($initials) ?>
             </div>
 
             <div class="officer-hero-info">

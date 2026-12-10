@@ -469,7 +469,7 @@
                         </div>
                         <div class="log-body">
                             <div class="log-role">
-                                <?= ucfirst($log->role ?? 'Sistem') ?>
+                                <?= e(ucfirst($log->role ?? 'Sistem')) ?>
                                 <span class="log-badge <?= $badgeClass ?>">
                                     <i class="fas <?= $badgeIcon ?>" style="font-size:9px;"></i>
                                     <?= $badgeText ?>

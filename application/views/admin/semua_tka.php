@@ -469,7 +469,7 @@
                             <!-- Perusahaan -->
                             <td data-label="Perusahaan">
                                 <div class="co-cell">
-                                    <div class="co-avatar"><?= $coInit ?></div>
+                                    <div class="co-avatar"><?= e($coInit) ?></div>
                                     <span class="co-name" data-field="perusahaan"><?= htmlspecialchars($t->perusahaan) ?></span>
                                 </div>
                                 <!-- Mobile-only: nama TKA + badge status -->
@@ -520,7 +520,7 @@
                                     <a href="<?= base_url('admin/edit_tka/'.$t->id) ?>" class="act-btn ab-edit" title="Edit">
                                         <i class="fas fa-pen"></i>
                                     </a>
-                                    <a href="<?= base_url('admin/delete_tka/'.$t->id) ?>" class="act-btn ab-delete" title="Hapus"
+                                    <a href="<?= action_url('admin/delete_tka/'.$t->id) ?>" class="act-btn ab-delete" title="Hapus"
                                        onclick="return confirm('Yakin hapus data TKA ini?')">
                                         <i class="fas fa-trash"></i>
                                     </a>
@@ -542,7 +542,7 @@
                                     <a href="<?= base_url('admin/edit_tka/'.$t->id) ?>" class="act-btn ab-edit">
                                         <i class="fas fa-pen"></i><span class="abl"> Edit</span>
                                     </a>
-                                    <a href="<?= base_url('admin/delete_tka/'.$t->id) ?>" class="act-btn ab-delete"
+                                    <a href="<?= action_url('admin/delete_tka/'.$t->id) ?>" class="act-btn ab-delete"
                                        onclick="return confirm('Yakin hapus data TKA ini?')">
                                         <i class="fas fa-trash"></i><span class="abl"> Hapus</span>
                                     </a>

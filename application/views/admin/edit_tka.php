@@ -310,7 +310,7 @@
         <!-- Page Header -->
         <div class="page-header">
             <div class="page-header-left">
-                <div class="tka-avatar"><?= strtoupper(substr($tka->nama_tka, 0, 1)) ?></div>
+                <div class="tka-avatar"><?= e(strtoupper(substr($tka->nama_tka, 0, 1))) ?></div>
                 <div>
                     <div class="tka-name"><?= htmlspecialchars($tka->nama_tka) ?></div>
                     <div class="tka-meta">
@@ -478,7 +478,7 @@
                                 <select name="jenis_notifikasi" class="f-select" required>
                                     <option value="">— Pilih —</option>
                                     <option value="Baru"          <?= ($tka->jenis_notifikasi ?? '') == 'Baru'          ? 'selected' : '' ?>>Baru</option>
-                                    <option value="jangka pendek" <?= ($tka->jenis_notifikasi ?? '') == 'jangka pendek' ? 'selected' : '' ?>>Jangka Pendek</option>
+                                    <option value="Jangka Pendek" <?= ($tka->jenis_notifikasi ?? '') == 'Jangka Pendek' ? 'selected' : '' ?>>Jangka Pendek</option>
                                     <option value="Perpanjangan"  <?= ($tka->jenis_notifikasi ?? '') == 'Perpanjangan'  ? 'selected' : '' ?>>Perpanjangan</option>
                                 </select>
                             </div>

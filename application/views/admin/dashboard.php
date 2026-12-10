@@ -490,7 +490,7 @@
                         <div class="nd-empty"><i class="fas fa-bell-slash"></i><p><?= $this->lang->line('dash_no_notif') ?></p></div>
                     </div>
                     <div class="nd-footer">
-                        <a href="<?= base_url('admin/notifications') ?>"><?= $this->lang->line('dash_view_all_notif') ?> <i class="fas fa-arrow-right" style="font-size:9px;"></i></a>
+                        <a href="<?= base_url('chat') ?>"><?= $this->lang->line('dash_view_all_notif') ?> <i class="fas fa-arrow-right" style="font-size:9px;"></i></a>
                     </div>
                 </div>
             </div>
@@ -687,7 +687,7 @@
                         <?php foreach($recent_rejects as $reject): ?>
                         <div class="reject-item">
                             <div class="reject-meta">
-                                <span class="reject-role"><?= ucfirst($reject->role) ?></span>
+                                <span class="reject-role"><?= e(ucfirst($reject->role)) ?></span>
                                 <span class="reject-date"><?= date('d/m/Y H:i', strtotime($reject->created_at)) ?></span>
                             </div>
                             <div class="reject-text"><span class="reject-quote"><i class="fas fa-quote-left"></i></span><?= htmlspecialchars($reject->catatan) ?></div>
@@ -747,7 +747,7 @@
                             <tr>
                                 <td>
                                     <div class="company-cell">
-                                        <div class="company-icon"><?= $initials ?></div>
+                                        <div class="company-icon"><?= e($initials) ?></div>
                                         <div class="company-name"><?= htmlspecialchars($r->perusahaan) ?></div>
                                     </div>
                                 </td>

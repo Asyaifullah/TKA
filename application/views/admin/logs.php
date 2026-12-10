@@ -518,10 +518,10 @@
                                 <!-- Kolom 2: Admin -->
                                 <td>
                                     <div class="admin-wrap">
-                                        <div class="admin-avatar"><?= $initials ?></div>
+                                        <div class="admin-avatar"><?= e($initials) ?></div>
                                         <div>
                                             <div class="admin-name"><?= htmlspecialchars($log->admin_name) ?></div>
-                                            <div class="admin-id">ID #<?= $log->admin_id ?></div>
+                                            <div class="admin-id">ID #<?= (int) $log->admin_id ?></div>
                                             <!-- Waktu tampil di mobile sebagai sub-teks -->
                                             <span class="admin-time"><?= $tgl ?> · <?= date('H:i', strtotime($log->created_at)) ?></span>
                                         </div>

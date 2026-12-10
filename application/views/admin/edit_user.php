@@ -439,7 +439,7 @@
 
         <!-- Company hero banner -->
         <div class="company-hero">
-            <div class="company-avatar"><?= $initials ?></div>
+            <div class="company-avatar"><?= e($initials) ?></div>
             <div class="company-hero-info">
                 <div class="ch-name"><?= htmlspecialchars($user->perusahaan) ?></div>
                 <div class="ch-sub">
@@ -611,13 +611,13 @@
                         <div class="status-divider">
                             <div class="status-label">Status Akun</div>
                             <?php if($user->is_active == 1): ?>
-                                <a href="<?= site_url('admin/toggle_user/'.$user->id) ?>"
+                                <a href="<?= action_url('admin/toggle_status/'.$user->id) ?>"
                                    class="btn-toggle btn-deactivate"
                                    onclick="return confirm('Nonaktifkan akun perusahaan ini?')">
                                     <i class="fas fa-ban"></i> Nonaktifkan Akun
                                 </a>
                             <?php else: ?>
-                                <a href="<?= site_url('admin/toggle_user/'.$user->id) ?>"
+                                <a href="<?= action_url('admin/toggle_status/'.$user->id) ?>"
                                    class="btn-toggle btn-activate"
                                    onclick="return confirm('Aktifkan kembali akun perusahaan ini?')">
                                     <i class="fas fa-check-circle"></i> Aktifkan Akun

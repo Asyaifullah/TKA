@@ -287,14 +287,14 @@
                                             <a href="<?= base_url('user/detail/'.$t->id) ?>" class="btn-xs bx-detail"><i class="fas fa-eye"></i> <?= $this->lang->line('tka_btn_detail') ?></a>
                                             <a href="<?= base_url('user/detail_form/'.$t->id) ?>" class="btn-xs bx-lengkapi"><i class="fas fa-pen-fancy"></i> <?= $this->lang->line('tka_btn_complete') ?></a>
                                             <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-ganti"><i class="fas fa-file-upload"></i> <?= $this->lang->line('tka_btn_replace') ?></a>
-                                            <a href="<?= base_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" onclick="return confirm('<?= $this->lang->line('tka_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
+                                            <a href="<?= action_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" onclick="return confirm('<?= $this->lang->line('tka_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
                                         <?php else: ?>
                                             <a href="<?= base_url('user/detail/'.$t->id) ?>" class="btn-xs bx-detail"><i class="fas fa-eye"></i> <?= $this->lang->line('tka_btn_detail') ?></a>
                                             <?php if($t->status == 'MENUNGGU_KASI'): ?>
                                                 <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-edit"></i> <?= $this->lang->line('tka_btn_edit') ?></a>
                                             <?php endif; ?>
                                             <?php if($t->status == 'DITOLAK'): ?>
-                                                <a href="<?= base_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('tka_btn_fix') ?></a>
+                                                <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('tka_btn_fix') ?></a>
                                             <?php endif; ?>
                                             <?php if($t->status == 'SELESAI'): ?>
                                                 <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('tka_btn_letter') ?></a>

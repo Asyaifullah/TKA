@@ -364,7 +364,7 @@
                 <div class="wb-title">Nomor Surat Belum Dapat Diedit</div>
                 <div class="wb-body">
                     Nomor surat hanya dapat diedit jika status pengajuan sudah <strong>SELESAI</strong> (telah disetujui oleh semua kepala).
-                    Status saat ini: <strong><?= $tka->status ?></strong>. Selesaikan proses approval terlebih dahulu.
+                    Status saat ini: <strong><?= e($tka->status) ?></strong>. Selesaikan proses approval terlebih dahulu.
                 </div>
             </div>
         </div>
@@ -407,7 +407,7 @@
                                     <?php if($isSelesai): ?>
                                         <span class="sts-inline sts-selesai">Selesai</span>
                                     <?php else: ?>
-                                        <span class="sts-inline sts-lainnya"><?= $tka->status ?></span>
+                                        <span class="sts-inline sts-lainnya"><?= e($tka->status) ?></span>
                                     <?php endif; ?>
                                 </div>
                             </div>

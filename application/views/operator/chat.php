@@ -105,8 +105,8 @@
                     $time = date('d/m H:i', strtotime($u->last_message_time));
                     $time_display = ($u->last_message_time == '0000-00-00 00:00:00') ? '' : $time;
                 ?>
-                <div class="user-item <?= $is_active ? 'active' : '' ?>" data-user-id="<?= $u->id ?>" data-name="<?= strtolower(htmlspecialchars($u->perusahaan)) ?>">
-                    <div class="user-avatar"><?= $initials ?></div>
+                <div class="user-item <?= $is_active ? 'active' : '' ?>" data-user-id="<?= (int) $u->id ?>" data-name="<?= strtolower(htmlspecialchars($u->perusahaan)) ?>">
+                    <div class="user-avatar"><?= e($initials) ?></div>
                     <div class="user-info">
                         <div class="user-info-name"><?= htmlspecialchars($u->perusahaan) ?></div>
                         <div class="user-info-preview"><?= htmlspecialchars($lastMsg) ?></div>
@@ -139,7 +139,7 @@
                 $prev_date = '';
                 foreach($messages as $msg):
                     $msg_date = date('d M Y', strtotime($msg->created_at));
-                    $is_out = ($msg->from_user_id == $this->session->userdata('user_id'));
+                    $is_out = ((int) $msg->from_user_id !== (int) $selected_user->id); // pesan staf = keluar
                 ?>
                     <?php if($msg_date !== $prev_date): ?>
                         <div class="date-separator"><?= $msg_date ?></div>
@@ -195,9 +195,9 @@ $('.user-item').on('click', function() {
 });
 
 <?php if(isset($selected_user)): ?>
-var partnerId = <?= $selected_user->id ?>;
+var partnerId = <?= (int) $selected_user->id ?>;
 var lastId    = <?= !empty($messages) ? end($messages)->id : 0 ?>;
-var myId      = <?= $this->session->userdata('user_id') ?>;
+var myId      = <?= (int) $this->session->userdata('user_id') ?>;
 
 function scrollToBottom() {
     var el = document.getElementById('chatMessages');
@@ -205,7 +205,9 @@ function scrollToBottom() {
 }
 
 function escapeHtml(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 // Load pesan baru
@@ -220,7 +222,7 @@ function loadNewMessages() {
             updateCsrf(xhr.getResponseHeader('X-CSRF-Token'));
             if (!messages || !messages.length) return;
             messages.forEach(function(msg) {
-                var isOut = (msg.from_user_id == myId);
+                var isOut = (msg.from_user_id != partnerId); // pesan dari staf mana pun = keluar
                 var readHtml = isOut ? (msg.is_read_user == 1 ? '<i class="fas fa-check-double"></i>' : '<i class="fas fa-check"></i>') : '';
                 var time = new Date(msg.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
                 var html = `<div class="message ${isOut ? 'outgoing' : 'incoming'}">
@@ -294,8 +296,8 @@ function refreshUserList() {
                 var time = u.last_message_time ? new Date(u.last_message_time).toLocaleString('id-ID', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
                 var activeClass = (currentActive == u.id) ? 'active' : '';
                 var badge = u.unread_count > 0 ? `<div class="unread-badge">${u.unread_count}</div>` : '';
-                var html = `<div class="user-item ${activeClass}" data-user-id="${u.id}" data-name="${u.perusahaan.toLowerCase()}">
-                    <div class="user-avatar">${u.initials}</div>
+                var html = `<div class="user-item ${activeClass}" data-user-id="${u.id}" data-name="${escapeHtml(u.perusahaan.toLowerCase())}">
+                    <div class="user-avatar">${escapeHtml(u.initials)}</div>
                     <div class="user-info">
                         <div class="user-info-name">${escapeHtml(u.perusahaan)}</div>
                         <div class="user-info-preview">${escapeHtml(lastMsg)}</div>

@@ -1,12 +1,14 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * User_model — akun perusahaan (role 'user') dan pegawai Disnaker.
+ * Tabel: users
+ *
+ * Password & jawaban pertanyaan keamanan disimpan sebagai hash (bcrypt),
+ * tidak pernah sebagai teks biasa.
+ */
 class User_model extends CI_Model {
-
-    public function __construct() {
-        parent::__construct();
-        $this->load->database();
-    }
 
     public function get_by_email($email) {
         return $this->db->get_where('users', ['email' => $email])->row();
@@ -39,33 +41,64 @@ class User_model extends CI_Model {
         return $this->db->update('users', $data);
     }
 
+    /**
+     * Hapus pengguna. Data TKA, berkas (baris DB), notifikasi, dan chat terhapus
+     * otomatis lewat FOREIGN KEY ... ON DELETE CASCADE.
+     * File fisik dihapus oleh controller (MY_Controller::delete_tka_files) SEBELUM memanggil ini.
+     */
     public function delete_user($id) {
-        // Hapus semua TKA dan berkas terkait
-        $tka_list = $this->db->where('user_id', $id)->get('tka')->result();
-        foreach($tka_list as $tka) {
-            $folder = './uploads/'.$tka->id;
-            if(is_dir($folder)) {
-                $this->delete_directory($folder);
-            }
-            $this->db->where('id', $tka->id)->delete('tka');
-        }
-        $this->db->where('id', $id)->delete('users');
-        return true;
+        return $this->db->where('id', (int) $id)->delete('users');
     }
 
-    private function delete_directory($dir) {
-        if(!is_dir($dir)) return;
-        $files = array_diff(scandir($dir), ['.','..']);
-        foreach($files as $file) {
-            (is_dir("$dir/$file")) ? $this->delete_directory("$dir/$file") : unlink("$dir/$file");
-        }
-        rmdir($dir);
+    /** Daftar TKA milik pengguna beserta berkasnya (untuk menghapus file). */
+    public function get_tka_with_berkas($user_id) {
+        return $this->db->select('tka.id AS tka_id, berkas.*')
+                        ->from('tka')
+                        ->join('berkas', 'berkas.tka_id = tka.id', 'left')
+                        ->where('tka.user_id', (int) $user_id)
+                        ->get()->result();
     }
 
     public function get_all_officers_and_admins() {
         $this->db->where_in('role', ['kasi', 'kabid', 'sekdis', 'kadis', 'admin', 'operator']);
         $this->db->order_by('role', 'ASC');
         return $this->db->get('users')->result();
+    }
+
+    /**
+     * Cek jawaban pertanyaan keamanan.
+     * Mendukung data lama (teks biasa): bila cocok, otomatis diubah menjadi hash.
+     *
+     * @param object $user   Baris dari get_security_question()
+     * @param string $answer Jawaban yang diketik pengguna
+     */
+    public function verify_security_answer($user, $answer) {
+        $answer = self::normalize_answer($answer);
+        $stored = (string) ($user->security_answer ?? '');
+        if ($stored === '' || $answer === '') {
+            return FALSE;
+        }
+
+        if (password_get_info($stored)['algoName'] !== 'unknown') {
+            return password_verify($answer, $stored);
+        }
+
+        // Data lama: teks biasa → bandingkan aman, lalu upgrade ke hash
+        if (hash_equals(self::normalize_answer($stored), $answer)) {
+            $this->db->where('id', (int) $user->id)->update('users', ['security_answer' => self::hash_answer($answer)]);
+            return TRUE;
+        }
+        return FALSE;
+    }
+
+    /** Normalisasi jawaban: huruf kecil, spasi dirapikan. */
+    public static function normalize_answer($answer) {
+        return preg_replace('/\s+/', ' ', mb_strtolower(trim((string) $answer)));
+    }
+
+    /** Hash jawaban keamanan sebelum disimpan. */
+    public static function hash_answer($answer) {
+        return password_hash(self::normalize_answer($answer), PASSWORD_DEFAULT);
     }
 
     public function get_security_question($email) {
@@ -104,28 +137,22 @@ class User_model extends CI_Model {
         return $this->get_all_users_by_role('user');
     }
 
-    public function update($user_id, $data){
-    if (empty($user_id) || empty($data)) {
-        return false;
-    }
-
-    // Pastikan hanya field yang diizinkan yang bisa diupdate
-    $allowed = ['nama', 'perusahaan', 'no_hp', 'alamat', 'password'];
-    $filtered = [];
-    foreach ($data as $key => $value) {
-        if (in_array($key, $allowed)) {
-            $filtered[$key] = $value;
+    /**
+     * Update profil oleh pengguna sendiri. Hanya kolom yang diizinkan
+     * yang bisa diubah (mencegah mass assignment, mis. mengubah role).
+     */
+    public function update($user_id, $data) {
+        if (empty($user_id) || empty($data)) {
+            return FALSE;
         }
-    }
 
-    if (empty($filtered)) {
-        return false;
-    }
+        $allowed  = ['nama', 'perusahaan', 'no_hp', 'alamat', 'password'];
+        $filtered = array_intersect_key($data, array_flip($allowed));
+        if (empty($filtered)) {
+            return FALSE;
+        }
 
-    // Tambahkan timestamp update
-    $filtered['updated_at'] = date('Y-m-d H:i:s');
-
-    $this->db->where('id', $user_id);
-    return $this->db->update('users', $filtered);
+        $filtered['updated_at'] = date('Y-m-d H:i:s');
+        return $this->db->where('id', (int) $user_id)->update('users', $filtered);
     }
 }

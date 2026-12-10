@@ -30,3 +30,9 @@ $lang['approval_role_sekdis'] = 'Department Secretary';
 $lang['approval_role_kadis'] = 'Agency Head';
 $lang['approval_level'] = 'Level';
 $lang['approval_of_stages'] = 'of 4 approval stages';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['approval_flash_approve_success'] = 'Submission approved successfully.';
+$lang['approval_flash_notif_read'] = 'Notification marked as read.';
+$lang['approval_flash_reject_note_empty'] = 'A rejection note is required.';
+$lang['approval_flash_reject_success'] = 'Submission rejected successfully.';

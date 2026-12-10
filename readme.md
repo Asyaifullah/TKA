@@ -46,7 +46,7 @@ Sistem ini memungkinkan perusahaan melapor dan mengunggah dokumen secara online,
 Coba Demo
 ---------
 
-Buka [sitlakeb-project.vercel.app](https://sitlakeb-project.vercel.app) dan masuk dengan akun demo berikut. Seluruh akun dan data adalah data contoh (dummy).
+Buka [sitlakeb-project.vercel.app](https://sitlakeb-project.vercel.app) dan masuk dengan akun demo berikut. Seluruh akun dan data adalah data contoh (dummy). Akun demo ini **hanya untuk demo** dan wajib diganti/dihapus pada instalasi sungguhan.
 
 | Peran            | Email                                                          | Password   |
 | ---------------- | -------------------------------------------------------------- | ---------- |
@@ -174,19 +174,17 @@ TKA/
 Menjalankan Secara Lokal
 ------------------------
 
-Prasyarat: PHP 8.x, MySQL, dan web server lokal (Laragon atau XAMPP).
+Prasyarat: PHP 8.1+ (ekstensi `mysqli`, `gd`, `zip`, `mbstring`, `fileinfo`), MySQL 8 / MariaDB 10.4+, Composer, dan web server lokal (Laragon atau XAMPP).
 
-1. Clone repository ini:
-
-   ```
-   git clone https://github.com/Asyaifullah/TKA.git
-   ```
-2. Letakkan folder proyek di direktori web server lokal (misalnya `www` pada Laragon atau `htdocs` pada XAMPP).
-3. Buat database MySQL bernama `experimen_tka`, lalu import file `database.sql`.
-4. Jika kredensial lokalmu berbeda, ubah nilai bawaan di `application/config/database.php`.
+1. Clone repository ini lalu letakkan di folder web server (`www` pada Laragon, `htdocs` pada XAMPP).
+2. Jalankan `composer install`.
+3. Salin `.env.example` menjadi `.env`, lalu isi nilainya (database, `ENCRYPTION_KEY`, SMTP). Untuk lokal set `CI_ENV=development`.
+4. Buat database (misalnya `experimen_tka`), lalu import `database.sql`.
+   Untuk database lama, jalankan juga `database/migrations/2026_12_10_security_hardening.sql`.
 5. Jalankan Apache dan MySQL, lalu buka proyek di browser.
+6. (Opsional) Jadwalkan pemeriksa SLA: `php index.php cron run` setiap 15–60 menit.
 
-Tanpa environment variable, aplikasi memakai database lokal (`localhost`, user `root`, database `experimen_tka`) dan menyimpan berkas di folder `uploads/`.
+Panduan lengkap instalasi, penggunaan per peran, keamanan, dan serah terima ada di [docs/MANUAL_BOOK.md](docs/MANUAL_BOOK.md).
 
 Deploy ke Vercel
 ----------------
@@ -194,17 +192,22 @@ Deploy ke Vercel
 1. Buat database MySQL-compatible di TiDB Cloud Starter, lalu import `database.sql`.
 2. Buat project Supabase dan satu bucket **privat** bernama `berkas`.
 3. Impor repository ke Vercel (Framework Preset: Other).
-4. Tambahkan environment variable berikut di Settings, Environment Variables:
-   | Variabel            | Keterangan                            |
-   | ------------------- | ------------------------------------- |
-   | `DB_HOST`         | Host database                         |
-   | `DB_PORT`         | Port database (4000 untuk TiDB)       |
-   | `DB_USER`         | Username database                     |
-   | `DB_PASS`         | Password database                     |
-   | `DB_NAME`         | Nama database                         |
-   | `SUPABASE_URL`    | URL project Supabase                  |
-   | `SUPABASE_KEY`    | Secret key Supabase (hanya di server) |
-   | `SUPABASE_BUCKET` | Nama bucket (`berkas`)              |
+4. Tambahkan environment variable berikut di Settings, Environment Variables (daftar lengkap ada di `.env.example`):
+   | Variabel            | Keterangan                                       |
+   | ------------------- | ------------------------------------------------ |
+   | `CI_ENV`          | `production`                                     |
+   | `APP_URL`         | Alamat aplikasi, misalnya `https://domain-anda/` |
+   | `ENCRYPTION_KEY`  | Kunci acak 64 karakter heksadesimal              |
+   | `DB_HOST`         | Host database                                    |
+   | `DB_PORT`         | Port database (4000 untuk TiDB)                  |
+   | `DB_USER`         | Username database                                |
+   | `DB_PASS`         | Password database                                |
+   | `DB_NAME`         | Nama database                                    |
+   | `SMTP_USER`       | Email pengirim OTP                               |
+   | `SMTP_PASS`       | App Password email pengirim                      |
+   | `SUPABASE_URL`    | URL project Supabase                             |
+   | `SUPABASE_KEY`    | Secret key Supabase (hanya di server)            |
+   | `SUPABASE_BUCKET` | Nama bucket (`berkas`)                           |
 5. Deploy. Region fungsi diatur ke Singapura (`sin1`) di `vercel.json` agar dekat dengan database.
 
 Kredensial tidak disimpan di repository. Koneksi TLS ke database memakai sertifikat CA publik `isrgrootx1.pem`.

@@ -391,7 +391,7 @@
                             <!-- Perusahaan -->
                             <td data-label="Perusahaan">
                                 <div class="company-cell">
-                                    <div class="co-avatar"><?= $coInit ?></div>
+                                    <div class="co-avatar"><?= e($coInit) ?></div>
                                     <div>
                                         <div class="co-name" data-field="perusahaan"><?= htmlspecialchars($p->perusahaan) ?></div>
                                         <div class="co-id">#<?= $p->id ?></div>
@@ -399,7 +399,7 @@
                                 </div>
                                 <!-- Mobile-only: PIC di bawah nama perusahaan -->
                                 <div class="mobile-meta">
-                                    <div class="pic-avatar"><?= $picInit ?></div>
+                                    <div class="pic-avatar"><?= e($picInit) ?></div>
                                     <span class="pic-name" data-field="nama_mobile"><?= htmlspecialchars($p->nama) ?></span>
                                 </div>
                             </td>
@@ -407,7 +407,7 @@
                             <!-- PIC (desktop only) -->
                             <td data-label="PIC">
                                 <div class="pic-wrap">
-                                    <div class="pic-avatar"><?= $picInit ?></div>
+                                    <div class="pic-avatar"><?= e($picInit) ?></div>
                                     <span class="pic-name" data-field="nama"><?= htmlspecialchars($p->nama) ?></span>
                                 </div>
                             </td>

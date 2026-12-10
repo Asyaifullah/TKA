@@ -438,10 +438,10 @@
                                 </td>
                                 <td data-label="Petugas">
                                     <div class="admin-wrap">
-                                        <div class="admin-avatar"><?= $initials ?></div>
+                                        <div class="admin-avatar"><?= e($initials) ?></div>
                                         <div>
                                             <div class="admin-name"><?= htmlspecialchars($log->admin_name) ?></div>
-                                            <div class="admin-id">ID #<?= $log->admin_id ?></div>
+                                            <div class="admin-id">ID #<?= (int) $log->admin_id ?></div>
                                             <div class="admin-time"><?= date('d M Y · H:i', strtotime($log->created_at)) ?></div>
                                         </div>
                                     </div>

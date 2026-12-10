@@ -1,6 +1,5 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-require_once FCPATH . 'vendor/autoload.php';
 
 use Dompdf\Dompdf;
 use Dompdf\Options;
@@ -10,76 +9,6 @@ class Pdf_generator {
 
     public function __construct() {
         $this->CI =& get_instance();
-        $this->CI->load->model(['Tka_model', 'Berkas_model', 'User_model', 'Surat_template_model']);
-    }
-
-    public function generate($tka_id) {
-        $this->CI->load->library('Word_to_pdf');
-
-        $tka = $this->CI->Tka_model->get_by_id($tka_id);
-        if (!$tka) show_error('Data TKA tidak ditemukan');
-
-        $user            = $this->CI->User_model->get_by_id($tka->user_id);
-        $berkas          = $this->CI->Berkas_model->get_by_tka($tka_id);
-        $template_surat  = $this->CI->Surat_template_model->get();
-
-        // Nomor surat
-        if (!empty($tka->nomor_surat_manual)) {
-            $nomor_surat = $tka->nomor_surat_manual;
-        } else {
-            $nomor_surat = str_replace(
-                ['{id}', '{tahun}'],
-                [$tka_id, date('Y')],
-                $template_surat->nomor_surat_format ?? '503/{id}/DISNAKER/{tahun}'
-            );
-        }
-
-        // Tanggal surat
-        if (!empty($tka->tanggal_surat_manual)) {
-            $tanggal_surat = date('d-m-Y', strtotime($tka->tanggal_surat_manual));
-        } else {
-            $tanggal_surat = date('d-m-Y');
-        }
-
-        $text_data = [
-            'perusahaan'               => $user->perusahaan,
-            'nomor_surat'              => $nomor_surat,
-            'nama_pic'                 => $user->nama,
-            'tanggal_surat_permohonan' => date('d-m-Y', strtotime($tka->created_at)),
-            'nama_tka'                 => $tka->nama_tka,
-            'jenis_kelamin'            => $tka->jenis_kelamin ?? '-',
-            'tempat_lahir'             => $tka->tempat_lahir ?? '-',
-            'tanggal_lahir'            => $tka->tanggal_lahir ? date('d-m-Y', strtotime($tka->tanggal_lahir)) : '-',
-            'kebangsaan'               => $tka->negara_asal ?? '-',
-            'jabatan'                  => $tka->jabatan ?? '-',
-            'passport_no'              => $tka->passport_no ?? '-',
-            'passport_expiry'          => $tka->passport_expiry ? date('d-m-Y', strtotime($tka->passport_expiry)) : '-',
-            'kitas_no'                 => $tka->kitas_no ?? '-',
-            'rptka_no'                 => $tka->rptka_no ?? '-',
-            'rptka_date'               => $tka->rptka_date ? date('d-m-Y', strtotime($tka->rptka_date)) : '-',
-            'notifikasi_no'            => $tka->notifikasi_no ?? '-',
-            'notifikasi_date'          => $tka->notifikasi_date ? date('d-m-Y', strtotime($tka->notifikasi_date)) : '-',
-            'jenis_notifikasi'         => $tka->jenis_notifikasi ?? '-',
-            'masa_berlaku_notifikasi'  => $tka->masa_berlaku_notifikasi ?? '-',
-            'lunas_dkp'                => $tka->lunas_dkp ?? '-',
-            'lokasi_kerja'             => $tka->lokasi_kerja ?? '-',
-            'alamat_tinggal'           => $tka->alamat_tinggal ?? '-',
-            'bidang_usaha'             => $tka->bidang_usaha ?? '-',
-            'alamat_perusahaan'        => $user->alamat,
-            'tanggal_surat'            => $tanggal_surat,
-            'kepala_dinas'             => $template_surat->kepala_dinas ?? 'Kepala Dinas',
-            'nip_kepala_dinas'         => $template_surat->nip_kepala_dinas ?? '-',
-        ];
-
-        $image_data = [];
-        $foto_path  = FCPATH . 'uploads/' . $tka_id . '/' . $berkas->foto;
-        if (file_exists($foto_path)) {
-            $image_data['foto_path'] = $foto_path;
-        }
-
-        $this->CI->word_to_pdf
-            ->set_template(FCPATH . 'application/templates/template_surat.docx')
-            ->generate_pdf($text_data, $image_data, 'Surat_TKA_' . $tka->nama_tka . '.pdf');
     }
 
     /**
@@ -162,7 +91,10 @@ class Pdf_generator {
 
                 $file_path = $this->_resolve_path($src);
 
-                if ($file_path && file_exists($file_path) && is_file($file_path)) {
+                // Hanya izinkan gambar di dalam folder proyek (cegah path traversal)
+                $real = $file_path ? realpath($file_path) : FALSE;
+                if ($real && is_file($real) && strpos($real, realpath(FCPATH)) === 0) {
+                    $file_path = $real;
                     $mime = $this->_mime_type($file_path);
                     $b64  = base64_encode(file_get_contents($file_path));
                     $data_uri = 'data:' . $mime . ';base64,' . $b64;

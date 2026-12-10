@@ -335,7 +335,7 @@
                             <td style="text-align:center;font-size:0.75rem;color:var(--c-text-muted);"><?= $no++ ?></td>
                             <td data-label="Perusahaan">
                                 <div class="co-cell">
-                                    <div class="co-avatar"><?= $coInit ?></div>
+                                    <div class="co-avatar"><?= e($coInit) ?></div>
                                     <span class="co-name" data-field="perusahaan"><?= htmlspecialchars($t->perusahaan) ?></span>
                                 </div>
                             </td>

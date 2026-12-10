@@ -3,11 +3,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Security_attempts_model extends CI_Model {
 
-    public function __construct() {
-        parent::__construct();
-        $this->load->database();
-    }
-
     public function get_attempts($email) {
         $this->db->where('email', $email);
         return $this->db->get('security_attempts')->row();
@@ -72,4 +67,3 @@ class Security_attempts_model extends CI_Model {
         return $remaining > 0 ? $remaining : 0;
     }
 }
-?>

@@ -439,7 +439,7 @@
                                 Tanda tangan ini akan dicetak otomatis pada setiap surat keterangan TKA.
                                 Upload ulang untuk mengganti, atau hapus jika tidak lagi diperlukan.
                             </div>
-                            <a href="<?= base_url('admin/delete_ttd') ?>" class="btn-hapus"
+                            <a href="<?= action_url('admin/delete_ttd') ?>" class="btn-hapus"
                                onclick="return confirm('Hapus TTD saat ini?')">
                                 <i class="fas fa-trash-alt"></i> Hapus TTD
                             </a>

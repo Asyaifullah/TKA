@@ -1,132 +1,103 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * User — halaman untuk PERUSAHAAN (role 'user').
+ *
+ * Alur pengajuan:
+ *   1. upload()/do_upload()        : isi nama TKA + unggah dokumen  → status DRAFT
+ *   2. detail_form()/save_detail() : lengkapi data diri TKA          → MENUNGGU_KASI
+ *   3. Disetujui berjenjang (controller Approval)                    → SELESAI
+ *   4. download_surat_word()       : unduh surat keterangan
+ *   Bila DITOLAK: perbaiki_tka() → edit_tka()/update_tka() → MENUNGGU_KASI lagi.
+ *
+ * Keamanan: setiap aksi atas satu TKA WAJIB lewat get_own_tka_or_404(),
+ * sehingga perusahaan hanya bisa mengakses data miliknya sendiri (cegah IDOR).
+ */
 class User extends MY_Controller {
+
+    const MAX_UPLOAD_KB = 2048;
+
+    /** Dokumen PDF yang wajib diunggah saat pengajuan baru. */
+    const REQUIRED_PDF = ['surat_permohonan', 'passport', 'rptka', 'notifikasi', 'bukti_bayar', 'surat_kuasa', 'surat_wajib_lapor'];
+
+    /** Dokumen PDF opsional saat pengajuan baru. */
+    const OPTIONAL_PDF = ['kitas'];
 
     public function __construct() {
         parent::__construct();
-        if(!$this->session->userdata('logged_in') || $this->session->userdata('role') != 'user') {
-            redirect('auth/login');
-        }
-        $this->load->model(['Tka_model', 'Berkas_model', 'Approval_log_model', 'User_model']);
-        $this->load->library('form_validation');
+        $this->require_role('user');
+        $this->load->model(['Tka_model', 'Berkas_model', 'Approval_log_model', 'User_model', 'Notification_model']);
     }
 
-    // ========== UPLOAD AWAL ==========
+    // =====================================================================
+    // PENGAJUAN BARU
+    // =====================================================================
+
     public function upload() {
         $this->load->view('user/upload_tka');
     }
 
     public function do_upload() {
-        $this->form_validation->set_rules('nama_tka', $this->lang->line('val_field_nama_tka'), 'required');
-        if($this->form_validation->run() == FALSE) {
+        $this->require_post();
+
+        $this->form_validation->set_rules('nama_tka', $this->lang->line('val_field_nama_tka'), 'required|trim|max_length[150]');
+        if ($this->form_validation->run() === FALSE) {
             $this->session->set_flashdata('error', validation_errors());
             redirect('user/upload');
         }
 
-        $tka_data = [
-            'user_id' => $this->session->userdata('user_id'),
-            'nama_tka' => $this->input->post('nama_tka'),
-            'status' => 'DRAFT'
-        ];
-        $tka_id = $this->Tka_model->insert($tka_data);
-        if(!$tka_id) {
+        $tka_id = $this->Tka_model->insert([
+            'user_id'  => $this->current_user_id(),
+            'nama_tka' => $this->input->post('nama_tka', TRUE),
+            'status'   => 'DRAFT',
+        ]);
+        if ( ! $tka_id) {
             $this->session->set_flashdata('error', $this->lang->line('common_operation_failed'));
             redirect('user/upload');
         }
 
-        $upload_path = (getenv('VERCEL') ? '/tmp/uploads/' : './uploads/').$tka_id.'/';
-        if(!is_dir($upload_path)) mkdir($upload_path, 0777, true);
-
-        $config['upload_path'] = $upload_path;
-        $config['max_size'] = 2048;
-        $config['file_ext_tolower'] = TRUE;
-        $this->load->library('upload');
-
-        $wajib_pdf_fields = ['surat_permohonan', 'passport', 'rptka', 'notifikasi', 'bukti_bayar', 'surat_kuasa', 'surat_wajib_lapor'];
-        $opsional_pdf_fields = ['kitas'];
-        $image_fields = ['ktp', 'foto'];
         $upload_data = ['tka_id' => $tka_id];
+        $plan = [];
+        foreach (self::REQUIRED_PDF as $f)              { $plan[$f] = ['pdf', TRUE]; }
+        foreach (self::OPTIONAL_PDF as $f)              { $plan[$f] = ['pdf', FALSE]; }
+        foreach (Berkas_model::IMAGE_FIELDS as $f)      { $plan[$f] = ['img', TRUE]; }
 
-        // Upload PDF wajib
-        foreach($wajib_pdf_fields as $field) {
-            if(!isset($_FILES[$field]) || $_FILES[$field]['error'] != 0) {
-                $this->Tka_model->delete($tka_id);
-                $this->session->set_flashdata('error', sprintf($this->lang->line('user_flash_file_required'), $field));
-                redirect('user/upload');
-            }
-            $config['allowed_types'] = 'pdf';
-            $config['file_name'] = $tka_id.'_'.$field.'_'.time();
-            $this->upload->initialize($config);
-            if($this->store_upload($field)) {
-                $upload_data[$field] = $this->upload->data('file_name');
-            } else {
-                $this->Tka_model->delete($tka_id);
-                $this->session->set_flashdata('error', sprintf($this->lang->line('user_flash_upload_failed_msg'), $field, $this->upload->display_errors('', '')));
-                redirect('user/upload');
-            }
-        }
+        foreach ($plan as $field => list($type, $required)) {
+            $has_file = isset($_FILES[$field]) && $_FILES[$field]['error'] === UPLOAD_ERR_OK;
 
-        // Upload PDF opsional (KITAS)
-        foreach($opsional_pdf_fields as $field) {
-            if(isset($_FILES[$field]) && $_FILES[$field]['error'] == 0) {
-                $config['allowed_types'] = 'pdf';
-                $config['file_name'] = $tka_id.'_'.$field.'_'.time();
-                $this->upload->initialize($config);
-                if($this->store_upload($field)) {
-                    $upload_data[$field] = $this->upload->data('file_name');
-                } else {
-                    $this->session->set_flashdata('warning', sprintf($this->lang->line('user_flash_upload_failed_msg'), $field . ' (opsional)', $this->upload->display_errors('', '')));
+            if ( ! $has_file) {
+                if ($required) {
+                    $this->abort_new_submission($tka_id, $upload_data, sprintf($this->lang->line('user_flash_file_required'), $field));
                 }
+                continue;
             }
+
+            $stored = $this->store_upload($tka_id, $field, $type);
+            if ($stored === FALSE) {
+                $message = sprintf($this->lang->line('user_flash_upload_failed_msg'), $field, $this->upload->display_errors('', ''));
+                if ($required) {
+                    $this->abort_new_submission($tka_id, $upload_data, $message);
+                }
+                $this->session->set_flashdata('warning', $message);
+                continue;
+            }
+            $upload_data[$field] = $stored;
         }
 
-        // Upload gambar wajib
-        foreach($image_fields as $field) {
-            if(!isset($_FILES[$field]) || $_FILES[$field]['error'] != 0) {
-                $this->Tka_model->delete($tka_id);
-                $this->session->set_flashdata('error', sprintf($this->lang->line('user_flash_file_required'), $field));
-                redirect('user/upload');
-            }
-            $config['allowed_types'] = 'jpg|jpeg|png';
-            $config['file_name'] = $tka_id.'_'.$field.'_'.time();
-            $this->upload->initialize($config);
-            if($this->store_upload($field)) {
-                $upload_data[$field] = $this->upload->data('file_name');
-            } else {
-                $this->Tka_model->delete($tka_id);
-                $this->session->set_flashdata('error', sprintf($this->lang->line('user_flash_upload_failed_msg'), $field, $this->upload->display_errors('', '')));
-                redirect('user/upload');
-            }
-        }
-
-        
         $this->Berkas_model->insert($upload_data);
         $this->session->set_flashdata('success', $this->lang->line('user_flash_upload_success'));
-        redirect('user/detail_form/'.$tka_id);    
+        redirect('user/detail_form/' . $tka_id);
     }
-        // Unggah file, lalu di Vercel teruskan ke Supabase Storage
-        private function store_upload($field) {
-            if (!$this->upload->do_upload($field)) return FALSE;
-            $this->load->library('supabase_storage');
-            if (!$this->supabase_storage->enabled()) return TRUE;
 
-            $d = $this->upload->data();
-            $remote = 'uploads/' . basename(dirname($d['full_path'])) . '/' . $d['file_name'];
-            $ok = $this->supabase_storage->upload($d['full_path'], $remote, $d['file_type']);
-            @unlink($d['full_path']);
-            if (!$ok) {
-                $this->upload->set_error('Gagal menyimpan berkas ke penyimpanan.', 'error');
-            }
-            return $ok;
-        }
+    // =====================================================================
+    // DAFTAR & DETAIL
+    // =====================================================================
 
-    // ========== DATA TKA (LIST) ==========
     public function data_tka() {
-        $user_id = $this->session->userdata('user_id');
-        $list = $this->Tka_model->get_by_user($user_id);
-        foreach($list as $t) {
-            if ($t->status == 'DRAFT') {
+        $list = $this->Tka_model->get_by_user($this->current_user_id());
+        foreach ($list as $t) {
+            if ($t->status === 'DRAFT') {
                 $t->stage_label = $this->lang->line('tka_data_incomplete') ?: 'Data Belum Lengkap';
                 $t->stage_color = 'secondary';
             } else {
@@ -135,87 +106,57 @@ class User extends MY_Controller {
                 $t->stage_color = $stage['color'];
             }
         }
-        $data['tka'] = $list;
-        $this->load->view('user/data_tka', $data);
+        $this->load->view('user/data_tka', ['tka' => $list]);
     }
 
-    // ========== DETAIL TKA (USER) ==========
     public function detail($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
+        $tka   = $this->get_own_tka_or_404($id);
         $stage = $this->Tka_model->get_approval_stage($tka->status);
         $tka->stage_label = $stage['label'];
         $tka->stage_color = $stage['color'];
-        $data['tka'] = $tka;
-        $data['berkas'] = $this->Berkas_model->get_by_tka($id);
-        $data['logs'] = $this->Approval_log_model->get_by_tka($id);
-        $this->load->view('user/detail_tka', $data);
+
+        $this->load->view('user/detail_tka', [
+            'tka'    => $tka,
+            'berkas' => $this->Berkas_model->get_by_tka($tka->id),
+            'logs'   => $this->Approval_log_model->get_by_tka($tka->id),
+        ]);
     }
 
-    // ========== FORM LENGKAPI DATA DETAIL (hanya DRAFT) ==========
+    // =====================================================================
+    // LENGKAPI DATA DETAIL (DRAFT → MENUNGGU_KASI)
+    // =====================================================================
+
     public function detail_form($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
-        if($tka->status != 'DRAFT') {
+        $tka = $this->get_own_tka_or_404($id);
+        if ($tka->status !== 'DRAFT') {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_detail_filled'));
             redirect('user/data_tka');
         }
-        $data['tka'] = $tka;
-        $this->load->view('user/detail_form', $data);
+        $this->load->view('user/detail_form', ['tka' => $tka]);
     }
 
-    // ========== SIMPAN DATA DETAIL (DRAFT → MENUNGGU_KASI) ==========
     public function save_detail($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
-        if($tka->status != 'DRAFT') {
+        $this->require_post();
+        $tka = $this->get_own_tka_or_404($id);
+        if ($tka->status !== 'DRAFT') {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_detail_filled'));
             redirect('user/data_tka');
         }
 
-        $this->form_validation->set_rules('passport_no', $this->lang->line('tka_passport_no') ?: 'Nomor Passport', 'required');
-        $this->form_validation->set_rules('kitas_no', $this->lang->line('tka_kitas_no') ?: 'Nomor KITAS', 'required');
-        $this->form_validation->set_rules('negara_asal', $this->lang->line('tka_negara_asal') ?: 'Kebangsaan', 'required');
-        $this->form_validation->set_rules('jabatan', $this->lang->line('tka_jabatan') ?: 'Jabatan', 'required');
-        $this->form_validation->set_rules('tempat_lahir', $this->lang->line('tka_tempat_lahir') ?: 'Tempat Lahir', 'required');
-        $this->form_validation->set_rules('tanggal_lahir', $this->lang->line('tka_tanggal_lahir') ?: 'Tanggal Lahir', 'required');
-        $this->form_validation->set_rules('jenis_kelamin', $this->lang->line('tka_jenis_kelamin') ?: 'Jenis Kelamin', 'required');
-        $this->form_validation->set_rules('jenis_notifikasi', $this->lang->line('tka_jenis_notifikasi') ?: 'Jenis Notifikasi', 'required');
-        $this->form_validation->set_rules('lunas_dkp', $this->lang->line('tka_lunas_dkp') ?: 'Lunas DKP', 'required');
-        $this->form_validation->set_rules('bidang_usaha', $this->lang->line('tka_bidang_usaha') ?: 'Bidang Usaha', 'required');
-
-        if($this->form_validation->run() == FALSE) {
+        $this->form_validation->set_rules(Tka_model::detail_rules(TRUE));
+        if ($this->form_validation->run() === FALSE) {
             $this->session->set_flashdata('error', validation_errors());
-            redirect('user/detail_form/'.$id);
+            redirect('user/detail_form/' . $tka->id);
         }
 
-        $data = [
-            'passport_no' => $this->input->post('passport_no'),
-            'passport_expiry' => $this->input->post('passport_expiry'),
-            'kitas_no' => $this->input->post('kitas_no'),
-            'stm_no' => $this->input->post('stm_no'),
-            'rptka_no' => $this->input->post('rptka_no'),
-            'rptka_date' => $this->input->post('rptka_date'),
-            'notifikasi_no' => $this->input->post('notifikasi_no'),
-            'notifikasi_date' => $this->input->post('notifikasi_date'),
-            'jabatan' => $this->input->post('jabatan'),
-            'tempat_lahir' => $this->input->post('tempat_lahir'),
-            'tanggal_lahir' => $this->input->post('tanggal_lahir'),
-            'negara_asal' => $this->input->post('negara_asal'),
-            'jenis_kelamin' => $this->input->post('jenis_kelamin'),
-            'alamat_tinggal' => $this->input->post('alamat_tinggal'),
-            'lokasi_kerja' => $this->input->post('lokasi_kerja'),
-            'jenis_notifikasi' => $this->input->post('jenis_notifikasi'),
-            'masa_berlaku_notifikasi' => $this->input->post('masa_berlaku_notifikasi'),
-            'lunas_dkp' => $this->input->post('lunas_dkp'),
-            'bidang_usaha' => $this->input->post('bidang_usaha')
-        ];
-
-        if($this->Tka_model->update_detail($id, $data)) {
-            $this->Tka_model->update_status($id, 'MENUNGGU_KASI');
+        if ($this->Tka_model->update_detail($tka->id, Tka_model::detail_from_input($this->input))
+            && $this->Tka_model->transition_status($tka->id, 'DRAFT', 'MENUNGGU_KASI')) {
             $this->Approval_log_model->insert_with_sla(
-                $id, 1, 'MENUNGGU_KASI', null, $this->lang->line('tka_log_new_submission') ?: 'Pengajuan baru oleh perusahaan'
+                $tka->id, 1, 'MENUNGGU_KASI', NULL,
+                $this->lang->line('tka_log_new_submission') ?: 'Pengajuan baru oleh perusahaan'
             );
+            $this->Notification_model->add_to_role('kasi', 'Pengajuan TKA Baru',
+                "Pengajuan TKA baru (ID: {$tka->id}) menunggu persetujuan Anda.", 'approval/detail/' . $tka->id);
             $this->session->set_flashdata('success', $this->lang->line('user_flash_detail_saved'));
         } else {
             $this->session->set_flashdata('error', $this->lang->line('common_operation_failed'));
@@ -223,73 +164,56 @@ class User extends MY_Controller {
         redirect('user/data_tka');
     }
 
-    // ========== PERBAIKI TKA YANG DITOLAK ==========
+    // =====================================================================
+    // PERBAIKAN SETELAH DITOLAK
+    // =====================================================================
+
     public function perbaiki_tka($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
-        if($tka->status != 'DITOLAK') {
+        $this->require_action_token();
+        $tka = $this->get_own_tka_or_404($id);
+
+        if ( ! $this->Tka_model->transition_status($tka->id, 'DITOLAK', 'DRAFT')) {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_not_rejected'));
             redirect('user/data_tka');
         }
-        $this->Tka_model->update_status($id, 'DRAFT');
         $this->session->set_flashdata('info', $this->lang->line('user_flash_fix_rejected'));
-        redirect('user/edit_tka/'.$id);
+        redirect('user/edit_tka/' . $tka->id);
     }
 
-    // ========== EDIT TKA (MENAMPILKAN FORM) ==========
     public function edit_tka($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
-        $data['tka'] = $tka;
-        $data['berkas'] = $this->Berkas_model->get_by_tka($id);
-        $this->load->view('user/edit_tka', $data);
+        $tka = $this->get_own_tka_or_404($id);
+        $this->load->view('user/edit_tka', [
+            'tka'    => $tka,
+            'berkas' => $this->Berkas_model->get_by_tka($tka->id),
+        ]);
     }
 
-    // ========== UPDATE TKA (DATA DIRI) ==========
     public function update_tka($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
-        if(!in_array($tka->status, ['DRAFT', 'MENUNGGU_KASI'])) {
+        $this->require_post();
+        $tka = $this->get_own_tka_or_404($id);
+        if ( ! in_array($tka->status, ['DRAFT', 'MENUNGGU_KASI'], TRUE)) {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_cannot_edit'));
             redirect('user/data_tka');
         }
 
-        $this->form_validation->set_rules('nama_tka', $this->lang->line('val_field_nama_tka'), 'required');
-        if($this->form_validation->run() == FALSE) {
+        $this->form_validation->set_rules('nama_tka', $this->lang->line('val_field_nama_tka'), 'required|trim|max_length[150]');
+        $this->form_validation->set_rules(Tka_model::detail_rules(FALSE));
+        if ($this->form_validation->run() === FALSE) {
             $this->session->set_flashdata('error', validation_errors());
-            redirect('user/edit_tka/'.$id);
+            redirect('user/edit_tka/' . $tka->id);
         }
 
-        $data = [
-            'nama_tka' => $this->input->post('nama_tka'),
-            'passport_no' => $this->input->post('passport_no'),
-            'passport_expiry' => $this->input->post('passport_expiry'),
-            'kitas_no' => $this->input->post('kitas_no'),
-            'stm_no' => $this->input->post('stm_no'),
-            'rptka_no' => $this->input->post('rptka_no'),
-            'rptka_date' => $this->input->post('rptka_date'),
-            'notifikasi_no' => $this->input->post('notifikasi_no'),
-            'notifikasi_date' => $this->input->post('notifikasi_date'),
-            'jabatan' => $this->input->post('jabatan'),
-            'tempat_lahir' => $this->input->post('tempat_lahir'),
-            'tanggal_lahir' => $this->input->post('tanggal_lahir'),
-            'negara_asal' => $this->input->post('negara_asal'),
-            'jenis_kelamin' => $this->input->post('jenis_kelamin'),
-            'alamat_tinggal' => $this->input->post('alamat_tinggal'),
-            'lokasi_kerja' => $this->input->post('lokasi_kerja'),
-            'jenis_notifikasi' => $this->input->post('jenis_notifikasi'),
-            'masa_berlaku_notifikasi' => $this->input->post('masa_berlaku_notifikasi'),
-            'lunas_dkp' => $this->input->post('lunas_dkp'),
-            'bidang_usaha' => $this->input->post('bidang_usaha')
-        ];
+        $data = Tka_model::detail_from_input($this->input);
+        $data['nama_tka'] = $this->input->post('nama_tka', TRUE);
+        $this->Tka_model->update_detail($tka->id, $data);
 
-        $this->Tka_model->update_detail($id, $data);
-        
-        $last_reject = $this->Approval_log_model->get_last_reject($id);
-        if($last_reject && $tka->status == 'DRAFT') {
-            $this->Tka_model->update_status($id, 'MENUNGGU_KASI');
+        // Bila sebelumnya ditolak, kirim ulang ke Kasi
+        $last_reject = $this->Approval_log_model->get_last_reject($tka->id);
+        if ($last_reject && $tka->status === 'DRAFT'
+            && $this->Tka_model->transition_status($tka->id, 'DRAFT', 'MENUNGGU_KASI')) {
             $this->Approval_log_model->insert_with_sla(
-                $id, 1, 'MENUNGGU_KASI', null, ($this->lang->line('tka_log_revision') ?: 'Perbaikan setelah penolakan oleh ') . $last_reject->role
+                $tka->id, 1, 'MENUNGGU_KASI', NULL,
+                ($this->lang->line('tka_log_revision') ?: 'Perbaikan setelah penolakan oleh ') . $last_reject->role
             );
             $this->session->set_flashdata('success', $this->lang->line('user_flash_repaired'));
         } else {
@@ -298,253 +222,269 @@ class User extends MY_Controller {
         redirect('user/data_tka');
     }
 
-    // ========== HAPUS TKA ==========
+    // =====================================================================
+    // HAPUS (hanya DRAFT milik sendiri)
+    // =====================================================================
+
     public function delete_tka($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if (!$tka) show_error($this->lang->line('common_data_not_found'));
-        if ($tka->status != 'DRAFT') show_error($this->lang->line('user_flash_cannot_delete'));
-        $folder = FCPATH . 'uploads/' . $id;
-        if (is_dir($folder)) $this->delete_directory($folder);
-        $this->Tka_model->delete($id);
+        $this->require_action_token();
+        $tka = $this->get_own_tka_or_404($id);
+        if ($tka->status !== 'DRAFT') {
+            $this->session->set_flashdata('error', $this->lang->line('user_flash_cannot_delete'));
+            redirect('user/data_tka');
+        }
+
+        $this->delete_tka_files($tka->id, $this->Berkas_model->get_by_tka($tka->id));
+        $this->Tka_model->delete($tka->id);
         $this->session->set_flashdata('success', $this->lang->line('user_flash_tka_deleted'));
         redirect('user/data_tka');
     }
 
-    private function delete_directory($dir) {
-        if (!is_dir($dir)) return;
-        $items = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($items as $item) {
-            if ($item->isDir()) rmdir($item->getRealPath());
-            else unlink($item->getRealPath());
-        }
-        rmdir($dir);
-    }
+    // =====================================================================
+    // GANTI BERKAS
+    // =====================================================================
 
-    // ========== GANTI BERKAS (UPLOAD ULANG) ==========
     public function update_berkas($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if(!$tka || $tka->user_id != $this->session->userdata('user_id')) show_404();
-        if(!in_array($tka->status, ['DRAFT','MENUNGGU_KASI'])) {
+        $this->require_post();
+        $tka = $this->get_own_tka_or_404($id);
+        if ( ! in_array($tka->status, ['DRAFT', 'MENUNGGU_KASI'], TRUE)) {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_cannot_replace_file'));
-            redirect('user/edit_tka/'.$id);
+            redirect('user/edit_tka/' . $tka->id);
         }
 
-        $upload_path = (getenv('VERCEL') ? '/tmp/uploads/' : './uploads/').$id.'/';
-        if(!is_dir($upload_path)) mkdir($upload_path, 0777, true);
-
-        $config['upload_path'] = $upload_path;
-        $config['max_size'] = 2048;
-        $config['file_ext_tolower'] = TRUE;
-        $this->load->library('upload');
-
-        $fields = ['surat_permohonan','passport','kitas','stm','rptka','notifikasi','bukti_bayar','surat_kuasa','ktp','foto'];
-        $updated = false;
-
-        foreach($fields as $field) {
-            if(isset($_FILES[$field]) && $_FILES[$field]['error'] == 0) {
-                if(in_array($field, ['ktp','foto'])) {
-                    $config['allowed_types'] = 'jpg|jpeg|png';
-                } else {
-                    $config['allowed_types'] = 'pdf';
-                }
-                $config['file_name'] = $id.'_'.$field.'_'.time();
-                $this->upload->initialize($config);
-                if($this->store_upload($field)) {
-                    $file_name = $this->upload->data('file_name');
-                    $old_file = $this->Berkas_model->get_field($id, $field);
-                    if($old_file && file_exists($upload_path.$old_file)) {
-                        unlink($upload_path.$old_file);
-                    }
-                    $this->Berkas_model->update_field($id, $field, $file_name);
-                    $updated = true;
-                } else {
-                    $this->session->set_flashdata('error', sprintf($this->lang->line('user_flash_upload_failed_msg'), $field, $this->upload->display_errors('', '')));
-                    redirect('user/edit_tka/'.$id);
-                }
+        $updated = FALSE;
+        foreach (Berkas_model::all_fields() as $field) {
+            if ( ! isset($_FILES[$field]) || $_FILES[$field]['error'] !== UPLOAD_ERR_OK) {
+                continue;
             }
+
+            $type   = in_array($field, Berkas_model::IMAGE_FIELDS, TRUE) ? 'img' : 'pdf';
+            $stored = $this->store_upload($tka->id, $field, $type);
+            if ($stored === FALSE) {
+                $this->session->set_flashdata('error', sprintf($this->lang->line('user_flash_upload_failed_msg'), $field, $this->upload->display_errors('', '')));
+                redirect('user/edit_tka/' . $tka->id);
+            }
+
+            $old_file = $this->Berkas_model->get_field($tka->id, $field);
+            if ($this->Berkas_model->get_by_tka($tka->id)) {
+                $this->Berkas_model->update_field($tka->id, $field, $stored);
+            } else {
+                $this->Berkas_model->insert(['tka_id' => $tka->id, $field => $stored]);
+            }
+            $this->remove_stored_file($tka->id, $old_file);
+            $updated = TRUE;
         }
 
-        if($updated) {
-            $this->session->set_flashdata('success', $this->lang->line('user_flash_file_replaced'));
-        } else {
-            $this->session->set_flashdata('info', $this->lang->line('user_flash_no_file_selected'));
-        }
-        redirect('user/edit_tka/'.$id);
+        $this->session->set_flashdata(
+            $updated ? 'success' : 'info',
+            $this->lang->line($updated ? 'user_flash_file_replaced' : 'user_flash_no_file_selected')
+        );
+        redirect('user/edit_tka/' . $tka->id);
     }
 
-    // ========== NOTIFIKASI ==========
+    // =====================================================================
+    // NOTIFIKASI
+    // =====================================================================
+
     public function get_notifications() {
-        $this->load->model('Notification_model');
-        $user_id = $this->session->userdata('user_id');
-        $unread_count = $this->Notification_model->get_unread_count($user_id);
-        $notifications = $this->Notification_model->get_recent($user_id, 10);
-        echo json_encode(['unread_count' => $unread_count, 'notifications' => $notifications]);
+        $user_id = $this->current_user_id();
+        $this->json_response([
+            'unread_count'  => $this->Notification_model->get_unread_count($user_id),
+            'notifications' => $this->Notification_model->get_recent($user_id, 10),
+        ]);
     }
 
     public function mark_notification_read($id) {
-        $this->load->model('Notification_model');
-        $user_id = $this->session->userdata('user_id');
-        $notif = $this->db->where('id', $id)->where('user_id', $user_id)->get('notifications')->row();
+        $user_id = $this->current_user_id();
+        $notif   = $this->Notification_model->get_for_user($id, $user_id);
         $this->Notification_model->mark_as_read($id, $user_id);
-        $referer = $this->input->server('HTTP_REFERER');
-        if ($referer && strpos($referer, 'user/notifications') !== false) {
+
+        $referer = (string) $this->input->server('HTTP_REFERER');
+        if (strpos($referer, 'user/notifications') !== FALSE) {
             redirect('user/notifications');
-        } elseif ($notif && $notif->link) {
-            redirect($notif->link);
-        } else {
-            redirect('dashboard');
         }
+        // Link notifikasi hanya boleh menuju aplikasi ini (cegah open redirect)
+        redirect(($notif && $notif->link) ? safe_internal_url($notif->link) : 'dashboard');
     }
 
     public function notifications() {
-        $this->load->model('Notification_model');
-        $user_id = $this->session->userdata('user_id');
-        $data['notifications'] = $this->Notification_model->get_recent($user_id, 100);
-        $data['unread_count'] = $this->Notification_model->get_unread_count($user_id);
-        $this->load->view('user/notifications', $data);
+        $user_id = $this->current_user_id();
+        $this->load->view('user/notifications', [
+            'notifications' => $this->Notification_model->get_recent($user_id, 100),
+            'unread_count'  => $this->Notification_model->get_unread_count($user_id),
+        ]);
     }
 
     public function mark_all_read() {
-        $this->load->model('Notification_model');
-        $user_id = $this->session->userdata('user_id');
-        $this->Notification_model->mark_all_read($user_id);
+        $this->Notification_model->mark_all_read($this->current_user_id());
         $this->session->set_flashdata('success', $this->lang->line('user_flash_notif_read'));
         redirect('user/notifications');
     }
 
-    // ========== DOWNLOAD SURAT WORD ==========
+    // =====================================================================
+    // UNDUH SURAT
+    // =====================================================================
+
     public function download_surat_word($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if (!$tka) show_404();
-        if ($tka->status != 'SELESAI') {
-            $this->session->set_flashdata('error', $this->lang->line('user_flash_letter_status'));
+        $tka = $this->get_own_tka_or_404($id);
+
+        $this->load->library('surat_service');
+        $error_key = $this->surat_service->cek_siap_unduh($tka);
+        if ($error_key !== NULL) {
+            $this->session->set_flashdata('error', $this->lang->line($error_key));
             redirect('user/data_tka');
         }
-        if ($tka->surat_teks_approved != 1) {
-            $this->session->set_flashdata('error', $this->lang->line('user_flash_letter_not_approved'));
-            redirect('user/data_tka');
-        }
-
-        $user = $this->User_model->get_by_id($tka->user_id);
-        $berkas = $this->Berkas_model->get_by_tka($id);
-        $this->load->model('Surat_template_model');
-        $tmpl = $this->Surat_template_model->get();
-
-        $nomor_surat = !empty($tka->nomor_surat_manual)
-            ? $tka->nomor_surat_manual
-            : str_replace(['{id}', '{tahun}'], [$id, date('Y')],
-                $tmpl->nomor_surat_format ?? '503/{id}/DISNAKER/{tahun}');
-        $tanggal_surat = !empty($tka->tanggal_surat_manual)
-            ? date('d-m-Y', strtotime($tka->tanggal_surat_manual))
-            : date('d-m-Y');
-
-        $text_data = [
-            'perusahaan'               => $user->perusahaan,
-            'nomor_surat'              => $nomor_surat,
-            'nama_pic'                 => $user->nama,
-            'tanggal_surat_permohonan' => date('d-m-Y', strtotime($tka->created_at)),
-            'nama_tka'                 => $tka->nama_tka,
-            'jenis_kelamin'            => $tka->jenis_kelamin ?? '-',
-            'tempat_lahir'             => $tka->tempat_lahir ?? '-',
-            'tanggal_lahir'            => $tka->tanggal_lahir ? date('d-m-Y', strtotime($tka->tanggal_lahir)) : '-',
-            'kebangsaan'               => $tka->negara_asal ?? '-',
-            'jabatan'                  => $tka->jabatan ?? '-',
-            'passport_no'              => $tka->passport_no ?? '-',
-            'passport_expiry'          => $tka->passport_expiry ? date('d-m-Y', strtotime($tka->passport_expiry)) : '-',
-            'kitas_no'                 => $tka->kitas_no ?? '-',
-            'rptka_no'                 => $tka->rptka_no ?? '-',
-            'rptka_date'               => $tka->rptka_date ? date('d-m-Y', strtotime($tka->rptka_date)) : '-',
-            'notifikasi_no'            => $tka->notifikasi_no ?? '-',
-            'notifikasi_date'          => $tka->notifikasi_date ? date('d-m-Y', strtotime($tka->notifikasi_date)) : '-',
-            'jenis_notifikasi'         => $tka->jenis_notifikasi ?? '-',
-            'masa_berlaku_notifikasi'  => $tka->masa_berlaku_notifikasi ?? '-',
-            'lunas_dkp'                => $tka->lunas_dkp ?? '-',
-            'lokasi_kerja'             => $tka->lokasi_kerja ?? '-',
-            'alamat_tinggal'           => $tka->alamat_tinggal ?? '-',
-            'bidang_usaha'             => $tka->bidang_usaha ?? '-',
-            'alamat_perusahaan'        => $user->alamat,
-            'tanggal_surat'            => $tanggal_surat,
-            'kepala_dinas'             => $tmpl->kepala_dinas ?? 'Kepala Dinas',
-            'nip_kepala_dinas'         => $tmpl->nip_kepala_dinas ?? '-',
-            'nomor_surat_keluar'       => $tka->nomor_surat_keluar ?? '',
-            'nomor_surat_permohonan'   => $tka->nomor_surat_permohonan ?? '',
-        ];
-
-        $image_data = [];
-        $ttd_path = $this->Surat_template_model->get_ttd_path();
-        if (!empty($ttd_path) && file_exists(FCPATH . $ttd_path)) {
-            $image_data[] = [
-                'placeholder' => 'ttd_kepala_dinas',
-                'path'        => FCPATH . $ttd_path,
-                'width'       => 150,
-                'height'      => 75,
-                'ratio'       => true,
-            ];
-        }
-
-        $foto_path = FCPATH . 'uploads/' . $id . '/' . ($berkas->foto ?? '');
-        if (file_exists($foto_path)) {
-            $image_data[] = [
-                'placeholder' => 'foto_path',
-                'path'        => $foto_path,
-                'width'       => 151,
-                'height'      => 227,
-                'ratio'       => false,
-            ];
-        }
-
-        $this->load->library('Word_generator');
-        $this->word_generator->generate(
-            FCPATH . 'application/template/template_surat.docx',
-            $text_data,
-            $image_data,
-            'Surat_TKA_' . $tka->nama_tka . '.docx'
-        );
+        $this->surat_service->download_word($tka);
     }
 
-    // ========== PROFILE & CHANGE PASSWORD ==========
+    // =====================================================================
+    // PROFIL & PASSWORD
+    // =====================================================================
+
     public function profile() {
-        $data['user'] = $this->User_model->get_by_id($this->session->userdata('user_id'));
-        $this->load->view('user/profile', $data);
+        $this->load->view('user/profile', ['user' => $this->User_model->get_by_id($this->current_user_id())]);
     }
 
     public function change_password() {
-        $this->form_validation->set_rules('current_password', $this->lang->line('user_current_pw') ?: 'Password Saat Ini', 'required');
-        $this->form_validation->set_rules('new_password', $this->lang->line('user_new_pw') ?: 'Password Baru', 'required|min_length[6]');
-        $this->form_validation->set_rules('confirm_password', $this->lang->line('user_confirm_pw') ?: 'Konfirmasi Password', 'required|matches[new_password]');
+        $this->require_post();
 
-        if ($this->form_validation->run() == FALSE) {
+        $this->form_validation->set_rules('current_password', $this->lang->line('user_current_pw') ?: 'Password Saat Ini', 'required');
+        $this->form_validation->set_rules('new_password', $this->lang->line('user_new_pw') ?: 'Password Baru', 'required|callback__password_strength');
+        $this->form_validation->set_rules('confirm_password', $this->lang->line('user_confirm_pw') ?: 'Konfirmasi Password', 'required|matches[new_password]');
+        if ($this->form_validation->run() === FALSE) {
             $this->session->set_flashdata('error', validation_errors());
             redirect('user/profile');
         }
 
-        $user_id = $this->session->userdata('user_id');
-        $user = $this->User_model->get_by_id($user_id);
-        if (!password_verify($this->input->post('current_password'), $user->password)) {
+        $user = $this->User_model->get_by_id($this->current_user_id());
+        if ( ! password_verify($this->input->post('current_password'), $user->password)) {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_password_wrong'));
             redirect('user/profile');
         }
 
-        $new_password = password_hash($this->input->post('new_password'), PASSWORD_DEFAULT);
-        $this->User_model->update_password($user_id, $new_password);
+        $this->User_model->update_password($user->id, password_hash($this->input->post('new_password'), PASSWORD_DEFAULT));
+        $this->session->sess_regenerate(TRUE);
         $this->session->set_flashdata('success', $this->lang->line('user_flash_password_changed'));
         redirect('user/profile');
     }
 
     public function update_profile() {
-    $this->load->model('User_model');
-    $data = [
-        'nama'        => $this->input->post('nama'),
-        'perusahaan'  => $this->input->post('perusahaan'),
-        'no_hp'       => $this->input->post('no_hp'),
-        'alamat'      => $this->input->post('alamat'),
-    ];
-    $this->User_model->update($this->session->userdata('user_id'), $data);
-    $this->session->set_flashdata('success', $this->lang->line('user_flash_profile_updated'));
-    redirect('user/profile');
+        $this->require_post();
+
+        $this->form_validation->set_rules('nama', 'Nama', 'required|trim|max_length[100]');
+        $this->form_validation->set_rules('perusahaan', 'Perusahaan', 'required|trim|max_length[150]');
+        $this->form_validation->set_rules('no_hp', 'No HP', 'required|trim|numeric|min_length[8]|max_length[20]');
+        $this->form_validation->set_rules('alamat', 'Alamat', 'required|trim|max_length[500]');
+        if ($this->form_validation->run() === FALSE) {
+            $this->session->set_flashdata('error', validation_errors());
+            redirect('user/profile');
+        }
+
+        $data = [
+            'nama'       => $this->input->post('nama', TRUE),
+            'perusahaan' => $this->input->post('perusahaan', TRUE),
+            'no_hp'      => $this->input->post('no_hp', TRUE),
+            'alamat'     => $this->input->post('alamat', TRUE),
+        ];
+        $this->User_model->update($this->current_user_id(), $data);
+        $this->session->set_userdata(['nama' => $data['nama'], 'perusahaan' => $data['perusahaan']]);
+        $this->session->set_flashdata('success', $this->lang->line('user_flash_profile_updated'));
+        redirect('user/profile');
+    }
+
+    /** Callback form_validation: kebijakan kekuatan password. */
+    public function _password_strength($password) {
+        $error = password_policy_error($password);
+        if ($error !== NULL) {
+            $this->form_validation->set_message('_password_strength', $error);
+            return FALSE;
+        }
+        return TRUE;
+    }
+
+    // =====================================================================
+    // PRIVATE HELPERS
+    // =====================================================================
+
+    /**
+     * Ambil TKA milik perusahaan yang sedang login. Bila tidak ada / milik
+     * perusahaan lain → 404 (tidak membocorkan bahwa datanya ada).
+     */
+    private function get_own_tka_or_404($id) {
+        $tka = $this->Tka_model->get_by_id((int) $id);
+        if ( ! $tka || (int) $tka->user_id !== $this->current_user_id()) {
+            show_404();
+        }
+        return $tka;
+    }
+
+    /**
+     * Simpan satu file unggahan ke uploads/{tka_id}/ lalu (di Vercel) ke Supabase.
+     *
+     * @param  string $type 'pdf' | 'img'
+     * @return string|false Nama file tersimpan, atau FALSE (pesan di $this->upload)
+     */
+    private function store_upload($tka_id, $field, $type) {
+        $dir = (env('VERCEL') ? sys_get_temp_dir() . '/uploads/' : FCPATH . 'uploads/') . (int) $tka_id . '/';
+        if ( ! is_dir($dir)) {
+            mkdir($dir, 0755, TRUE);
+        }
+
+        $this->load->library('upload');
+        $this->upload->initialize([
+            'upload_path'      => $dir,
+            'allowed_types'    => $type === 'img' ? 'jpg|jpeg|png' : 'pdf',
+            'max_size'         => self::MAX_UPLOAD_KB,
+            'file_ext_tolower' => TRUE,
+            'detect_mime'      => TRUE,  // cek isi file, bukan hanya ekstensi
+            'mod_mime_fix'     => TRUE,
+            'overwrite'        => FALSE,
+            // Nama acak: tidak bisa ditebak dari luar
+            'file_name'        => (int) $tka_id . '_' . $field . '_' . time() . '_' . bin2hex(random_bytes(4)),
+        ], TRUE);
+
+        if ( ! $this->upload->do_upload($field)) {
+            return FALSE;
+        }
+
+        $file = $this->upload->data();
+        $this->load->library('supabase_storage');
+        if ($this->supabase_storage->enabled()) {
+            $ok = $this->supabase_storage->upload($file['full_path'], 'uploads/' . (int) $tka_id . '/' . $file['file_name'], $file['file_type']);
+            @unlink($file['full_path']);
+            if ( ! $ok) {
+                $this->upload->set_error('Gagal menyimpan berkas ke penyimpanan.', 'error');
+                return FALSE;
+            }
+        }
+        return $file['file_name'];
+    }
+
+    /** Hapus satu file lama (lokal & Supabase). */
+    private function remove_stored_file($tka_id, $file_name) {
+        if (empty($file_name)) {
+            return;
+        }
+        $relative = 'uploads/' . (int) $tka_id . '/' . basename($file_name);
+        if (is_file(FCPATH . $relative)) {
+            @unlink(FCPATH . $relative);
+        }
+        $this->load->library('supabase_storage');
+        if ($this->supabase_storage->enabled()) {
+            $this->supabase_storage->delete($relative);
+        }
+    }
+
+    /** Batalkan pengajuan baru yang gagal diunggah: hapus file & baris TKA. */
+    private function abort_new_submission($tka_id, array $uploaded, $message) {
+        foreach ($uploaded as $field => $file) {
+            if ($field !== 'tka_id') {
+                $this->remove_stored_file($tka_id, $file);
+            }
+        }
+        $this->delete_tka_files($tka_id);
+        $this->Tka_model->delete($tka_id);
+        $this->session->set_flashdata('error', $message);
+        redirect('user/upload');
     }
 }
-?>

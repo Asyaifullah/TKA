@@ -277,7 +277,7 @@
                     <div class="user-item <?= $is_active ? 'active' : '' ?>"
                          data-user-id="<?= $u->id ?>"
                          data-name="<?= strtolower(htmlspecialchars($u->perusahaan)) ?>">
-                        <div class="user-avatar"><?= $initials ?></div>
+                        <div class="user-avatar"><?= e($initials) ?></div>
                         <div class="user-info">
                             <div class="user-info-name"><?= htmlspecialchars($u->perusahaan) ?></div>
                             <div class="user-info-preview"><?= htmlspecialchars($lastMsg) ?></div>
@@ -320,7 +320,7 @@
                     $prev_date = '';
                     foreach($messages as $msg):
                         $msg_date = date('d M Y', strtotime($msg->created_at));
-                        $is_out   = ($msg->from_user_id == $this->session->userdata('user_id'));
+                        $is_out   = ((int) $msg->from_user_id !== (int) $selected_user->id); // pesan staf = keluar
                     ?>
                     <?php if($msg_date !== $prev_date): ?>
                     <div class="date-sep"><?= $msg_date ?></div>
@@ -501,7 +501,7 @@ function scrollBottom() {
 }
 
 function makeBubble(msg) {
-    var isOut = (msg.from_user_id == myId);
+    var isOut = (msg.from_user_id != partnerId); // pesan staf mana pun = keluar
     var d     = new Date(msg.created_at.replace(' ', 'T'));
     var time  = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
     var wrap  = document.createElement('div');

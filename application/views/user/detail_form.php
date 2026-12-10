@@ -443,7 +443,7 @@
                                             <option value="">—</option>
                                             <option value="Baru"><?= $this->lang->line('tka_notif_new') ?: 'Baru' ?></option>
                                             <option value="Perpanjangan"><?= $this->lang->line('tka_notif_extend') ?: 'Perpanjangan' ?></option>
-                                            <option value="jangka pendek"><?= $this->lang->line('tka_notif_short') ?: 'Jangka Pendek' ?></option>
+                                            <option value="Jangka Pendek"><?= $this->lang->line('tka_notif_short') ?: 'Jangka Pendek' ?></option>
                                         </select>
                                     </div>
                                 </div>

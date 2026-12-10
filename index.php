@@ -53,7 +53,12 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', 'development');
+	// Muat konfigurasi rahasia dari file .env (lihat .env.example)
+	require_once __DIR__ . '/application/config/env_loader.php';
+
+	// Default 'production' (aman: error tidak ditampilkan ke pengunjung).
+	// Untuk pengembangan lokal isi CI_ENV=development di file .env
+	define('ENVIRONMENT', env('CI_ENV', 'production'));
 
 /*
  *---------------------------------------------------------------
@@ -67,8 +72,8 @@ switch (ENVIRONMENT)
 {
     case 'development':
         // E_STRICT dihapus karena tidak mendukung PHP 8.4
-        error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
-        define('SHOW_DEBUG_BACKTRACE', TRUE);
+        error_reporting(E_ALL & ~E_DEPRECATED);
+        ini_set('display_errors', 1);
     break;
 
     case 'testing':

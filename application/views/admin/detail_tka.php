@@ -444,7 +444,7 @@
                         </div>
                         <div class="log-body">
                             <div class="log-role">
-                                <?= ucfirst($log->role) ?>
+                                <?= e(ucfirst($log->role)) ?>
                                 <span class="log-badge <?= $isApprove ? 'lb-approve' : 'lb-reject' ?>">
                                     <i class="fas <?= $isApprove ? 'fa-check-circle' : 'fa-times-circle' ?>" style="font-size:9px;"></i>
                                     <?= $isApprove ? 'Disetujui' : 'Ditolak' ?>
@@ -503,7 +503,7 @@
                     </a>
 
                     <div style="margin-top:4px;padding-top:12px;border-top:1px solid var(--c-border);">
-                        <a href="<?= base_url('admin/delete_tka/'.$tka->id) ?>"
+                        <a href="<?= action_url('admin/delete_tka/'.$tka->id) ?>"
                            class="btn-xs bx-delete" style="width:100%;justify-content:center;padding:7px 0;"
                            onclick="return confirm('Yakin hapus data TKA ini? Semua file akan dihapus.')">
                             <i class="fas fa-trash"></i> Hapus Pengajuan

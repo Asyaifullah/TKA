@@ -1,0 +1,16 @@
+# Berkas di folder ini berisi DATA PRIBADI (paspor, KTP, KITAS, dll).
+# Akses langsung lewat URL DITOLAK. Berkas hanya boleh disajikan melalui
+# controller Files (cek login + hak akses).
+<IfModule authz_core_module>
+    Require all denied
+</IfModule>
+<IfModule !authz_core_module>
+    Deny from all
+</IfModule>
+
+# Jangan pernah mengeksekusi skrip di folder unggahan
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar

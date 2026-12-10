@@ -1,13 +1,16 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * Operator — Admin Operator Disnaker: memantau pengajuan, menetapkan nomor
+ * surat untuk pengajuan SELESAI, mengunduh surat, kirim notifikasi, dan chat
+ * dengan perusahaan.
+ */
 class Operator extends MY_Controller {
 
     public function __construct() {
         parent::__construct();
-        if (!$this->session->userdata('logged_in') || $this->session->userdata('role') != 'operator') {
-            redirect('auth/login');
-        }
+        $this->require_role('operator');
         $this->load->model([
             'Tka_model',
             'Berkas_model',
@@ -17,7 +20,6 @@ class Operator extends MY_Controller {
             'Approval_log_model',
             'Chat_model',
         ]);
-        $this->load->library('form_validation');
     }
 
     public function dashboard() {
@@ -65,11 +67,11 @@ class Operator extends MY_Controller {
     }
 
     public function detail_tka($id) {
-        $tka = $this->Tka_model->get_by_id($id);
+        $tka = $this->Tka_model->get_by_id((int) $id);
         if (!$tka) show_404();
         $user = $this->User_model->get_by_id($tka->user_id);
         $data['tka']            = $tka;
-        $data['perusahaan_nama']= $user->perusahaan;
+        $data['perusahaan_nama']= $user ? $user->perusahaan : '-';
         $data['berkas']         = $this->Berkas_model->get_by_tka($id);
         $data['logs']           = $this->Approval_log_model->get_by_tka($id);
         $this->load->view('operator/detail_tka', $data);
@@ -87,7 +89,8 @@ class Operator extends MY_Controller {
     }
 
     public function update_nomor_surat($tka_id) {
-        $tka = $this->Tka_model->get_by_id($tka_id);
+        $this->require_post();
+        $tka = $this->Tka_model->get_by_id((int) $tka_id);
         if (!$tka) {
             $this->session->set_flashdata('error', $this->lang->line('common_data_not_found'));
             redirect('operator/semua_tka');
@@ -96,12 +99,22 @@ class Operator extends MY_Controller {
             $this->session->set_flashdata('error', $this->lang->line('operator_flash_letter_edit_status'));
             redirect('operator/edit_nomor_surat/' . $tka_id);
         }
-        $update = $this->db->where('id', $tka_id)->update('tka', [
-            'nomor_surat_keluar'     => $this->input->post('nomor_surat_keluar'),
-            'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan'),
+        $this->form_validation->set_rules('nomor_surat_keluar', 'Nomor Surat Keluar', 'required|trim|max_length[100]');
+        $this->form_validation->set_rules('nomor_surat_permohonan', 'Nomor Surat Permohonan', 'required|trim|max_length[100]');
+        if ($this->form_validation->run() === FALSE) {
+            $this->session->set_flashdata('error', validation_errors());
+            redirect('operator/edit_nomor_surat/' . $tka->id);
+        }
+
+        $update = $this->Tka_model->update($tka->id, [
+            'nomor_surat_keluar'     => $this->input->post('nomor_surat_keluar', TRUE),
+            'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan', TRUE),
             'surat_teks_approved'    => 1,
         ]);
         if ($update) {
+            $this->Notification_model->add($tka->user_id, 'Nomor Surat Telah Ditentukan',
+                "Nomor surat untuk TKA {$tka->nama_tka} telah siap. Silakan download surat.",
+                'user/detail/' . $tka->id, 'approval');
             $this->session->set_flashdata('success', $this->lang->line('admin_flash_letter_updated'));
         } else {
             $this->session->set_flashdata('error', $this->lang->line('common_operation_failed'));
@@ -110,93 +123,16 @@ class Operator extends MY_Controller {
     }
 
     public function download_surat_word($id) {
-        $tka = $this->Tka_model->get_by_id($id);
-        if (!$tka) show_404();
+        $tka = $this->Tka_model->get_by_id((int) $id);
+        if ( ! $tka) show_404();
 
-        if ($tka->status != 'SELESAI') {
-            $this->session->set_flashdata('error', $this->lang->line('user_flash_letter_status'));
-            redirect('admin/semua_tka');
+        $this->load->library('surat_service');
+        $error_key = $this->surat_service->cek_siap_unduh($tka);
+        if ($error_key !== NULL) {
+            $this->session->set_flashdata('error', $this->lang->line($error_key));
+            redirect('operator/semua_tka');
         }
-        if ($tka->surat_teks_approved != 1) {
-            $this->session->set_flashdata('error', $this->lang->line('user_flash_letter_not_approved'));
-            redirect('admin/semua_tka');
-        }
-
-        $user   = $this->User_model->get_by_id($tka->user_id);
-        $berkas = $this->Berkas_model->get_by_tka($id);
-        $this->load->model('Surat_template_model');
-        $tmpl = $this->Surat_template_model->get();
-
-        $nomor_surat   = !empty($tka->nomor_surat_manual)
-            ? $tka->nomor_surat_manual
-            : str_replace(['{id}', '{tahun}'], [$id, date('Y')],
-                $tmpl->nomor_surat_format ?? '503/{id}/DISNAKER/{tahun}');
-        $tanggal_surat = !empty($tka->tanggal_surat_manual)
-            ? date('d-m-Y', strtotime($tka->tanggal_surat_manual))
-            : date('d-m-Y');
-
-        $text_data = [
-            'perusahaan'               => $user->perusahaan,
-            'nomor_surat'              => $nomor_surat,
-            'nama_pic'                 => $user->nama,
-            'tanggal_surat_permohonan' => date('d-m-Y', strtotime($tka->created_at)),
-            'nama_tka'                 => $tka->nama_tka,
-            'jenis_kelamin'            => $tka->jenis_kelamin        ?? '-',
-            'tempat_lahir'             => $tka->tempat_lahir         ?? '-',
-            'tanggal_lahir'            => $tka->tanggal_lahir ? date('d-m-Y', strtotime($tka->tanggal_lahir)) : '-',
-            'kebangsaan'               => $tka->negara_asal          ?? '-',
-            'jabatan'                  => $tka->jabatan              ?? '-',
-            'passport_no'              => $tka->passport_no          ?? '-',
-            'passport_expiry'          => $tka->passport_expiry ? date('d-m-Y', strtotime($tka->passport_expiry)) : '-',
-            'kitas_no'                 => $tka->kitas_no             ?? '-',
-            'rptka_no'                 => $tka->rptka_no             ?? '-',
-            'rptka_date'               => $tka->rptka_date ? date('d-m-Y', strtotime($tka->rptka_date)) : '-',
-            'notifikasi_no'            => $tka->notifikasi_no        ?? '-',
-            'notifikasi_date'          => $tka->notifikasi_date ? date('d-m-Y', strtotime($tka->notifikasi_date)) : '-',
-            'jenis_notifikasi'         => $tka->jenis_notifikasi     ?? '-',
-            'masa_berlaku_notifikasi'  => $tka->masa_berlaku_notifikasi ?? '-',
-            'lunas_dkp'                => $tka->lunas_dkp            ?? '-',
-            'lokasi_kerja'             => $tka->lokasi_kerja         ?? '-',
-            'alamat_tinggal'           => $tka->alamat_tinggal       ?? '-',
-            'bidang_usaha'             => $tka->bidang_usaha         ?? '-',
-            'alamat_perusahaan'        => $user->alamat,
-            'tanggal_surat'            => $tanggal_surat,
-            'kepala_dinas'             => $tmpl->kepala_dinas        ?? 'Kepala Dinas',
-            'nip_kepala_dinas'         => $tmpl->nip_kepala_dinas    ?? '-',
-            'nomor_surat_keluar'       => $tka->nomor_surat_keluar   ?? '',
-            'nomor_surat_permohonan'   => $tka->nomor_surat_permohonan ?? '',
-        ];
-
-        $image_data = [];
-        $ttd_path = $this->Surat_template_model->get_ttd_path();
-        if (!empty($ttd_path) && file_exists(FCPATH . $ttd_path)) {
-            $image_data[] = [
-                'placeholder' => 'ttd_kepala_dinas',
-                'path'        => FCPATH . $ttd_path,
-                'width'       => 160,
-                'height'      => 110,
-                'ratio'       => true,
-            ];
-        }
-
-        $foto_path = FCPATH . 'uploads/' . $id . '/' . $berkas->foto;
-        if (file_exists($foto_path)) {
-            $image_data[] = [
-                'placeholder' => 'foto_path',
-                'path'        => $foto_path,
-                'width'       => 170,
-                'height'      => 200,
-                'ratio'       => false,
-            ];
-        }
-
-        $this->load->library('Word_generator');
-        $this->word_generator->generate(
-            FCPATH . 'application/template/template_surat.docx',
-            $text_data,
-            $image_data,
-            'Surat_TKA_' . $tka->nama_tka . '.docx'
-        );
+        $this->surat_service->download_word($tka);
     }
 
     public function kirim_notifikasi() {
@@ -205,140 +141,36 @@ class Operator extends MY_Controller {
     }
 
     public function kirim_notifikasi_action() {
-    $this->form_validation->set_rules('send_mode', 'Mode', 'required');
-    $this->form_validation->set_rules('title', 'Judul', 'required');
-    $this->form_validation->set_rules('message', 'Pesan', 'required');
-
-    if ($this->form_validation->run() == FALSE) {
-        $this->session->set_flashdata('error', validation_errors());
-        redirect('operator/kirim_notifikasi');
-        return;
+        $this->handle_send_notification_form('operator/kirim_notifikasi');
     }
 
-    $title   = $this->input->post('title', TRUE);
-    $message = $this->input->post('message', TRUE);
-    $link    = $this->input->post('link', TRUE);
-    $mode    = $this->input->post('send_mode');
+    // =====================================================================
+    // CHAT dengan perusahaan
+    // =====================================================================
 
-    if ($mode === 'all') {
-        // Ambil semua user role 'user'
-        $users = $this->db->where('role', 'user')->get('users')->result();
-        if (empty($users)) {
-            $this->session->set_flashdata('error', $this->lang->line('admin_flash_no_company'));
-            redirect('operator/kirim_notifikasi');
-            return;
-        }
-
-        $count = 0;
-        foreach ($users as $u) {
-            $this->send_notification($u->id, $title, $message, $link);
-            $count++;
-        }
-        $this->session->set_flashdata('success', sprintf($this->lang->line('admin_flash_notif_sent_count'), $count));
-    } else {
-        // Single user
-        $user_id = $this->input->post('user_id', TRUE);
-        if (empty($user_id)) {
-            $this->session->set_flashdata('error', $this->lang->line('admin_flash_select_company'));
-            redirect('operator/kirim_notifikasi');
-            return;
-        }
-        $this->send_notification($user_id, $title, $message, $link);
-        $this->session->set_flashdata('success', $this->lang->line('admin_flash_notif_sent_selected'));
-    }
-
-    redirect('operator/kirim_notifikasi');
-    }
-
-    // Helper method (sesuaikan dengan mekanisme notifikasi yang sudah ada)
-    private function send_notification($user_id, $title, $message, $link) {
-        $data = [
-            'user_id'    => $user_id,
-            'title'      => $title,
-            'message'    => $message,
-            'link'       => $link,
-            'created_at' => date('Y-m-d H:i:s'),
-            'is_read'    => 0
-        ];
-        $this->db->insert('notifications', $data);
-    }
-
+    /**
+     * Halaman chat operator. Pengiriman & polling pesan memakai endpoint
+     * AJAX di controller Chat (chat/send, chat/get_new, dst.).
+     */
     public function chat() {
-        $data['users'] = $this->Chat_model->get_users_with_last_message(
-            $this->session->userdata('user_id')
-        );
+        $data['users'] = $this->Chat_model->get_company_threads($this->current_user_id());
 
-        $partner_id = $this->input->get('user_id');
-        if ($partner_id) {
-            $data['selected_user'] = $this->User_model->get_by_id($partner_id);
-            $data['messages']      = $this->Chat_model->get_conversation(
-                $this->session->userdata('user_id'),
-                $partner_id,
-                100
-            );
+        $company = $this->get_company_or_null($this->input->get('user_id'));
+        if ($company) {
+            $data['selected_user'] = $company;
+            $data['messages']      = $this->Chat_model->get_thread($company->id, 100);
+            $this->Chat_model->mark_read_by_staff($company->id);
         }
-
         $this->load->view('operator/chat', $data);
     }
 
-    public function chat_get_new() {
-        $last_id    = $this->input->post('last_id');
-        $partner_id = $this->input->post('partner_id');
-        $user_id    = $this->session->userdata('user_id');
-
-        $all = $this->Chat_model->get_conversation($user_id, $partner_id, 200);
-        $new = [];
-        foreach ($all as $msg) {
-            if ($msg->id > $last_id) $new[] = $msg;
+    /** Ambil akun perusahaan (role user) berdasarkan ID; NULL bila tidak valid. */
+    private function get_company_or_null($id) {
+        $id = (int) $id;
+        if ($id <= 0) {
+            return NULL;
         }
-        echo json_encode($new);
-    }
-
-    public function chat_send() {
-        $to      = $this->input->post('to');
-        $message = trim($this->input->post('message'));
-
-        if (empty($message)) {
-            echo json_encode(['status' => 'error', 'message' => $this->lang->line('chat_error_empty')]);
-            return;
-        }
-
-        $insert = $this->Chat_model->send_message(
-            $this->session->userdata('user_id'),
-            $to,
-            $message
-        );
-
-        echo json_encode($insert
-            ? ['status' => 'success']
-            : ['status' => 'error', 'message' => $this->lang->line('chat_error_send')]
-        );
-    }
-
-    public function chat_mark_read() {
-        $partner_id = $this->input->post('partner_id');
-        $admin_id   = $this->session->userdata('user_id');
-        $this->Chat_model->mark_as_read_admin($partner_id, $admin_id);
-        echo json_encode(['status' => 'ok']);
-    }
-
-    public function chat_get_user_list() {
-        $users  = $this->Chat_model->get_users_with_last_message(
-            $this->session->userdata('user_id')
-        );
-        $result = [];
-        foreach ($users as $u) {
-            $lastMsg  = $u->last_message ?? '';
-            $result[] = [
-                'id'                   => $u->id,
-                'perusahaan'           => $u->perusahaan,
-                'initials'             => strtoupper(substr($u->perusahaan, 0, 1)),
-                'last_message'         => strlen($lastMsg) > 50 ? substr($lastMsg, 0, 50).'...' : $lastMsg,
-                'last_message_from_me' => $u->last_message_from_me ?? false,
-                'last_message_time'    => $u->last_message_time    ?? null,
-                'unread_count'         => $u->unread_count         ?? 0,
-            ];
-        }
-        echo json_encode($result);
+        $user = $this->User_model->get_by_id($id);
+        return ($user && $user->role === 'user') ? $user : NULL;
     }
 }

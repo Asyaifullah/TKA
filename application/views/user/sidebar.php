@@ -304,7 +304,7 @@ function usr_active($uri) {
     </a>
 
     <div class="sb-user">
-        <div class="sb-user-avatar"><?= $initials ?></div>
+        <div class="sb-user-avatar"><?= e($initials) ?></div>
         <div style="overflow:hidden; min-width:0;">
             <div class="sb-user-name"><?= htmlspecialchars($nama_user) ?></div>
             <div class="sb-user-role"><?= htmlspecialchars($perusahaan) ?></div>

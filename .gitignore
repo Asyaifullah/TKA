@@ -31,4 +31,13 @@ user_guide_src/cilexer/pycilexer.egg-info/*
 /tests/tests/
 /tests/results/
 
-uploads/
+
+# Konfigurasi rahasia (lihat .env.example)
+.env
+.env.*
+!.env.example
+
+# Berkas unggahan berisi data pribadi: JANGAN pernah di-commit
+uploads/*
+!uploads/.htaccess
+!uploads/index.html

@@ -536,7 +536,7 @@
 ============================================================ */
 (function () {
     var lastId    = <?= !empty($messages) ? end($messages)->id : 0 ?>;
-    var partnerId = <?= (int)$partner->id ?>;
+    var partnerId = <?= (int) ($partner->id ?? 0) ?>;
     var myId      = <?= (int)$this->session->userdata('user_id') ?>;
     var sending   = false;
     var toastTimer;

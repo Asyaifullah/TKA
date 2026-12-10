@@ -363,7 +363,7 @@
                                         $perusahaan_list = $this->db->where('role','user')->get('users')->result();
                                         foreach($perusahaan_list as $u): ?>
                                         <option value="<?= $u->id ?>">
-                                            <?= htmlspecialchars($u->perusahaan) ?> (<?= $u->email ?>)
+                                            <?= htmlspecialchars($u->perusahaan) ?> (<?= e($u->email) ?>)
                                         </option>
                                         <?php endforeach; ?>
                                     </select>

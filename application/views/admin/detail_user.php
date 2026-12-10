@@ -288,7 +288,7 @@
 
         <!-- Company Hero -->
         <div class="company-hero">
-            <div class="company-avatar"><?= $initials ?></div>
+            <div class="company-avatar"><?= e($initials) ?></div>
             <div class="company-hero-info">
                 <div class="ch-name"><?= htmlspecialchars($user->perusahaan) ?></div>
                 <div class="ch-pic">
@@ -492,14 +492,14 @@
                         <div style="margin-top:4px;padding-top:12px;border-top:1px solid var(--c-border);">
                             <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:8px;">Status Akun</div>
                             <?php if($user->is_active == 1): ?>
-                                <a href="<?= base_url('admin/toggle_user/'.$user->id) ?>"
+                                <a href="<?= action_url('admin/toggle_status/'.$user->id) ?>"
                                    class="btn-xs bx-delete"
                                    style="width:100%;justify-content:center;padding:9px 0;"
                                    onclick="return confirm('Nonaktifkan akun perusahaan ini?')">
                                     <i class="fas fa-ban"></i> Nonaktifkan Akun
                                 </a>
                             <?php else: ?>
-                                <a href="<?= base_url('admin/toggle_user/'.$user->id) ?>"
+                                <a href="<?= action_url('admin/toggle_status/'.$user->id) ?>"
                                    class="btn-xs bx-surat"
                                    style="width:100%;justify-content:center;padding:9px 0;"
                                    onclick="return confirm('Aktifkan kembali akun perusahaan ini?')">

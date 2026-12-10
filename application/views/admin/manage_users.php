@@ -397,7 +397,7 @@
                             <!-- Perusahaan -->
                             <td data-label="Perusahaan">
                                 <div class="company-cell">
-                                    <div class="co-avatar"><?= $coInit ?></div>
+                                    <div class="co-avatar"><?= e($coInit) ?></div>
                                     <div>
                                         <div class="co-name" data-field="perusahaan"><?= htmlspecialchars($u->perusahaan) ?></div>
                                         <div class="co-id">#<?= $u->id ?></div>
@@ -406,7 +406,7 @@
                                 <!-- Mobile-only: PIC + status di bawah nama perusahaan -->
                                 <div class="mobile-meta">
                                     <div class="pic-wrap">
-                                        <div class="pic-avatar"><?= $picInit ?></div>
+                                        <div class="pic-avatar"><?= e($picInit) ?></div>
                                         <span class="pic-name" data-field="nama_mobile"><?= htmlspecialchars($u->nama) ?></span>
                                     </div>
                                     <?php if($isActive): ?>
@@ -420,7 +420,7 @@
                             <!-- PIC (desktop only) -->
                             <td data-label="PIC">
                                 <div class="pic-wrap">
-                                    <div class="pic-avatar"><?= $picInit ?></div>
+                                    <div class="pic-avatar"><?= e($picInit) ?></div>
                                     <span class="pic-name" data-field="nama"><?= htmlspecialchars($u->nama) ?></span>
                                 </div>
                             </td>
@@ -453,13 +453,13 @@
                                 <div class="act-strip-desktop" style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;">
                                     <a href="<?= base_url('admin/detail_user/'.$u->id) ?>" class="act-btn ab-detail" title="Detail"><i class="fas fa-eye"></i></a>
                                     <a href="<?= base_url('admin/edit_user/'.$u->id) ?>" class="act-btn ab-edit" title="Edit"><i class="fas fa-pen"></i></a>
-                                    <a href="<?= base_url('admin/reset_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset Password" onclick="return confirm('Reset password perusahaan ini menjadi default?')"><i class="fas fa-key"></i></a>
+                                    <a href="<?= action_url('admin/reset_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset Password" onclick="return confirm('Reset password perusahaan ini menjadi default?')"><i class="fas fa-key"></i></a>
                                     <?php if($isActive): ?>
-                                        <a href="<?= base_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan akun perusahaan ini?')"><i class="fas fa-ban"></i></a>
+                                        <a href="<?= action_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan akun perusahaan ini?')"><i class="fas fa-ban"></i></a>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan akun perusahaan ini?')"><i class="fas fa-check"></i></a>
+                                        <a href="<?= action_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan akun perusahaan ini?')"><i class="fas fa-check"></i></a>
                                     <?php endif; ?>
-                                    <a href="<?= base_url('admin/delete_user/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus perusahaan dan semua data TKA-nya?')"><i class="fas fa-trash"></i></a>
+                                    <a href="<?= action_url('admin/delete_user/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus perusahaan dan semua data TKA-nya?')"><i class="fas fa-trash"></i></a>
                                 </div>
 
                                 <!-- Mobile: tombol lebar dengan label -->
@@ -470,19 +470,19 @@
                                     <a href="<?= base_url('admin/edit_user/'.$u->id) ?>" class="act-btn ab-edit" title="Edit">
                                         <i class="fas fa-pen"></i><span class="abl"> Edit</span>
                                     </a>
-                                    <a href="<?= base_url('admin/reset_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset PW" onclick="return confirm('Reset password perusahaan ini menjadi default?')">
+                                    <a href="<?= action_url('admin/reset_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset PW" onclick="return confirm('Reset password perusahaan ini menjadi default?')">
                                         <i class="fas fa-key"></i><span class="abl"> Reset</span>
                                     </a>
                                     <?php if($isActive): ?>
-                                        <a href="<?= base_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan akun perusahaan ini?')">
+                                        <a href="<?= action_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan akun perusahaan ini?')">
                                             <i class="fas fa-ban"></i><span class="abl"> Nonaktif</span>
                                         </a>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan akun perusahaan ini?')">
+                                        <a href="<?= action_url('admin/toggle_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan akun perusahaan ini?')">
                                             <i class="fas fa-check"></i><span class="abl"> Aktifkan</span>
                                         </a>
                                     <?php endif; ?>
-                                    <a href="<?= base_url('admin/delete_user/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus perusahaan dan semua data TKA-nya?')">
+                                    <a href="<?= action_url('admin/delete_user/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus perusahaan dan semua data TKA-nya?')">
                                         <i class="fas fa-trash"></i><span class="abl"> Hapus</span>
                                     </a>
                                 </div>
