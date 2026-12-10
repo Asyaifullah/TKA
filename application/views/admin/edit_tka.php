@@ -16,7 +16,7 @@
             width: 34px; height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center; justify-content: center;
             color: var(--c-text-muted); font-size: 13px;
             cursor: pointer; flex-shrink: 0;
@@ -44,7 +44,7 @@
             display: inline-flex; align-items: center; gap: 4px;
             font-size: 0.66rem; font-weight: 700; padding: 2px 9px;
             border-radius: 20px; background: var(--c-primary-light);
-            color: var(--c-primary); text-transform: uppercase; letter-spacing: 0.4px;
+            color: var(--c-primary);
         }
         .meta-date { font-size: 0.76rem; color: var(--c-text-muted); }
 
@@ -96,7 +96,7 @@
         }
         .form-divider span {
             font-size: 0.66rem; font-weight: 700; color: var(--c-text-muted);
-            white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px;
+            white-space: nowrap;
         }
         .form-divider::before, .form-divider::after { content: ''; flex: 1; height: 1px; background: var(--c-border); }
         .form-divider:first-child { margin-top: 0; }
@@ -106,7 +106,7 @@
         .fgroup:last-child { margin-bottom: 0; }
         .fl {
             display: block; font-size: 0.71rem; font-weight: 600;
-            text-transform: uppercase; letter-spacing: 0.5px;
+
             color: var(--c-text-muted); margin-bottom: 5px;
         }
         .fl .req { color: #e53e3e; margin-left: 1px; }
@@ -274,6 +274,8 @@
             .file-grid { grid-template-columns: 1fr !important; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

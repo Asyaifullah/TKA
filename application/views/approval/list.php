@@ -25,7 +25,7 @@
             border-radius: 20px;
             font-size: 0.7rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
+
         }
 
         /* ── Stat cards ──────────────────────── */
@@ -63,7 +63,7 @@
         .ico-g { background: #f0fdf4; color: #16a34a; }
 
         .s-val { font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--c-text); }
-        .s-lbl { font-size: 0.65rem; color: var(--c-text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .s-lbl { font-size: 0.65rem; color: var(--c-text-muted); margin-top: 3px; }
 
         /* ── Main card ───────────────────────── */
         .main-card {
@@ -132,8 +132,7 @@
         .chips-bar .lbl {
             font-size: 0.65rem;
             color: var(--c-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+
             margin-right: 2px;
             white-space: nowrap;
         }
@@ -177,8 +176,7 @@
             padding: 9px 16px;
             font-size: 0.68rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+
             color: var(--c-text-muted);
             border-bottom: 1px solid var(--c-border);
             background: var(--c-surface-2);
@@ -356,8 +354,8 @@
 
         .pengajuan-card:last-child { border-bottom: none; }
 
-        .pengajuan-card.sla-over-card { border-left: 3px solid #dc2626; padding-left: 13px; background: #fff8f8; }
-        .pengajuan-card.sla-warn-card { border-left: 3px solid #d97706; padding-left: 13px; background: #fffdf5; }
+        .pengajuan-card.sla-over-card { padding-left: 13px; background: #fff8f8; }
+        .pengajuan-card.sla-warn-card { padding-left: 13px; background: #fffdf5; }
 
         .pc-top {
             display: flex;
@@ -467,16 +465,18 @@
 
         .notif-item {
             padding: 10px 16px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eef2f0;
             cursor: pointer;
             font-size: 0.78rem;
             transition: background 0.1s;
         }
 
-        .notif-item:hover { background: #f8fafc; }
+        .notif-item:hover { background: #f6f8f7; }
         .notif-item.unread { background: #eff6ff; }
         .notif-item .time { font-size: 0.68rem; color: var(--c-text-muted); }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -878,7 +878,7 @@ function loadNotifications() {
             if (list) {
                 let html = '';
                 if (data.notifications.length === 0) {
-                    html = '<div style="padding:16px; text-align:center; color:#94a3b8;">Tidak ada notifikasi</div>';
+                    html = '<div style="padding:16px; text-align:center; color:#8e9b95;">Tidak ada notifikasi</div>';
                 } else {
                     data.notifications.forEach(n => {
                         html += `<div class="notif-item ${n.is_read == 0 ? 'unread' : ''}" 

@@ -31,7 +31,7 @@
         .form-control:focus,
         .form-select:focus {
             border-color: var(--c-primary) !important;
-            box-shadow: 0 0 0 4px rgba(26,107,82,0.08), 0 2px 6px rgba(0,0,0,0.04) !important;
+            box-shadow: 0 0 0 4px rgba(8,116,86,0.08), 0 2px 6px rgba(0,0,0,0.04) !important;
         }
         .form-control::placeholder { color: #a6b6c3; }
         textarea.form-control { resize: vertical; min-height: 80px; }
@@ -49,22 +49,21 @@
             gap: 4px;
             font-size: 0.72rem;
             font-weight: 600;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            color: #3d4b45;
+
             margin-bottom: 6px;
         }
         .form-label .opt {
             font-weight: 400; font-size: 0.68rem;
             text-transform: none; letter-spacing: 0;
-            color: #94a3b8; margin-left: 2px;
+            color: #8e9b95; margin-left: 2px;
         }
         .form-label.required::after {
             content: "*"; color: #ef4444;
             margin-left: 2px; font-size: 0.8rem;
         }
         .form-text {
-            font-size: 0.68rem; color: #64748b;
+            font-size: 0.68rem; color: #6b7a73;
             margin-top: 5px; display: flex;
             align-items: center; gap: 4px;
         }
@@ -86,16 +85,15 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #64748b;
+            color: #6b7a73;
             font-size: 0.7rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+
         }
         .section-divider::before,
         .section-divider::after {
             content: ""; flex: 1;
-            height: 1px; background: #e2e8f0;
+            height: 1px; background: #dde5e1;
         }
 
         /* ── Section icon ── */
@@ -111,7 +109,6 @@
         .info-strip {
             background: #f0f9ff;
             border: 1px solid #bae6fd;
-            border-left: 4px solid #0ea5e9;
             border-radius: 12px;
             padding: 14px 18px;
             font-size: 0.82rem;
@@ -131,7 +128,7 @@
             background: rgba(255,255,255,0.95);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #dde5e1;
             padding: 14px 28px;
             display: flex;
             align-items: center;
@@ -150,17 +147,17 @@
             cursor: pointer;
             display: inline-flex; align-items: center; gap: 8px;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 14px rgba(26,107,82,0.3);
+            box-shadow: 0 4px 14px rgba(8,116,86,0.3);
         }
         .btn-save:hover {
             background: #145c44;
             transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(26,107,82,0.35);
+            box-shadow: 0 8px 20px rgba(8,116,86,0.35);
         }
         .btn-save:active { transform: translateY(0); }
         .btn-lewati {
-            background: #ffffff; color: #475569;
-            border: 1px solid #cbd5e1;
+            background: #ffffff; color: #3d4b45;
+            border: 1px solid #c9d4cf;
             border-radius: 40px;
             padding: 0 24px; height: 44px;
             font-family: var(--font-body);
@@ -170,9 +167,9 @@
             transition: all 0.2s ease;
         }
         .btn-lewati:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
-            color: #0f172a; text-decoration: none;
+            background: #f6f8f7;
+            border-color: #8e9b95;
+            color: #14211c; text-decoration: none;
         }
 
         /* ── Notifikasi 3-col (desktop) ── */
@@ -279,6 +276,8 @@
             .dob-gender-grid { grid-template-columns: 1fr !important; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -300,7 +299,7 @@
     <main class="page-content">
 
         <?php if(!isset($tka) || !is_object($tka)): ?>
-            <div style="background:#fff1f2;border:1px solid #fecdd3;border-left:4px solid #f43f5e;border-radius:12px;padding:14px 18px;font-size:0.84rem;color:#9f1239;">
+            <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:14px 18px;font-size:0.84rem;color:#9f1239;">
                 <i class="fas fa-exclamation-triangle me-2"></i>
                 <?= $this->lang->line('tka_not_found') ?: 'Data TKA tidak ditemukan.' ?>
                 <a href="<?= base_url('user/data_tka') ?>" style="color:#9f1239;font-weight:700;margin-left:6px;">← <?= $this->lang->line('tka_back') ?: 'Kembali' ?></a>
@@ -319,18 +318,18 @@
                         <i class="fas fa-user-tie" style="font-size:9px;"></i><?= htmlspecialchars($tka->nama_tka) ?>
                     </span>
                     <?php if($tka->status == 'DRAFT'): ?>
-                    <span style="background:#f1f5f9;color:#475569;padding:3px 12px;border-radius:20px;font-size:0.73rem;font-weight:700;">Draft</span>
+                    <span style="background:#eef2f0;color:#3d4b45;padding:3px 12px;border-radius:20px;font-size:0.73rem;font-weight:700;">Draft</span>
                     <?php endif; ?>
                 </div>
             </div>
-            <a href="<?= base_url('user/data_tka') ?>" class="back-link" style="color:#64748b;font-size:0.78rem;text-decoration:none;display:flex;align-items:center;gap:5px;">
+            <a href="<?= base_url('user/data_tka') ?>" class="back-link" style="color:#6b7a73;font-size:0.78rem;text-decoration:none;display:flex;align-items:center;gap:5px;">
                 <i class="fas fa-arrow-left"></i> <?= $this->lang->line('tka_back_to_list') ?: 'Kembali ke daftar' ?>
             </a>
         </div>
 
         <!-- Flash error -->
         <?php if($this->session->flashdata('error')): ?>
-            <div style="background:#fff1f2;border:1px solid #fecdd3;border-left:4px solid #f43f5e;border-radius:12px;padding:12px 16px;font-size:0.82rem;color:#9f1239;margin-bottom:18px;">
+            <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:12px 16px;font-size:0.82rem;color:#9f1239;margin-bottom:18px;">
                 <i class="fas fa-exclamation-circle me-1"></i><?= $this->session->flashdata('error') ?>
             </div>
         <?php endif; ?>

@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$lang['user_profile_title'] = 'My Profile — SITLAKEB TKA';
+$lang['user_profile_title'] = 'My Profile';
 $lang['user_profile_breadcrumb'] = 'My Profile';
 $lang['user_profile_heading'] = 'My Profile';
 $lang['user_profile_subtitle'] = 'Manage account information and security';

@@ -45,7 +45,7 @@
 
         /* ── Company hero banner ──────────────────────────────── */
         .company-hero {
-            background: linear-gradient(135deg, var(--c-primary) 0%, #2a9d7f 100%);
+            background: var(--c-primary);
             border-radius: var(--r-lg);
             padding: 22px 24px;
             display: flex;
@@ -193,8 +193,7 @@
             display: block;
             font-size: 0.65rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+
             color: var(--c-text-muted);
             margin-bottom: 5px;
         }
@@ -326,8 +325,7 @@
         .status-label {
             font-size: 0.65rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+
             color: var(--c-text-muted);
             margin-bottom: 8px;
         }
@@ -346,8 +344,7 @@
         .info-label {
             font-size: 0.65rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+
             color: var(--c-text-muted);
             margin-bottom: 3px;
         }
@@ -358,7 +355,6 @@
         .alert-val {
             background: #fef2f2;
             border: 1px solid #fecaca;
-            border-left: 3px solid #f43f5e;
             border-radius: var(--r-md);
             padding: 11px 14px;
             font-size: 0.82rem;
@@ -393,6 +389,8 @@
             .company-hero { padding: 16px 14px; gap: 12px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -646,7 +644,7 @@
                     </div>
 
                     <div class="info-row">
-                        <div class="form-icon" style="background:#f5f3ff;color:#7c3aed;margin-top:0;">
+                        <div class="form-icon" style="background:#eff6ff;color:#1e40af;margin-top:0;">
                             <i class="fas fa-calendar-plus"></i>
                         </div>
                         <div>

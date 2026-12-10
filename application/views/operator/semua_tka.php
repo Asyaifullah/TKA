@@ -40,7 +40,7 @@
             align-items: center; justify-content: center;
             transition: background 0.15s;
         }
-        .search-wrap .s-clear:hover { background: #cbd5e1; }
+        .search-wrap .s-clear:hover { background: #c9d4cf; }
         .search-wrap.has-value .s-clear { display: flex; }
         .search-wrap.has-value .s-icon  { color: var(--c-primary); }
         .search-input {
@@ -48,7 +48,7 @@
             font-family: var(--font-body, 'DM Sans', sans-serif);
             font-size: 0.82rem; font-weight: 500;
             color: var(--c-text);
-            background: var(--c-bg, #f8fafc);
+            background: var(--c-bg, #f6f8f7);
             border: 1px solid var(--c-border);
             border-radius: var(--r-sm);
             padding: 7px 32px 7px 32px;
@@ -60,7 +60,7 @@
             border-color: var(--c-primary);
             box-shadow: 0 0 0 3px var(--c-primary-light);
         }
-        .search-input::placeholder { color: #cbd5e1; }
+        .search-input::placeholder { color: #c9d4cf; }
 
         .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .fpill {
@@ -74,7 +74,7 @@
         .fpill-proses  { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
         .fpill-selesai { background: #dcfce7; color: #15803d; border-color: #a7f3d0; }
         .fpill-ditolak { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
-        .fpill-draft   { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+        .fpill-draft   { background: #eef2f0; color: #3d4b45; border-color: #c9d4cf; }
         .fpill.active  { box-shadow: 0 0 0 2px currentColor; }
         .fpill:not(.active) { opacity: 0.55; }
         .fpill:hover   { opacity: 1; }
@@ -87,14 +87,14 @@
             background: #fafcff;
             color: var(--c-text-muted);
             font-size: 0.68rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
+
             padding: 11px 16px;
             border-bottom: 1px solid var(--c-border);
             white-space: nowrap;
         }
         .data-table tbody td {
             padding: 12px 16px; vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eef2f0;
             font-size: 0.83rem; color: var(--c-text);
         }
         .data-table tbody tr:last-child td { border-bottom: none; }
@@ -106,13 +106,12 @@
             background: var(--c-primary-light); color: var(--c-primary);
             font-family: var(--font-head); font-size: 0.68rem; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; text-transform: uppercase;
-        }
+            flex-shrink: 0;        }
         .co-name { font-weight: 600; font-size: 0.83rem; color: var(--c-text); }
 
         .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; font-family: var(--font-head); }
         .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-        .badge-draft   { background: #f1f5f9; color: #475569; }
+        .badge-draft   { background: #eef2f0; color: #3d4b45; }
         .badge-proses  { background: #e0f2fe; color: #0369a1; }
         .badge-selesai { background: #dcfce7; color: #15803d; }
         .badge-ditolak { background: #fee2e2; color: #b91c1c; }
@@ -134,7 +133,7 @@
             transition: background 0.15s, border-color 0.15s, transform 0.1s;
         }
         .act-btn:hover, .act-btn-text:hover { transform: translateY(-1px); }
-        .ab-detail   { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+        .ab-detail   { background: #eef2f0; color: #3d4b45; border-color: #dde5e1; }
         .ab-detail:hover   { background: var(--c-primary-light); border-color: #a7d9cf; color: var(--c-primary); }
         .ab-nomor    { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
         .ab-nomor:hover    { background: #dbeafe; border-color: #93c5fd; }
@@ -152,7 +151,7 @@
         }
 
         .no-result-cell { padding: 48px 20px !important; text-align: center; }
-        .no-result-cell .nri { font-size: 2rem; color: #cbd5e1; margin-bottom: 10px; }
+        .no-result-cell .nri { font-size: 2rem; color: #c9d4cf; margin-bottom: 10px; }
         .no-result-cell p { font-size: 0.84rem; color: var(--c-text-muted); margin: 0; }
 
         mark.hl { background: #fef9c3; color: #92400e; border-radius: 2px; padding: 0 1px; }
@@ -228,6 +227,8 @@
             .tbl-toolbar, .filter-pills { padding-left: 12px; padding-right: 12px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -295,7 +296,7 @@
             </div>
 
             <div style="padding:10px 20px; border-bottom:1px solid var(--c-border); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-right:2px;">Filter:</span>
+                <span style="font-size:0.68rem;font-weight:700;color:var(--c-text-muted);margin-right:2px;">Filter:</span>
                 <div class="filter-pills">
                     <span class="fpill fpill-all active"   data-filter="all"><i class="fas fa-layer-group" style="font-size:9px;"></i> Semua (<?= $total ?>)</span>
                     <span class="fpill fpill-proses"  data-filter="proses"><i class="fas fa-spinner" style="font-size:9px;"></i> Proses (<?= $cProses ?>)</span>
@@ -328,7 +329,7 @@
                             } elseif($t->status == 'DITOLAK') {
                                 $bClass = 'badge-ditolak'; $bLabel = 'Ditolak'; $bDot = '#f43f5e'; $fKey = 'ditolak';
                             } else {
-                                $bClass = 'badge-draft'; $bLabel = 'Draft'; $bDot = '#94a3b8'; $fKey = 'draft';
+                                $bClass = 'badge-draft'; $bLabel = 'Draft'; $bDot = '#8e9b95'; $fKey = 'draft';
                             }
                         ?>
                         <tr data-search="<?= strtolower(htmlspecialchars($t->perusahaan . ' ' . $t->nama_tka)) ?>" data-status="<?= $fKey ?>">

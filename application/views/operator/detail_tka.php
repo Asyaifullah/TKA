@@ -23,10 +23,10 @@
             margin-bottom: 20px;
             position: relative; overflow: hidden;
         }
-        .tka-hero.hero-proses  { background: linear-gradient(135deg, #1e40af 0%, #3b6dd4 100%); }
-        .tka-hero.hero-selesai { background: linear-gradient(135deg, var(--c-primary) 0%, #2a9d7f 100%); }
-        .tka-hero.hero-ditolak { background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%); }
-        .tka-hero.hero-draft   { background: linear-gradient(135deg, #475569 0%, #64748b 100%); }
+        .tka-hero.hero-proses  { background: #1e40af; }
+        .tka-hero.hero-selesai { background: var(--c-primary); }
+        .tka-hero.hero-ditolak { background: #9f1239; }
+        .tka-hero.hero-draft   { background: #3d4b45; }
         .tka-hero::before {
             content: ''; position: absolute; top: -40px; right: -40px;
             width: 180px; height: 180px; border-radius: 50%;
@@ -61,7 +61,7 @@
             font-size: 0.7rem; font-weight: 700; font-family: var(--font-head);
         }
         .hb-proses  { background: #bfdbfe; color: #1e3a8a; }
-        .hb-selesai { background: #4ade80; color: #064e3b; }
+        .hb-selesai { background: #4ade80; color: #06583f; }
         .hb-ditolak { background: #fca5a5; color: #7f1d1d; }
         .hb-draft   { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); }
         .hb-date    { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.8); font-size: 0.68rem; }
@@ -129,7 +129,7 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 11px; flex-shrink: 0; margin-top: 1px;
         }
-        .info-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-text-muted); margin-bottom: 2px; }
+        .info-label { font-size: 0.65rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 2px; }
         .info-value { font-size: 0.82rem; font-weight: 500; color: var(--c-text); line-height: 1.5; }
         .info-value.mono { font-family: 'Courier New', monospace; font-size: 0.78rem; color: var(--c-primary); }
         .info-value.empty { color: var(--c-text-muted); font-style: italic; font-size: 0.78rem; }
@@ -149,14 +149,14 @@
         }
         .doc-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: var(--c-primary); }
         .doc-preview {
-            height: 90px; background: #f8fafc;
+            height: 90px; background: #f6f8f7;
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem; color: #cbd5e1; overflow: hidden;
+            font-size: 1.8rem; color: #c9d4cf; overflow: hidden;
         }
         .doc-preview img { width: 100%; height: 100%; object-fit: cover; }
         .doc-preview.dp-pdf  { color: #ef4444; }
         .doc-preview.dp-img  { padding: 0; }
-        .doc-preview.dp-none { color: #e2e8f0; }
+        .doc-preview.dp-none { color: #dde5e1; }
         .doc-footer {
             padding: 8px 10px; border-top: 1px solid var(--c-border);
             background: white;
@@ -186,7 +186,7 @@
         }
         .ld-approve { background: #dcfce7; color: #15803d; }
         .ld-reject  { background: #fee2e2; color: #b91c1c; }
-        .ld-system  { background: #e2e8f0; color: #475569; }
+        .ld-system  { background: #dde5e1; color: #3d4b45; }
         .log-line   { flex: 1; width: 2px; background: var(--c-border); margin-top: 4px; }
         .log-item:last-child .log-line { display: none; }
         .log-body { flex: 1; padding-top: 3px; }
@@ -202,10 +202,12 @@
         }
         .lb-approve { background: #dcfce7; color: #15803d; }
         .lb-reject  { background: #fee2e2; color: #b91c1c; }
-        .lb-system  { background: #e2e8f0; color: #334155; }
+        .lb-system  { background: #dde5e1; color: #3d4b45; }
         .log-time { font-size: 0.7rem; color: var(--c-text-muted); margin-bottom: 4px; }
         .log-note { font-size: 0.78rem; color: var(--c-text); background: var(--c-bg); border-radius: var(--r-sm); padding: 6px 10px; border-left: 2px solid var(--c-border); margin-top: 4px; }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -425,10 +427,10 @@
             <div class="surface">
                 <div class="surface-header">
                     <div class="surface-title">
-                        <i class="fas fa-clock-rotate-left" style="color:#7c3aed;"></i>
+                        <i class="fas fa-clock-rotate-left" style="color:#1e40af;"></i>
                         Riwayat Approval
                         <?php if(!empty($logs)): ?>
-                            <span style="background:#f5f3ff;color:#7c3aed;padding:2px 8px;border-radius:20px;font-size:0.67rem;"><?= count($logs) ?> entri</span>
+                            <span style="background:#eff6ff;color:#1e40af;padding:2px 8px;border-radius:20px;font-size:0.67rem;"><?= count($logs) ?> entri</span>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -557,7 +559,7 @@
                         </div>
                     </div>
                     <div class="info-row" style="border-right:none;">
-                        <div class="info-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fas fa-building"></i></div>
+                        <div class="info-icon" style="background:#eff6ff;color:#1e40af;"><i class="fas fa-building"></i></div>
                         <div>
                             <div class="info-label">Perusahaan</div>
                             <div class="info-value"><?= htmlspecialchars($perusahaan_nama) ?></div>

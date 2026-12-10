@@ -12,15 +12,15 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/shared.css') ?>">
     <style>
     :root {
-        --green:       #1e6f5c;
+        --green:       #087456;
         --green-light: #e6f4f1;
         --green-mid:   #cde8e0;
-        --ink:         #1e293b;
+        --ink:         #14211c;
         --ink-2:       #3d4f60;
-        --ink-3:       #64748b;
-        --ink-4:       #94a3b8;
-        --border:      #e9ecef;
-        --bg:          #f4f6f9;
+        --ink-3:       #6b7a73;
+        --ink-4:       #8e9b95;
+        --border:      #dde5e1;
+        --bg:          #f6f8f7;
         --surface:     #ffffff;
         --danger:      #f43f5e;
     }
@@ -44,7 +44,7 @@
     .topnav-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--ink-3); font-weight: 500; }
     .topnav-breadcrumb strong { color: var(--ink); }
     .topnav-breadcrumb .sep { font-size: 7px; color: var(--border); }
-    .topnav-meta { font-size: 0.71rem; color: var(--ink-3); background: #f1f5f9; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); white-space: nowrap; }
+    .topnav-meta { font-size: 0.71rem; color: var(--ink-3); background: #eef2f0; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); white-space: nowrap; }
 
     /* ── Hamburger — SELALU ADA DI DOM, disembunyi di desktop via CSS ── */
     .btn-hamburger {
@@ -77,15 +77,15 @@
     .ul-count { font-size: 0.66rem; font-weight: 700; background: var(--green-light); color: var(--green); padding: 2px 8px; border-radius: 20px; }
     .ul-search-wrap { padding: 9px 12px; border-bottom: 1px solid var(--border); position: relative; flex-shrink: 0; }
     .ul-search-wrap i { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--ink-4); font-size: 10px; pointer-events: none; }
-    .ul-search { width: 100%; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px 7px 28px; font-size: 0.78rem; font-family: inherit; background: #f8fafc; outline: none; transition: border-color 0.15s; }
-    .ul-search:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px rgba(30,111,92,0.08); }
+    .ul-search { width: 100%; border: 1px solid #dde5e1; border-radius: 9px; padding: 7px 10px 7px 28px; font-size: 0.78rem; font-family: inherit; background: #f6f8f7; outline: none; transition: border-color 0.15s; }
+    .ul-search:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px rgba(8,116,86,0.08); }
     .ul-items { flex: 1; overflow-y: auto; min-height: 0; }
     .ul-items::-webkit-scrollbar { width: 3px; }
-    .ul-items::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+    .ul-items::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 3px; }
 
-    .user-item { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; gap: 10px; align-items: center; transition: background 0.12s; }
+    .user-item { padding: 11px 14px; border-bottom: 1px solid #eef2f0; cursor: pointer; display: flex; gap: 10px; align-items: center; transition: background 0.12s; }
     .user-item:last-child { border-bottom: none; }
-    .user-item:hover  { background: #f8fafc; }
+    .user-item:hover  { background: #f6f8f7; }
     .user-item.active { background: var(--green-light); }
     .user-avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
     .user-info { flex: 1; min-width: 0; }
@@ -111,7 +111,7 @@
     .btn-back-to-list {
         display: none; /* desktop: sembunyi, mobile: tampil via media query */
         width: 32px; height: 32px; border-radius: 9px;
-        border: 1px solid var(--border); background: #f8fafc;
+        border: 1px solid var(--border); background: #f6f8f7;
         align-items: center; justify-content: center;
         color: var(--ink-3); font-size: 12px; cursor: pointer; flex-shrink: 0;
         transition: background 0.15s;
@@ -124,14 +124,14 @@
         display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
     }
     .chat-messages::-webkit-scrollbar { width: 3px; }
-    .chat-messages::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 3px; }
 
     .message { display: flex; align-items: flex-end; gap: 7px; max-width: 72%; }
     .message.outgoing { align-self: flex-end; flex-direction: row-reverse; }
     .message.incoming { align-self: flex-start; }
-    .msg-avatar { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; background: #f1f5f9; color: var(--ink-3); }
+    .msg-avatar { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; background: #eef2f0; color: var(--ink-3); }
     .outgoing .msg-avatar { background: var(--green-light); color: var(--green); }
-    .msg-bubble { padding: 9px 12px; border-radius: 14px; border: 1px solid #e9ecef; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .msg-bubble { padding: 9px 12px; border-radius: 14px; border: 1px solid #dde5e1; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     .outgoing .msg-bubble { background: var(--green-light); border-color: var(--green-mid); border-bottom-right-radius: 3px; }
     .incoming .msg-bubble { border-bottom-left-radius: 3px; }
     .msg-text { font-size: 0.84rem; color: var(--ink); line-height: 1.55; word-break: break-word; }
@@ -140,10 +140,10 @@
     .outgoing .msg-time { color: #6b9e90; }
 
     .date-sep { text-align: center; font-size: 0.66rem; color: var(--ink-4); display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .date-sep::before, .date-sep::after { content: ''; flex: 1; height: 1px; background: #e9ecef; }
+    .date-sep::before, .date-sep::after { content: ''; flex: 1; height: 1px; background: #dde5e1; }
 
     .chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink-4); gap: 10px; padding: 20px; text-align: center; }
-    .chat-empty-icon { width: 56px; height: 56px; border-radius: 16px; background: #f1f5f9; color: var(--ink-4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .chat-empty-icon { width: 56px; height: 56px; border-radius: 16px; background: #eef2f0; color: var(--ink-4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
     .chat-empty p { font-size: 0.8rem; margin: 0; }
     .chat-empty small { font-size: 0.7rem; }
 
@@ -153,8 +153,8 @@
     .no-chat-sub   { font-size: 0.76rem; color: var(--ink-4); margin: 0; }
 
     .chat-input-bar { padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 8px; align-items: center; flex-shrink: 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-    .chat-input { flex: 1; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 14px; font-size: 16px; font-family: inherit; outline: none; resize: none; transition: border-color 0.15s, box-shadow 0.15s; line-height: 1.4; max-height: 100px; overflow-y: auto; }
-    .chat-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(30,111,92,0.1); }
+    .chat-input { flex: 1; border: 1px solid #dde5e1; border-radius: 12px; padding: 9px 14px; font-size: 16px; font-family: inherit; outline: none; resize: none; transition: border-color 0.15s, box-shadow 0.15s; line-height: 1.4; max-height: 100px; overflow-y: auto; }
+    .chat-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(8,116,86,0.1); }
     .btn-send { background: var(--green); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; flex-shrink: 0; transition: opacity 0.15s, transform 0.1s; }
     .btn-send:hover:not(:disabled)  { opacity: 0.88; }
     .btn-send:active:not(:disabled) { transform: scale(0.95); }
@@ -216,6 +216,8 @@
         .msg-text { font-size: 0.82rem; }
     }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

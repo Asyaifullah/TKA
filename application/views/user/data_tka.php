@@ -148,6 +148,8 @@
             }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -261,7 +263,7 @@
                                 <td class="cell-name" data-label="<?= $this->lang->line('tka_col_name') ?>"><?= htmlspecialchars($t->nama_tka) ?></td>
                                 <td data-label="<?= $this->lang->line('tka_col_status') ?>">
                                     <?php if($t->status == 'DRAFT'): ?>
-                                        <span class="badge badge-draft"><span class="badge-dot" style="background:#94a3b8;"></span><?= $this->lang->line('tka_status_draft') ?></span>
+                                        <span class="badge badge-draft"><span class="badge-dot" style="background:#8e9b95;"></span><?= $this->lang->line('tka_status_draft') ?></span>
                                     <?php elseif(in_array($t->status, $proses_statuses)): ?>
                                         <span class="badge badge-proses"><span class="badge-dot" style="background:#3b82f6;"></span><?= $this->lang->line('tka_status_process') ?></span>
                                     <?php elseif($t->status == 'SELESAI'): ?>

@@ -127,7 +127,7 @@ Setiap orang **hanya bisa melihat menu dan data sesuai perannya**. Contoh: perus
 ## 4. Hal umum: masuk, keluar, lupa password, ganti bahasa
 
 ### 4.1 Masuk (Login)
-1. Buka alamat aplikasi di browser (Chrome, Edge, atau Firefox versi terbaru).
+1. Buka alamat aplikasi di browser (Chrome, Edge, atau Firefox versi terbaru). Halaman pertama adalah **Beranda** yang berisi profil layanan, alur, persyaratan dokumen, FAQ, dan kontak. Klik **Masuk** di kanan atas (di ponsel: tombol menu ☰).
 2. Isi **Email** dan **Password**, lalu klik **Masuk**.
 3. Anda otomatis dibawa ke halaman utama (Dashboard) sesuai peran.
 
@@ -266,7 +266,10 @@ Menu **SLA**: atur batas waktu (jam) dan waktu pengingat untuk setiap level pers
 ### 8.5 Notifikasi & chat
 Sama seperti Operator (Bab 7).
 
-### 8.6 Log aktivitas
+### 8.6 Isi halaman Beranda
+Alamat, telepon, email, jam layanan, dan tautan peta di halaman Beranda diatur di file `application/config/site.php` (minta tim IT mengubahnya). Kolom yang dikosongkan tidak ditampilkan. Teks Beranda ada di `application/language/{indonesian,english}/home_lang.php`. Alamat dan email yang sama juga dipakai di footer halaman dalam aplikasi.
+
+### 8.7 Log aktivitas
 Menu **Logs** mencatat tindakan penting admin (reset password, hapus akun, ubah nomor surat, unggah TTD, dll.). Gunakan untuk audit.
 
 ---
@@ -329,6 +332,7 @@ tkaremake/
 | `Files`     | semua yang login  | Menyajikan berkas unggahan dengan pemeriksaan hak akses     |
 | `Cron`      | hanya CLI         | Pemeriksa SLA                                               |
 | `Language`  | publik            | Ganti bahasa                                                |
+| `Home`      | publik            | Beranda / company profile (halaman pertama)                 |
 
 ## 10. Instalasi di komputer lokal
 
@@ -511,6 +515,18 @@ Audit dilakukan mengacu **OWASP Top 10 (2021)** dan **OWASP ASVS**. Ringkasan pe
 | Teks antarmuka                             | Tambahkan ke **kedua** folder `application/language/indonesian` dan `english`                 |
 | Ekspor Excel                               | `Excel_generator::write_cell()` (mencegah formula injection)                                 |
 | Perubahan struktur database                | Buat file baru di `database/migrations/` **dan** perbarui `database.sql`                     |
+
+### 16.1a Tampilan (design system)
+Semua halaman memakai gaya yang sama dengan Beranda. Urutan file CSS di setiap halaman:
+
+| File | Isi | Kapan diubah |
+| ---- | --- | ------------ |
+| `assets/css/shared.css` | Kelas komponen bersama (tabel, badge, tombol, kartu, sidebar) | Menambah komponen baru |
+| CSS di dalam view (`<style>`) | Gaya khusus satu halaman | Hanya untuk tata letak unik halaman itu |
+| `assets/css/theme.css` | **Lapisan tema, dimuat paling akhir.** Token warna, huruf (Plus Jakarta Sans), radius, dan aturan penyeragaman | Mengganti warna identitas atau gaya global |
+| `assets/css/auth.css` | Halaman login, daftar, OTP, lupa/reset password | Mengubah tampilan halaman masuk |
+
+Aturan: pakai token di `theme.css` (`--green`, `--ink`, `--body`, `--muted`, `--line`, `--paper`) dan jangan menulis warna hex baru di view. Hindari gradien dekoratif, label huruf kapital berjarak lebar, garis warna tebal di tepi kartu, dan efek kartu "terangkat" saat disorot. Halaman baru wajib menautkan `theme.css` tepat sebelum `</head>`.
 
 ### 16.2 Konstanta penting (`application/config/constants.php`)
 `STATUS_LABEL`, `APPROVAL_LEVELS`, `ROLE_BY_LEVEL`, `STATUS_BY_ROLE`, `NEXT_STATUS_BY_ROLE`, `PENDING_STATUSES`, `OFFICER_ROLES`, `PASSWORD_MIN_LENGTH`. Ubah alur persetujuan di sini, bukan di banyak file.

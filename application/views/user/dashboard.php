@@ -17,7 +17,7 @@
 
         /* ── Greeting banner ── */
         .greeting-banner {
-            background: linear-gradient(135deg, var(--c-primary) 0%, #2a9d7f 100%);
+            background: var(--c-primary);
             border-radius: var(--r-xl);
             padding: 24px 28px;
             margin-bottom: 20px;
@@ -220,6 +220,8 @@
             .stats-grid { gap: 8px !important; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -250,7 +252,7 @@
         <!-- Greeting Banner -->
         <div class="greeting-banner">
             <div class="greeting-text">
-                <h2><?= $this->lang->line('dash_user_welcome') ?> <?= htmlspecialchars($this->session->userdata('nama')) ?> 👋</h2>
+                <h2><?= $this->lang->line('dash_user_welcome') ?> <?= htmlspecialchars($this->session->userdata('nama')) ?></h2>
                 <p><?= $this->lang->line('dash_user_subtitle') ?></p>
             </div>
             <div class="greeting-badge">
@@ -343,11 +345,11 @@
                         </thead>
                         <tbody>
                             <?php $no = 1; foreach($tka as $t):
-                                if($t->status == 'DRAFT')                                                                        { $sb = 'badge-draft';   $bd = '#94a3b8'; $st = $this->lang->line('dash_draft'); }
+                                if($t->status == 'DRAFT')                                                                        { $sb = 'badge-draft';   $bd = '#8e9b95'; $st = $this->lang->line('dash_draft'); }
                                 elseif(in_array($t->status, ['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) { $sb = 'badge-proses';  $bd = '#3b82f6'; $st = $this->lang->line('dash_process'); }
                                 elseif($t->status == 'SELESAI')                                                                  { $sb = 'badge-selesai'; $bd = '#10b981'; $st = $this->lang->line('dash_completed'); }
                                 elseif($t->status == 'DITOLAK')                                                                  { $sb = 'badge-ditolak'; $bd = '#f43f5e'; $st = $this->lang->line('dash_rejected'); }
-                                else                                                                                             { $sb = 'badge-draft';   $bd = '#94a3b8'; $st = $t->status; }
+                                else                                                                                             { $sb = 'badge-draft';   $bd = '#8e9b95'; $st = $t->status; }
 
                                 $pp_label = ['DRAFT'=>$this->lang->line('dash_incomplete'),'MENUNGGU_KASI'=>$this->lang->line('dash_verify_kasi'),'MENUNGGU_KABID'=>$this->lang->line('dash_verify_kabid'),'MENUNGGU_SEKDIS'=>$this->lang->line('dash_verify_sekdis'),'MENUNGGU_KADIS'=>$this->lang->line('dash_verify_kadis'),'SELESAI'=>$this->lang->line('dash_letter_publish'),'DITOLAK'=>$this->lang->line('dash_rejected')];
                                 $pl = $pp_label[$t->status] ?? $t->status;
@@ -397,11 +399,11 @@
                 <!-- ── MOBILE: card list ── -->
                 <div class="tka-card-list" id="mobileCardList">
                     <?php foreach($tka as $t):
-                        if($t->status=='DRAFT')                                                                        { $sb='badge-draft';   $bd='#94a3b8'; $st=$this->lang->line('dash_draft'); }
+                        if($t->status=='DRAFT')                                                                        { $sb='badge-draft';   $bd='#8e9b95'; $st=$this->lang->line('dash_draft'); }
                         elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) { $sb='badge-proses';  $bd='#3b82f6'; $st=$this->lang->line('dash_process'); }
                         elseif($t->status=='SELESAI')                                                                  { $sb='badge-selesai'; $bd='#10b981'; $st=$this->lang->line('dash_completed'); }
                         elseif($t->status=='DITOLAK')                                                                  { $sb='badge-ditolak'; $bd='#f43f5e'; $st=$this->lang->line('dash_rejected'); }
-                        else                                                                                           { $sb='badge-draft';   $bd='#94a3b8'; $st=$t->status; }
+                        else                                                                                           { $sb='badge-draft';   $bd='#8e9b95'; $st=$t->status; }
 
                         $pp_label = ['DRAFT'=>$this->lang->line('dash_incomplete'),'MENUNGGU_KASI'=>$this->lang->line('dash_verify_kasi'),'MENUNGGU_KABID'=>$this->lang->line('dash_verify_kabid'),'MENUNGGU_SEKDIS'=>$this->lang->line('dash_verify_sekdis'),'MENUNGGU_KADIS'=>$this->lang->line('dash_verify_kadis'),'SELESAI'=>$this->lang->line('dash_letter_publish'),'DITOLAK'=>$this->lang->line('dash_rejected')];
                         $pl = $pp_label[$t->status] ?? $t->status;

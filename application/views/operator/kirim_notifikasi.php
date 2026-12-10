@@ -140,7 +140,7 @@
         }
 
         .preview-empty {
-            color: #cbd5e1;
+            color: #c9d4cf;
             font-style: italic;
             font-size: 0.82rem;
             text-align: center;
@@ -358,6 +358,8 @@
             }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -558,8 +560,8 @@
                                 <!-- Pengumuman (set mode all otomatis) -->
                                 <button type="button" class="tpl-card" id="tpl-4"
                                         onclick="fillTemplate(4, this, 'all')">
-                                    <div class="tpl-icon" style="background:#f1f5f9;">
-                                        <i class="fas fa-bullhorn" style="color:#475569;"></i>
+                                    <div class="tpl-icon" style="background:#eef2f0;">
+                                        <i class="fas fa-bullhorn" style="color:#3d4b45;"></i>
                                     </div>
                                     <span class="tpl-name">Pengumuman</span>
                                     <span class="tpl-desc">Info penting ke semua.</span>

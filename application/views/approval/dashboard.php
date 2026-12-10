@@ -59,8 +59,7 @@
         .astat-label {
             font-size: 0.7rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+
             color: var(--c-text-muted);
             margin-bottom: 4px;
         }
@@ -136,7 +135,7 @@
             font-weight: 600;
             color: var(--c-primary);
             background: var(--c-primary-light);
-            border: 1px solid rgba(26,107,82,0.15);
+            border: 1px solid rgba(8,116,86,0.15);
             border-radius: 20px;
             padding: 4px 12px;
             cursor: pointer;
@@ -204,7 +203,7 @@
             font-weight: 700;
             color: var(--c-primary);
             background: var(--c-primary-light);
-            border: 1px solid rgba(26,107,82,0.15);
+            border: 1px solid rgba(8,116,86,0.15);
             border-radius: var(--r-sm);
             padding: 5px 12px;
             text-decoration: none;
@@ -235,7 +234,7 @@
             color: var(--c-primary);
             font-size: 0.73rem; font-weight: 700;
             padding: 5px 13px; border-radius: 20px;
-            border: 1px solid rgba(26,107,82,0.15);
+            border: 1px solid rgba(8,116,86,0.15);
         }
         .role-badge i { font-size: 11px; }
 
@@ -257,14 +256,14 @@
             display: none;
             width: 36px; height: 36px;
             border-radius: 9px;
-            border: 1px solid #e9ecef;
+            border: 1px solid #dde5e1;
             background: #fff;
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px;
+            color: #6b7a73; font-size: 15px;
             cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
-        .mobile-menu-toggle:hover { background: rgba(30,111,92,0.08); color: #1e6f5c; }
+        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
 
         .sidebar-overlay {
             display: none;
@@ -301,7 +300,7 @@
                 border-radius: 12px;
             }
             .astat-icon { width: 38px; height: 38px; font-size: 15px; border-radius: 8px; }
-            .astat-label { font-size: 0.62rem; letter-spacing: 0.04em; }
+            .astat-label { font-size: 0.62rem; }
             .astat-value { font-size: 1.55rem; }
 
             .charts-row { gap: 12px; margin-bottom: 16px; }
@@ -374,8 +373,7 @@
                 font-weight: 600;
                 color: #aab4bf;
                 font-size: 0.7rem;
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
+
             }
 
             .data-table td[data-label="Tanggal"] {
@@ -407,6 +405,9 @@
             .astat-icon { width: 32px; height: 32px; font-size: 13px; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -599,8 +600,8 @@ const total     = pieData[0] + pieData[1];
     if (!ctx) return;
 
     const grad = ctx.createLinearGradient(0, 0, 0, 260);
-    grad.addColorStop(0, 'rgba(26,107,82,0.85)');
-    grad.addColorStop(1, 'rgba(26,107,82,0.45)');
+    grad.addColorStop(0, 'rgba(8,116,86,0.85)');
+    grad.addColorStop(1, 'rgba(8,116,86,0.45)');
 
     barChart = new Chart(ctx, {
         type: 'bar',
@@ -610,7 +611,7 @@ const total     = pieData[0] + pieData[1];
                 label: '<?= $this->lang->line('dash_appr_chart_label') ?>',
                 data: barData,
                 backgroundColor: grad,
-                borderColor: '#1a6b52',
+                borderColor: '#087456',
                 borderWidth: 0,
                 borderRadius: 7,
                 borderSkipped: false,
@@ -626,7 +627,7 @@ const total     = pieData[0] + pieData[1];
                 tooltip: {
                     backgroundColor: '#0f1923',
                     titleColor: '#fff',
-                    bodyColor: '#94a3b8',
+                    bodyColor: '#8e9b95',
                     padding: 10,
                     cornerRadius: 8,
                     callbacks: {
@@ -636,7 +637,7 @@ const total     = pieData[0] + pieData[1];
                 datalabels: {
                     anchor: 'end',
                     align: 'top',
-                    color: '#1a6b52',
+                    color: '#087456',
                     font: { weight: 'bold', size: 11, family: "'DM Sans', sans-serif" },
                     formatter: v => v > 0 ? v : ''
                 }
@@ -656,7 +657,7 @@ const total     = pieData[0] + pieData[1];
                     ticks: {
                         precision: 0,
                         font: { size: 10, family: "'DM Sans', sans-serif" },
-                        color: '#8fa0b3'
+                        color: '#8e9b95'
                     }
                 },
                 x: {
@@ -664,7 +665,7 @@ const total     = pieData[0] + pieData[1];
                     border: { display: false },
                     ticks: {
                         font: { size: 10, family: "'DM Sans', sans-serif" },
-                        color: '#8fa0b3'
+                        color: '#8e9b95'
                     }
                 }
             }
@@ -686,12 +687,12 @@ const total     = pieData[0] + pieData[1];
             const my = (chartArea.top  + chartArea.bottom) / 2;
             c.save();
             c.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
-            c.fillStyle = '#1a2332';
+            c.fillStyle = '#14211c';
             c.textAlign = 'center';
             c.textBaseline = 'middle';
             c.fillText(total, mx, my - 8);
             c.font = '10px "DM Sans", sans-serif';
-            c.fillStyle = '#8fa0b3';
+            c.fillStyle = '#8e9b95';
             c.fillText('Total', mx, my + 12);
             c.restore();
         }
@@ -719,7 +720,7 @@ const total     = pieData[0] + pieData[1];
                 tooltip: {
                     backgroundColor: '#0f1923',
                     titleColor: '#fff',
-                    bodyColor: '#94a3b8',
+                    bodyColor: '#8e9b95',
                     padding: 10,
                     cornerRadius: 8,
                     callbacks: {

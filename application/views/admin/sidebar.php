@@ -17,7 +17,8 @@
  */
 function adm_is_active($uri)
 {
-    global $current_uri;
+    // View CI di-include di dalam method, jadi variabel di atas bukan global.
+    $current_uri = trim(get_instance()->uri->uri_string(), '/');
     $uri = trim($uri, '/');
 
     // Exact match
@@ -45,12 +46,12 @@ function adm_is_active($uri)
 
 :root {
     --sidebar-bg: #ffffff;
-    --sidebar-border: #e9ecef;
-    --sidebar-accent: #1e6f5c;
+    --sidebar-border: #dde5e1;
+    --sidebar-accent: #087456;
     --sidebar-accent-soft: #e6f4f0;
-    --sidebar-muted: #64748b;
-    --sidebar-icon-bg: #f8fafc;
-    --sidebar-icon-color: #94a3b8;
+    --sidebar-muted: #6b7a73;
+    --sidebar-icon-bg: #f6f8f7;
+    --sidebar-icon-color: #8e9b95;
     --sidebar-danger: #f43f5e;
     --sb-width-expanded: 260px;
     --sb-width-collapsed: 70px;
@@ -110,8 +111,7 @@ function adm_is_active($uri)
 .admin-sidebar .sb-logo-sub {
     font-size: 0.62rem;
     font-weight: 600;
-    color: #94a3b8;
-    text-transform: uppercase;
+    color: #8e9b95;
 }
 
 .admin-sidebar.collapsed .sb-logo-text {
@@ -159,7 +159,6 @@ function adm_is_active($uri)
     font-size: 0.62rem;
     font-weight: 600;
     color: #3b82f6;
-    text-transform: uppercase;
 }
 
 .admin-sidebar.collapsed .sb-role {
@@ -187,7 +186,7 @@ function adm_is_active($uri)
 }
 
 .admin-sidebar .sb-menu::-webkit-scrollbar-thumb {
-    background: #e2e8f0;
+    background: #dde5e1;
     border-radius: 4px;
 }
 
@@ -206,9 +205,8 @@ function adm_is_active($uri)
     flex: 1;
     font-size: 0.62rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #cbd5e1;
+
+    color: #c9d4cf;
     transition: color 0.15s;
 }
 
@@ -231,7 +229,7 @@ function adm_is_active($uri)
     width: 18px;
     text-align: center;
     font-size: 9px;
-    color: #cbd5e1;
+    color: #c9d4cf;
     transition: transform 0.2s;
 }
 
@@ -259,7 +257,7 @@ function adm_is_active($uri)
 .admin-sidebar .sb-divider {
     margin: 6px 16px;
     border: none;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #eef2f0;
 }
 
 .admin-sidebar.collapsed .sb-divider {
@@ -314,7 +312,7 @@ function adm_is_active($uri)
     background: var(--sidebar-accent);
     color: #ffffff;
     font-weight: 700;
-    box-shadow: 0 4px 10px rgba(30, 111, 92, 0.25);
+    box-shadow: 0 4px 10px rgba(8,116,86, 0.25);
 }
 
 .admin-sidebar .sb-link.active .sb-icon {
@@ -368,7 +366,7 @@ function adm_is_active($uri)
     top: 50%;
     padding: 4px 10px;
     border-radius: 6px;
-    background: #1e293b;
+    background: #14211c;
     color: white;
     font-size: 0.72rem;
     white-space: nowrap;
@@ -380,7 +378,7 @@ function adm_is_active($uri)
     width: auto;
     height: auto;
     border-radius: 6px;
-    background: #1e293b;
+    background: #14211c;
 }
 
 .admin-sidebar.collapsed .sb-link:hover::after {
@@ -414,7 +412,7 @@ function adm_is_active($uri)
     border: none;
     border-radius: 10px;
     background: none;
-    color: #94a3b8;
+    color: #8e9b95;
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
@@ -422,8 +420,8 @@ function adm_is_active($uri)
 }
 
 .admin-sidebar .sb-toggle-btn:hover {
-    background: #f1f5f9;
-    color: #475569;
+    background: #eef2f0;
+    color: #3d4b45;
 }
 
 .admin-sidebar .sb-toggle-icon {
@@ -433,7 +431,7 @@ function adm_is_active($uri)
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: #f1f5f9;
+    background: #eef2f0;
     font-size: 11px;
     flex-shrink: 0;
 }

@@ -6,7 +6,7 @@
 <title><?= $this->lang->line('auth_login_title') ?></title>
 
 <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
 <style>
@@ -22,7 +22,7 @@
 body{
     font-family:'Inter',sans-serif;
     min-height:100vh;
-    background:#eef5f3;
+    background:#f6f8f7;
     overflow-x: hidden;
 }
 
@@ -92,7 +92,7 @@ body{
 .brand-title{
     font-size:46px;
     font-weight:800;
-    color:#0f172a;
+    color:#14211c;
     letter-spacing:-1.5px;
     margin-bottom:12px;
 }
@@ -146,7 +146,7 @@ body{
 }
 
 .feature-card p{
-    color:#0f172a;
+    color:#14211c;
     font-size:13px;
     line-height:1.4;
     font-weight:700;
@@ -181,14 +181,14 @@ body{
 }
 
 .form-title h2{
-    color:#0f172a;
+    color:#14211c;
     font-size:26px;
     font-weight:800;
     margin-bottom:7px;
 }
 
 .form-title p{
-    color:#64748b;
+    color:#6b7a73;
     font-size:14px;
 }
 
@@ -230,7 +230,7 @@ body{
 }
 
 label{
-    color:#1e293b;
+    color:#14211c;
     font-size:13px;
     font-weight:700;
 }
@@ -251,19 +251,19 @@ label{
     left:15px;
     top:50%;
     transform:translateY(-50%);
-    color:#94a3b8;
+    color:#8e9b95;
     font-size:14px;
 }
 
 .form-input{
     width:100%;
     height:46px;
-    border:1px solid #dbe4ee;
+    border:1px solid #dde5e1;
     border-radius:12px;
-    background:#f8fafc;
+    background:#f6f8f7;
     padding:0 44px;
     font-size:14px;
-    color:#0f172a;
+    color:#14211c;
     outline:none;
     font-family:'Inter',sans-serif;
     transition:.2s ease;
@@ -282,7 +282,7 @@ label{
     transform:translateY(-50%);
     border:none;
     background:transparent;
-    color:#94a3b8;
+    color:#8e9b95;
     cursor:pointer;
     padding:5px;
 }
@@ -313,7 +313,7 @@ label{
     align-items:center;
     gap:12px;
     margin:20px 0;
-    color:#cbd5e1;
+    color:#c9d4cf;
     font-size:12px;
 }
 
@@ -322,12 +322,12 @@ label{
     content:"";
     flex:1;
     height:1px;
-    background:#e2e8f0;
+    background:#dde5e1;
 }
 
 .form-footer{
     text-align:center;
-    color:#64748b;
+    color:#6b7a73;
     font-size:13px;
 }
 
@@ -340,7 +340,7 @@ label{
 .access-info {
     text-align:center;
     font-size:12px;
-    color:#475569;
+    color:#3d4b45;
     line-height:1.5;
     background: rgba(255, 255, 255, 0.75);
     padding: 8px 16px;
@@ -374,7 +374,7 @@ label{
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
-    color: #64748b;
+    color: #6b7a73;
     transition: all 0.2s ease;
     font-family: 'Inter', sans-serif;
 }
@@ -500,14 +500,20 @@ label{
     }
 }
 </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/auth.css') ?>">
 </head>
 <body>
+<a href="<?= base_url() ?>" class="back-home">
+    <i class="fas fa-arrow-left"></i> <?= $this->lang->line('home_back_home') ?>
+</a>
 
 <div class="login-page">
 
     <section class="left-section">
         <div class="logo-box">
-            <img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi">
+            <a href="<?= base_url() ?>"><img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi"></a>
         </div>
 
         <h1 class="brand-title">

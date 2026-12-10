@@ -5,11 +5,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 // Rute khusus. Rute lain mengikuti pola standar CodeIgniter:
 //   /{controller}/{method}/{param}  contoh: /user/detail/12
 // -------------------------------------------------------------------------
-$route['default_controller']   = 'auth/login';
+$route['default_controller']   = 'home';   // Beranda publik (company profile)
 $route['404_override']         = '';
 $route['translate_uri_dashes'] = FALSE;
 
 // Alias URL yang mudah diingat
+$route['beranda']     = 'home/index';
 $route['login']       = 'auth/login';
 $route['do-login']    = 'auth/do_login';
 $route['register']    = 'auth/register';

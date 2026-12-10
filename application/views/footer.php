@@ -1,29 +1,21 @@
+<?php
+/**
+ * Footer halaman dalam aplikasi. Data instansi diambil dari
+ * application/config/site.php (sama dengan halaman Beranda).
+ */
+$site = (array) $this->config->item('site');
+?>
 <footer class="app-footer">
     <div class="footer-inner">
-        <p class="mb-1">&copy; <?= date('Y') ?> SITLAKEB TKA &mdash; Dinas Tenaga Kerja Kota Bekasi</p>
-        <p class="mb-1">Jl. Rawa Tembaga I No. 1 Margajaya, Bekasi Selatan 17141</p>
-        <p class="mb-1">Email: disnaker@kotabekasi.go.id &nbsp;|&nbsp; Website: www.kotabekasi.go.id</p>
-        <hr class="footer-divider">
-        <p class="mb-0">All Rights Reserved. Go With ZAI</p>
+        <span>&copy; <?= date('Y') ?> SITLAKEB TKA, <?= e($site['instansi'] ?? '') ?></span>
+        <?php if ( ! empty($site['alamat'])): ?><span><?= e($site['alamat']) ?></span><?php endif; ?>
+        <?php if ( ! empty($site['email'])): ?><span><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></span><?php endif; ?>
     </div>
 </footer>
 
 <style>
-    .app-footer {
-        border-top: 1px solid #e9ecef;
-        padding: 18px 32px;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.72rem;
-        color: #64748b;
-        text-align: center;
-        background: #ffffff;
-    }
-    .footer-inner { max-width: 600px; margin: 0 auto; }
-    .footer-divider {
-        border: none; border-top: 1px solid #e9ecef;
-        width: 50px; margin: 8px auto;
-    }
-    @media (max-width: 768px) {
-        .app-footer { padding: 16px 20px; }
-    }
+    .app-footer { border-top: 1px solid #dde5e1; padding: 16px 32px; font-size: 13px; color: #6b7a73; background: #fff; }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
+    .app-footer a { color: inherit; }
+    @media (max-width: 768px) { .app-footer { padding: 14px 20px; } .footer-inner { flex-direction: column; } }
 </style>

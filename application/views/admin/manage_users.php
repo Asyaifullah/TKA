@@ -42,20 +42,20 @@
             align-items: center; justify-content: center;
             transition: background 0.15s;
         }
-        .search-wrap .s-clear:hover { background: #cbd5e1; }
+        .search-wrap .s-clear:hover { background: #c9d4cf; }
         .search-wrap.has-value .s-clear { display: flex; }
         .search-wrap.has-value .s-icon  { color: var(--c-primary); }
         .search-input {
             width: 100%;
             font-family: var(--font-body, 'DM Sans', sans-serif);
             font-size: 0.82rem; font-weight: 500;
-            color: var(--c-text); background: var(--c-bg, #f8fafc);
+            color: var(--c-text); background: var(--c-bg, #f6f8f7);
             border: 1px solid var(--c-border); border-radius: var(--r-sm);
             padding: 7px 32px; outline: none;
             transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
         }
         .search-input:focus { background: #fff; border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-light); }
-        .search-input::placeholder { color: #cbd5e1; }
+        .search-input::placeholder { color: #c9d4cf; }
 
         /* ── Counter pill ── */
         .tbl-counter { font-size: 0.75rem; color: var(--c-text-muted); white-space: nowrap; }
@@ -65,13 +65,13 @@
         .data-table thead th {
             background: #fafcff; color: var(--c-text-muted);
             font-size: 0.68rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
+
             padding: 11px 16px; border-bottom: 1px solid var(--c-border);
             white-space: nowrap; text-align: left;
         }
         .data-table tbody td {
             padding: 12px 16px; vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eef2f0;
             font-size: 0.83rem; color: var(--c-text);
         }
         .data-table tbody tr:last-child td { border-bottom: none; }
@@ -84,8 +84,7 @@
             background: var(--c-primary-light); color: var(--c-primary);
             font-family: var(--font-head); font-size: 0.72rem; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; text-transform: uppercase;
-        }
+            flex-shrink: 0;        }
         .co-name { font-weight: 600; color: var(--c-text); font-size: 0.84rem; line-height: 1.3; }
         .co-id   { font-size: 0.68rem; color: var(--c-text-muted); font-family: 'Courier New', monospace; }
 
@@ -96,8 +95,7 @@
             background: #eff6ff; color: #3b82f6;
             font-size: 9px; font-weight: 700;
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; text-transform: uppercase;
-        }
+            flex-shrink: 0;        }
         .pic-name { font-size: 0.82rem; color: var(--c-text); font-weight: 500; }
 
         /* ── Contact cell ── */
@@ -126,13 +124,13 @@
             flex-shrink: 0; cursor: pointer;
         }
         .act-btn:hover { transform: translateY(-1px); text-decoration: none; }
-        .ab-detail { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+        .ab-detail { background: #eef2f0; color: #3d4b45; border-color: #dde5e1; }
         .ab-detail:hover { background: var(--c-primary-light); border-color: #a7d9cf; color: var(--c-primary); }
         .ab-edit   { background: #fffbeb; color: #92400e; border-color: #fde68a; }
         .ab-edit:hover   { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
         .ab-reset  { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
         .ab-reset:hover  { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
-        .ab-off    { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+        .ab-off    { background: #eef2f0; color: #3d4b45; border-color: #dde5e1; }
         .ab-off:hover    { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
         .ab-on     { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
         .ab-on:hover     { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
@@ -168,7 +166,7 @@
         }
 
         .no-result-cell { padding: 48px 20px !important; text-align: center; }
-        .no-result-cell .nri { font-size: 2rem; color: #cbd5e1; margin-bottom: 10px; }
+        .no-result-cell .nri { font-size: 2rem; color: #c9d4cf; margin-bottom: 10px; }
         .no-result-cell p { font-size: 0.84rem; color: var(--c-text-muted); margin: 0; }
         mark.hl { background: #fef9c3; color: #92400e; border-radius: 2px; padding: 0 1px; }
 
@@ -178,7 +176,7 @@
             width: 36px; height: 36px; border-radius: 9px;
             border: 1px solid var(--c-border); background: var(--c-surface);
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px; cursor: pointer; flex-shrink: 0;
+            color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
         .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
@@ -303,6 +301,8 @@
             .act-strip-mobile .act-btn { font-size: 14px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -328,12 +328,12 @@
 
         <!-- Flash messages -->
         <?php if($this->session->flashdata('success')): ?>
-        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:var(--r-md);padding:11px 16px;font-size:0.82rem;color:#065f46;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:var(--r-md);padding:11px 16px;font-size:0.82rem;color:#065f46;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
             <i class="fas fa-check-circle"></i> <?= $this->session->flashdata('success') ?>
         </div>
         <?php endif; ?>
         <?php if($this->session->flashdata('error')): ?>
-        <div style="background:#fff1f2;border:1px solid #fecdd3;border-left:4px solid #f43f5e;border-radius:var(--r-md);padding:11px 16px;font-size:0.82rem;color:#9f1239;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+        <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:var(--r-md);padding:11px 16px;font-size:0.82rem;color:#9f1239;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
             <i class="fas fa-exclamation-circle"></i> <?= $this->session->flashdata('error') ?>
         </div>
         <?php endif; ?>
@@ -505,7 +505,7 @@
 
             <!-- No result (JS) -->
             <div id="jsNoResult" style="display:none;padding:48px 20px;text-align:center;">
-                <div style="font-size:2rem;color:#cbd5e1;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
+                <div style="font-size:2rem;color:#c9d4cf;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
                 <p id="jsNoResultMsg" style="font-size:0.84rem;color:var(--c-text-muted);margin:0;"></p>
             </div>
 

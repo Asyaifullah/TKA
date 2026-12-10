@@ -44,8 +44,7 @@
             font-size: 0.72rem;
             font-weight: 600;
             color: var(--c-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+
             margin-bottom: 5px;
         }
 
@@ -196,6 +195,8 @@
             .field-row    { grid-template-columns: 1fr; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

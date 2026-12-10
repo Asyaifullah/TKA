@@ -95,7 +95,6 @@
             padding: 10px 14px;
             margin-top: 8px;
             font-size: 0.8rem;
-            border-left: 3px solid var(--c-primary);
         }
         /* Catatan box — reject (merah kiri) */
         .catatan-box.reject {
@@ -117,14 +116,14 @@
             display: none;
             width: 36px; height: 36px;
             border-radius: 9px;
-            border: 1px solid #e9ecef;
+            border: 1px solid #dde5e1;
             background: #fff;
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px;
+            color: #6b7a73; font-size: 15px;
             cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
-        .mobile-menu-toggle:hover { background: rgba(30,111,92,0.08); color: #1e6f5c; }
+        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
         .sidebar-overlay {
             display: none;
             position: fixed; inset: 0;
@@ -152,6 +151,9 @@
             .detail-table th, .detail-table td { padding: 8px 10px; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

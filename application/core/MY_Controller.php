@@ -26,7 +26,7 @@ class MY_Controller extends CI_Controller {
     /** @var string[] File bahasa yang dimuat untuk semua halaman */
     private $lang_files = [
         'common', 'auth', 'dashboard', 'sidebar', 'tka', 'admin',
-        'approval', 'notification', 'chat', 'user', 'validation', 'layout',
+        'approval', 'notification', 'chat', 'user', 'validation', 'layout', 'home',
     ];
 
     public function __construct() {

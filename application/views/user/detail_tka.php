@@ -25,8 +25,7 @@
             flex: 0 0 200px;
             font-size: 0.73rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+
             color: var(--c-text-muted);
             padding-top: 1px;
         }
@@ -98,8 +97,7 @@
             font-weight: 600;
             color: var(--c-text-muted);
             margin-top: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+
         }
         .step.done .step-label  { color: var(--c-primary); }
         .step.active .step-label { color: var(--c-primary); }
@@ -109,7 +107,6 @@
         .reject-box {
             background: #fff1f2;
             border: 1px solid #fecdd3;
-            border-left: 4px solid #f43f5e;
             border-radius: var(--r-md);
             padding: 14px 16px;
             font-size: 0.82rem;
@@ -222,7 +219,6 @@
             font-weight: 700;
             padding: 2px 8px;
             border-radius: 20px;
-            text-transform: uppercase;
         }
         .tl-badge.approve { background: #ecfdf5; color: #065f46; }
         .tl-badge.reject  { background: #fff1f2; color: #9f1239; }
@@ -270,7 +266,7 @@
             gap: 7px;
             text-decoration: none;
             transition: background 0.15s, transform 0.1s;
-            box-shadow: 0 2px 8px rgba(26,107,82,0.25);
+            box-shadow: 0 2px 8px rgba(8,116,86,0.25);
         }
         .btn-dl:hover { background: #145c44; transform: translateY(-1px); color: white; text-decoration: none; }
 
@@ -314,6 +310,8 @@
             .doc-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -410,22 +408,25 @@
 
                 <?php if($is_rejected): ?>
                     <!-- Rejection notice -->
-                    <?php if(!empty($logs)):
-                        $reject_log = null;
-                        foreach($logs as $log) {
-                            if($log->status == 'reject' && !is_system_log($log->catatan, $system_note_patterns)) {
-                                $reject_log = $log;
-                            }
+                    <?php
+                    // Cari catatan penolakan terakhir dari petugas (bukan catatan sistem).
+                    $reject_log = null;
+                    foreach (($logs ?? []) as $log) {
+                        if ($log->status == 'reject' && ! is_system_log($log->catatan, $system_note_patterns)) {
+                            $reject_log = $log;
                         }
-                        if($reject_log): ?>
+                    }
+                    ?>
+                    <!-- Kotak penolakan selalu tampil; catatan hanya jika tersedia -->
                     <div class="reject-box">
                         <strong><i class="fas fa-times-circle me-1"></i> <?= $this->lang->line('tka_rejection_title') ?: 'Pengajuan Ditolak' ?></strong>
+                        <?php if ($reject_log): ?>
                         <?= nl2br(htmlspecialchars($reject_log->catatan)) ?>
                         <div style="margin-top:7px; font-size:0.72rem; color:#b91c1c; opacity:0.8;">
                             <?= $this->lang->line('tka_rejected_by') ?: 'Oleh:' ?> <?= e(ucfirst($reject_log->role)) ?> &nbsp;·&nbsp; <?= date('d M Y, H:i', strtotime($reject_log->created_at)) ?>
                         </div>
+                        <?php endif; ?>
                     </div>
-                    <?php endif; endif; ?>
                 <?php else: ?>
                     <!-- Stepper -->
                     <?php
@@ -547,7 +548,7 @@
             <div style="padding:4px 22px 16px;">
 
                 <!-- Identitas Dokumen -->
-                <div style="padding-top:14px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:14px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_identity_docs') ?: 'Dokumen Identitas' ?>
                 </div>
                 <div class="info-row">
@@ -570,7 +571,7 @@
                 </div>
 
                 <!-- RPTKA -->
-                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_rptka_data') ?: 'Data RPTKA' ?>
                 </div>
                 <div class="info-row">
@@ -585,7 +586,7 @@
                 </div>
 
                 <!-- Data Pribadi -->
-                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_personal_data') ?: 'Data Pribadi TKA' ?>
                 </div>
                 <div class="info-row">
@@ -618,7 +619,7 @@
                 </div>
 
                 <!-- Notifikasi & Pekerjaan -->
-                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_notif_work') ?: 'Notifikasi & Pekerjaan' ?>
                 </div>
                 <div class="info-row">

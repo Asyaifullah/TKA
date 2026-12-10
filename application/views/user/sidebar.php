@@ -7,7 +7,8 @@ $perusahaan = $this->session->userdata('perusahaan') ?? 'Perusahaan';
 $initials   = strtoupper(substr($nama_user, 0, 1));
 $current    = trim(uri_string(), '/');
 function usr_active($uri) {
-    global $current;
+    // View CI di-include di dalam method, jadi variabel di atas bukan global.
+    $current = trim(uri_string(), '/');
     return (trim($uri, '/') === $current) ? 'active' : '';
 }
 ?>
@@ -18,14 +19,14 @@ function usr_active($uri) {
 ══════════════════════════════════════════════════ */
 :root {
     --usb-bg:         #ffffff;
-    --usb-surface:    #f8fafc;
-    --usb-border:     #e9ecef;
-    --usb-accent:     #1e6f5c;
-    --usb-accent-dim: rgba(30,111,92,0.08);
-    --usb-accent-mid: rgba(30,111,92,0.15);
-    --usb-text:       #1e293b;
-    --usb-muted:      #64748b;
-    --usb-faint:      #94a3b8;
+    --usb-surface:    #f6f8f7;
+    --usb-border:     #dde5e1;
+    --usb-accent:     #087456;
+    --usb-accent-dim: rgba(8,116,86,0.08);
+    --usb-accent-mid: rgba(8,116,86,0.15);
+    --usb-text:       #14211c;
+    --usb-muted:      #6b7a73;
+    --usb-faint:      #8e9b95;
     --usb-danger:     #f43f5e;
     --usb-width:      252px;
     --usb-width-col:  66px;
@@ -56,7 +57,7 @@ function usr_active($uri) {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--usb-accent) 0%, #2a9d7f 100%);
+    background: var(--usb-accent);
     pointer-events: none; z-index: 1;
 }
 .sidebar.collapsed { width: var(--usb-width-col); }
@@ -90,8 +91,7 @@ function usr_active($uri) {
 }
 .sb-brand-sub {
     display: block; font-size: 0.62rem; font-weight: 600;
-    color: #94a3b8; text-transform: uppercase;
-    letter-spacing: 0.06em; white-space: nowrap;
+    color: #8e9b95; white-space: nowrap;
 }
 .sidebar.collapsed .sb-brand-text { display: none; }
 .sidebar.collapsed .sb-brand { justify-content: center; }
@@ -134,12 +134,12 @@ function usr_active($uri) {
 }
 .sb-nav::-webkit-scrollbar { width: 3px; }
 .sb-nav::-webkit-scrollbar-track { background: transparent; }
-.sb-nav::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+.sb-nav::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 3px; }
 
 /* Section label */
 .sb-section {
     font-size: 0.57rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.9px;
+
     color: var(--usb-faint);
     padding: 12px 18px 4px; white-space: nowrap;
 }
@@ -182,11 +182,11 @@ function usr_active($uri) {
     width: 30px; height: 30px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.76rem; flex-shrink: 0;
-    background: #f1f5f9;
+    background: #eef2f0;
     color: inherit;
     transition: background var(--usb-tr), color var(--usb-tr);
 }
-.sb-link:hover .sb-icon  { background: #e2e8f0; color: var(--usb-text); }
+.sb-link:hover .sb-icon  { background: #dde5e1; color: var(--usb-text); }
 .sb-link.active .sb-icon { background: var(--usb-accent-mid); color: var(--usb-accent); }
 
 /* Nav label */
@@ -244,10 +244,10 @@ function usr_active($uri) {
     width: 30px; height: 30px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.7rem; flex-shrink: 0;
-    background: #f1f5f9;
+    background: #eef2f0;
     transition: background var(--usb-tr), transform var(--usb-tr);
 }
-.sb-toggle-btn:hover .sb-toggle-icon { background: #e2e8f0; }
+.sb-toggle-btn:hover .sb-toggle-icon { background: #dde5e1; }
 .sidebar.collapsed .sb-toggle-icon { transform: rotate(180deg); }
 .sb-toggle-label { line-height: 1; }
 .sidebar.collapsed .sb-toggle-label { display: none; }

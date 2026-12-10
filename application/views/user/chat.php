@@ -131,7 +131,7 @@
             overflow-y: auto;
             overflow-x: hidden;
             padding: 16px 18px;
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -308,7 +308,7 @@
             font-family: var(--font-body);
             font-size: 16px; /* ← cegah iOS zoom */
             color: var(--c-text);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
             resize: none;
@@ -411,6 +411,8 @@
             .msg-bubble { font-size: 0.82rem; padding: 8px 11px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

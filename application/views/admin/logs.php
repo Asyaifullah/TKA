@@ -92,7 +92,7 @@
         }
         .log-stat-item:last-child { border-right: none; }
         .lsi-val { font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; color: var(--c-text); line-height: 1; margin-bottom: 3px; }
-        .lsi-lbl { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-text-muted); }
+        .lsi-lbl { font-size: 0.65rem; font-weight: 600; color: var(--c-text-muted); }
 
         /* ── Action badges ── */
         .action-badge {
@@ -108,10 +108,10 @@
         .ab-reject::before  { background: #f43f5e; }
         .ab-edit    { background: #eff6ff; color: #1e40af; }
         .ab-edit::before    { background: #3b82f6; }
-        .ab-export  { background: #f5f3ff; color: #5b21b6; }
+        .ab-export  { background: #eff6ff; color: #1e3a8a; }
         .ab-export::before  { background: #8b5cf6; }
-        .ab-default { background: #f1f5f9; color: #475569; }
-        .ab-default::before { background: #94a3b8; }
+        .ab-default { background: #eef2f0; color: #3d4b45; }
+        .ab-default::before { background: #8e9b95; }
 
         /* ── Target pill ── */
         .target-pill {
@@ -190,7 +190,7 @@
             width: 36px; height: 36px; border-radius: 9px;
             border: 1px solid var(--c-border); background: var(--c-surface);
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px; cursor: pointer; flex-shrink: 0;
+            color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
         .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
@@ -328,6 +328,8 @@
             .data-table tbody td:nth-child(4) { grid-column: 1 / -1; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -412,7 +414,7 @@
                     <div class="lsi-lbl" style="color:#3b82f6;">Edit</div>
                 </div>
                 <div class="log-stat-item">
-                    <div class="lsi-val" style="color:#5b21b6;"><?= $cnt_export ?></div>
+                    <div class="lsi-val" style="color:#1e3a8a;"><?= $cnt_export ?></div>
                     <div class="lsi-lbl" style="color:#8b5cf6;">Export</div>
                 </div>
             </div>

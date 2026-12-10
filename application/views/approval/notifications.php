@@ -278,7 +278,6 @@
 
         .notif-card.is-unread {
             background: #f8fff9;
-            border-left: 3px solid #15803d;
             padding-left: 13px;
         }
 
@@ -320,6 +319,8 @@
         tr.row-hidden  { display: none !important; }
         .notif-card.card-hidden { display: none !important; }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

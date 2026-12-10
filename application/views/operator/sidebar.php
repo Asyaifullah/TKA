@@ -5,7 +5,8 @@
 $ci =& get_instance();
 $current_uri = trim($ci->uri->uri_string(), '/');
 function op_is_active($uri) {
-    global $current_uri;
+    // View CI di-include di dalam method, jadi variabel di atas bukan global.
+    $current_uri = trim(get_instance()->uri->uri_string(), '/');
     return (trim($uri, '/') === $current_uri) ? 'active' : '';
 }
 $op_nama = $ci->session->userdata('nama') ?? 'Operator';
@@ -24,7 +25,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     display: flex;
     flex-direction: column;
     box-shadow: 2px 0 12px rgba(0,0,0,0.04);
-    border-right: 1px solid #e9ecef;
+    border-right: 1px solid #dde5e1;
 }
 .op-sidebar.collapsed { width: 70px; }
 
@@ -34,7 +35,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     align-items: center;
     gap: 10px;
     padding: 18px 16px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid #dde5e1;
     flex-shrink: 0;
     overflow: hidden;
     text-decoration: none;
@@ -49,13 +50,12 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
 .op-sidebar .sb-logo-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.95rem; font-weight: 800;
-    color: #1e6f5c; white-space: nowrap;
+    color: #087456; white-space: nowrap;
     letter-spacing: -0.02em; line-height: 1.2;
 }
 .op-sidebar .sb-logo-sub {
     font-size: 0.62rem; font-weight: 600;
-    color: #94a3b8; text-transform: uppercase;
-    letter-spacing: 0.06em; white-space: nowrap;
+    color: #8e9b95; white-space: nowrap;
 }
 .op-sidebar.collapsed .sb-logo-text { display: none; }
 .op-sidebar.collapsed .sb-logo { justify-content: center; }
@@ -63,7 +63,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
 /* ── Role badge ── */
 .op-sidebar .sb-role {
     padding: 10px 16px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid #dde5e1;
     flex-shrink: 0;
     overflow: hidden;
 }
@@ -88,8 +88,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
 }
 .op-sidebar .sb-role-label {
     font-size: 0.62rem; font-weight: 600;
-    color: #3b82f6; text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: #3b82f6;
 }
 .op-sidebar.collapsed .sb-role { padding: 10px 12px; }
 .op-sidebar.collapsed .sb-role-inner { justify-content: center; padding: 6px; }
@@ -102,14 +101,14 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     padding: 8px 0;
 }
 .op-sidebar .sb-menu::-webkit-scrollbar { width: 3px; }
-.op-sidebar .sb-menu::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+.op-sidebar .sb-menu::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 4px; }
 
 /* ── Section heading ── */
 .op-sidebar .sb-heading {
     padding: 8px 20px 4px;
     font-size: 0.62rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    color: #cbd5e1; white-space: nowrap; overflow: hidden;
+
+    color: #c9d4cf; white-space: nowrap; overflow: hidden;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 .op-sidebar.collapsed .sb-heading { visibility: hidden; height: 0; padding: 0; }
@@ -117,7 +116,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
 /* ── Divider ── */
 .op-sidebar .sb-divider {
     margin: 6px 16px;
-    border: none; border-top: 1px solid #f1f5f9;
+    border: none; border-top: 1px solid #eef2f0;
 }
 .op-sidebar.collapsed .sb-divider { margin: 6px 10px; }
 
@@ -126,7 +125,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     display: flex; align-items: center; gap: 10px;
     padding: 9px 12px; margin: 2px 10px;
     border-radius: 10px;
-    color: #64748b;
+    color: #6b7a73;
     text-decoration: none;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.82rem; font-weight: 600;
@@ -138,23 +137,23 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     width: 30px; height: 30px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 12px; flex-shrink: 0;
-    background: #f8fafc; color: #94a3b8;
+    background: #f6f8f7; color: #8e9b95;
     transition: background 0.15s, color 0.15s;
 }
 .op-sidebar .sb-link span { overflow: hidden; text-overflow: ellipsis; }
 
 .op-sidebar .sb-link:hover {
     background: #f0fdf4;
-    color: #1e6f5c;
+    color: #087456;
 }
 .op-sidebar .sb-link:hover .sb-icon {
-    background: #dcfce7; color: #1e6f5c;
+    background: #dcfce7; color: #087456;
 }
 .op-sidebar .sb-link.active {
-    background: #e6f4f0; color: #1e6f5c;
+    background: #e6f4f0; color: #087456;
 }
 .op-sidebar .sb-link.active .sb-icon {
-    background: #1e6f5c; color: white;
+    background: #087456; color: white;
 }
 /* active indicator bar */
 .op-sidebar .sb-link.active::before {
@@ -162,7 +161,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     position: absolute; left: -10px; top: 50%;
     transform: translateY(-50%);
     width: 3px; height: 18px;
-    background: #1e6f5c; border-radius: 0 3px 3px 0;
+    background: #087456; border-radius: 0 3px 3px 0;
 }
 
 /* ── Collapsed: hide text, center icon ── */
@@ -179,7 +178,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     content: attr(data-tooltip);
     position: absolute; left: calc(100% + 10px); top: 50%;
     transform: translateY(-50%);
-    background: #1e293b; color: white;
+    background: #14211c; color: white;
     font-size: 0.72rem; font-weight: 600;
     padding: 4px 10px; border-radius: 6px;
     white-space: nowrap; pointer-events: none;
@@ -194,7 +193,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
 
 /* ── Toggle button ── */
 .op-sidebar .sb-toggle {
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid #dde5e1;
     flex-shrink: 0; padding: 8px 10px;
     background: #fafafa;
 }
@@ -202,15 +201,15 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     display: flex; align-items: center; gap: 10px;
     padding: 8px 10px; border-radius: 10px;
     cursor: pointer; background: none; border: none; width: 100%;
-    color: #94a3b8;
+    color: #8e9b95;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.75rem; font-weight: 600;
     transition: background 0.15s, color 0.15s;
 }
-.op-sidebar .sb-toggle-btn:hover { background: #f1f5f9; color: #475569; }
+.op-sidebar .sb-toggle-btn:hover { background: #eef2f0; color: #3d4b45; }
 .op-sidebar .sb-toggle-icon {
     width: 28px; height: 28px; border-radius: 8px;
-    background: #f1f5f9; color: #94a3b8;
+    background: #eef2f0; color: #8e9b95;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; flex-shrink: 0;
     transition: background 0.15s;
@@ -227,14 +226,14 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
     display: none;
     width: 36px; height: 36px;
     border-radius: 9px;
-    border: 1px solid #e9ecef;
+    border: 1px solid #dde5e1;
     background: #fff;
     align-items: center; justify-content: center;
-    color: #64748b; font-size: 15px;
+    color: #6b7a73; font-size: 15px;
     cursor: pointer; flex-shrink: 0;
     transition: background .15s, color .15s;
 }
-.mobile-menu-toggle:hover { background: rgba(30,111,92,0.08); color: #1e6f5c; }
+.mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
 
 .sidebar-overlay {
     display: none;

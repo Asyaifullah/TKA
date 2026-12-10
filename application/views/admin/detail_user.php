@@ -21,7 +21,7 @@
             width: 34px; height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center; justify-content: center;
             color: var(--c-text-muted); font-size: 13px;
             cursor: pointer; flex-shrink: 0;
@@ -31,7 +31,7 @@
 
         /* ── Company hero ── */
         .company-hero {
-            background: linear-gradient(135deg, var(--c-primary) 0%, #2a9d7f 100%);
+            background: var(--c-primary);
             border-radius: var(--r-xl);
             padding: 24px 28px;
             display: flex; align-items: center; gap: 20px;
@@ -80,7 +80,7 @@
             font-size: 0.7rem; font-weight: 700;
             font-family: var(--font-head); white-space: nowrap;
         }
-        .hb-aktif    { background: #4ade80; color: #064e3b; }
+        .hb-aktif    { background: #4ade80; color: #06583f; }
         .hb-nonaktif { background: #f87171; color: #7f1d1d; }
         .hb-stat     { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); font-size: 0.68rem; }
 
@@ -101,7 +101,7 @@
         }
         .info-label {
             font-size: 0.67rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
+
             color: var(--c-text-muted); margin-bottom: 3px;
         }
         .info-value { font-size: 0.84rem; font-weight: 500; color: var(--c-text); line-height: 1.5; }
@@ -112,7 +112,7 @@
         .sm-item { flex: 1; padding: 14px 16px; text-align: center; border-right: 1px solid var(--c-border); }
         .sm-item:last-child { border-right: none; }
         .sm-val { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; color: var(--c-text); line-height: 1; margin-bottom: 3px; }
-        .sm-lbl { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-text-muted); }
+        .sm-lbl { font-size: 0.65rem; font-weight: 600; color: var(--c-text-muted); }
         .sm-item.sc-proses  .sm-val { color: #1e40af; }
         .sm-item.sc-selesai .sm-val { color: #065f46; }
         .sm-item.sc-ditolak .sm-val { color: #9f1239; }
@@ -222,7 +222,7 @@
     .stats-mini { }
     .sm-item    { padding: 10px 6px; }
     .sm-val     { font-size: 1.15rem; }
-    .sm-lbl     { font-size: 0.58rem; letter-spacing: 0.04em; }
+    .sm-lbl     { font-size: 0.58rem; }
 
     /* ── Tabel → card list ── */
     .tbl-desktop    { display: none !important; }
@@ -244,6 +244,8 @@
         .sm-lbl         { font-size: 0.55rem; }
     }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -407,7 +409,7 @@
                                         if(in_array($t->status, $proses_statuses)) { $bClass='badge-proses'; $bLabel='Proses'; $bDot='#3b82f6'; }
                                         elseif($t->status=='SELESAI') { $bClass='badge-selesai'; $bLabel='Selesai'; $bDot='#10b981'; }
                                         elseif($t->status=='DITOLAK') { $bClass='badge-ditolak'; $bLabel='Ditolak'; $bDot='#f43f5e'; }
-                                        else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#94a3b8'; }
+                                        else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#8e9b95'; }
                                     ?>
                                     <tr>
                                         <td class="cell-no"><?= $no++ ?></td>
@@ -439,7 +441,7 @@
                                 if(in_array($t->status, $proses_statuses)) { $bClass='badge-proses'; $bLabel='Proses'; $bDot='#3b82f6'; }
                                 elseif($t->status=='SELESAI') { $bClass='badge-selesai'; $bLabel='Selesai'; $bDot='#10b981'; }
                                 elseif($t->status=='DITOLAK') { $bClass='badge-ditolak'; $bLabel='Ditolak'; $bDot='#f43f5e'; }
-                                else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#94a3b8'; }
+                                else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#8e9b95'; }
                             ?>
                             <div class="tka-card-item">
                                 <div class="tka-card-top">
@@ -490,7 +492,7 @@
                         </a>
 
                         <div style="margin-top:4px;padding-top:12px;border-top:1px solid var(--c-border);">
-                            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:8px;">Status Akun</div>
+                            <div style="font-size:0.68rem;font-weight:700;color:var(--c-text-muted);margin-bottom:8px;">Status Akun</div>
                             <?php if($user->is_active == 1): ?>
                                 <a href="<?= action_url('admin/toggle_status/'.$user->id) ?>"
                                    class="btn-xs bx-delete"
@@ -527,7 +529,7 @@
                             </div>
                         </div>
                         <div class="info-row" style="border-right:none;border-bottom:none;">
-                            <div class="info-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fas fa-calendar-plus"></i></div>
+                            <div class="info-icon" style="background:#eff6ff;color:#1e40af;"><i class="fas fa-calendar-plus"></i></div>
                             <div>
                                 <div class="info-label">Terdaftar Sejak</div>
                                 <div class="info-value"><?= isset($user->created_at) ? date('d M Y', strtotime($user->created_at)) : '-' ?></div>
