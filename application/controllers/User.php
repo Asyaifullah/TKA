@@ -197,7 +197,8 @@ class User extends MY_Controller {
         }
 
         $this->form_validation->set_rules('nama_tka', $this->lang->line('val_field_nama_tka'), 'required|trim|max_length[150]');
-        $this->form_validation->set_rules(Tka_model::detail_rules(FALSE));
+        // Wajib sama ketatnya dengan save_detail(): revisi tidak boleh mengosongkan kolom wajib
+        $this->form_validation->set_rules(Tka_model::detail_rules(TRUE));
         if ($this->form_validation->run() === FALSE) {
             $this->session->set_flashdata('error', validation_errors());
             redirect('user/edit_tka/' . $tka->id);

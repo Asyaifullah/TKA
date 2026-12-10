@@ -101,9 +101,16 @@ class User_model extends CI_Model {
         return password_hash(self::normalize_answer($answer), PASSWORD_DEFAULT);
     }
 
+    /**
+     * Hanya akun perusahaan (role 'user') yang boleh reset password lewat
+     * pertanyaan keamanan. Akun pejabat/admin diperlakukan seperti email tak
+     * terdaftar (pertanyaan palsu, jawaban tak pernah benar); password mereka
+     * direset oleh admin lewat Admin::reset_officer_password.
+     */
     public function get_security_question($email) {
         $this->db->select('id, security_question, security_answer');
         $this->db->where('email', $email);
+        $this->db->where('role', 'user');
         return $this->db->get('users')->row();
     }
 

@@ -88,15 +88,6 @@ class Tka_model extends CI_Model {
         return $this->db->get_where('tka', ['id' => $id])->row();
     }
 
-    public function get_by_status($status) {
-        $this->db->order_by('created_at', 'ASC');
-        return $this->db->get_where('tka', ['status' => $status])->result();
-    }
-
-    public function update_status($id, $status) {
-        $this->db->where('id', $id);
-        return $this->db->update('tka', ['status' => $status]);
-    }
 
     /**
      * Ubah status HANYA jika status saat ini masih $from (atomik).
@@ -147,18 +138,6 @@ class Tka_model extends CI_Model {
         return $this->db->update('tka', $data);
     }
 
-    public function get_selesai_belum_kirim() {
-        $this->db->where('status', 'SELESAI');
-        $this->db->where('surat_dikirim', 0);
-        $this->db->order_by('created_at', 'DESC');
-        return $this->db->get('tka')->result();
-    }
-
-    public function mark_surat_dikirim($id) {
-        $this->db->where('id', $id);
-        return $this->db->update('tka', ['surat_dikirim' => 1]);
-    }
-
     public function get_approval_stage($status) {
         $stages = [
             'DRAFT'            => ['stage' => 0, 'label' => 'Data Belum Lengkap', 'color' => 'secondary'],
@@ -175,29 +154,6 @@ class Tka_model extends CI_Model {
     // Method untuk total semua pengajuan (digunakan di operator dashboard)
     public function count_all() {
         return $this->db->count_all('tka');
-    }
-
-
-    // =============================================
-    // File: application/models/Tka_model.php
-    // Tambahkan method berikut di dalam class
-    // =============================================
-
-    /**
-     * Menghitung dan menyimpan estimasi selesai berdasarkan total SLA semua level
-     * Dipanggil saat pertama kali submit dari DRAFT/REVISI ke MENUNGGU_KASI
-     */
-    public function set_estimasi_selesai($tka_id) {
-        // Ambil total jam semua level dari tabel approval_sla
-        $this->db->select_sum('sla_jam');
-        $query = $this->db->get('approval_sla');
-        $total_jam = $query->row()->sla_jam;
-        
-        if ($total_jam) {
-            $estimasi = date('Y-m-d H:i:s', strtotime("+{$total_jam} hours"));
-            $this->db->where('id', $tka_id);
-            $this->db->update('tka', ['estimasi_selesai' => $estimasi]);
-        }
     }
 
     /**
@@ -234,16 +190,8 @@ class Tka_model extends CI_Model {
     }
 
     // =========================================================================
-// METHOD UNTUK ADMIN CONTROLLER
-// =========================================================================
-
-/**
- * Menghitung TKA berdasarkan status (untuk dashboard admin)
- */
-    public function count_by_status(string $status): int
-    {
-        return $this->db->where('status', $status)->count_all_results('tka');
-    }
+    // METHOD UNTUK ADMIN CONTROLLER
+    // =========================================================================
 
     /**
      * Mengambil semua TKA dengan join perusahaan (untuk admin/semua_tka)
@@ -307,56 +255,8 @@ class Tka_model extends CI_Model {
     }
 
     // ================================================================
-// METHOD UNTUK DASHBOARD ADMIN
-// ================================================================
-
-/**
- * Rata-rata waktu (hari) yang dihabiskan di setiap tahap approval
- * Menggunakan approval_log yang mencatat waktu masuk dan keluar tiap level
- */
-/**
- * Rata-rata waktu per tahap (versi aman, tanpa updated_at)
- * Jika kolom updated_at tidak ada, hitung berdasarkan selisih tanggal created_at antar log
- */
-public function get_avg_time_per_stage(): array
-{
-    // Cek apakah kolom updated_at ada
-    $has_updated = $this->db->field_exists('updated_at', 'approval_log');
-
-    $stages = ['MENUNGGU_KASI', 'MENUNGGU_KABID', 'MENUNGGU_SEKDIS', 'MENUNGGU_KADIS', 'SELESAI'];
-    $result = [];
-
-    foreach ($stages as $stage) {
-        if ($has_updated && $stage !== 'SELESAI') {
-            // Gunakan updated_at jika ada
-            $sql = "SELECT AVG(TIMESTAMPDIFF(HOUR, created_at, updated_at)) / 24 AS avg_days 
-                    FROM approval_log WHERE status = ? AND updated_at IS NOT NULL";
-            $query = $this->db->query($sql, [$stage]);
-            $avg = (float) $query->row()->avg_days;
-        } else {
-            // Fallback: hitung perbedaan timestamp dari created_at log saat ini ke created_at log berikutnya?
-            // Untuk sederhana, kembalikan 0 untuk sementara.
-            $avg = 0;
-        }
-        $result[$stage] = round($avg, 1);
-    }
-    $result['DITOLAK'] = 0;
-    return $result;
-}
-
-/**
- * Rata-rata hari dari submit hingga selesai (pakai created_at & updated_at di tka)
- */
-public function get_avg_conversion_days(): int
-{
-    if (!$this->db->field_exists('updated_at', 'tka')) {
-        return 0;
-    }
-    $sql = "SELECT AVG(TIMESTAMPDIFF(DAY, created_at, updated_at)) AS avg_days 
-            FROM tka WHERE status = 'SELESAI' AND updated_at IS NOT NULL";
-    $query = $this->db->query($sql);
-    return (int) round($query->row()->avg_days ?? 0);
-}
+    // METHOD UNTUK DASHBOARD ADMIN
+    // ================================================================
 
 /**
  * Data untuk chart 6 bulan (berdasarkan created_at TKA)
@@ -395,22 +295,4 @@ public function get_chart_data_6months(): array
     }
     return $result;
 }
-
-/**
- * Ambil alasan penolakan terbaru
- */
-public function get_recent_reject_reasons(int $limit = 5): array
-{
-    // BUG lama: status penolakan di approval_log adalah 'reject', bukan 'DITOLAK'
-    $this->db->select('approval_log.catatan, approval_log.created_at, approval_log.role')
-        ->from('approval_log')
-        ->where('approval_log.status', 'reject')
-        ->where('approval_log.catatan IS NOT NULL')
-        ->order_by('approval_log.created_at', 'DESC')
-        ->limit($limit);
-    return $this->db->get()->result();
-}
-
-
-
 }
