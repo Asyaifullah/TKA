@@ -6,7 +6,7 @@
     <title><?= $this->lang->line('auth_forgot_title') ?></title>
 
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
@@ -20,7 +20,7 @@
             font-family:'Inter',sans-serif;
             min-height:100vh;
             overflow:hidden;
-            background:#eef5f3;
+            background:#f6f8f7;
         }
 
         .forgot-page{
@@ -114,7 +114,7 @@
         .forgot-title h2{
             font-size:30px;
             font-weight:800;
-            color:#0f172a;
+            color:#14211c;
             margin-bottom:10px;
             letter-spacing:-.5px;
         }
@@ -122,7 +122,7 @@
         .forgot-title p{
             font-size:14px;
             line-height:1.6;
-            color:#64748b;
+            color:#6b7a73;
         }
 
         .alert-box{
@@ -165,7 +165,7 @@
             display:block;
             font-size:13px;
             font-weight:700;
-            color:#0f172a;
+            color:#14211c;
             margin-bottom:8px;
         }
 
@@ -178,7 +178,7 @@
             left:16px;
             top:50%;
             transform:translateY(-50%);
-            color:#94a3b8;
+            color:#8e9b95;
             font-size:14px;
             pointer-events:none;
         }
@@ -187,7 +187,7 @@
             width:100%;
             height:56px;
 
-            border:1.5px solid #dbe4ee;
+            border:1.5px solid #dde5e1;
             border-radius:12px;
 
             background:#ffffff;
@@ -196,7 +196,7 @@
 
             font-size:15px;
             font-weight:500;
-            color:#0f172a;
+            color:#14211c;
 
             font-family:'Inter',sans-serif;
             outline:none;
@@ -211,7 +211,7 @@
         }
 
         .form-input::placeholder{
-            color:#cbd5e1;
+            color:#c9d4cf;
         }
 
         .btn-submit{
@@ -276,18 +276,24 @@
             }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/auth.css') ?>">
 </head>
 
 <body>
+<a href="<?= base_url() ?>" class="back-home">
+    <i class="fas fa-arrow-left"></i> <?= $this->lang->line('home_back_home') ?>
+</a>
 
 <div class="forgot-page">
     <div style="display:flex; flex-direction:column; gap:20px; align-items:center; z-index:2;">
         <!-- Language Switcher -->
-        <div class="lang-switcher" style="display: flex; align-items: center; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border-radius: 12px; padding: 4px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-            <a href="<?= lang_url('indonesian') ?>" class="<?= current_lang() == 'indonesian' ? 'active' : '' ?>" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; color: <?= current_lang() == 'indonesian' ? '#ffffff' : '#64748b' ?>; background: <?= current_lang() == 'indonesian' ? '#087456' : 'transparent' ?>;">
+        <div class="lang-switcher">
+            <a href="<?= lang_url('indonesian') ?>" class="<?= current_lang() == 'indonesian' ? 'active' : '' ?>">
                 <i class="fas fa-globe"></i> <?= $this->lang->line('lang_indonesian') ?>
             </a>
-            <a href="<?= lang_url('english') ?>" class="<?= current_lang() == 'english' ? 'active' : '' ?>" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; color: <?= current_lang() == 'english' ? '#ffffff' : '#64748b' ?>; background: <?= current_lang() == 'english' ? '#087456' : 'transparent' ?>;">
+            <a href="<?= lang_url('english') ?>" class="<?= current_lang() == 'english' ? 'active' : '' ?>">
                 <i class="fas fa-globe"></i> <?= $this->lang->line('lang_english') ?>
             </a>
         </div>

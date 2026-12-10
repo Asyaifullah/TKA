@@ -7,15 +7,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * Menangani perpindahan bahasa.
  * URL: lang/switch/indonesian atau lang/switch/english
  */
-class Language extends CI_Controller {
-
-    private $available_languages = ['indonesian', 'english'];
-
-    public function __construct() {
-        parent::__construct();
-        $this->load->library('session');
-        $this->load->helper('url');
-    }
+class Language extends MY_Controller {
 
     /**
      * Switch language
@@ -24,20 +16,15 @@ class Language extends CI_Controller {
      */
     public function switch_lang($lang = 'indonesian') {
         // Validasi bahasa
-        if (!in_array($lang, $this->available_languages)) {
+        if ( ! in_array($lang, $this->available_languages, TRUE)) {
             $lang = 'indonesian';
         }
 
         // Simpan ke session
         $this->session->set_userdata('site_lang', $lang);
 
-        // Redirect kembali ke halaman sebelumnya
-        $referrer = $this->input->server('HTTP_REFERER');
-
-        if (!empty($referrer) && strpos($referrer, base_url()) !== false) {
-            redirect($referrer);
-        } else {
-            redirect(base_url());
-        }
+        // Kembali ke halaman sebelumnya, HANYA bila masih di aplikasi ini
+        // (versi lama memakai strpos !== false sehingga bisa diakali → open redirect)
+        redirect(safe_internal_url((string) $this->input->server('HTTP_REFERER'), ''));
     }
 }

@@ -44,20 +44,20 @@
             align-items: center; justify-content: center;
             transition: background 0.15s;
         }
-        .search-wrap .s-clear:hover { background: #cbd5e1; }
+        .search-wrap .s-clear:hover { background: #c9d4cf; }
         .search-wrap.has-value .s-clear { display: flex; }
         .search-wrap.has-value .s-icon  { color: var(--c-primary); }
         .search-input {
             width: 100%;
             font-family: var(--font-body, 'DM Sans', sans-serif);
             font-size: 0.82rem; font-weight: 500;
-            color: var(--c-text); background: var(--c-bg, #f8fafc);
+            color: var(--c-text); background: var(--c-bg, #f6f8f7);
             border: 1px solid var(--c-border); border-radius: var(--r-sm);
             padding: 7px 32px; outline: none;
             transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
         }
         .search-input:focus { background: #fff; border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-light); }
-        .search-input::placeholder { color: #cbd5e1; }
+        .search-input::placeholder { color: #c9d4cf; }
 
         /* ── Export button ── */
         .btn-export {
@@ -69,7 +69,7 @@
             text-decoration: none; white-space: nowrap;
             transition: background 0.15s, border-color 0.15s;
         }
-        .btn-export:hover { background: #d1fae5; border-color: #6ee7b7; color: #064e3b; }
+        .btn-export:hover { background: #d1fae5; border-color: #6ee7b7; color: #06583f; }
         .btn-export i { font-size: 11px; }
 
         /* ── Counter ── */
@@ -81,13 +81,13 @@
         .data-table thead th {
             background: #fafcff; color: var(--c-text-muted);
             font-size: 0.68rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
+
             padding: 11px 16px; border-bottom: 1px solid var(--c-border);
             white-space: nowrap; text-align: left;
         }
         .data-table tbody td {
             padding: 12px 16px; vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eef2f0;
             font-size: 0.83rem; color: var(--c-text);
         }
         .data-table tbody tr:last-child td { border-bottom: none; }
@@ -100,8 +100,7 @@
             background: var(--c-primary-light); color: var(--c-primary);
             font-family: var(--font-head); font-size: 0.72rem; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; text-transform: uppercase;
-        }
+            flex-shrink: 0;        }
         .co-name { font-weight: 600; color: var(--c-text); font-size: 0.84rem; line-height: 1.3; }
         .co-id   { font-size: 0.68rem; color: var(--c-text-muted); font-family: 'Courier New', monospace; }
 
@@ -112,8 +111,7 @@
             background: #eff6ff; color: #3b82f6;
             font-size: 9px; font-weight: 700;
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; text-transform: uppercase;
-        }
+            flex-shrink: 0;        }
         .pic-name { font-size: 0.82rem; color: var(--c-text); font-weight: 500; }
 
         /* ── Contact cell ── */
@@ -133,7 +131,7 @@
         }
         .bx-detail {
             background: var(--c-primary-light); color: var(--c-primary);
-            border: 1px solid rgba(26,107,82,0.15);
+            border: 1px solid rgba(8,116,86,0.15);
         }
         .bx-detail:hover { background: var(--c-primary); color: white; border-color: var(--c-primary); }
 
@@ -166,7 +164,7 @@
         }
 
         .no-result-cell { padding: 48px 20px !important; text-align: center; }
-        .no-result-cell .nri { font-size: 2rem; color: #cbd5e1; margin-bottom: 10px; }
+        .no-result-cell .nri { font-size: 2rem; color: #c9d4cf; margin-bottom: 10px; }
         .no-result-cell p { font-size: 0.84rem; color: var(--c-text-muted); margin: 0; }
         mark.hl { background: #fef9c3; color: #92400e; border-radius: 2px; padding: 0 1px; }
 
@@ -176,7 +174,7 @@
             width: 36px; height: 36px; border-radius: 9px;
             border: 1px solid var(--c-border); background: var(--c-surface);
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px; cursor: pointer; flex-shrink: 0;
+            color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
         .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
@@ -302,6 +300,8 @@
             .page-btn { min-width: 32px; height: 32px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -391,7 +391,7 @@
                             <!-- Perusahaan -->
                             <td data-label="Perusahaan">
                                 <div class="company-cell">
-                                    <div class="co-avatar"><?= $coInit ?></div>
+                                    <div class="co-avatar"><?= e($coInit) ?></div>
                                     <div>
                                         <div class="co-name" data-field="perusahaan"><?= htmlspecialchars($p->perusahaan) ?></div>
                                         <div class="co-id">#<?= $p->id ?></div>
@@ -399,7 +399,7 @@
                                 </div>
                                 <!-- Mobile-only: PIC di bawah nama perusahaan -->
                                 <div class="mobile-meta">
-                                    <div class="pic-avatar"><?= $picInit ?></div>
+                                    <div class="pic-avatar"><?= e($picInit) ?></div>
                                     <span class="pic-name" data-field="nama_mobile"><?= htmlspecialchars($p->nama) ?></span>
                                 </div>
                             </td>
@@ -407,7 +407,7 @@
                             <!-- PIC (desktop only) -->
                             <td data-label="PIC">
                                 <div class="pic-wrap">
-                                    <div class="pic-avatar"><?= $picInit ?></div>
+                                    <div class="pic-avatar"><?= e($picInit) ?></div>
                                     <span class="pic-name" data-field="nama"><?= htmlspecialchars($p->nama) ?></span>
                                 </div>
                             </td>
@@ -453,7 +453,7 @@
 
             <!-- No result (JS) -->
             <div id="jsNoResult" style="display:none;padding:48px 20px;text-align:center;">
-                <div style="font-size:2rem;color:#cbd5e1;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
+                <div style="font-size:2rem;color:#c9d4cf;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
                 <p id="jsNoResultMsg" style="font-size:0.84rem;color:var(--c-text-muted);margin:0;"></p>
             </div>
 

@@ -24,7 +24,7 @@
         }
 
         body {
-            background: #f8fafc;
+            background: #f6f8f7;
         }
 
         .page-wrapper {
@@ -52,7 +52,7 @@
             height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center;
             justify-content: center;
             color: var(--c-text-muted);
@@ -71,7 +71,7 @@
            HERO
         ───────────────────────────── */
         .officer-hero {
-            background: linear-gradient(135deg, #1e40af 0%, #3b6dd4 100%);
+            background: #1e40af;
             border-radius: 22px;
             padding: 24px 28px;
             display: flex;
@@ -173,7 +173,7 @@
         ───────────────────────────── */
         .surface {
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dde5e1;
             border-radius: 18px;
             overflow: hidden;
             margin-bottom: 16px;
@@ -184,14 +184,14 @@
             align-items: center;
             gap: 10px;
             padding: 14px 20px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #dde5e1;
             background: #fff;
         }
 
         .surface-title {
             font-size: .88rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #14211c;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -221,11 +221,11 @@
             align-items: flex-start;
             gap: 12px;
             padding: 16px 20px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #dde5e1;
         }
 
         .form-row:nth-child(odd) {
-            border-right: 1px solid #e2e8f0;
+            border-right: 1px solid #dde5e1;
         }
 
         .form-row.full-width {
@@ -255,9 +255,8 @@
             display: block;
             font-size: .68rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: #64748b;
+
+            color: #6b7a73;
             margin-bottom: 6px;
         }
 
@@ -269,7 +268,7 @@
             font-size: .88rem;
             font-weight: 500;
             background: white;
-            color: #0f172a;
+            color: #14211c;
             transition: .2s ease;
         }
 
@@ -286,7 +285,7 @@
         .field-hint {
             margin-top: 5px;
             font-size: .7rem;
-            color: #64748b;
+            color: #6b7a73;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -331,12 +330,12 @@
         .toggle-label {
             font-size: .86rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #14211c;
         }
 
         .toggle-desc {
             font-size: .74rem;
-            color: #64748b;
+            color: #6b7a73;
             margin-top: 2px;
         }
 
@@ -356,7 +355,7 @@
         .slider {
             position: absolute;
             inset: 0;
-            background: #cbd5e1;
+            background: #c9d4cf;
             border-radius: 999px;
             cursor: pointer;
             transition: .25s ease;
@@ -415,12 +414,12 @@
         .btn-secondary {
             border: 1px solid #dbe2ea;
             background: white;
-            color: #0f172a;
+            color: #14211c;
         }
 
         .btn-secondary:hover {
-            background: #f8fafc;
-            color: #0f172a;
+            background: #f6f8f7;
+            color: #14211c;
         }
 
         /* ─────────────────────────────
@@ -440,7 +439,7 @@
             gap: 8px;
             flex-wrap: wrap;
             font-size: .82rem;
-            color: #64748b;
+            color: #6b7a73;
         }
 
         .topnav-actions {
@@ -458,7 +457,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #0f172a;
+            color: #14211c;
             text-decoration: none;
         }
 
@@ -540,6 +539,8 @@
         }
 
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -600,7 +601,7 @@
         <div class="officer-hero">
 
             <div class="officer-avatar">
-                <?= $initials ?>
+                <?= e($initials) ?>
             </div>
 
             <div class="officer-hero-info">
@@ -737,7 +738,7 @@
                             </div>
 
                             <div class="form-row full-width">
-                                <div class="form-icon" style="background:#f5f3ff;color:#7c3aed;">
+                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
                                     <i class="fas fa-shield-halved"></i>
                                 </div>
 
@@ -838,14 +839,14 @@
 
                             <div class="form-row" style="border-right:none;">
 
-                                <div class="form-icon" style="background:#f5f3ff;color:#7c3aed;">
+                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
                                     <i class="fas fa-shield-halved"></i>
                                 </div>
 
                                 <div>
                                     <div class="form-label-inline">Role Saat Ini</div>
 
-                                    <div style="font-size:.84rem;font-weight:700;color:#0f172a;">
+                                    <div style="font-size:.84rem;font-weight:700;color:#14211c;">
                                         <?= $currentRole ?>
                                     </div>
                                 </div>
@@ -853,14 +854,14 @@
 
                             <div class="form-row" style="border-right:none;border-bottom:none;">
 
-                                <div class="form-icon" style="background:#f5f3ff;color:#7c3aed;">
+                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
                                     <i class="fas fa-calendar-plus"></i>
                                 </div>
 
                                 <div>
                                     <div class="form-label-inline">Terdaftar Sejak</div>
 
-                                    <div style="font-size:.84rem;font-weight:700;color:#0f172a;">
+                                    <div style="font-size:.84rem;font-weight:700;color:#14211c;">
                                         <?= isset($user->created_at) ? date('d M Y', strtotime($user->created_at)) : '-' ?>
                                     </div>
                                 </div>

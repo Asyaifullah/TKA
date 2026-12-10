@@ -6,7 +6,7 @@
 <title><?= $this->lang->line('auth_register_title') ?></title>
 
 <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
 <style>
@@ -22,7 +22,7 @@
 body{
     font-family:'Inter',sans-serif;
     min-height:100vh;
-    background:#eef5f3;
+    background:#f6f8f7;
     overflow-x: hidden;
 }
 
@@ -92,7 +92,7 @@ body{
 .brand-title{
     font-size:46px;
     font-weight:800;
-    color:#0f172a;
+    color:#14211c;
     letter-spacing:-1.5px;
     margin-bottom:12px;
 }
@@ -146,7 +146,7 @@ body{
 }
 
 .feature-card p{
-    color:#0f172a;
+    color:#14211c;
     font-size:13px;
     line-height:1.4;
     font-weight:700;
@@ -198,14 +198,14 @@ body{
 }
 
 .form-title h2{
-    color:#0f172a;
+    color:#14211c;
     font-size:26px;
     font-weight:800;
     margin-bottom:6px;
 }
 
 .form-title p{
-    color:#64748b;
+    color:#6b7a73;
     font-size:14px;
 }
 
@@ -241,7 +241,7 @@ body{
     font-weight:800;
     text-transform:uppercase;
     letter-spacing:.08em;
-    color:#64748b;
+    color:#6b7a73;
     margin:24px 0 12px;
     display:flex;
     align-items:center;
@@ -267,7 +267,7 @@ body{
     display:block;
     font-size:13px;
     font-weight:700;
-    color:#1e293b;
+    color:#14211c;
     margin-bottom:7px;
 }
 
@@ -285,7 +285,7 @@ body{
     left:15px;
     top:50%;
     transform:translateY(-50%);
-    color:#94a3b8;
+    color:#8e9b95;
     font-size:14px;
     pointer-events:none;
 }
@@ -298,12 +298,12 @@ body{
 .form-input{
     width:100%;
     height:44px;
-    border:1px solid #dbe4ee;
+    border:1px solid #dde5e1;
     border-radius:12px;
-    background:#f8fafc;
+    background:#f6f8f7;
     padding:0 44px;
     font-size:14px;
-    color:#0f172a;
+    color:#14211c;
     outline:none;
     font-family:'Inter',sans-serif;
     transition:.2s ease;
@@ -333,14 +333,14 @@ select.form-input{
     transform:translateY(-50%);
     border:none;
     background:transparent;
-    color:#94a3b8;
+    color:#8e9b95;
     cursor:pointer;
     padding:5px;
 }
 
 .hint{
     font-size:12px;
-    color:#64748b;
+    color:#6b7a73;
     margin-top:5px;
     display:flex;
     align-items:flex-start;
@@ -378,7 +378,7 @@ select.form-input{
     text-align:center;
     margin-top:20px;
     font-size:13px;
-    color:#64748b;
+    color:#6b7a73;
 }
 
 .form-footer a{
@@ -394,7 +394,7 @@ select.form-input{
 .access-info {
     text-align:center;
     font-size:12px;
-    color:#475569;
+    color:#3d4b45;
     line-height:1.5;
     background: rgba(255, 255, 255, 0.75);
     padding: 8px 16px;
@@ -505,15 +505,21 @@ select.form-input{
     }
 }
 </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/auth.css') ?>">
 </head>
 
 <body>
+<a href="<?= base_url() ?>" class="back-home">
+    <i class="fas fa-arrow-left"></i> <?= $this->lang->line('home_back_home') ?>
+</a>
 
 <div class="register-page">
 
     <section class="left-section">
         <div class="logo-box">
-            <img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi">
+            <a href="<?= base_url() ?>"><img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi"></a>
         </div>
 
         <h1 class="brand-title">

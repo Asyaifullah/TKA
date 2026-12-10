@@ -21,7 +21,7 @@
             width: 34px; height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center; justify-content: center;
             color: var(--c-text-muted); font-size: 13px;
             cursor: pointer; flex-shrink: 0;
@@ -61,7 +61,7 @@
         .form-field { flex: 1; }
         .form-label-inline {
             font-size: 0.67rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
+
             color: var(--c-text-muted); margin-bottom: 5px; display: block;
         }
 
@@ -115,10 +115,10 @@
         }
         .ttd-img-box {
             background-image:
-                linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
-                linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
-                linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+                linear-gradient(45deg, #eef2f0 25%, transparent 25%),
+                linear-gradient(-45deg, #eef2f0 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #eef2f0 75%),
+                linear-gradient(-45deg, transparent 75%, #eef2f0 75%);
             background-size: 12px 12px;
             background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
             border: 1px solid var(--c-border);
@@ -143,7 +143,7 @@
 
         .ttd-empty {
             display: flex; align-items: center; gap: 14px;
-            background: var(--c-bg, #f8fafc);
+            background: var(--c-bg, #f6f8f7);
             border: 1.5px dashed var(--c-border);
             border-radius: var(--r-md);
             margin: 14px 22px;
@@ -161,7 +161,7 @@
         .section-sublabel {
             padding: 12px 22px 4px;
             font-size: 0.65rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.08em;
+
             color: var(--c-text-muted);
         }
 
@@ -187,7 +187,7 @@
 
         /* ── Page hero banner ── */
         .page-hero {
-            background: linear-gradient(135deg, #1e40af 0%, #3b6dd4 100%);
+            background: #1e40af;
             border-radius: 16px;
             padding: 20px 24px;
             margin-bottom: 20px;
@@ -316,6 +316,8 @@
             .page-hero { padding: 14px 12px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -397,7 +399,7 @@
                                 </div>
                             </div>
                             <div class="fr-cell" style="border-bottom:1px solid var(--c-border);">
-                                <div class="form-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fas fa-fingerprint"></i></div>
+                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;"><i class="fas fa-fingerprint"></i></div>
                                 <div class="form-field">
                                     <label class="form-label-inline" for="nip_kepala">NIP Kepala Dinas</label>
                                     <input type="text" id="nip_kepala" name="nip_kepala_dinas"
@@ -420,7 +422,7 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-signature" style="color:#7c3aed;"></i>
+                            <i class="fas fa-signature" style="color:#1e40af;"></i>
                             Tanda Tangan (TTD)
                         </div>
                     </div>
@@ -439,7 +441,7 @@
                                 Tanda tangan ini akan dicetak otomatis pada setiap surat keterangan TKA.
                                 Upload ulang untuk mengganti, atau hapus jika tidak lagi diperlukan.
                             </div>
-                            <a href="<?= base_url('admin/delete_ttd') ?>" class="btn-hapus"
+                            <a href="<?= action_url('admin/delete_ttd') ?>" class="btn-hapus"
                                onclick="return confirm('Hapus TTD saat ini?')">
                                 <i class="fas fa-trash-alt"></i> Hapus TTD
                             </a>
@@ -459,7 +461,7 @@
                         <input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
 
                         <div class="form-row">
-                            <div class="form-icon" style="background:#f5f3ff;color:#7c3aed;">
+                            <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
                                 <i class="fas fa-upload"></i>
                             </div>
                             <div class="form-field">
@@ -498,7 +500,7 @@
                     <div class="guide-body" style="padding:14px 18px;">
                         <div style="font-size:0.78rem;color:var(--c-text-muted);line-height:1.8;">
 
-                            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text);margin-bottom:8px;">
+                            <div style="font-size:0.7rem;font-weight:700;color:var(--c-text);margin-bottom:8px;">
                                 Data Kepala Dinas
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:7px;">
@@ -510,7 +512,7 @@
                                 <span>Perubahan langsung berlaku pada surat yang baru di-generate.</span>
                             </div>
 
-                            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text);margin-bottom:8px;">
+                            <div style="font-size:0.7rem;font-weight:700;color:var(--c-text);margin-bottom:8px;">
                                 Tanda Tangan (TTD)
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:7px;">
@@ -543,24 +545,24 @@
                                 <i class="fas fa-signature"></i>
                             </div>
                             <div>
-                                <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:4px;">Status</div>
+                                <div style="font-size:0.65rem;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Status</div>
                                 <?php if(!empty($ttd_path) && file_exists(FCPATH . $ttd_path)): ?>
                                     <span style="display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#15803d;border-radius:20px;padding:3px 10px;font-size:0.68rem;font-weight:700;">
                                         <span style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span> TTD Aktif
                                     </span>
                                 <?php else: ?>
-                                    <span style="display:inline-flex;align-items:center;gap:5px;background:#f1f5f9;color:#475569;border-radius:20px;padding:3px 10px;font-size:0.68rem;font-weight:700;">
-                                        <span style="width:6px;height:6px;border-radius:50%;background:#94a3b8;"></span> Belum Ada TTD
+                                    <span style="display:inline-flex;align-items:center;gap:5px;background:#eef2f0;color:#3d4b45;border-radius:20px;padding:3px 10px;font-size:0.68rem;font-weight:700;">
+                                        <span style="width:6px;height:6px;border-radius:50%;background:#8e9b95;"></span> Belum Ada TTD
                                     </span>
                                 <?php endif; ?>
                             </div>
                         </div>
                         <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 18px;">
-                            <div style="width:30px;height:30px;border-radius:var(--r-sm);background:#f5f3ff;color:#7c3aed;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">
+                            <div style="width:30px;height:30px;border-radius:var(--r-sm);background:#eff6ff;color:#1e40af;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">
                                 <i class="fas fa-user-tie"></i>
                             </div>
                             <div style="min-width:0;">
-                                <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:4px;">Kepala Dinas</div>
+                                <div style="font-size:0.65rem;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Kepala Dinas</div>
                                 <div style="font-size:0.82rem;font-weight:500;color:var(--c-text);word-break:break-word;">
                                     <?= !empty($template->kepala_dinas)
                                         ? htmlspecialchars($template->kepala_dinas)

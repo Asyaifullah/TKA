@@ -1,39 +1,52 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-require_once FCPATH . 'vendor/autoload.php';
+
+use PhpOffice\PhpWord\Settings;
 use PhpOffice\PhpWord\TemplateProcessor;
 
+/**
+ * Word_generator — isi template .docx (PhpWord) lalu kirim ke browser.
+ * Library PhpWord dimuat otomatis lewat composer_autoload (config.php).
+ */
 class Word_generator {
+
+    /**
+     * @param string $template_path Path absolut file .docx
+     * @param array  $data_text     ['placeholder' => 'nilai']
+     * @param array  $data_image    [['placeholder','path','width','height','ratio'], ...]
+     * @param string $output_filename Nama file unduhan (sudah aman)
+     */
     public function generate($template_path, $data_text, $data_image = [], $output_filename = 'surat.docx') {
-        if (!file_exists($template_path)) {
-            throw new Exception("Template tidak ditemukan: " . $template_path);
+        if ( ! is_file($template_path)) {
+            log_message('error', 'Template surat tidak ditemukan: ' . $template_path);
+            show_error('Template surat tidak ditemukan. Hubungi administrator.', 500);
         }
-        
-        $templateProcessor = new TemplateProcessor($template_path);
-        
-        // Ganti teks
+
+        // Escape karakter XML (&, <, >) dari input pengguna agar dokumen tidak rusak
+        // dan tidak bisa disisipi markup Word (XML injection).
+        Settings::setOutputEscapingEnabled(TRUE);
+        $processor = new TemplateProcessor($template_path);
+
         foreach ($data_text as $key => $value) {
-            $templateProcessor->setValue($key, $value);
+            $processor->setValue($key, (string) $value);
         }
-        
-        // Ganti gambar
-    foreach ($data_image as $img) {
-    if (!isset($img['placeholder']) || !isset($img['path'])) continue;
-    if (file_exists($img['path'])) {
-        $templateProcessor->setImageValue($img['placeholder'], [
-            'path'   => $img['path'],
-            'width'  => $img['width']  ?? 100,
-            'height' => $img['height'] ?? 100,
-            'ratio'  => $img['ratio']  ?? false,
-        ]);
-    } else {
-        error_log("File gambar tidak ditemukan: " . $img['path']);
-    }
-}
-        
+
+        foreach ($data_image as $img) {
+            if (empty($img['placeholder']) || empty($img['path']) || ! is_file($img['path'])) {
+                continue;
+            }
+            $processor->setImageValue($img['placeholder'], [
+                'path'   => $img['path'],
+                'width'  => $img['width']  ?? 100,
+                'height' => $img['height'] ?? 100,
+                'ratio'  => $img['ratio']  ?? FALSE,
+            ]);
+        }
+
+        $filename = preg_replace('/[^A-Za-z0-9._\-]/', '_', $output_filename);
         header('Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-        header('Content-Disposition: attachment; filename="' . $output_filename . '"');
-        $templateProcessor->saveAs('php://output');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Cache-Control: no-store, private');
+        $processor->saveAs('php://output');
     }
 }
-?>

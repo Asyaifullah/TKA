@@ -17,7 +17,7 @@
 
         /* ── Hero ── */
         .doc-hero {
-            background: linear-gradient(135deg, #1e40af 0%, #3b6dd4 100%);
+            background: #1e40af;
             border-radius: var(--r-xl); padding: 24px 28px;
             display: flex; align-items: center; gap: 20px;
             margin-bottom: 20px; position: relative; overflow: hidden;
@@ -31,7 +31,7 @@
         .doc-hero-info .dh-sub i { font-size: 10px; }
         .doc-hero-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1; }
         .hero-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; font-family: var(--font-head); }
-        .hb-selesai { background: #4ade80; color: #064e3b; }
+        .hb-selesai { background: #4ade80; color: #06583f; }
         .hb-locked  { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); }
         .hb-mode    { background: rgba(255,255,255,0.22); color: white; }
 
@@ -53,19 +53,19 @@
         .form-row:nth-last-child(2):nth-child(odd) { border-bottom: none; }
         .form-row.full-width { grid-column: 1 / -1; border-right: none; }
         .form-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: #eff6ff; color: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 6px; }
-        .form-icon.locked { background: #f1f5f9; color: #94a3b8; }
+        .form-icon.locked { background: #eef2f0; color: #8e9b95; }
         .form-field { flex: 1; }
-        .form-label-inline { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-text-muted); margin-bottom: 5px; display: block; }
+        .form-label-inline { font-size: 0.67rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 5px; display: block; }
         .form-control-clean { width: 100%; font-family: 'Courier New', monospace; font-size: 0.84rem; font-weight: 500; color: var(--c-primary); background: var(--c-surface, #fff); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: 7px 11px; transition: border-color 0.18s, box-shadow 0.18s; outline: none; }
         .form-control-clean:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px #eff6ff; }
-        .form-control-clean:disabled { background: #f8fafc; color: #94a3b8; cursor: not-allowed; }
+        .form-control-clean:disabled { background: #f6f8f7; color: #8e9b95; cursor: not-allowed; }
         .field-hint { font-size: 0.69rem; color: var(--c-text-muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
 
         /* ── Info rows ── */
         .info-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--c-border); }
         .info-row:last-child { border-bottom: none; }
         .info-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--c-primary-light); color: var(--c-primary); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
-        .info-label { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-text-muted); margin-bottom: 3px; }
+        .info-label { font-size: 0.67rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 3px; }
         .info-value { font-size: 0.84rem; font-weight: 500; color: var(--c-text); }
 
         /* ── Status inline ── */
@@ -77,7 +77,7 @@
         .sts-lainnya::before { background: #f59e0b; }
 
         /* ── Hamburger ── */
-        .btn-hamburger { display: none; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--c-border); background: var(--c-surface); align-items: center; justify-content: center; color: #64748b; font-size: 15px; cursor: pointer; flex-shrink: 0; transition: background .15s, color .15s; }
+        .btn-hamburger { display: none; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--c-border); background: var(--c-surface); align-items: center; justify-content: center; color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0; transition: background .15s, color .15s; }
         .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* ══════════════════════════════════════════
@@ -129,6 +129,8 @@
             .info-row { padding: 11px 14px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -187,7 +189,7 @@
                 <div class="wb-title">Nomor Surat Belum Dapat Diedit</div>
                 <div class="wb-body">
                     Nomor surat hanya dapat diedit jika status pengajuan sudah <strong>SELESAI</strong>.
-                    Status saat ini: <strong><?= $tka->status ?></strong>. Selesaikan proses approval terlebih dahulu.
+                    Status saat ini: <strong><?= e($tka->status) ?></strong>. Selesaikan proses approval terlebih dahulu.
                 </div>
             </div>
         </div>
@@ -228,7 +230,7 @@
                                     <?php if($isSelesai): ?>
                                         <span class="sts-inline sts-selesai">Selesai</span>
                                     <?php else: ?>
-                                        <span class="sts-inline sts-lainnya"><?= $tka->status ?></span>
+                                        <span class="sts-inline sts-lainnya"><?= e($tka->status) ?></span>
                                     <?php endif; ?>
                                 </div>
                             </div>

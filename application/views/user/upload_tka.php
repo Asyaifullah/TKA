@@ -18,7 +18,6 @@
             font-size: 0.72rem;
             font-weight: 700;
             color: var(--c-text-muted);
-            text-transform: uppercase;
             letter-spacing: 0.055em;
             margin-bottom: 7px;
         }
@@ -171,7 +170,7 @@
             color: var(--c-text-muted);
         }
         .file-zone.has-file .fz-name { color: var(--c-primary); }
-        .file-zone.has-file .fz-sub  { color: var(--c-primary-mid, #1e7d60); }
+        .file-zone.has-file .fz-sub  { color: var(--c-primary-mid, #087456); }
 
         /* Check mark when file selected */
         .fz-check {
@@ -335,7 +334,7 @@
             font-size: 0.73rem; font-weight: 600;
             line-height: 1.2;
         }
-        .ups-label .ups-num  { color: var(--c-text-muted); font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .ups-label .ups-num  { color: var(--c-text-muted); font-size: 0.62rem; font-weight: 700; }
         .ups-label .ups-text { color: var(--c-text); }
         .ups-line {
             flex: 1; height: 2px;
@@ -355,7 +354,6 @@
             align-items: flex-start;
             background: #fff1f2;
             border: 1px solid #fecdd3;
-            border-left: 4px solid #f43f5e;
             border-radius: var(--r-md);
             padding: 12px 14px;
             font-size: 0.8rem;
@@ -392,9 +390,9 @@
             align-items: center;
             gap: 8px;
             transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
-            box-shadow: 0 2px 12px rgba(26,107,82,0.28);
+            box-shadow: 0 2px 12px rgba(8,116,86,0.28);
         }
-        .btn-submit:hover { background: #145c44; transform: translateY(-1px); box-shadow: 0 5px 18px rgba(26,107,82,0.36); }
+        .btn-submit:hover { background: #145c44; transform: translateY(-1px); box-shadow: 0 5px 18px rgba(8,116,86,0.36); }
         .btn-submit:active { transform: translateY(0); }
 
         .btn-cancel {
@@ -434,6 +432,8 @@
             .docs-grid-img { grid-template-columns: 1fr; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

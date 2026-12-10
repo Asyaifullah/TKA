@@ -16,8 +16,8 @@
             border-radius: var(--r-md); padding: 11px 14px;
             font-size: 0.82rem; margin-bottom: 16px;
         }
-        .af-ok  { background:#ecfdf5; border-left:3px solid #10b981; color:#065f46; }
-        .af-err { background:#fff1f2; border-left:3px solid #f43f5e; color:#9f1239; }
+        .af-ok  { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+        .af-err { background:#fff1f2; border:1px solid #fecdd3; color:#9f1239; }
 
         /* ── Burger (mobile only, dalam topnav) ── */
         .topnav-burger {
@@ -25,7 +25,7 @@
             width: 34px; height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center; justify-content: center;
             color: var(--c-text-muted); font-size: 13px;
             cursor: pointer; flex-shrink: 0;
@@ -63,23 +63,23 @@
 
         /* ── Desktop table ── */
         .data-table { width: 100%; border-collapse: collapse; }
-        .data-table thead th { background: var(--c-surface-2); color: var(--c-text-muted); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; padding: 10px 14px; border-bottom: 1px solid var(--c-border); white-space: nowrap; }
+        .data-table thead th { background: var(--c-surface-2); color: var(--c-text-muted); font-size: 0.66rem; font-weight: 700;padding: 10px 14px; border-bottom: 1px solid var(--c-border); white-space: nowrap; }
         .data-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--c-border); font-size: 0.82rem; vertical-align: middle; }
         .data-table tbody tr:hover td { background: var(--c-surface-2); }
 
         .officer-cell { display: flex; align-items: center; gap: 10px; }
-        .off-avatar { width: 34px; height: 34px; border-radius: var(--r-md); background: var(--c-primary-light); color: var(--c-primary); font-weight: 800; display: flex; align-items: center; justify-content: center; text-transform: uppercase; flex-shrink: 0; font-size: 0.78rem; }
+        .off-avatar { width: 34px; height: 34px; border-radius: var(--r-md); background: var(--c-primary-light); color: var(--c-primary); font-weight: 800; display: flex; align-items: center; justify-content: center;flex-shrink: 0; font-size: 0.78rem; }
         .off-name { font-weight: 600; font-size: 0.83rem; }
         .off-nip  { font-size: 0.67rem; color: var(--c-text-muted); font-family: monospace; }
         .self-tag { font-size: 0.61rem; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
 
-        .role-pill { display: inline-flex; padding: 3px 8px; border-radius: 6px; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; }
-        .rp-admin   { background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe; }
+        .role-pill { display: inline-flex; padding: 3px 8px; border-radius: 6px; font-size: 0.67rem; font-weight: 700;}
+        .rp-admin   { background:#eff6ff; color:#1e3a8a; border:1px solid #ddd6fe; }
         .rp-kasi    { background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; }
         .rp-kabid   { background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; }
         .rp-sekdis  { background:#fdf4ff; color:#86198f; border:1px solid #f0abfc; }
         .rp-kadis   { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
-        .rp-operator{ background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; }
+        .rp-operator{ background:#eef2f0; color:#3d4b45; border:1px solid #c9d4cf; }
 
         .sts-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; font-size: 0.67rem; font-weight: 700; }
         .sts-badge::before { content:''; width:6px; height:6px; border-radius:50%; }
@@ -96,10 +96,10 @@
         .act-btn:hover { transform: translateY(-1px); }
         .ab-edit   { background:#fffbeb; color:#92400e; border-color:#fde68a; }
         .ab-reset  { background:#eff6ff; color:#1e40af; border-color:#bfdbfe; }
-        .ab-off    { background:#f1f5f9; color:#475569; border-color:#e2e8f0; }
+        .ab-off    { background:#eef2f0; color:#3d4b45; border-color:#dde5e1; }
         .ab-on     { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
         .ab-delete { background:#fff1f2; color:#9f1239; border-color:#fecdd3; }
-        .ab-disabled { opacity:0.32; cursor:not-allowed; background:#f1f5f9; color:#94a3b8; border-color:#e2e8f0; pointer-events:none; }
+        .ab-disabled { opacity:0.32; cursor:not-allowed; background:#eef2f0; color:#8e9b95; border-color:#dde5e1; pointer-events:none; }
         .act-row { display: flex; gap: 4px; }
 
         /* ── Pagination ── */
@@ -168,7 +168,7 @@
         .modal-handle {
             display: none;
             width: 36px; height: 4px;
-            background: #e2e8f0; border-radius: 2px;
+            background: #dde5e1; border-radius: 2px;
             margin: 10px auto 0;
         }
         @media (max-width: 639px) { .modal-handle { display: block; } }
@@ -176,26 +176,26 @@
         /* Modal header */
         .modal-header-bar {
             padding: 18px 22px 16px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #eef2f0;
             display: flex; justify-content: space-between; align-items: center;
             flex-shrink: 0;
         }
         .mh-left { display: flex; align-items: center; gap: 12px; }
         .mh-icon {
             width: 40px; height: 40px; border-radius: 12px;
-            background: linear-gradient(135deg, #1e6f5c, #2a9d7f);
+            background: #087456;
             color: white;
             display: flex; align-items: center; justify-content: center;
             font-size: 15px; flex-shrink: 0;
         }
-        .mh-title { font-weight: 800; font-size: 0.95rem; color: #0f172a; margin-bottom: 1px; }
+        .mh-title { font-weight: 800; font-size: 0.95rem; color: #14211c; margin-bottom: 1px; }
         .mh-sub   { font-size: 0.7rem; color: var(--c-text-muted); }
         .modal-close-btn {
             width: 32px; height: 32px;
-            border: 1px solid #e2e8f0; border-radius: 9px;
-            background: #f8fafc; cursor: pointer;
+            border: 1px solid #dde5e1; border-radius: 9px;
+            background: #f6f8f7; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
-            color: #64748b; font-size: 12px;
+            color: #6b7a73; font-size: 12px;
             transition: background .15s, color .15s;
         }
         .modal-close-btn:hover { background: #fff1f2; color: #e11d48; border-color: #fecdd3; }
@@ -208,36 +208,36 @@
             display: flex; gap: 0;
             margin-bottom: 22px;
             border-radius: 10px; overflow: hidden;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dde5e1;
         }
         .ms-item {
             flex: 1; padding: 8px 10px;
             display: flex; align-items: center; gap: 7px;
             font-size: 0.71rem; font-weight: 600;
-            color: #94a3b8; background: #f8fafc;
-            border-right: 1px solid #e2e8f0; cursor: pointer;
+            color: #8e9b95; background: #f6f8f7;
+            border-right: 1px solid #dde5e1; cursor: pointer;
             transition: background .15s, color .15s;
         }
         .ms-item:last-child { border-right: none; }
-        .ms-item.active { background: #fff; color: #1e6f5c; }
+        .ms-item.active { background: #fff; color: #087456; }
         .ms-item.done   { background: #f0fdf4; color: #16a34a; }
         .ms-num {
             width: 20px; height: 20px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             font-size: 10px; font-weight: 700; flex-shrink: 0;
-            background: #e2e8f0; color: #64748b;
+            background: #dde5e1; color: #6b7a73;
         }
-        .ms-item.active .ms-num { background: #1e6f5c; color: white; }
+        .ms-item.active .ms-num { background: #087456; color: white; }
         .ms-item.done   .ms-num { background: #16a34a; color: white; }
 
         /* Section label dalam modal */
         .modal-section-label {
             font-size: 0.65rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: #94a3b8; margin-bottom: 12px; margin-top: 18px;
+
+            color: #8e9b95; margin-bottom: 12px; margin-top: 18px;
             display: flex; align-items: center; gap: 8px;
         }
-        .modal-section-label::after { content:''; flex:1; height:1px; background:#f1f5f9; }
+        .modal-section-label::after { content:''; flex:1; height:1px; background:#eef2f0; }
         .modal-section-label:first-child { margin-top: 0; }
 
         /* Field grid */
@@ -245,22 +245,22 @@
         .field-group  { display: flex; flex-direction: column; gap: 5px; }
         .form-label-sm {
             font-size: 0.69rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            color: #475569;
+
+            color: #3d4b45;
         }
         .form-label-sm .req { color: #ef4444; margin-left: 2px; }
 
         .field-input {
             width: 100%;
             padding: 9px 12px;
-            border: 1px solid #e2e8f0; border-radius: 10px;
+            border: 1px solid #dde5e1; border-radius: 10px;
             font-size: 0.84rem; font-family: var(--font-body);
-            color: #0f172a; background: #fafafa; outline: none;
+            color: #14211c; background: #fafafa; outline: none;
             transition: border-color .15s, box-shadow .15s, background .15s;
         }
         .field-input:focus {
-            border-color: #1e6f5c;
-            box-shadow: 0 0 0 3px rgba(30,111,92,0.1);
+            border-color: #087456;
+            box-shadow: 0 0 0 3px rgba(8,116,86,0.1);
             background: white;
         }
         .field-input.has-error { border-color: #f43f5e !important; }
@@ -271,20 +271,20 @@
         .pw-toggle {
             position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
             background: none; border: none; cursor: pointer;
-            color: #94a3b8; font-size: 12px; padding: 4px;
+            color: #8e9b95; font-size: 12px; padding: 4px;
             transition: color .15s;
         }
-        .pw-toggle:hover { color: #475569; }
+        .pw-toggle:hover { color: #3d4b45; }
 
         .field-hint-msg {
             font-size: 0.68rem; color: #ef4444; margin-top: 3px;
             display: none; align-items: center; gap: 4px;
         }
         .field-hint-msg.show { display: flex; }
-        .field-hint-note { font-size: 0.68rem; color: #94a3b8; margin-top: 3px; }
+        .field-hint-note { font-size: 0.68rem; color: #8e9b95; margin-top: 3px; }
 
         /* Strength bar */
-        .pw-strength-bar { height: 3px; border-radius: 3px; background: #e2e8f0; overflow: hidden; margin-top: 5px; }
+        .pw-strength-bar { height: 3px; border-radius: 3px; background: #dde5e1; overflow: hidden; margin-top: 5px; }
         .pw-strength-fill { height: 100%; border-radius: 3px; width: 0; transition: width .3s, background .3s; }
 
         /* Role grid — redesign */
@@ -294,13 +294,13 @@
             gap: 8px;
         }
         .role-card {
-            border: 1.5px solid #e2e8f0; border-radius: 12px;
+            border: 1.5px solid #dde5e1; border-radius: 12px;
             padding: 12px 10px; cursor: pointer;
             position: relative; transition: border-color .15s, background .15s, box-shadow .15s;
             display: flex; flex-direction: column; gap: 4px;
         }
-        .role-card:hover { border-color: #1e6f5c; background: #f0fdf4; }
-        .role-card.selected { border-color: #1e6f5c; background: #f0fdf4; box-shadow: 0 0 0 3px rgba(30,111,92,0.1); }
+        .role-card:hover { border-color: #087456; background: #f0fdf4; }
+        .role-card.selected { border-color: #087456; background: #f0fdf4; box-shadow: 0 0 0 3px rgba(8,116,86,0.1); }
         .role-card input[type="radio"] { display: none; }
 
         .rc-icon {
@@ -308,13 +308,13 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 12px; margin-bottom: 4px;
         }
-        .rc-label { font-size: 0.8rem; font-weight: 700; color: #1e293b; }
-        .rc-desc  { font-size: 0.65rem; color: #64748b; line-height: 1.3; }
+        .rc-label { font-size: 0.8rem; font-weight: 700; color: #14211c; }
+        .rc-desc  { font-size: 0.65rem; color: #6b7a73; line-height: 1.3; }
 
         .rc-check {
             position: absolute; top: 8px; right: 8px;
             width: 16px; height: 16px; border-radius: 50%;
-            background: #1e6f5c; color: white; font-size: 7px;
+            background: #087456; color: white; font-size: 7px;
             display: none; align-items: center; justify-content: center;
         }
         .role-card.selected .rc-check { display: flex; }
@@ -324,28 +324,28 @@
         .rc-kabid   .rc-icon { background:#eff6ff; color:#1e40af; }
         .rc-sekdis  .rc-icon { background:#fdf4ff; color:#86198f; }
         .rc-kadis   .rc-icon { background:#ecfdf5; color:#065f46; }
-        .rc-operator .rc-icon { background:#f1f5f9; color:#475569; }
-        .rc-admin   .rc-icon { background:#f5f3ff; color:#5b21b6; }
+        .rc-operator .rc-icon { background:#eef2f0; color:#3d4b45; }
+        .rc-admin   .rc-icon { background:#eff6ff; color:#1e3a8a; }
 
         /* Modal footer */
         .modal-footer-bar {
             padding: 14px 22px;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid #eef2f0;
             display: flex; justify-content: space-between; align-items: center;
             flex-shrink: 0; gap: 10px; background: #fafafa;
         }
-        .modal-footer-left { font-size: 0.72rem; color: #94a3b8; display: flex; align-items: center; gap: 5px; }
+        .modal-footer-left { font-size: 0.72rem; color: #8e9b95; display: flex; align-items: center; gap: 5px; }
         .modal-footer-btns { display: flex; gap: 8px; }
         .btn-cancel {
             padding: 0 16px; height: 38px; border-radius: 10px;
-            border: 1px solid #e2e8f0; background: white;
-            font-size: 0.82rem; font-weight: 600; color: #475569;
+            border: 1px solid #dde5e1; background: white;
+            font-size: 0.82rem; font-weight: 600; color: #3d4b45;
             cursor: pointer; transition: background .15s;
         }
-        .btn-cancel:hover { background: #f1f5f9; }
+        .btn-cancel:hover { background: #eef2f0; }
         .btn-submit-modal {
             padding: 0 20px; height: 38px; border-radius: 10px;
-            background: #1e6f5c; color: white; border: none;
+            background: #087456; color: white; border: none;
             font-size: 0.82rem; font-weight: 700;
             cursor: pointer; display: flex; align-items: center; gap: 7px;
             transition: background .15s;
@@ -434,6 +434,8 @@
             .role-grid { grid-template-columns: 1fr 1fr !important; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -685,13 +687,13 @@
                             <td style="text-align:center;"><?= $no++ ?></td>
                             <td>
                                 <div class="officer-cell">
-                                    <div class="off-avatar"><?= $init ?></div>
+                                    <div class="off-avatar"><?= e($init) ?></div>
                                     <div>
                                         <div class="off-name" data-field="nama">
                                             <?= htmlspecialchars($u->nama) ?>
                                             <?php if($is_self): ?><span class="self-tag">ANDA</span><?php endif; ?>
                                         </div>
-                                        <div class="off-nip" data-field="nip">NIP: <?= $u->nip ?? '-' ?></div>
+                                        <div class="off-nip" data-field="nip">NIP: <?= e($u->nip ?? '-') ?></div>
                                     </div>
                                 </div>
                             </td>
@@ -707,19 +709,19 @@
                                     <?php if($is_self): ?>
                                         <span class="act-btn ab-disabled" title="Tidak dapat reset sendiri"><i class="fas fa-key"></i></span>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset Password" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
+                                        <a href="<?= action_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" title="Reset Password" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
                                     <?php endif; ?>
                                     <?php if($is_self): ?>
                                         <span class="act-btn ab-disabled"><i class="fas fa-ban"></i></span>
                                     <?php elseif($isActive): ?>
-                                        <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan petugas ini?')"><i class="fas fa-ban"></i></a>
+                                        <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" title="Nonaktifkan" onclick="return confirm('Nonaktifkan petugas ini?')"><i class="fas fa-ban"></i></a>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan petugas ini?')"><i class="fas fa-check"></i></a>
+                                        <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" title="Aktifkan" onclick="return confirm('Aktifkan petugas ini?')"><i class="fas fa-check"></i></a>
                                     <?php endif; ?>
                                     <?php if($is_self || $u->id==1): ?>
                                         <span class="act-btn ab-disabled" title="Tidak dapat dihapus"><i class="fas fa-lock"></i></span>
                                     <?php else: ?>
-                                        <a href="<?= base_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus petugas ini?')"><i class="fas fa-trash"></i></a>
+                                        <a href="<?= action_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" title="Hapus" onclick="return confirm('Hapus petugas ini?')"><i class="fas fa-trash"></i></a>
                                     <?php endif; ?>
                                 </div>
                             </td>
@@ -743,13 +745,13 @@
                 <div class="officer-card" data-search="<?= htmlspecialchars($sv) ?>">
                     <div class="oc-top">
                         <div style="display:flex;gap:10px;flex:1;align-items:flex-start;">
-                            <div class="off-avatar" style="width:40px;height:40px;"><?= $init ?></div>
+                            <div class="off-avatar" style="width:40px;height:40px;"><?= e($init) ?></div>
                             <div class="oc-info">
                                 <div class="oc-name">
                                     <?= htmlspecialchars($u->nama) ?>
                                     <?php if($is_self): ?><span class="self-tag">ANDA</span><?php endif; ?>
                                 </div>
-                                <div class="oc-nip">NIP: <?= $u->nip ?? '-' ?></div>
+                                <div class="oc-nip">NIP: <?= e($u->nip ?? '-') ?></div>
                             </div>
                         </div>
                         <span class="sts-badge <?= $isActive ? 'sts-aktif' : 'sts-nonaktif' ?>">
@@ -768,19 +770,19 @@
                         <?php if($is_self): ?>
                             <span class="act-btn ab-disabled"><i class="fas fa-key"></i></span>
                         <?php else: ?>
-                            <a href="<?= base_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
+                            <a href="<?= action_url('admin/reset_officer_password/'.$u->id) ?>" class="act-btn ab-reset" onclick="return confirm('Reset password?')"><i class="fas fa-key"></i></a>
                         <?php endif; ?>
                         <?php if($is_self): ?>
                             <span class="act-btn ab-disabled"><i class="fas fa-ban"></i></span>
                         <?php elseif($isActive): ?>
-                            <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" onclick="return confirm('Nonaktifkan?')"><i class="fas fa-ban"></i></a>
+                            <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-off" onclick="return confirm('Nonaktifkan?')"><i class="fas fa-ban"></i></a>
                         <?php else: ?>
-                            <a href="<?= base_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" onclick="return confirm('Aktifkan?')"><i class="fas fa-check"></i></a>
+                            <a href="<?= action_url('admin/toggle_officer_status/'.$u->id) ?>" class="act-btn ab-on" onclick="return confirm('Aktifkan?')"><i class="fas fa-check"></i></a>
                         <?php endif; ?>
                         <?php if($is_self || $u->id==1): ?>
                             <span class="act-btn ab-disabled"><i class="fas fa-lock"></i></span>
                         <?php else: ?>
-                            <a href="<?= base_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" onclick="return confirm('Hapus?')"><i class="fas fa-trash"></i></a>
+                            <a href="<?= action_url('admin/delete_officer/'.$u->id) ?>" class="act-btn ab-delete" onclick="return confirm('Hapus?')"><i class="fas fa-trash"></i></a>
                         <?php endif; ?>
                     </div>
                 </div>

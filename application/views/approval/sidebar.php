@@ -7,7 +7,9 @@ $role_admin = strtoupper($this->session->userdata('role') ?? 'approval');
 $initials   = strtoupper(mb_substr($nama_admin, 0, 1, 'UTF-8'));
 $current    = trim(uri_string(), '/');
 function appr_active($uri) {
-    global $current;
+    // View CI di-include di dalam method, jadi variabel di atas bukan global.
+    $current = trim(uri_string(), '/');
+    if ($current === 'approval') { $current = 'approval/index'; } // alias rute /approval
     return (trim($uri, '/') === $current) ? 'active' : '';
 }
 ?>
@@ -18,14 +20,14 @@ function appr_active($uri) {
    ══════════════════════════════════════════════════ */
 :root {
     --sb-bg:         #ffffff;
-    --sb-surface:    #f8fafc;
-    --sb-border:     #e9ecef;
-    --sb-accent:     #1e6f5c;
-    --sb-accent-dim: rgba(30,111,92,0.08);
-    --sb-accent-mid: rgba(30,111,92,0.15);
-    --sb-text:       #1e293b;
-    --sb-muted:      #64748b;
-    --sb-faint:      #94a3b8;
+    --sb-surface:    #f6f8f7;
+    --sb-border:     #dde5e1;
+    --sb-accent:     #087456;
+    --sb-accent-dim: rgba(8,116,86,0.08);
+    --sb-accent-mid: rgba(8,116,86,0.15);
+    --sb-text:       #14211c;
+    --sb-muted:      #6b7a73;
+    --sb-faint:      #8e9b95;
     --sb-danger:     #f43f5e;
     --sb-width:      252px;
     --sb-width-col:  66px;
@@ -56,7 +58,7 @@ function appr_active($uri) {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--sb-accent) 0%, #2a9d7f 100%);
+    background: var(--sb-accent);
     pointer-events: none; z-index: 1;
 }
 .sidebar.collapsed { width: var(--sb-width-col); }
@@ -90,8 +92,7 @@ function appr_active($uri) {
 }
 .sb-brand-sub {
     display: block; font-size: 0.62rem; font-weight: 600; /* Menyamakan sub-text style dengan operator */
-    color: #94a3b8; text-transform: uppercase;
-    letter-spacing: 0.06em; white-space: nowrap;
+    color: #8e9b95; white-space: nowrap;
 }
 .sidebar.collapsed .sb-brand-text { display: none; }
 .sidebar.collapsed .sb-brand { justify-content: center; }
@@ -134,12 +135,12 @@ function appr_active($uri) {
 }
 .sb-nav::-webkit-scrollbar { width: 3px; }
 .sb-nav::-webkit-scrollbar-track { background: transparent; }
-.sb-nav::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+.sb-nav::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 3px; }
 
 /* Section label */
 .sb-section {
     font-size: 0.57rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.9px;
+
     color: var(--sb-faint);
     padding: 12px 18px 4px; white-space: nowrap;
 }
@@ -182,11 +183,11 @@ function appr_active($uri) {
     width: 30px; height: 30px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.76rem; flex-shrink: 0;
-    background: #f1f5f9;
+    background: #eef2f0;
     color: inherit;
     transition: background var(--sb-tr), color var(--sb-tr);
 }
-.sb-link:hover .sb-icon  { background: #e2e8f0; color: var(--sb-text); }
+.sb-link:hover .sb-icon  { background: #dde5e1; color: var(--sb-text); }
 .sb-link.active .sb-icon { background: var(--sb-accent-mid); color: var(--sb-accent); }
 
 /* Nav label */
@@ -244,10 +245,10 @@ function appr_active($uri) {
     width: 30px; height: 30px; border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.7rem; flex-shrink: 0;
-    background: #f1f5f9;
+    background: #eef2f0;
     transition: background var(--sb-tr), transform var(--sb-tr);
 }
-.sb-toggle-btn:hover .sb-toggle-icon { background: #e2e8f0; }
+.sb-toggle-btn:hover .sb-toggle-icon { background: #dde5e1; }
 .sidebar.collapsed .sb-toggle-icon { transform: rotate(180deg); }
 .sb-toggle-label { line-height: 1; }
 .sidebar.collapsed .sb-toggle-label { display: none; }
@@ -303,10 +304,10 @@ function appr_active($uri) {
     </a>
 
     <div class="sb-user">
-        <div class="sb-user-avatar"><?= $initials ?></div>
+        <div class="sb-user-avatar"><?= e($initials) ?></div>
         <div style="overflow:hidden; min-width:0;">
             <div class="sb-user-name"><?= htmlspecialchars($nama_admin) ?></div>
-            <div class="sb-user-role"><?= $role_admin ?></div>
+            <div class="sb-user-role"><?= e($role_admin) ?></div>
         </div>
     </div>
 

@@ -70,8 +70,7 @@
             padding: 10px 20px 0;
             font-size: 0.63rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+
             color: var(--c-text-muted);
         }
 
@@ -145,8 +144,7 @@
             display: block;
             font-size: 0.65rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+
             color: var(--c-text-muted);
             margin-bottom: 5px;
         }
@@ -274,6 +272,8 @@
             .surface-header { padding: 11px 14px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

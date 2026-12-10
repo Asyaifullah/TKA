@@ -78,7 +78,7 @@
         }
         .log-stat-item:last-child { border-right: none; }
         .lsi-val { font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; color: var(--c-text); line-height: 1; margin-bottom: 3px; }
-        .lsi-lbl { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-text-muted); }
+        .lsi-lbl { font-size: 0.65rem; font-weight: 600; color: var(--c-text-muted); }
         .action-badge {
             display: inline-flex; align-items: center; gap: 5px;
             padding: 3px 9px; border-radius: var(--r-sm);
@@ -90,8 +90,8 @@
         .ab-approve::before { background: #10b981; }
         .ab-reject  { background: #fff1f2; color: #9f1239; }
         .ab-reject::before  { background: #f43f5e; }
-        .ab-default { background: #f1f5f9; color: #475569; }
-        .ab-default::before { background: #94a3b8; }
+        .ab-default { background: #eef2f0; color: #3d4b45; }
+        .ab-default::before { background: #8e9b95; }
         .target-pill {
             display: inline-flex; align-items: center; gap: 5px;
             font-size: 0.72rem; color: var(--c-text-mid);
@@ -183,14 +183,14 @@
             display: none;
             width: 36px; height: 36px;
             border-radius: 9px;
-            border: 1px solid #e9ecef;
+            border: 1px solid #dde5e1;
             background: #fff;
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px;
+            color: #6b7a73; font-size: 15px;
             cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
-        .mobile-menu-toggle:hover { background: rgba(30,111,92,0.08); color: #1e6f5c; }
+        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
         .sidebar-overlay {
             display: none;
             position: fixed; inset: 0;
@@ -301,6 +301,8 @@
             .data-table td[data-label="Target"] { grid-column: 1 / -1; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -438,10 +440,10 @@
                                 </td>
                                 <td data-label="Petugas">
                                     <div class="admin-wrap">
-                                        <div class="admin-avatar"><?= $initials ?></div>
+                                        <div class="admin-avatar"><?= e($initials) ?></div>
                                         <div>
                                             <div class="admin-name"><?= htmlspecialchars($log->admin_name) ?></div>
-                                            <div class="admin-id">ID #<?= $log->admin_id ?></div>
+                                            <div class="admin-id">ID #<?= (int) $log->admin_id ?></div>
                                             <div class="admin-time"><?= date('d M Y · H:i', strtotime($log->created_at)) ?></div>
                                         </div>
                                     </div>

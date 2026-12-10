@@ -21,7 +21,7 @@
             width: 34px; height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center; justify-content: center;
             color: var(--c-text-muted); font-size: 13px;
             cursor: pointer; flex-shrink: 0;
@@ -31,7 +31,7 @@
 
         /* ── Page hero ── */
         .page-hero {
-            background: linear-gradient(135deg, #1a6b52 0%, #22896a 100%);
+            background: #087456;
             border-radius: 16px;
             padding: 20px 24px;
             margin-bottom: 20px;
@@ -117,7 +117,7 @@
         }
         .preview-label {
             font-size: 0.62rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.1em;
+
             color: var(--c-text-muted);
             margin-bottom: 10px;
             display: flex; align-items: center; gap: 6px;
@@ -146,7 +146,7 @@
         .ti-green  { background:#dcfce7; color:#15803d; }
         .ti-blue   { background:#dbeafe; color:#1d4ed8; }
         .ti-amber  { background:#fef3c7; color:#b45309; }
-        .ti-slate  { background:#f1f5f9; color:#475569; }
+        .ti-slate  { background:#eef2f0; color:#3d4b45; }
         .tpl-body  { flex: 1; min-width: 0; }
         .tpl-title { font-size: 0.75rem; font-weight: 700; color: var(--c-text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-head); }
         .tpl-desc  { font-size: 0.67rem; color: var(--c-text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -156,7 +156,7 @@
 
         .tpl-selected-box { margin-top: 14px; background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: 12px 14px; display: none; }
         .tpl-selected-box.visible { display: block; }
-        .tsl-mini-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--c-text-muted); margin-bottom: 6px; }
+        .tsl-mini-label { font-size: 0.6rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 6px; }
         .tsl-title { font-size: 0.78rem; font-weight: 700; color: var(--c-text); margin-bottom: 3px; }
         .tsl-msg   { font-size: 0.72rem; color: var(--c-text-mid); line-height: 1.5; }
         .tsl-clear { font-size: 0.68rem; color: var(--c-text-muted); background: none; border: none; padding: 0; cursor: pointer; margin-top: 8px; display: flex; align-items: center; gap: 4px; transition: color .12s; }
@@ -182,7 +182,7 @@
 
         /* ── Tips ── */
         .tips-box { background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: 16px 18px; margin-top: 16px; }
-        .tips-title { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.07em; }
+        .tips-title { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
         .tip-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.72rem; color: var(--c-text-mid); line-height: 1.5; margin-bottom: 8px; }
         .tip-item:last-child { margin-bottom: 0; }
         .tip-bullet { width: 16px; height: 16px; border-radius: 50%; background: var(--c-primary-light); color: var(--c-primary); font-size: 8px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
@@ -264,6 +264,8 @@
             .mode-radio-label { flex: none; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -363,7 +365,7 @@
                                         $perusahaan_list = $this->db->where('role','user')->get('users')->result();
                                         foreach($perusahaan_list as $u): ?>
                                         <option value="<?= $u->id ?>">
-                                            <?= htmlspecialchars($u->perusahaan) ?> (<?= $u->email ?>)
+                                            <?= htmlspecialchars($u->perusahaan) ?> (<?= e($u->email) ?>)
                                         </option>
                                         <?php endforeach; ?>
                                     </select>

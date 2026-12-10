@@ -148,6 +148,8 @@
             }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -261,7 +263,7 @@
                                 <td class="cell-name" data-label="<?= $this->lang->line('tka_col_name') ?>"><?= htmlspecialchars($t->nama_tka) ?></td>
                                 <td data-label="<?= $this->lang->line('tka_col_status') ?>">
                                     <?php if($t->status == 'DRAFT'): ?>
-                                        <span class="badge badge-draft"><span class="badge-dot" style="background:#94a3b8;"></span><?= $this->lang->line('tka_status_draft') ?></span>
+                                        <span class="badge badge-draft"><span class="badge-dot" style="background:#8e9b95;"></span><?= $this->lang->line('tka_status_draft') ?></span>
                                     <?php elseif(in_array($t->status, $proses_statuses)): ?>
                                         <span class="badge badge-proses"><span class="badge-dot" style="background:#3b82f6;"></span><?= $this->lang->line('tka_status_process') ?></span>
                                     <?php elseif($t->status == 'SELESAI'): ?>
@@ -287,14 +289,14 @@
                                             <a href="<?= base_url('user/detail/'.$t->id) ?>" class="btn-xs bx-detail"><i class="fas fa-eye"></i> <?= $this->lang->line('tka_btn_detail') ?></a>
                                             <a href="<?= base_url('user/detail_form/'.$t->id) ?>" class="btn-xs bx-lengkapi"><i class="fas fa-pen-fancy"></i> <?= $this->lang->line('tka_btn_complete') ?></a>
                                             <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-ganti"><i class="fas fa-file-upload"></i> <?= $this->lang->line('tka_btn_replace') ?></a>
-                                            <a href="<?= base_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" onclick="return confirm('<?= $this->lang->line('tka_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
+                                            <a href="<?= action_url('user/delete_tka/'.$t->id) ?>" class="btn-xs bx-delete" onclick="return confirm('<?= $this->lang->line('tka_confirm_delete') ?>')"><i class="fas fa-trash-alt"></i></a>
                                         <?php else: ?>
                                             <a href="<?= base_url('user/detail/'.$t->id) ?>" class="btn-xs bx-detail"><i class="fas fa-eye"></i> <?= $this->lang->line('tka_btn_detail') ?></a>
                                             <?php if($t->status == 'MENUNGGU_KASI'): ?>
                                                 <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-edit"></i> <?= $this->lang->line('tka_btn_edit') ?></a>
                                             <?php endif; ?>
                                             <?php if($t->status == 'DITOLAK'): ?>
-                                                <a href="<?= base_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('tka_btn_fix') ?></a>
+                                                <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('tka_btn_fix') ?></a>
                                             <?php endif; ?>
                                             <?php if($t->status == 'SELESAI'): ?>
                                                 <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('tka_btn_letter') ?></a>

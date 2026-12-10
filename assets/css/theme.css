@@ -1,0 +1,231 @@
+/* =====================================================================
+   SITLAKEB TKA — DESIGN SYSTEM (lapisan tema)
+   ---------------------------------------------------------------------
+   File ini dimuat PALING AKHIR di setiap halaman (sebelum </head>),
+   sehingga menyeragamkan tampilan tanpa harus menulis ulang CSS lama
+   di tiap view. Arah desain sama dengan halaman Beranda:
+
+   - Satu keluarga huruf: Plus Jakarta Sans.
+   - Satu warna identitas: hijau #087456 untuk aksi utama & penanda aktif.
+     Warna status (biru = diproses, merah = ditolak, kuning = peringatan,
+     hijau = selesai) tetap dipakai karena membawa makna.
+   - Permukaan datar dengan garis tipis; bayangan hanya untuk elemen yang
+     benar-benar melayang (dropdown, modal).
+   - Tanpa label huruf kapital berjarak lebar, tanpa animasi masuk
+     berulang, tanpa efek "terangkat" saat hover pada kartu.
+
+   Untuk halaman baru: cukup pakai kelas yang sudah ada di shared.css
+   dan token di bawah ini; hindari warna hex baru di view.
+   ===================================================================== */
+
+:root {
+    /* ---- Token inti ---- */
+    --green:        #087456;
+    --green-dark:   #06583f;
+    --green-tint:   #e9f3ef;
+    --ink:          #14211c;
+    --body:         #3d4b45;
+    --muted:        #6b7a73;
+    --faint:        #8e9b95;
+    --line:         #dde5e1;
+    --line-strong:  #c9d4cf;
+    --paper:        #f6f8f7;
+    --surface:      #ffffff;
+    --radius-sm:    6px;
+    --radius:       8px;
+    --radius-lg:    12px;
+    --lift:         0 12px 32px rgba(20, 33, 28, .10);   /* hanya untuk elemen melayang */
+    --font:         'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* ---- Menyelaraskan variabel lama (shared.css & CSS per halaman) ---- */
+    --c-primary: var(--green);  --c-primary-mid: var(--green-dark);
+    --c-primary-light: var(--green-tint);  --c-primary-glow: rgba(8, 116, 86, .10);
+    --c-bg: var(--paper);  --c-surface: var(--surface);  --c-surface-2: var(--paper);
+    --c-border: var(--line);  --c-border-strong: var(--line-strong);
+    --c-text: var(--ink);  --c-text-mid: var(--body);  --c-text-muted: var(--muted);
+    --primary: var(--green);  --primary-mid: var(--green-dark);  --primary-light: var(--green-tint);
+    --green-mid: var(--green-dark);  --green-light: var(--green-tint);  --green-glow: rgba(8, 116, 86, .10);
+    --bg: var(--paper);  --border: var(--line);  --border-light: var(--line);  --border-2: var(--line-strong);
+    --usb-accent: var(--green);  --usb-accent-dim: rgba(8, 116, 86, .08);  --usb-accent-mid: rgba(8, 116, 86, .14);
+    --usb-text: var(--ink);  --usb-muted: var(--muted);  --usb-faint: var(--faint);  --usb-border: var(--line);
+    --usb-surface: var(--paper);  --usb-r: var(--radius);  --usb-shadow: none;
+    --sb-accent: var(--green);  --sb-accent-dim: rgba(8, 116, 86, .08);  --sb-accent-mid: rgba(8, 116, 86, .14);
+    --sb-text: var(--ink);  --sb-muted: var(--muted);  --sb-faint: var(--faint);  --sb-border: var(--line);
+    --sb-surface: var(--paper);  --sb-r: var(--radius);  --sb-shadow: none;
+    --sidebar-accent: var(--green);  --sidebar-accent-soft: rgba(8, 116, 86, .08);  --sidebar-border: var(--line);
+    --shadow-sm: none;
+    --shadow-md: 0 1px 2px rgba(20, 33, 28, .04);
+    --shadow-lg: var(--lift);
+    --shadow-card: none;  --card-shadow: none;  --shadow-lift: var(--lift);
+    --r-sm: var(--radius-sm);  --r-md: var(--radius);  --r-lg: var(--radius-lg);
+    --r-xl: var(--radius-lg);  --r-2xl: var(--radius-lg);
+    --font-head: var(--font);  --font-body: var(--font);
+}
+
+/* ---------------------------------------------------------------------
+   1. Tipografi — satu keluarga huruf di seluruh aplikasi.
+   Ikon (Font Awesome / Boxicons) dikecualikan agar tetap tampil.
+   --------------------------------------------------------------------- */
+html, body { font-family: var(--font) !important; }
+body { color: var(--body); -webkit-font-smoothing: antialiased; }
+body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.bx):not([class^="bx"]):not([class*=" bx"]):not(code):not(pre):not(kbd) {
+    font-family: var(--font) !important;
+}
+h1, h2, h3, h4, h5, h6 { color: var(--ink); letter-spacing: -.01em; }
+
+/* Label huruf kapital berjarak lebar (pola template) → huruf biasa */
+th,
+[class*="label"], [class*="heading"], [class*="eyebrow"], [class*="title"],
+[class*="badge"], [class*="chip"], [class*="pill"], [class*="tag"],
+.sb-section, .sb-heading, .sb-role-label, .sb-user-role {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+/* ---------------------------------------------------------------------
+   2. Permukaan — datar, garis tipis, radius terbatas
+   --------------------------------------------------------------------- */
+.surface, .card, [class*="-card"], [class$="card"], .panel, .box {
+    box-shadow: none !important;
+    border-radius: var(--radius-lg);
+}
+.surface, .card { border-color: var(--line) !important; }
+
+/* Kartu tidak "terangkat" saat disorot; cukup perubahan garis */
+.surface:hover, .card:hover, [class*="-card"]:hover, [class$="card"]:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Elemen yang memang melayang tetap boleh berbayang */
+.dropdown-menu, .notif-dropdown, .nd-panel, .modal-content {
+    box-shadow: var(--lift) !important;
+}
+
+/* ---------------------------------------------------------------------
+   3. Tombol
+   --------------------------------------------------------------------- */
+.btn, button.btn, a.btn { border-radius: var(--radius) !important; box-shadow: none !important; font-weight: 600; }
+.btn:hover { transform: none !important; }
+.btn-primary, .btn-success, .btn-submit, .btn-save {
+    background: var(--green) !important; border-color: var(--green) !important; color: #fff !important;
+}
+.btn-primary:hover, .btn-success:hover, .btn-submit:hover, .btn-save:hover {
+    background: var(--green-dark) !important; border-color: var(--green-dark) !important;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 3px solid rgba(8, 116, 86, .35) !important;
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   4. Formulir
+   --------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+select, textarea {
+    border-radius: var(--radius) !important;
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+    border-color: var(--green) !important;
+    box-shadow: 0 0 0 3px rgba(8, 116, 86, .12) !important;
+}
+input::placeholder, textarea::placeholder { color: var(--faint); }
+
+/* ---------------------------------------------------------------------
+   5. Tabel
+   --------------------------------------------------------------------- */
+table th {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--muted) !important;
+    background: var(--paper);
+}
+table td { color: var(--body); }
+table tbody tr:hover { background: var(--paper); }
+
+/* ---------------------------------------------------------------------
+   6. Sidebar & topbar (empat varian sidebar per peran)
+   --------------------------------------------------------------------- */
+.sidebar, .admin-sidebar, .op-sidebar {
+    background: #fff !important;
+    border-right: 1px solid var(--line) !important;
+    box-shadow: none !important;
+}
+.sb-link { border-radius: var(--radius) !important; color: var(--body); }
+.sb-link:hover { background: var(--paper) !important; color: var(--ink) !important; }
+/* Penanda menu aktif: latar hijau muda + teks hijau tebal (bukan hanya warna) */
+.sb-link.active, .sb-link.is-active, .sb-link[aria-current="page"] {
+    background: var(--green-tint) !important;
+    color: var(--green) !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+.sb-link.active .sb-icon, .sb-link.active i { color: var(--green) !important; background: transparent !important; }
+.sb-section, .sb-heading { color: var(--faint) !important; font-size: 12px !important; font-weight: 600 !important; }
+.topnav, .topbar, .top-nav, .app-topbar { box-shadow: none !important; border-bottom: 1px solid var(--line) !important; background: #fff !important; }
+
+/* ---------------------------------------------------------------------
+   7. Status — warna bermakna, bentuk tenang (tanpa titik berdenyut)
+   --------------------------------------------------------------------- */
+[class*="badge"], [class*="chip"] { border-radius: 999px; font-weight: 600; }
+
+/* ---------------------------------------------------------------------
+   8. Gerak — tanpa animasi masuk berantai dan tanpa denyut tanpa henti.
+   Mendefinisikan ulang keyframe dengan nama sama: definisi terakhir menang.
+   Animasi yang menjawab aksi pengguna (dropdown, ketik di chat) dibiarkan.
+   --------------------------------------------------------------------- */
+@keyframes fadeUp { from { opacity: 1; transform: none; } to { opacity: 1; transform: none; } }
+@keyframes pulse  { from { opacity: 1; } to { opacity: 1; } }
+@keyframes blink  { from { opacity: 1; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------------------------------------------------------------------
+   9. Footer aplikasi
+   --------------------------------------------------------------------- */
+.app-footer { background: #fff !important; border-top: 1px solid var(--line) !important; color: var(--muted) !important; }
+
+/* ---------------------------------------------------------------------
+   10. Detail sidebar — kartu peran, ikon menu, penanda aktif
+   --------------------------------------------------------------------- */
+.sb-role-inner, .sb-user {
+    background: var(--paper) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: none !important;
+}
+.sb-role-icon, .sb-user-avatar {
+    background: var(--green) !important; color: #fff !important;
+    border-radius: var(--radius-sm) !important; box-shadow: none !important;
+}
+.sb-role-name, .sb-user-name { color: var(--ink) !important; }
+.sb-role-label, .sb-user-role { color: var(--muted) !important; font-size: 12px !important; font-weight: 500 !important; }
+
+/* Ikon menu tanpa kotak abu-abu; cukup glyph */
+.sb-link .sb-icon { background: transparent !important; color: var(--faint) !important; box-shadow: none !important; }
+.sb-link:hover .sb-icon { color: var(--ink) !important; }
+
+/* Hilangkan ornamen: titik di judul grup, garis & titik pada menu aktif */
+.sb-icon-dot { display: none !important; }
+.sb-link.active::before, .sb-link.active::after { display: none !important; }
+.sb-heading.sb-heading-active { color: var(--green) !important; }
+
+/* Brand di atas sidebar */
+.sb-logo-title, .sb-brand-name { color: var(--ink) !important; }
+.sb-logo-sub, .sb-brand-sub { color: var(--muted) !important; text-transform: none !important; letter-spacing: normal !important; }
+
+/* Tombol keluar: netral, merah hanya saat disorot */
+.sb-link.sb-logout:hover { background: #fef2f2 !important; color: #b91c1c !important; }
+.sb-link.sb-logout:hover .sb-icon { color: #b91c1c !important; }
+
+/* ---------------------------------------------------------------------
+   11. Ornamen garis warna di tepi kartu/sidebar (pola template) — dihapus.
+   Warna status tetap terbaca dari ikon & angka di dalam kartu.
+   --------------------------------------------------------------------- */
+.astat::before, .stat-card::before, .stat-card::after, .sidebar::before { display: none !important; }
+.astat:hover, .stat-card:hover { transform: none !important; box-shadow: none !important; }

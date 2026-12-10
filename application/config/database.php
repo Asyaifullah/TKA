@@ -73,25 +73,31 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
+// Kredensial database dibaca dari .env / environment hosting (lihat .env.example).
+// Bila DB_HOST diisi (database cloud), koneksi memakai TLS dengan sertifikat isrgrootx1.pem.
+// Default: TLS aktif bila DB_HOST bukan localhost (perilaku lama di Vercel tetap jalan).
+$db_host_env = (string) env('DB_HOST', 'localhost');
+$db_use_tls  = (bool) env('DB_SSL', ! in_array($db_host_env, array('localhost', '127.0.0.1'), TRUE));
+
 $db['default'] = array(
     'dsn'      => '',
-    'hostname' => getenv('DB_HOST') ?: 'localhost',
-    'username' => getenv('DB_USER') ?: 'root',
-    'password' => getenv('DB_PASS') ?: '',
-    'database' => getenv('DB_NAME') ?: 'experimen_tka',
-    'port'     => getenv('DB_PORT') ?: 3306,
+    'hostname' => env('DB_HOST', 'localhost'),
+    'username' => env('DB_USER', 'root'),
+    'password' => (string) env('DB_PASS', ''),
+    'database' => env('DB_NAME', 'experimen_tka'),
+    'port'     => (int) env('DB_PORT', 3306),
     'dbdriver' => 'mysqli',
     'dbprefix' => '',
     'pconnect' => FALSE,
-    'db_debug' => (ENVIRONMENT !== 'production'),
+    'db_debug' => (ENVIRONMENT === 'development'),
     'cache_on' => FALSE,
     'cachedir' => '',
     'char_set' => 'utf8mb4',
     'dbcollat' => 'utf8mb4_general_ci',
     'swap_pre' => '',
-    'encrypt'  => getenv('DB_HOST') ? array('ssl_ca' => FCPATH . 'isrgrootx1.pem', 'ssl_verify' => TRUE) : FALSE,
+    'encrypt'  => $db_use_tls ? array('ssl_ca' => FCPATH . 'isrgrootx1.pem', 'ssl_verify' => TRUE) : FALSE,
     'compress' => FALSE,
     'stricton' => FALSE,
     'failover' => array(),
-    'save_queries' => TRUE
+    'save_queries' => (ENVIRONMENT === 'development')
 );

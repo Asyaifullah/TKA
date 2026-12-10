@@ -17,7 +17,7 @@
             width: 34px; height: 34px;
             border-radius: 9px;
             border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f8fafc);
+            background: var(--c-surface-2, #f6f8f7);
             align-items: center; justify-content: center;
             color: var(--c-text-muted); font-size: 13px;
             cursor: pointer; flex-shrink: 0;
@@ -46,7 +46,7 @@
 
         /* ── Page hero ── */
         .page-hero {
-            background: linear-gradient(135deg, #1a6b52 0%, #22896a 100%);
+            background: #087456;
             border-radius: 16px;
             padding: 20px 24px;
             margin-bottom: 20px;
@@ -90,7 +90,7 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 14px; flex-shrink: 0;
         }
-        .summary-label { font-size: 0.68rem; color: var(--c-text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .summary-label { font-size: 0.68rem; color: var(--c-text-muted); font-weight: 600; }
         .summary-value { font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--c-text); }
 
         /* ── Info strip ── */
@@ -99,9 +99,9 @@
             border-radius: var(--r-md); padding: 12px 16px;
             font-size: 0.79rem; margin-bottom: 16px;
         }
-        .info-strip.success { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #10b981; color: #065f46; }
-        .info-strip.danger  { background: #fff1f2; border: 1px solid #fecdd3; border-left: 4px solid #f43f5e; color: #9f1239; }
-        .info-strip.info    { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6; color: #1e40af; }
+        .info-strip.success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .info-strip.danger  { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+        .info-strip.info    { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
 
         /* ── SLA cards ── */
         .sla-cards { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; }
@@ -128,10 +128,10 @@
             font-family: var(--font-head); flex-shrink: 0;
         }
         .level-badge .lv-num  { font-size: 1.1rem; font-weight: 800; line-height: 1; }
-        .level-badge .lv-text { font-size: 0.52rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.75; }
+        .level-badge .lv-text { font-size: 0.52rem; font-weight: 700; opacity: 0.75; }
         .lv-1 { background: #fff7ed; color: #c2410c; }
         .lv-2 { background: #eff6ff; color: #1e40af; }
-        .lv-3 { background: #f5f3ff; color: #5b21b6; }
+        .lv-3 { background: #eff6ff; color: #1e3a8a; }
         .lv-4 { background: #ecfdf5; color: #065f46; }
 
         /* Role info */
@@ -140,7 +140,7 @@
 
         /* Input group */
         .sla-field-wrap { display: flex; flex-direction: column; gap: 4px; }
-        .sla-field-label { font-size: 0.68rem; font-weight: 700; color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .sla-field-label { font-size: 0.68rem; font-weight: 700; color: var(--c-text-muted); }
         .sla-input-row { display: flex; align-items: center; gap: 8px; }
         .sla-input-row .form-control { width: 100px; text-align: center; font-weight: 600; }
         .sla-unit { font-size: 0.72rem; color: var(--c-text-muted); white-space: nowrap; }
@@ -257,6 +257,8 @@
             .sla-field-wrap { min-width: 100px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -319,7 +321,7 @@
         $level_config = [
             1 => ['name'=>'Kepala Seksi',    'short'=>'Kasi',   'icon'=>'fa-user-check',  'cls'=>'lv-1', 'bg'=>'#fff7ed', 'color'=>'#c2410c'],
             2 => ['name'=>'Kepala Bidang',   'short'=>'Kabid',  'icon'=>'fa-user-tie',    'cls'=>'lv-2', 'bg'=>'#eff6ff', 'color'=>'#1e40af'],
-            3 => ['name'=>'Sekretaris Dinas','short'=>'Sekdis', 'icon'=>'fa-user-shield', 'cls'=>'lv-3', 'bg'=>'#f5f3ff', 'color'=>'#5b21b6'],
+            3 => ['name'=>'Sekretaris Dinas','short'=>'Sekdis', 'icon'=>'fa-user-shield', 'cls'=>'lv-3', 'bg'=>'#eff6ff', 'color'=>'#1e3a8a'],
             4 => ['name'=>'Kepala Dinas',    'short'=>'Kadis',  'icon'=>'fa-user-crown',  'cls'=>'lv-4', 'bg'=>'#ecfdf5', 'color'=>'#065f46'],
         ];
         $sla_map = [];
@@ -451,7 +453,7 @@
             <div class="legend-row">
                 <div class="legend-item"><div class="legend-dot" style="background:#c2410c;"></div> Kasi</div>
                 <div class="legend-item"><div class="legend-dot" style="background:#1e40af;"></div> Kabid</div>
-                <div class="legend-item"><div class="legend-dot" style="background:#5b21b6;"></div> Sekdis</div>
+                <div class="legend-item"><div class="legend-dot" style="background:#1e3a8a;"></div> Sekdis</div>
                 <div class="legend-item"><div class="legend-dot" style="background:#065f46;"></div> Kadis</div>
                 <div class="legend-item" style="margin-left:auto;">
                     <i class="fas fa-info-circle" style="font-size:10px;color:var(--c-text-muted);"></i>

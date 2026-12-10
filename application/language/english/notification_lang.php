@@ -34,3 +34,6 @@ $lang['notif_of_notifs'] = 'notifications';
 $lang['notif_zero'] = '0 notifications';
 $lang['notif_flash_marked_all'] = 'All notifications have been marked as read.';
 $lang['notif_no_notif'] = 'No notifications';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['notif_no_notifications'] = 'No notifications yet.';

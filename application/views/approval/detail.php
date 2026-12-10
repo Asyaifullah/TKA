@@ -95,7 +95,6 @@
             padding: 10px 14px;
             margin-top: 8px;
             font-size: 0.8rem;
-            border-left: 3px solid var(--c-primary);
         }
         /* Catatan box — reject (merah kiri) */
         .catatan-box.reject {
@@ -117,14 +116,14 @@
             display: none;
             width: 36px; height: 36px;
             border-radius: 9px;
-            border: 1px solid #e9ecef;
+            border: 1px solid #dde5e1;
             background: #fff;
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px;
+            color: #6b7a73; font-size: 15px;
             cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
-        .mobile-menu-toggle:hover { background: rgba(30,111,92,0.08); color: #1e6f5c; }
+        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
         .sidebar-overlay {
             display: none;
             position: fixed; inset: 0;
@@ -152,6 +151,9 @@
             .detail-table th, .detail-table td { padding: 8px 10px; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -197,7 +199,7 @@ function is_system_log($catatan, $patterns) {
                 <div class="surface-title">
                     <i class="fas fa-user"></i> <?= htmlspecialchars($tka->nama_tka) ?>
                 </div>
-                <span class="badge badge-proses"><?= $tka->status ?></span>
+                <span class="badge badge-proses"><?= e($tka->status) ?></span>
             </div>
             <div class="surface-body">
                 <div style="display:flex; gap:24px; flex-wrap:wrap;">
@@ -276,25 +278,25 @@ function is_system_log($catatan, $patterns) {
                 <!-- Table Responsive Card -->
                 <div class="table-wrap table-responsive-card">
                     <table class="detail-table">
-                        <tr><th>Nomor Passport</th><td data-label="Nomor Passport"><?= $tka->passport_no ?? '<span class="field-hint">Belum diisi</span>' ?></td></tr>
+                        <tr><th>Nomor Passport</th><td data-label="Nomor Passport"><?= (isset($tka->passport_no) && $tka->passport_no !== '') ? e($tka->passport_no) : '<span class="field-hint">Belum diisi</span>' ?></td></tr>
                         <tr><th>Masa Berlaku Passport</th><td data-label="Masa Berlaku Passport"><?= $tka->passport_expiry ? date('d-m-Y', strtotime($tka->passport_expiry)) : '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Nomor KITAS</th><td data-label="Nomor KITAS"><?= $tka->kitas_no ?? '<span class="field-hint">Belum diisi</span>' ?></td></tr>
-                        <tr><th>Nomor STM</th><td data-label="Nomor STM"><?= $tka->stm_no ?? '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Nomor RPTKA</th><td data-label="Nomor RPTKA"><?= $tka->rptka_no ?? '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Nomor KITAS</th><td data-label="Nomor KITAS"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '<span class="field-hint">Belum diisi</span>' ?></td></tr>
+                        <tr><th>Nomor STM</th><td data-label="Nomor STM"><?= (isset($tka->stm_no) && $tka->stm_no !== '') ? e($tka->stm_no) : '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Nomor RPTKA</th><td data-label="Nomor RPTKA"><?= (isset($tka->rptka_no) && $tka->rptka_no !== '') ? e($tka->rptka_no) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Tanggal RPTKA</th><td data-label="Tanggal RPTKA"><?= $tka->rptka_date ? date('d-m-Y', strtotime($tka->rptka_date)) : '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Nomor Notifikasi</th><td data-label="Nomor Notifikasi"><?= $tka->notifikasi_no ?? '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Nomor Notifikasi</th><td data-label="Nomor Notifikasi"><?= (isset($tka->notifikasi_no) && $tka->notifikasi_no !== '') ? e($tka->notifikasi_no) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Tanggal Notifikasi</th><td data-label="Tanggal Notifikasi"><?= $tka->notifikasi_date ? date('d-m-Y', strtotime($tka->notifikasi_date)) : '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Jabatan</th><td data-label="Jabatan"><?= $tka->jabatan ?? '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Tempat Lahir</th><td data-label="Tempat Lahir"><?= $tka->tempat_lahir ?? '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Jabatan</th><td data-label="Jabatan"><?= (isset($tka->jabatan) && $tka->jabatan !== '') ? e($tka->jabatan) : '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Tempat Lahir</th><td data-label="Tempat Lahir"><?= (isset($tka->tempat_lahir) && $tka->tempat_lahir !== '') ? e($tka->tempat_lahir) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Tanggal Lahir</th><td data-label="Tanggal Lahir"><?= $tka->tanggal_lahir ? date('d-m-Y', strtotime($tka->tanggal_lahir)) : '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Kebangsaan</th><td data-label="Kebangsaan"><?= $tka->negara_asal ?? '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Jenis Kelamin</th><td data-label="Jenis Kelamin"><?= $tka->jenis_kelamin ?? '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Kebangsaan</th><td data-label="Kebangsaan"><?= (isset($tka->negara_asal) && $tka->negara_asal !== '') ? e($tka->negara_asal) : '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Jenis Kelamin</th><td data-label="Jenis Kelamin"><?= (isset($tka->jenis_kelamin) && $tka->jenis_kelamin !== '') ? e($tka->jenis_kelamin) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Alamat Tinggal</th><td data-label="Alamat Tinggal"><?= nl2br(htmlspecialchars($tka->alamat_tinggal ?? '-')) ?></td></tr>
-                        <tr><th>Lokasi Kerja</th><td data-label="Lokasi Kerja"><?= $tka->lokasi_kerja ?? '<span class="field-hint">-</span>' ?></td></tr>
-                        <tr><th>Jenis Notifikasi</th><td data-label="Jenis Notifikasi"><?= $tka->jenis_notifikasi ?? '-' ?></td></tr>
-                        <tr><th>Masa Berlaku Notifikasi</th><td data-label="Masa Berlaku Notifikasi"><?= $tka->masa_berlaku_notifikasi ?? '-' ?></td></tr>
-                        <tr><th>Lunas DKP</th><td data-label="Lunas DKP"><?= $tka->lunas_dkp ?? '-' ?></td></tr>
-                        <tr><th>Bidang Usaha</th><td data-label="Bidang Usaha"><?= $tka->bidang_usaha ?? '-' ?></td></tr>
+                        <tr><th>Lokasi Kerja</th><td data-label="Lokasi Kerja"><?= (isset($tka->lokasi_kerja) && $tka->lokasi_kerja !== '') ? e($tka->lokasi_kerja) : '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Jenis Notifikasi</th><td data-label="Jenis Notifikasi"><?= (isset($tka->jenis_notifikasi) && $tka->jenis_notifikasi !== '') ? e($tka->jenis_notifikasi) : '-' ?></td></tr>
+                        <tr><th>Masa Berlaku Notifikasi</th><td data-label="Masa Berlaku Notifikasi"><?= (isset($tka->masa_berlaku_notifikasi) && $tka->masa_berlaku_notifikasi !== '') ? e($tka->masa_berlaku_notifikasi) : '-' ?></td></tr>
+                        <tr><th>Lunas DKP</th><td data-label="Lunas DKP"><?= (isset($tka->lunas_dkp) && $tka->lunas_dkp !== '') ? e($tka->lunas_dkp) : '-' ?></td></tr>
+                        <tr><th>Bidang Usaha</th><td data-label="Bidang Usaha"><?= (isset($tka->bidang_usaha) && $tka->bidang_usaha !== '') ? e($tka->bidang_usaha) : '-' ?></td></tr>
                     </table>
                 </div>
             </div>
@@ -346,7 +348,7 @@ function is_system_log($catatan, $patterns) {
                                     <i class="fas <?= $icon ?>" style="color:<?= $icon_color ?>;"></i>
                                 </div>
                                 <div>
-                                    <strong><?= ucfirst($log->role) ?></strong>
+                                    <strong><?= e(ucfirst($log->role)) ?></strong>
                                     <span class="badge <?= $badge_class ?>" style="margin-left:8px;"><?= strtoupper($log->status) ?></span>
                                     <br>
                                     <span class="field-hint"><?= date('d M Y H:i:s', strtotime($log->created_at)) ?></span>

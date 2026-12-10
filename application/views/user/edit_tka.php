@@ -67,8 +67,7 @@
             border-radius: 20px;
             font-size: 0.66rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
+
         }
 
         .s-draft   { background: #fef3c7; color: #92400e; }
@@ -153,8 +152,7 @@
             gap: 7px;
             font-size: 0.68rem;
             font-weight: 700;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
+
             color: var(--c-primary);
             padding-bottom: 8px;
             margin-bottom: 14px;
@@ -181,8 +179,7 @@
             display: block;
             font-size: 0.71rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+
             color: var(--c-text-muted);
             margin-bottom: 5px;
         }
@@ -278,8 +275,7 @@
         .file-item-label {
             font-size: 0.68rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+
             color: var(--c-text-muted);
             margin-bottom: 5px;
         }
@@ -453,6 +449,8 @@
             .tka-sub { flex-direction: column; align-items: flex-start; gap: 4px; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

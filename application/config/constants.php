@@ -11,7 +11,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | of this setting
 |
 */
-defined('SHOW_DEBUG_BACKTRACE') OR define('SHOW_DEBUG_BACKTRACE', TRUE);
+defined('SHOW_DEBUG_BACKTRACE') OR define('SHOW_DEBUG_BACKTRACE', ENVIRONMENT === 'development');
 
 /*
 |--------------------------------------------------------------------------
@@ -117,3 +117,30 @@ define('ROLE_BY_LEVEL', [
     3 => 'sekdis',
     4 => 'kadis'
 ]);
+// Status yang masih dalam proses persetujuan (belum final)
+define('PENDING_STATUSES', ['MENUNGGU_KASI', 'MENUNGGU_KABID', 'MENUNGGU_SEKDIS', 'MENUNGGU_KADIS']);
+
+// Semua status TKA yang valid (sama dengan ENUM kolom tka.status)
+define('TKA_STATUSES', ['DRAFT', 'MENUNGGU_KASI', 'MENUNGGU_KABID', 'MENUNGGU_SEKDIS', 'MENUNGGU_KADIS', 'SELESAI', 'DITOLAK']);
+
+// Status antrian yang ditangani tiap role approver
+define('STATUS_BY_ROLE', [
+    'kasi'   => 'MENUNGGU_KASI',
+    'kabid'  => 'MENUNGGU_KABID',
+    'sekdis' => 'MENUNGGU_SEKDIS',
+    'kadis'  => 'MENUNGGU_KADIS',
+]);
+
+// Status berikutnya setelah role tersebut menyetujui
+define('NEXT_STATUS_BY_ROLE', [
+    'kasi'   => 'MENUNGGU_KABID',
+    'kabid'  => 'MENUNGGU_SEKDIS',
+    'sekdis' => 'MENUNGGU_KADIS',
+    'kadis'  => 'SELESAI',
+]);
+
+// Role pegawai Disnaker (bukan perusahaan)
+define('OFFICER_ROLES', ['kasi', 'kabid', 'sekdis', 'kadis', 'admin', 'operator']);
+
+// Kebijakan password: minimal 8 karakter, ada huruf besar, huruf kecil, dan angka
+define('PASSWORD_MIN_LENGTH', 8);

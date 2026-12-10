@@ -1,183 +1,173 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * Chat — pesan antara perusahaan dan staf Disnaker (admin & operator).
+ * Lihat penjelasan "kotak masuk bersama" di Chat_model.
+ *
+ * Halaman:
+ *   - perusahaan : chat/index            → view user/chat
+ *   - admin      : chat/index?user_id=ID → view admin/chat
+ *   - operator   : operator/chat?user_id=ID (memakai endpoint AJAX di sini)
+ *
+ * Endpoint AJAX (POST, ber-token CSRF): send, get_new, mark_read;
+ * (GET) get_user_list, unread_count.
+ */
 class Chat extends MY_Controller {
+
+    /** Role staf yang boleh membalas chat perusahaan. */
+    const STAFF_ROLES = ['admin', 'operator'];
+
+    /** Batas panjang satu pesan. */
+    const MAX_MESSAGE_LENGTH = 5000;
+
     public function __construct() {
         parent::__construct();
-        if (!$this->session->userdata('logged_in')) redirect('auth/login');
-        $this->load->model('Chat_model');
-        $this->load->model('User_model');
+        $this->require_role(array_merge(['user'], self::STAFF_ROLES));
+        $this->load->model(['Chat_model', 'User_model']);
     }
 
-    // Halaman utama chat
     public function index() {
-        $user_id = $this->session->userdata('user_id');
         $role = $this->session->userdata('role');
 
-        if ($role == 'user') {
-            $admin = $this->db->where('role', 'admin')->get('users')->row();
-            $data['partner'] = $admin;
-            $data['messages'] = $this->Chat_model->get_conversation($user_id, $admin->id);
-            $this->Chat_model->mark_as_read_user($admin->id, $user_id);
-            $this->load->view('user/chat', $data);
-        } 
-        elseif ($role == 'admin') {
-            // Ambil daftar perusahaan dengan pesan terakhir dan unread count
-            $users = $this->Chat_model->get_users_with_last_message($user_id);
-            // Urutkan berdasarkan last_message_time DESC (pesan terbaru di atas)
-            usort($users, function($a, $b) {
-                return strtotime($b->last_message_time) - strtotime($a->last_message_time);
-            });
-            $data['users'] = $users;
-
-            $selected = $this->input->get('user_id');
-            if ($selected) {
-                $data['selected_user'] = $this->User_model->get_by_id($selected);
-                $data['messages'] = $this->Chat_model->get_conversation($user_id, $selected);
-                // Tandai pesan dari perusahaan tersebut sudah dibaca
-                $this->Chat_model->mark_as_read_admin($selected, $user_id);
-            }
-            $this->load->view('admin/chat', $data);
-        }
-    }
-
-    // Kirim pesan (AJAX)
-    public function send() {
-        if ($this->input->method() !== 'post') show_404();
-
-        $message = trim($this->input->post('message'));
-
-        if (empty($message)) {
-            $this->output
-                ->set_content_type('application/json')
-                ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-                ->set_output(json_encode(['status' => 'error', 'message' => $this->lang->line('chat_error_empty_short')]));
+        if ($role === 'user') {
+            $company_id = $this->current_user_id();
+            $this->Chat_model->mark_read_by_company($company_id);
+            $this->load->view('user/chat', [
+                'partner'  => $this->default_staff(),
+                'messages' => $this->Chat_model->get_thread($company_id),
+            ]);
             return;
         }
 
-        $from = $this->session->userdata('user_id');
-        $role = $this->session->userdata('role');
-        $to = $this->input->post('to');
+        if ($role === 'operator') {
+            redirect('operator/chat' . ($this->input->get('user_id') ? '?user_id=' . (int) $this->input->get('user_id') : ''));
+        }
 
-        // Pengamanan tambahan berdasarkan Role
-        if ($role == 'user') {
-            // Jika User yang chat, PASTIKAN pesan masuk ke Admin (biasanya ID Admin utama = 1)
-            $admin = $this->db->where('role', 'admin')->get('users')->row();
-            if ($admin) {
-                $to = $admin->id;
-            } else {
-                $to = 1; // Fallback jika query admin gagal
-            }
-        } else {
-            // Jika Admin yang chat, pastikan ada nilai "to" (ID perusahaan) yang dikirim dari JS
-            if (empty($to)) {
-                $this->output
-                    ->set_content_type('application/json')
-                    ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-                    ->set_output(json_encode(['status' => 'error', 'message' => $this->lang->line('chat_error_recipient')]));
+        $data['users'] = $this->Chat_model->get_company_threads($this->current_user_id());
+        $company = $this->get_company_or_null($this->input->get('user_id'));
+        if ($company) {
+            $data['selected_user'] = $company;
+            $data['messages']      = $this->Chat_model->get_thread($company->id);
+            $this->Chat_model->mark_read_by_staff($company->id);
+        }
+        $this->load->view('admin/chat', $data);
+    }
+
+    /** Kirim pesan (AJAX, POST). */
+    public function send() {
+        $this->require_post();
+
+        $message = trim((string) $this->input->post('message'));
+        if ($message === '') {
+            $this->json_response(['status' => 'error', 'message' => $this->lang->line('chat_error_empty_short')]);
+            return;
+        }
+        if (mb_strlen($message) > self::MAX_MESSAGE_LENGTH) {
+            $this->json_response(['status' => 'error', 'message' => 'Pesan terlalu panjang (maks. ' . self::MAX_MESSAGE_LENGTH . ' karakter).']);
+            return;
+        }
+
+        if ($this->is_staff()) {
+            // Staf hanya boleh mengirim ke akun perusahaan
+            $company = $this->get_company_or_null($this->input->post('to'));
+            if ( ! $company) {
+                $this->json_response(['status' => 'error', 'message' => $this->lang->line('chat_error_recipient')]);
                 return;
             }
-        }
-
-        // Eksekusi Simpan Pesan
-        $this->Chat_model->send_message($from, $to, $message);
-
-        $this->output
-            ->set_content_type('application/json')
-            ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-            ->set_output(json_encode(['status' => 'success']));
-    }
-
-    // Ambil pesan baru (AJAX)
-    public function get_new() {
-        if ($this->input->method() !== 'post') show_404();
-
-        $user_id = $this->session->userdata('user_id');
-        $role = $this->session->userdata('role');
-        $last_id = (int)$this->input->post('last_id');
-        $partner_id = (int)$this->input->post('partner_id');
-
-        if ($role == 'user') {
-            $admin = $this->db->where('role', 'admin')->get('users')->row();
-            $partner_id = $admin->id;
-        }
-
-        $sql = "SELECT * FROM chat_messages 
-                WHERE ((from_user_id = ? AND to_user_id = ?) OR (from_user_id = ? AND to_user_id = ?))";
-        $params = [$partner_id, $user_id, $user_id, $partner_id];
-        if ($last_id > 0) {
-            $sql .= " AND id > ?";
-            $params[] = $last_id;
-        }
-        $sql .= " ORDER BY created_at ASC";
-        $messages = $this->db->query($sql, $params)->result();
-
-        // Tandai pesan yang diterima sebagai sudah dibaca
-        if ($role == 'user') {
-            $this->Chat_model->mark_as_read_user($partner_id, $user_id);
+            $to = $company->id;
         } else {
-            if ($partner_id > 0) {
-                $this->Chat_model->mark_as_read_admin($partner_id, $user_id);
+            // Perusahaan selalu mengirim ke staf (kotak masuk bersama)
+            $staff = $this->default_staff();
+            if ( ! $staff) {
+                $this->json_response(['status' => 'error', 'message' => $this->lang->line('chat_error_recipient')]);
+                return;
             }
+            $to = $staff->id;
         }
 
-        $this->output
-            ->set_content_type('application/json')
-            ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-            ->set_output(json_encode($messages));
+        $this->Chat_model->send_message($this->current_user_id(), $to, $message);
+        $this->json_response(['status' => 'success']);
     }
 
-    // Ambil daftar user (untuk polling update sidebar) – khusus admin
-    public function get_user_list() {
-        if ($this->session->userdata('role') != 'admin') return;
-        $admin_id = $this->session->userdata('user_id');
+    /** Ambil pesan baru sejak last_id (AJAX polling, POST). */
+    public function get_new() {
+        $this->require_post();
+        $last_id = (int) $this->input->post('last_id');
 
-        $users = $this->Chat_model->get_users_with_last_message($admin_id);
-        // Urutkan berdasarkan last_message_time terbaru
-        usort($users, function($a, $b) {
-            return strtotime($b->last_message_time) - strtotime($a->last_message_time);
-        });
-
-        // Siapkan data tambahan untuk frontend
-        foreach ($users as $u) {
-            $words = explode(' ', trim($u->perusahaan));
-            $u->initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
-            $u->perusahaan = htmlspecialchars($u->perusahaan);
-            $u->last_message = htmlspecialchars($u->last_message);
-            $u->last_message_time = $u->last_message_time;
-        }
-
-        $this->output
-            ->set_content_type('application/json')
-            ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-            ->set_output(json_encode($users));
-    }
-
-    // Tandai pesan sudah dibaca (AJAX)
-    public function mark_read() {
-        $partner_id = $this->input->post('partner_id');
-        $admin_id = $this->session->userdata('user_id');
-        $this->Chat_model->mark_as_read_admin($partner_id, $admin_id);
-        $this->output
-            ->set_content_type('application/json')
-            ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-            ->set_output(json_encode(['status' => 'ok']));
-    }
-
-    // Hitung unread count untuk badge (AJAX)
-    public function unread_count() {
-        $user_id = $this->session->userdata('user_id');
-        $role = $this->session->userdata('role');
-        $count = 0;
-        if ($role == 'user') {
-            $count = $this->Chat_model->count_unread_user($user_id);
+        if ($this->is_staff()) {
+            $company = $this->get_company_or_null($this->input->post('partner_id'));
+            if ( ! $company) {
+                $this->json_response([]);
+                return;
+            }
+            $messages = $this->Chat_model->get_thread($company->id, 200, $last_id);
+            $this->Chat_model->mark_read_by_staff($company->id);
         } else {
-            $count = $this->Chat_model->count_unread_admin($user_id);
+            $messages = $this->Chat_model->get_thread($this->current_user_id(), 200, $last_id);
+            $this->Chat_model->mark_read_by_company($this->current_user_id());
         }
-        $this->output
-            ->set_content_type('application/json')
-            ->set_header('X-CSRF-Token: ' . $this->security->get_csrf_hash())
-            ->set_output(json_encode(['unread' => (int)$count]));
+        $this->json_response($messages);
+    }
+
+    /** Daftar perusahaan untuk sidebar chat staf (AJAX). */
+    public function get_user_list() {
+        if ( ! $this->is_staff()) {
+            $this->json_response([], 403);
+            return;
+        }
+
+        $users = $this->Chat_model->get_company_threads($this->current_user_id());
+        foreach ($users as $u) {
+            $words = preg_split('/\s+/', trim((string) $u->perusahaan));
+            // Data mentah; view WAJIB meng-escape sebelum dimasukkan ke HTML
+            $u->initials = mb_strtoupper(mb_substr($words[0] ?? '', 0, 1) . mb_substr($words[1] ?? '', 0, 1));
+        }
+        $this->json_response($users);
+    }
+
+    /** Tandai pesan perusahaan sudah dibaca staf (AJAX, POST). */
+    public function mark_read() {
+        $this->require_post();
+        if ($this->is_staff()) {
+            $company = $this->get_company_or_null($this->input->post('partner_id'));
+            if ($company) {
+                $this->Chat_model->mark_read_by_staff($company->id);
+            }
+        } else {
+            $this->Chat_model->mark_read_by_company($this->current_user_id());
+        }
+        $this->json_response(['status' => 'ok']);
+    }
+
+    /** Jumlah pesan belum dibaca untuk badge (AJAX). */
+    public function unread_count() {
+        $count = $this->is_staff()
+            ? $this->Chat_model->count_unread_for_staff()
+            : $this->Chat_model->count_unread_for_company($this->current_user_id());
+        $this->json_response(['unread' => (int) $count]);
+    }
+
+    // =====================================================================
+    // PRIVATE HELPERS
+    // =====================================================================
+
+    private function is_staff() {
+        return in_array($this->session->userdata('role'), self::STAFF_ROLES, TRUE);
+    }
+
+    /** Akun perusahaan aktif berdasarkan ID; NULL bila tidak valid. */
+    private function get_company_or_null($id) {
+        $id = (int) $id;
+        if ($id <= 0) {
+            return NULL;
+        }
+        $user = $this->User_model->get_by_id($id);
+        return ($user && $user->role === 'user') ? $user : NULL;
+    }
+
+    /** Akun staf penerima pesan dari perusahaan (admin pertama yang aktif). */
+    private function default_staff() {
+        return $this->db->where('role', 'admin')->where('is_active', 1)->order_by('id', 'ASC')->get('users')->row();
     }
 }
-?>

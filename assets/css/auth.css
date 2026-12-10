@@ -1,0 +1,257 @@
+/* =====================================================================
+   SITLAKEB TKA — HALAMAN AUTENTIKASI
+   ---------------------------------------------------------------------
+   Dimuat setelah theme.css pada: login, register, verify_security
+   (tata letak terbelah: foto kantor | formulir) dan otp_form,
+   forgot_password, reset_password (satu kartu di tengah).
+   Struktur HTML, nama field, CSRF, dan JavaScript tidak diubah;
+   file ini hanya mengganti tampilan.
+   ===================================================================== */
+
+/* ---------- Tautan kembali ke Beranda ---------- */
+.back-home {
+    position: fixed; top: 20px; left: 20px; z-index: 100;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 14px;
+    border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink);
+    font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.back-home:hover { border-color: var(--green); color: var(--green); }
+.back-home i { font-size: 12px; }
+
+/* ---------- Pemilih bahasa ---------- */
+.lang-switcher {
+    display: inline-flex !important; align-items: center; gap: 2px;
+    padding: 3px !important; border: 1px solid var(--line) !important;
+    border-radius: 8px !important; background: #fff !important;
+    box-shadow: none !important; backdrop-filter: none !important;
+    position: static !important;
+}
+.lang-switcher a {
+    display: inline-flex; align-items: center;
+    padding: 6px 12px !important; border-radius: 6px !important;
+    font-size: 13px !important; font-weight: 600 !important;
+    color: var(--muted) !important; background: transparent !important;
+    text-decoration: none; box-shadow: none !important;
+}
+.lang-switcher a i { display: none; }
+.lang-switcher a.active { background: var(--green-tint) !important; color: var(--green) !important; }
+
+/* =====================================================================
+   A. Tata letak terbelah (login / register / verify_security)
+   ===================================================================== */
+.login-page, .register-page {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(440px, 560px);
+    align-items: stretch; gap: 0; padding: 0;
+    min-height: 100vh; background: #fff;
+}
+.login-page::before, .register-page::before,
+.otp-page::before, .forgot-page::before, .reset-page::before { display: none !important; }
+
+/* Panel kiri: foto kantor dengan lapisan gelap rata agar teks terbaca */
+.left-section {
+    position: relative; max-width: none; width: auto;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    align-items: flex-start; text-align: left;
+    padding: 96px 56px 56px; color: #fff;
+    background:
+        linear-gradient(rgba(12, 32, 25, .62), rgba(12, 32, 25, .62)),
+        url("../images/bg-pemerintahan2.jpg") center / cover no-repeat;
+}
+.left-section .logo-box img { width: 64px; height: 64px; margin: 0 0 24px; filter: none; }
+.left-section .brand-title {
+    font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em;
+    color: #fff; margin: 0 0 12px;
+}
+.left-section .brand-title span { color: inherit; }
+.left-section .brand-subtitle {
+    font-size: 17px; line-height: 1.55; font-weight: 500;
+    color: rgba(255, 255, 255, .86); max-width: 36ch; margin: 0 0 36px;
+}
+.feature-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 28px; width: 100%; max-width: 520px;
+    padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .24);
+}
+.feature-card {
+    display: flex; flex-direction: row; align-items: center; gap: 10px;
+    max-width: none; text-align: left; padding: 0; background: none; border: 0;
+}
+.feature-card i {
+    width: auto; height: auto; flex: none;
+    background: none !important; box-shadow: none !important; border: 0;
+    color: rgba(255, 255, 255, .8); font-size: 14px; margin: 0;
+}
+.feature-card p { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: #fff; }
+
+/* Panel kanan: formulir */
+.right-section {
+    position: relative; max-width: none; width: auto;
+    display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+    padding: 40px 56px 56px; background: #fff; gap: 0;
+}
+.right-section > .lang-switcher { align-self: flex-end; margin-bottom: 40px; }
+.login-card, .register-card {
+    width: 100%; max-width: 400px; margin: 0 auto;
+    padding: 0 !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+
+.form-title { text-align: left; margin-bottom: 28px; }
+
+/* Pendaftaran: formulir panjang mengalir bersama halaman, foto tetap di tempat */
+.register-card { max-height: none !important; overflow: visible !important; }
+.register-page .right-section { justify-content: flex-start; padding-top: 32px; }
+.register-page .left-section { position: sticky; top: 0; height: 100vh; }
+.form-title h2 { font-size: 28px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+.form-title p { font-size: 15px; color: var(--muted); margin: 0; }
+
+/* Judul kelompok di formulir pendaftaran */
+.section-title {
+    display: block; margin: 32px 0 16px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px !important; font-weight: 700; color: var(--ink);
+}
+.section-title::before, .section-title::after { display: none !important; }
+.section-title:first-of-type { margin-top: 0; }
+
+.form-divider { display: none; }
+.form-footer { margin-top: 24px; text-align: left; font-size: 14px; color: var(--muted); }
+.form-footer a { color: var(--green); font-weight: 700; text-decoration: none; }
+.form-footer a:hover { text-decoration: underline; }
+
+/* =====================================================================
+   B. Kartu di tengah (otp / lupa password / reset password)
+   ===================================================================== */
+.otp-page, .forgot-page, .reset-page {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 88px 20px 48px; background: var(--paper) !important;
+}
+.otp-page > div, .forgot-page > div, .reset-page > div {
+    width: 100%; max-width: 440px; align-items: stretch !important; gap: 16px !important;
+}
+.otp-page .lang-switcher, .forgot-page .lang-switcher, .reset-page .lang-switcher { align-self: flex-end; }
+.otp-card, .forgot-card, .reset-card {
+    width: 100%; max-width: none; text-align: left;
+    padding: 36px !important; background: #fff !important;
+    border: 1px solid var(--line) !important; border-radius: 12px !important;
+    box-shadow: none !important; backdrop-filter: none !important;
+}
+.otp-icon, .forgot-icon, .reset-icon {
+    width: 44px !important; height: 44px !important; margin: 0 0 20px !important;
+    border-radius: 8px !important; background: var(--green-tint) !important;
+    color: var(--green) !important; font-size: 18px !important;
+    box-shadow: none !important; animation: none !important;
+    display: flex; align-items: center; justify-content: center;
+}
+.otp-icon::before, .otp-icon::after, .forgot-icon::before, .forgot-icon::after,
+.reset-icon::before, .reset-icon::after { display: none !important; }
+.otp-title, .forgot-title, .reset-title { text-align: left; margin-bottom: 24px; }
+.otp-title h2, .forgot-title h2, .reset-title h2 { font-size: 24px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+.otp-title p, .forgot-title p, .reset-title p { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0; }
+
+.back-link { margin-top: 20px; text-align: left; }
+.back-link a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+.back-link a:hover { color: var(--green); }
+.back-link i { display: none; }
+
+/* Kotak isian kode OTP */
+.otp-group { justify-content: space-between; gap: 8px; }
+.otp-input {
+    width: 100% !important; max-width: 52px; height: 56px !important;
+    border: 1px solid var(--line-strong) !important; border-radius: 8px !important;
+    background: #fff !important; box-shadow: none !important;
+    font-size: 22px !important; font-weight: 700; color: var(--ink);
+}
+.otp-input.filled { border-color: var(--green) !important; background: var(--green-tint) !important; }
+.timer-wrap { justify-content: flex-start; }
+.timer-badge { border-radius: 999px !important; box-shadow: none !important; font-size: 13px; }
+.timer-dot { animation: none !important; }
+.resend-wrap { text-align: left; font-size: 14px; color: var(--muted); }
+.resend-wrap a { color: var(--green); font-weight: 700; }
+
+/* =====================================================================
+   C. Elemen formulir bersama
+   ===================================================================== */
+.field { margin-bottom: 18px; }
+.field label, .label-row label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; }
+.label-row label { margin-bottom: 6px; }
+.forgot-link { font-size: 13px; font-weight: 600; color: var(--green) !important; text-decoration: none; }
+.forgot-link:hover { text-decoration: underline; }
+.req { color: #b91c1c; }
+
+.form-input {
+    height: 46px; width: 100%;
+    padding: 0 14px 0 42px !important;
+    border: 1px solid var(--line-strong) !important; border-radius: 8px !important;
+    background: #fff !important; box-shadow: none !important;
+    font-size: 15px !important; color: var(--ink) !important;
+}
+textarea.form-input { height: auto; min-height: 92px; padding-top: 12px !important; resize: vertical; }
+select.form-input { appearance: auto; }
+.input-icon { color: var(--faint) !important; font-size: 14px !important; }
+.toggle-btn, .toggle-password { color: var(--muted) !important; background: none !important; }
+.hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.hint i { color: var(--faint); }
+
+.btn-submit {
+    width: 100%; height: 48px; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0 !important; border-radius: 8px !important;
+    background: var(--green) !important; color: #fff !important;
+    font-size: 15px !important; font-weight: 700 !important;
+    box-shadow: none !important; transform: none !important; cursor: pointer;
+}
+.btn-submit:hover { background: var(--green-dark) !important; }
+.btn-submit:disabled { background: var(--line-strong) !important; color: #fff !important; cursor: not-allowed; }
+.btn-submit i { display: none; }
+
+/* Pesan: kotak tipis berwarna, tanpa garis tebal di sisi kiri */
+.alert-err, .alert-success-msg, .alert-box {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 20px; padding: 12px 14px;
+    border-radius: 8px !important; border: 1px solid; border-left-width: 1px !important;
+    font-size: 14px; line-height: 1.5; box-shadow: none !important;
+}
+.alert-err   { background: #fef2f2 !important; border-color: #fecaca !important; color: #991b1b !important; }
+.alert-success-msg, .alert-success { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #065f46 !important; }
+.alert-info  { background: #eff6ff !important; border-color: #bfdbfe !important; color: #1e40af !important; }
+.alert-warn  { background: #fffbeb !important; border-color: #fde68a !important; color: #92400e !important; }
+.alert-lock  { background: #fef2f2 !important; border-color: #fecaca !important; color: #991b1b !important; }
+.alert-box i, .alert-err i, .alert-success-msg i { margin-top: 3px; }
+
+/* Ringkasan akun di verifikasi pertanyaan keamanan */
+.info-box {
+    margin-bottom: 20px; padding: 14px 16px;
+    background: var(--paper) !important; border: 1px solid var(--line) !important;
+    border-radius: 8px !important; box-shadow: none !important;
+}
+.info-row { display: flex; gap: 10px; font-size: 14px; color: var(--body); }
+.info-row + .info-row { margin-top: 8px; }
+.info-row i { color: var(--green); margin-top: 3px; }
+
+/* =====================================================================
+   D. Layar kecil
+   ===================================================================== */
+@media (max-width: 960px) {
+    .login-page, .register-page { grid-template-columns: 1fr; }
+    .left-section {
+        display: flex !important; min-height: 0;
+        padding: 84px 24px 28px;
+    }
+    .left-section .logo-box { display: block; }
+    .left-section .logo-box img { width: 44px; height: 44px; margin-bottom: 14px; }
+    .left-section .brand-title { font-size: 28px; }
+    .left-section .brand-subtitle { font-size: 15px; margin: 0; }
+    .feature-grid { display: none; }
+    .register-page .left-section { position: relative; height: auto; }
+    .right-section { padding: 28px 24px 48px; justify-content: flex-start; }
+    .right-section > .lang-switcher { margin-bottom: 28px; }
+}
+@media (max-width: 480px) {
+    .back-home { top: 14px; left: 14px; }
+    .otp-card, .forgot-card, .reset-card { padding: 24px !important; }
+    .otp-input { height: 50px !important; font-size: 20px !important; }
+}

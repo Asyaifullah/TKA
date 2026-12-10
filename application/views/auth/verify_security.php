@@ -6,7 +6,7 @@
 <title><?= $this->lang->line('auth_verify_title') ?></title>
 
 <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
 <style>
@@ -22,7 +22,7 @@
 body{
     font-family:'Inter',sans-serif;
     min-height:100vh;
-    background:#eef5f3;
+    background:#f6f8f7;
     overflow-x: hidden;
 }
 
@@ -92,7 +92,7 @@ body{
 .brand-title{
     font-size:46px;
     font-weight:800;
-    color:#0f172a;
+    color:#14211c;
     letter-spacing:-1.5px;
     margin-bottom:12px;
 }
@@ -146,7 +146,7 @@ body{
 }
 
 .feature-card p{
-    color:#0f172a;
+    color:#14211c;
     font-size:13px;
     line-height:1.4;
     font-weight:700;
@@ -181,22 +181,22 @@ body{
 }
 
 .form-title h2{
-    color:#0f172a;
+    color:#14211c;
     font-size:26px;
     font-weight:800;
     margin-bottom:7px;
 }
 
 .form-title p{
-    color:#64748b;
+    color:#6b7a73;
     font-size:14px;
     line-height:1.5;
 }
 
 /* ===== INFO BOX ===== */
 .info-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f6f8f7;
+    border: 1px solid #dde5e1;
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 18px;
@@ -206,7 +206,7 @@ body{
     align-items: flex-start; 
     gap: 10px;
     font-size: 13px; 
-    color: #334155;
+    color: #3d4b45;
     padding: 6px 0;
 }
 .info-row:first-child { 
@@ -221,7 +221,7 @@ body{
     flex-shrink: 0; 
 }
 .info-row strong { 
-    color: #0f172a; 
+    color: #14211c; 
 }
 
 /* ===== ALERT BOXES ===== */
@@ -261,7 +261,7 @@ body{
 
 .field label{
     display:block;
-    color:#1e293b;
+    color:#14211c;
     font-size:13px;
     font-weight:700;
     margin-bottom:7px;
@@ -276,19 +276,19 @@ body{
     left:15px;
     top:50%;
     transform:translateY(-50%);
-    color:#94a3b8;
+    color:#8e9b95;
     font-size:14px;
 }
 
 .form-input{
     width:100%;
     height:46px;
-    border:1px solid #dbe4ee;
+    border:1px solid #dde5e1;
     border-radius:12px;
-    background:#f8fafc;
+    background:#f6f8f7;
     padding:0 44px;
     font-size:14px;
-    color:#0f172a;
+    color:#14211c;
     outline:none;
     font-family:'Inter',sans-serif;
     transition:.2s ease;
@@ -301,15 +301,15 @@ body{
 }
 
 .form-input:disabled {
-    background: #f1f5f9;
-    color: #94a3b8;
-    border-color: #cbd5e1;
+    background: #eef2f0;
+    color: #8e9b95;
+    border-color: #c9d4cf;
     cursor: not-allowed;
 }
 
 .hint{
     font-size:12px;
-    color:#64748b;
+    color:#6b7a73;
     margin-top:5px;
     display:flex;
     align-items:flex-start;
@@ -346,8 +346,8 @@ body{
 }
 
 .btn-submit:disabled {
-    background: #cbd5e1;
-    color: #94a3b8;
+    background: #c9d4cf;
+    color: #8e9b95;
     box-shadow: none;
     cursor: not-allowed;
 }
@@ -356,7 +356,7 @@ body{
     text-align:center;
     margin-top:20px;
     font-size:13px;
-    color:#64748b;
+    color:#6b7a73;
 }
 
 .form-footer a{
@@ -372,7 +372,7 @@ body{
 .access-info {
     text-align:center;
     font-size:12px;
-    color:#475569;
+    color:#3d4b45;
     line-height:1.5;
     background: rgba(255, 255, 255, 0.75);
     padding: 8px 16px;
@@ -480,6 +480,9 @@ body{
     }
 }
 </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/auth.css') ?>">
 </head>
 <body>
 
@@ -524,11 +527,11 @@ body{
 
     <section class="right-section">
         <!-- Language Switcher -->
-        <div class="lang-switcher" style="display: flex; align-items: center; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border-radius: 12px; padding: 4px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-            <a href="<?= lang_url('indonesian') ?>" class="<?= current_lang() == 'indonesian' ? 'active' : '' ?>" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; color: <?= current_lang() == 'indonesian' ? '#ffffff' : '#64748b' ?>; background: <?= current_lang() == 'indonesian' ? '#087456' : 'transparent' ?>;">
+        <div class="lang-switcher">
+            <a href="<?= lang_url('indonesian') ?>" class="<?= current_lang() == 'indonesian' ? 'active' : '' ?>">
                 <i class="fas fa-globe"></i> <?= $this->lang->line('lang_indonesian') ?>
             </a>
-            <a href="<?= lang_url('english') ?>" class="<?= current_lang() == 'english' ? 'active' : '' ?>" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; color: <?= current_lang() == 'english' ? '#ffffff' : '#64748b' ?>; background: <?= current_lang() == 'english' ? '#087456' : 'transparent' ?>;">
+            <a href="<?= lang_url('english') ?>" class="<?= current_lang() == 'english' ? 'active' : '' ?>">
                 <i class="fas fa-globe"></i> <?= $this->lang->line('lang_english') ?>
             </a>
         </div>

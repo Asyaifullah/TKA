@@ -114,3 +114,9 @@ $lang['dash_appr_no_pending'] = 'No submissions need processing at the moment.';
 $lang['dash_appr_submission_date'] = 'Submission Date';
 $lang['dash_appr_btn_process'] = 'Process';
 $lang['dash_appr_chart_label'] = 'Submissions';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['dash_verify_kasi'] = 'Section Head Review';
+$lang['dash_verify_kabid'] = 'Division Head Review';
+$lang['dash_verify_sekdis'] = 'Office Secretary Review';
+$lang['dash_verify_kadis'] = 'Head of Office Review';

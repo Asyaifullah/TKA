@@ -27,6 +27,20 @@ class Excel_generator {
         'MENUNGGU_KADIS'   => ['bg' => 'FFe0f2fe', 'fg' => 'FF0369a1'],
     ];
 
+    /**
+     * Tulis nilai sel dengan aman. Teks dari pengguna SELALU disimpan sebagai
+     * teks biasa, sehingga isian seperti "=HYPERLINK(...)" tidak dieksekusi
+     * sebagai rumus saat file dibuka (cegah CSV/Formula Injection).
+     * Bonus: nomor HP berawalan 0 tidak hilang.
+     */
+    public static function write_cell($sheet, $cell, $value) {
+        if (is_int($value) || is_float($value)) {
+            $sheet->setCellValue($cell, $value);
+            return;
+        }
+        $sheet->setCellValueExplicit($cell, (string) $value, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+    }
+
     public function generate_perusahaan(array $data, string $filename = 'Data_Perusahaan'): void
 {
     $spread = new Spreadsheet();
@@ -98,7 +112,7 @@ class Excel_generator {
 
         foreach ($rowData as $col => $val) {
             $cell = $col . $row;
-            $sheet->setCellValue($cell, $val);
+            self::write_cell($sheet, $cell, $val);
 
             $styleArr = [
                 'font'      => ['size' => 9, 'name' => 'Arial'],
@@ -261,7 +275,7 @@ class Excel_generator {
 
             foreach ($rowData as $col => $val) {
                 $cell = $col . $row;
-                $sheet->setCellValue($cell, $val);
+                self::write_cell($sheet, $cell, $val);
 
                 $styleArr = [
                     'font'      => ['size' => 9, 'name' => 'Arial'],

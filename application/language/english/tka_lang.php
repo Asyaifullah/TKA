@@ -149,3 +149,26 @@ $lang['tka_replace_files'] = 'Replace Files';
 $lang['tka_uploaded_files'] = 'Uploaded Files';
 $lang['tka_no_files'] = 'No files uploaded yet.';
 $lang['tka_edit_data'] = 'Edit TKA Data';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['tka_back'] = 'Back';
+$lang['tka_back_to_list'] = 'Back to list';
+$lang['tka_complete_detail'] = 'Complete Foreign Worker Details';
+$lang['tka_complete_info'] = '<strong>Fill in all required fields (*)</strong> — once saved, the submission automatically enters the review queue.';
+$lang['tka_confirm_save_submit'] = 'Save data and submit?';
+$lang['tka_edit_title'] = 'Edit Foreign Worker';
+$lang['tka_female'] = 'Female';
+$lang['tka_male'] = 'Male';
+$lang['tka_identity'] = 'Identity';
+$lang['tka_lock_msg1'] = 'This submission is already being processed (status:';
+$lang['tka_lock_msg2'] = 'Data cannot be edited. Contact the admin if changes are needed.';
+$lang['tka_log_new_submission'] = 'New submission by company';
+$lang['tka_log_revision'] = 'Revision after rejection by ';
+$lang['tka_name'] = 'Worker Name';
+$lang['tka_not_found'] = 'Foreign worker data not found.';
+$lang['tka_notif_new'] = 'New';
+$lang['tka_notif_extend'] = 'Extension';
+$lang['tka_notif_short'] = 'Short Term';
+$lang['tka_replace_note'] = 'Re-upload to replace an old file. Leave empty to keep it. Max. <strong>2 MB</strong> per file.';
+$lang['tka_select'] = '— Select —';
+$lang['upload_tka'] = 'Submit Foreign Worker Report';

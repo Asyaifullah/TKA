@@ -20,14 +20,14 @@
             display: none;
             width: 36px; height: 36px;
             border-radius: 9px;
-            border: 1px solid #e9ecef;
+            border: 1px solid #dde5e1;
             background: #fff;
             align-items: center; justify-content: center;
-            color: #64748b; font-size: 15px;
+            color: #6b7a73; font-size: 15px;
             cursor: pointer; flex-shrink: 0;
             transition: background .15s, color .15s;
         }
-        .mobile-menu-toggle:hover { background: rgba(30,111,92,0.08); color: #1e6f5c; }
+        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
         .sidebar-overlay {
             display: none;
             position: fixed; inset: 0;
@@ -41,7 +41,7 @@
 
         /* ── Hero ── */
         .doc-hero {
-            background: linear-gradient(135deg, #1e40af 0%, #3b6dd4 100%);
+            background: #1e40af;
             border-radius: var(--r-xl);
             padding: 24px 28px;
             display: flex; align-items: center; gap: 20px;
@@ -82,7 +82,7 @@
             padding: 4px 12px; border-radius: 20px;
             font-size: 0.7rem; font-weight: 700; font-family: var(--font-head);
         }
-        .hb-selesai  { background: #4ade80; color: #064e3b; }
+        .hb-selesai  { background: #4ade80; color: #06583f; }
         .hb-locked   { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); }
         .hb-mode     { background: rgba(255,255,255,0.22); color: white; }
 
@@ -133,12 +133,12 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 12px; flex-shrink: 0; margin-top: 6px;
         }
-        .form-icon.locked { background: #f1f5f9; color: #94a3b8; }
+        .form-icon.locked { background: #eef2f0; color: #8e9b95; }
         .form-field { flex: 1; }
 
         .form-label-inline {
             font-size: 0.67rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
+
             color: var(--c-text-muted); margin-bottom: 5px; display: block;
         }
         .form-control-clean {
@@ -158,7 +158,7 @@
             box-shadow: 0 0 0 3px #eff6ff;
         }
         .form-control-clean:disabled {
-            background: #f8fafc; color: #94a3b8;
+            background: #f6f8f7; color: #8e9b95;
             cursor: not-allowed; font-family: 'Courier New', monospace;
         }
         .field-hint {
@@ -179,7 +179,7 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 12px; flex-shrink: 0; margin-top: 1px;
         }
-        .info-label { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-text-muted); margin-bottom: 3px; }
+        .info-label { font-size: 0.67rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 3px; }
         .info-value { font-size: 0.84rem; font-weight: 500; color: var(--c-text); }
         .info-value.mono { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--c-primary); }
 
@@ -302,6 +302,8 @@
             .dh-name { font-size: 0.88rem; }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -364,7 +366,7 @@
                 <div class="wb-title">Nomor Surat Belum Dapat Diedit</div>
                 <div class="wb-body">
                     Nomor surat hanya dapat diedit jika status pengajuan sudah <strong>SELESAI</strong> (telah disetujui oleh semua kepala).
-                    Status saat ini: <strong><?= $tka->status ?></strong>. Selesaikan proses approval terlebih dahulu.
+                    Status saat ini: <strong><?= e($tka->status) ?></strong>. Selesaikan proses approval terlebih dahulu.
                 </div>
             </div>
         </div>
@@ -407,7 +409,7 @@
                                     <?php if($isSelesai): ?>
                                         <span class="sts-inline sts-selesai">Selesai</span>
                                     <?php else: ?>
-                                        <span class="sts-inline sts-lainnya"><?= $tka->status ?></span>
+                                        <span class="sts-inline sts-lainnya"><?= e($tka->status) ?></span>
                                     <?php endif; ?>
                                 </div>
                             </div>

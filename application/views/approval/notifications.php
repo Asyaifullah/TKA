@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notifikasi — <?= $role_display ?></title>
+    <title>Notifikasi — <?= e($role_display) ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -278,7 +278,6 @@
 
         .notif-card.is-unread {
             background: #f8fff9;
-            border-left: 3px solid #15803d;
             padding-left: 13px;
         }
 
@@ -320,6 +319,8 @@
         tr.row-hidden  { display: none !important; }
         .notif-card.card-hidden { display: none !important; }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 

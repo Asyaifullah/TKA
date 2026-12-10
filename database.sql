@@ -48,10 +48,10 @@ CREATE TABLE `admin_logs` (
 CREATE TABLE `approval_log` (
   `id` int(11) NOT NULL,
   `tka_id` int(11) NOT NULL,
-  `role` varchar(20) NOT NULL,
+  `role` varchar(20) NOT NULL DEFAULT '',
   `level` tinyint(4) DEFAULT NULL,
   `user_id` int(11) DEFAULT NULL,
-  `status` enum('approve','reject') NOT NULL,
+  `status` varchar(20) NOT NULL COMMENT 'approve / reject / MENUNGGU_* (penanda SLA)',
   `catatan` text DEFAULT NULL,
   `created_at` datetime DEFAULT current_timestamp(),
   `sla_deadline` datetime DEFAULT NULL,
@@ -157,12 +157,26 @@ CREATE TABLE `escalation_log` (
 CREATE TABLE `notifications` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `title` varchar(255) NOT NULL,
+  `title` varchar(255) NOT NULL DEFAULT '',
   `message` text NOT NULL,
   `type` varchar(50) DEFAULT 'info',
   `link` varchar(255) DEFAULT NULL,
   `is_read` tinyint(1) DEFAULT 0,
   `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `rate_limits` (anti brute force)
+--
+
+CREATE TABLE `rate_limits` (
+  `rl_key` varchar(120) NOT NULL,
+  `attempts` int(11) NOT NULL DEFAULT 0,
+  `expires_at` int(10) UNSIGNED NOT NULL,
+  PRIMARY KEY (`rl_key`),
+  KEY `idx_rl_expires` (`expires_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -266,6 +280,19 @@ INSERT INTO `users` (`id`, `nama`, `email`, `password`, `perusahaan`, `alamat`, 
 (1, 'Admin Utama', 'admin@tka.com', '$2y$10$7KwK2Rxa0sjBlRZkkUlSFeoq6/eF8CLzshXlqHb44XS3Obr3xVt26', 'Dinas', 'Kantor', '081234567890', NULL, 'admin', '2026-04-07 05:08:59', '2026-04-07 07:26:59', 1, NULL, NULL);
 
 --
+-- Data awal pengaturan surat & SLA
+--
+
+INSERT INTO `surat_template` (`id`, `kepala_dinas`, `nip_kepala_dinas`, `ttd_path`) VALUES
+(1, 'Kepala Dinas', '-', NULL);
+
+INSERT INTO `approval_sla` (`id`, `level`, `nama_level`, `sla_jam`, `reminder_jam`) VALUES
+(1, 1, 'Kasi', 24, 4),
+(2, 2, 'Kabid', 24, 4),
+(3, 3, 'Sekdis', 24, 4),
+(4, 4, 'Kadis', 24, 4);
+
+--
 -- Indexes for dumped tables
 --
 
@@ -282,7 +309,8 @@ ALTER TABLE `admin_logs`
 ALTER TABLE `approval_log`
   ADD PRIMARY KEY (`id`),
   ADD KEY `tka_id` (`tka_id`),
-  ADD KEY `fk_al_user` (`user_id`);
+  ADD KEY `fk_al_user` (`user_id`),
+  ADD KEY `idx_al_status_role` (`status`, `role`);
 
 --
 -- Indexes for table `approval_sla`
@@ -304,7 +332,8 @@ ALTER TABLE `berkas`
 ALTER TABLE `chat_messages`
   ADD PRIMARY KEY (`id`),
   ADD KEY `from_to` (`from_user_id`,`to_user_id`),
-  ADD KEY `fk_chatmsg_to` (`to_user_id`);
+  ADD KEY `fk_chatmsg_to` (`to_user_id`),
+  ADD KEY `idx_chat_to_read` (`to_user_id`, `is_read_admin`);
 
 --
 -- Indexes for table `ci_sessions`
@@ -327,7 +356,8 @@ ALTER TABLE `escalation_log`
 --
 ALTER TABLE `notifications`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `user_id` (`user_id`);
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `idx_notif_user_read` (`user_id`, `is_read`);
 
 --
 -- Indexes for table `security_attempts`
@@ -335,13 +365,16 @@ ALTER TABLE `notifications`
 ALTER TABLE `security_attempts`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
+ALTER TABLE `surat_template`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `tka`
 --
 ALTER TABLE `tka`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `user_id` (`user_id`);
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `idx_tka_status_created` (`status`, `created_at`);
 
 --
 -- Indexes for table `users`

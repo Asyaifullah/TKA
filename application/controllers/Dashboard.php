@@ -1,180 +1,119 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * Dashboard — halaman awal setelah login; isi menyesuaikan role:
+ *   user      → dashboard perusahaan
+ *   admin     → dashboard admin (statistik & grafik)
+ *   operator  → operator/dashboard
+ *   kasi/kabid/sekdis/kadis → approval/index
+ */
 class Dashboard extends MY_Controller {
 
     public function __construct() {
         parent::__construct();
-        if (!$this->session->userdata('logged_in')) {
-            redirect('auth/login');
-        }
-        $this->load->model('Tka_model');
-        $this->load->model('User_model');
-        $this->load->model('Approval_log_model');
+        $this->require_login();
+        $this->load->model(['Tka_model', 'Approval_log_model']);
     }
 
     public function index() {
-        $role = $this->session->userdata('role');
+        switch ($this->session->userdata('role')) {
+            case 'user':
+                $this->load->view('user/dashboard', [
+                    'tka' => $this->Tka_model->get_by_user($this->current_user_id()),
+                ]);
+                return;
 
-        if ($role == 'user') {
-            $data['tka'] = $this->Tka_model->get_by_user($this->session->userdata('user_id'));
-            $this->load->view('user/dashboard', $data);
+            case 'admin':
+                $this->load->view('admin/dashboard', $this->admin_dashboard_data());
+                return;
+
+            case 'operator':
+                redirect('operator/dashboard');
+                return;
+
+            default:
+                redirect('approval/index');
         }
-        elseif ($role == 'admin') {
-            // ========== DATA ADMIN (tetap sama seperti sebelumnya) ==========
-            $this->db->select('tka.*, users.perusahaan');
-            $this->db->from('tka');
-            $this->db->join('users', 'users.id = tka.user_id');
-            $this->db->order_by('tka.created_at', 'DESC');
-            $all_tka = $this->db->get()->result();
+    }
 
-            $total_perusahaan = $this->db->where('role', 'user')->count_all_results('users');
-            $total_tka = count($all_tka);
-            $proses = 0;
-            $selesai = 0;
-            $ditolak = 0;
-            foreach ($all_tka as $t) {
-                if (in_array($t->status, ['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) $proses++;
-                elseif ($t->status == 'SELESAI') $selesai++;
-                elseif ($t->status == 'DITOLAK') $ditolak++;
+    /**
+     * Data dashboard admin. Dioptimasi menjadi ±7 query tetap
+     * (versi lama menjalankan >100 query karena query di dalam loop).
+     */
+    private function admin_dashboard_data() {
+        $stage_counts = $this->Tka_model->count_grouped_by_status();
+        $proses  = array_sum(array_intersect_key($stage_counts, array_flip(PENDING_STATUSES)));
+        $selesai = $stage_counts['SELESAI'];
+        $ditolak = $stage_counts['DITOLAK'];
+        $chart6  = $this->Tka_model->get_chart_data_6months();
+
+        return [
+            'all_tka'          => $this->Tka_model->get_all_with_company(),
+            'total_tka'        => array_sum($stage_counts),
+            'total_tka_all'    => array_sum($stage_counts),
+            'total_perusahaan' => $this->db->where('role', 'user')->count_all_results('users'),
+            'proses'           => $proses,
+            'selesai'          => $selesai,
+            'ditolak'          => $ditolak,
+            'inactive_leads'   => $ditolak,
+            'stage_counts'     => $stage_counts,
+            'avg_time_stage'   => $this->avg_days_per_stage(),
+            'avg_convert_days' => $this->avg_days_to_finish(),
+            'recent_rejects'   => $this->db->select('role, catatan, created_at')->where('status', 'reject')
+                                           ->order_by('created_at', 'DESC')->limit(10)->get('approval_log')->result(),
+            'reasons_lost'     => $this->db->select('catatan, COUNT(*) AS total')->where('status', 'reject')
+                                           ->group_by('catatan')->order_by('total', 'DESC')->limit(5)->get('approval_log')->result(),
+            'chart_labels'     => json_encode($this->month_labels()),
+            'chart_data'       => json_encode($this->Tka_model->count_per_month()),
+            'status_data'      => json_encode([$proses, $selesai, $ditolak]),
+            'months'           => json_encode($chart6['months']),
+            'closed_won'       => json_encode($chart6['closed_won']),
+            'closed_lost'      => json_encode($chart6['closed_lost']),
+            'in_progress'      => json_encode($chart6['in_progress']),
+        ];
+    }
+
+    /**
+     * Rata-rata hari dari pengajuan dibuat sampai disetujui pejabat tiap tahap.
+     *
+     * @return array<string,float> ['MENUNGGU_KASI' => 1.2, ..., 'SELESAI' => 0, 'DITOLAK' => 0]
+     */
+    private function avg_days_per_stage() {
+        $result = array_fill_keys(TKA_STATUSES, 0);
+        unset($result['DRAFT']);
+
+        $rows = $this->db->query(
+            "SELECT al.role, AVG(TIMESTAMPDIFF(SECOND, t.created_at, al.created_at)) / 86400 AS avg_days
+             FROM approval_log al
+             JOIN tka t ON t.id = al.tka_id
+             WHERE al.status = 'approve' AND al.created_at > t.created_at
+             GROUP BY al.role"
+        )->result();
+
+        foreach ($rows as $r) {
+            if (isset(STATUS_BY_ROLE[$r->role])) {
+                $result[STATUS_BY_ROLE[$r->role]] = round((float) $r->avg_days, 1);
             }
-
-            $monthly = array_fill(1, 12, 0);
-            foreach ($all_tka as $t) {
-                $bulan = date('n', strtotime($t->created_at));
-                $monthly[$bulan]++;
-            }
-            $chart_labels = [$this->lang->line('month_jan'), $this->lang->line('month_feb'), $this->lang->line('month_mar'), $this->lang->line('month_apr'), $this->lang->line('month_mei'), $this->lang->line('month_jun'), $this->lang->line('month_jul'), $this->lang->line('month_agu'), $this->lang->line('month_sep'), $this->lang->line('month_okt'), $this->lang->line('month_nov'), $this->lang->line('month_des')];
-            $chart_data = array_values($monthly);
-            $status_data = [$proses, $selesai, $ditolak];
-
-            $statuses = ['MENUNGGU_KASI', 'MENUNGGU_KABID', 'MENUNGGU_SEKDIS', 'MENUNGGU_KADIS', 'SELESAI', 'DITOLAK'];
-            $stage_counts = [];
-            foreach ($statuses as $st) {
-                $stage_counts[$st] = $this->db->where('status', $st)->count_all_results('tka');
-            }
-
-            $avg_time_stage = [];
-            foreach ($statuses as $st) {
-                $role_map = '';
-                switch ($st) {
-                    case 'MENUNGGU_KASI':  $role_map = 'kasi'; break;
-                    case 'MENUNGGU_KABID': $role_map = 'kabid'; break;
-                    case 'MENUNGGU_SEKDIS': $role_map = 'sekdis'; break;
-                    case 'MENUNGGU_KADIS': $role_map = 'kadis'; break;
-                    default: $role_map = '';
-                }
-                if ($role_map) {
-                    $this->db->select('tka.created_at as tka_created, approval_log.created_at as log_created');
-                    $this->db->from('approval_log');
-                    $this->db->join('tka', 'tka.id = approval_log.tka_id');
-                    $this->db->where('approval_log.status', 'approve');
-                    $this->db->where('approval_log.role', $role_map);
-                    $logs = $this->db->get()->result();
-                    $total_days = 0;
-                    $count = 0;
-                    foreach ($logs as $log) {
-                        $diff = (strtotime($log->log_created) - strtotime($log->tka_created)) / (60 * 60 * 24);
-                        if ($diff > 0) {
-                            $total_days += $diff;
-                            $count++;
-                        }
-                    }
-                    $avg_time_stage[$st] = ($count > 0) ? round($total_days / $count, 1) : 0;
-                } else {
-                    $avg_time_stage[$st] = 0;
-                }
-            }
-
-            $recent_rejects = $this->db->select('role, catatan, created_at')
-                                      ->from('approval_log')
-                                      ->where('status', 'reject')
-                                      ->order_by('created_at', 'DESC')
-                                      ->limit(10)
-                                      ->get()
-                                      ->result();
-
-            $reasons_lost = $this->db->select('catatan, COUNT(*) as total')
-                                      ->from('approval_log')
-                                      ->where('status', 'reject')
-                                      ->group_by('catatan')
-                                      ->order_by('total', 'DESC')
-                                      ->limit(5)
-                                      ->get()
-                                      ->result();
-
-            $months = [];
-            $closed_won = [];
-            $closed_lost = [];
-            $in_progress = [];
-            for ($i = 5; $i >= 0; $i--) {
-                $bulan = date('Y-m', strtotime("-$i months"));
-                $bulan_nama = date('M', strtotime("-$i months"));
-                $months[] = $bulan_nama;
-                $start = $bulan . '-01';
-                $end = date('Y-m-t', strtotime($start));
-                $won = $this->db->where('status', 'SELESAI')->where('created_at >=', $start)->where('created_at <=', $end)->count_all_results('tka');
-                $lost = $this->db->where('status', 'DITOLAK')->where('created_at >=', $start)->where('created_at <=', $end)->count_all_results('tka');
-                $progress = $this->db->group_start()
-                                ->where('status', 'MENUNGGU_KASI')
-                                ->or_where('status', 'MENUNGGU_KABID')
-                                ->or_where('status', 'MENUNGGU_SEKDIS')
-                                ->or_where('status', 'MENUNGGU_KADIS')
-                                ->group_end()
-                                ->where('created_at >=', $start)
-                                ->where('created_at <=', $end)
-                                ->count_all_results('tka');
-                $closed_won[] = $won;
-                $closed_lost[] = $lost;
-                $in_progress[] = $progress;
-            }
-
-            $total_tka_all = $this->db->count_all('tka');
-            $avg_convert_days = 0;
-            $finished = $this->db->select('id, created_at')->where('status', 'SELESAI')->order_by('id', 'DESC')->limit(100)->get('tka')->result();
-            $total_diff = 0;
-            $count_finished = count($finished);
-            if ($count_finished > 0) {
-                foreach ($finished as $f) {
-                    $approve_log = $this->db->select('created_at')->where('tka_id', $f->id)->where('status', 'approve')->order_by('id', 'DESC')->limit(1)->get('approval_log')->row();
-                    if ($approve_log) {
-                        $diff = (strtotime($approve_log->created_at) - strtotime($f->created_at)) / (60 * 60 * 24);
-                        if ($diff > 0) $total_diff += $diff;
-                    }
-                }
-                $avg_convert_days = round($total_diff / $count_finished, 1);
-            }
-            $inactive_leads = $ditolak;
-
-            $data = [
-                'all_tka'           => $all_tka,
-                'total_tka'         => $total_tka,
-                'total_perusahaan'  => $total_perusahaan,
-                'proses'            => $proses,
-                'selesai'           => $selesai,
-                'ditolak'           => $ditolak,
-                'chart_labels'      => json_encode($chart_labels),
-                'chart_data'        => json_encode($chart_data),
-                'status_data'       => json_encode($status_data),
-                'stage_counts'      => $stage_counts,
-                'avg_time_stage'    => $avg_time_stage,
-                'recent_rejects'    => $recent_rejects,
-                'reasons_lost'      => $reasons_lost,
-                'months'            => json_encode($months),
-                'closed_won'        => json_encode($closed_won),
-                'closed_lost'       => json_encode($closed_lost),
-                'in_progress'       => json_encode($in_progress),
-                'total_tka_all'     => $total_tka_all,
-                'avg_convert_days'  => $avg_convert_days,
-                'inactive_leads'    => $inactive_leads
-            ];
-            $this->load->view('admin/dashboard', $data);
         }
-        elseif ($role == 'operator') {
-            redirect('operator/dashboard');
-        }
-        else {
-            redirect('approval/index');
-        }
+        return $result;
+    }
+
+    /** Rata-rata hari dari pengajuan sampai SELESAI (100 pengajuan selesai terakhir). */
+    private function avg_days_to_finish() {
+        $row = $this->db->query(
+            "SELECT AVG(GREATEST(TIMESTAMPDIFF(SECOND, t.created_at, la.last_approve), 0)) / 86400 AS avg_days
+             FROM (SELECT id, created_at FROM tka WHERE status = 'SELESAI' ORDER BY id DESC LIMIT 100) t
+             JOIN (SELECT tka_id, MAX(created_at) AS last_approve
+                   FROM approval_log WHERE status = 'approve' GROUP BY tka_id) la ON la.tka_id = t.id"
+        )->row();
+        return $row && $row->avg_days !== NULL ? round((float) $row->avg_days, 1) : 0;
+    }
+
+    private function month_labels() {
+        $keys = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+        return array_map(function ($k) {
+            return $this->lang->line('month_' . $k);
+        }, $keys);
     }
 }

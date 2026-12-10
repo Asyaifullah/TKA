@@ -1,10 +1,15 @@
 <?php
-// =============================================
-// File: application/controllers/Cron.php
-// Hanya bisa dijalankan via CLI
-// =============================================
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * Cron — pemeriksa SLA approval. HANYA bisa dijalankan lewat command line:
+ *
+ *     php index.php cron run
+ *
+ * Jadwalkan tiap 15-60 menit (Task Scheduler Windows / crontab Linux).
+ * Proses: (1) kirim pengingat mendekati deadline, (2) tandai yang lewat
+ * deadline, (3) eskalasi ke atasan, (4) bersihkan data rate-limit kedaluwarsa.
+ */
 class Cron extends CI_Controller {
 
     public function __construct() {
@@ -13,9 +18,8 @@ class Cron extends CI_Controller {
         if (!is_cli()) {
             show_404();
         }
-        $this->load->model('approval_log_model');
-        $this->load->model('tka_model');
-        $this->load->helper('my_helper');
+        $this->db->query("SET time_zone = '+07:00'");
+        $this->load->model(['Approval_log_model', 'Tka_model', 'Notification_model']);
     }
 
     /**
@@ -32,7 +36,13 @@ class Cron extends CI_Controller {
         
         // 3. Eskalasi
         $this->eskalasi();
-        
+
+        // 4. Bersihkan data rate-limit & sesi kedaluwarsa
+        if ($this->db->table_exists('rate_limits')) {
+            $this->db->where('expires_at <', time())->delete('rate_limits');
+        }
+        $this->db->where('timestamp <', time() - 86400)->delete('ci_sessions');
+
         echo "[CRON] Selesai.\n";
     }
 
@@ -40,10 +50,10 @@ class Cron extends CI_Controller {
      * Proses 1: Kirim notifikasi reminder ke approver yang mendekati deadline
      */
     private function kirim_reminder() {
-        $logs = $this->approval_log_model->get_approaching_deadline();
+        $logs = $this->Approval_log_model->get_approaching_deadline();
         
         foreach ($logs as $log) {
-            $sla = $this->approval_log_model->get_sla_by_level($log->level);
+            $sla = $this->Approval_log_model->get_sla_by_level($log->level);
             if (!$sla || !$sla->reminder_jam) continue;
             
             // Hitung sisa jam
@@ -58,11 +68,11 @@ class Cron extends CI_Controller {
                 if ($approver) {
                     $message = "Pengingat: Pengajuan TKA #{$log->tka_id} menunggu persetujuan Anda. "
                              . "Batas waktu: " . sisa_waktu_label($log->sla_deadline);
-                    $this->send_notification($approver->id, $message, 'reminder');
+                    $this->Notification_model->add($approver->id, 'Pengingat Batas Waktu', $message, 'approval/detail/' . $log->tka_id, 'reminder');
                 }
                 
                 // Tandai sudah di-warned
-                $this->approval_log_model->set_warned($log->id);
+                $this->Approval_log_model->set_warned($log->id);
                 echo "[REMINDER] Level {$log->level} TKA#{$log->tka_id} - sisa " . round($diff_hours,1) . " jam\n";
             }
         }
@@ -72,27 +82,27 @@ class Cron extends CI_Controller {
      * Proses 2: Tandai overdue dan notifikasi ke approver & user
      */
     private function tandai_overdue() {
-        $logs = $this->approval_log_model->get_new_overdue();
+        $logs = $this->Approval_log_model->get_new_overdue();
         
         foreach ($logs as $log) {
             // Tandai overdue
-            $this->approval_log_model->set_overdue($log->id);
-            $this->tka_model->set_overdue_flag($log->tka_id, 1);
+            $this->Approval_log_model->set_overdue($log->id);
+            $this->Tka_model->set_overdue_flag($log->tka_id, 1);
             
             // Notifikasi ke approver
             $approver = $this->get_approver_by_level($log->tka_id, $log->level);
             if ($approver) {
                 $msg = "Peringatan: Pengajuan TKA #{$log->tka_id} telah melewati batas waktu persetujuan!";
-                $this->send_notification($approver->id, $msg, 'overdue');
+                $this->Notification_model->add($approver->id, 'Melewati Batas Waktu', $msg, 'approval/detail/' . $log->tka_id, 'overdue');
             }
             
             // Notifikasi ke user pemohon
-            $tka = $this->tka_model->get_detail_tka($log->tka_id);
+            $tka = $this->Tka_model->get_detail_tka($log->tka_id);
             if ($tka && $tka->user_id) {
                 $nama_level = APPROVAL_LEVELS[$log->level] ?? '';
                 $msg_user = "Pengajuan TKA Anda (#{$log->tka_id}) mengalami keterlambatan pada tahap "
                           . label_status_tka($nama_level) . ". Kami sedang menindaklanjuti.";
-                $this->send_notification($tka->user_id, $msg_user, 'overdue');
+                $this->Notification_model->add($tka->user_id, 'Keterlambatan Proses', $msg_user, 'user/detail/' . $log->tka_id, 'overdue');
             }
             
             echo "[OVERDUE] Level {$log->level} TKA#{$log->tka_id} - deadline " . $log->sla_deadline . "\n";
@@ -103,7 +113,7 @@ class Cron extends CI_Controller {
      * Proses 3: Eskalasi ke level di atasnya
      */
     private function eskalasi() {
-        $logs = $this->approval_log_model->get_not_escalated_overdue();
+        $logs = $this->Approval_log_model->get_not_escalated_overdue();
         
         foreach ($logs as $log) {
             $level_asal = $log->level;
@@ -120,11 +130,11 @@ class Cron extends CI_Controller {
             }
             
             if ($penerima) {
-                $tka = $this->tka_model->get_detail_tka($log->tka_id);
+                $tka = $this->Tka_model->get_detail_tka($log->tka_id);
                 $level_nama = isset(APPROVAL_LEVELS[$level_asal]) ? label_status_tka(APPROVAL_LEVELS[$level_asal]) : '';
                 $msg = "Eskalasi: Pengajuan TKA #{$log->tka_id} pada tahap {$level_nama} telah melewati batas waktu. "
                      . "Mohon segera ditindaklanjuti.";
-                $this->send_notification($penerima->id, $msg, 'eskalasi');
+                $this->Notification_model->add($penerima->id, 'Eskalasi Pengajuan', $msg, NULL, 'eskalasi');
                 
                 // Catat eskalasi
                 $this->db->insert('escalation_log', [
@@ -141,7 +151,7 @@ class Cron extends CI_Controller {
             }
             
             // Tandai sudah dieskalasi
-            $this->approval_log_model->set_escalated($log->id);
+            $this->Approval_log_model->set_escalated($log->id);
         }
     }
 
@@ -154,18 +164,5 @@ class Cron extends CI_Controller {
         $role = ROLE_BY_LEVEL[$level] ?? null;
         if (!$role) return null;
         return $this->db->where('role', $role)->get('users')->row();
-    }
-
-    /**
-     * Kirim notifikasi in-app (sesuaikan dengan sistem notifikasi Anda)
-     */
-    private function send_notification($user_id, $message, $type = 'info') {
-        $this->db->insert('notifications', [
-            'user_id' => $user_id,
-            'message' => $message,
-            'type'    => $type,
-            'is_read' => 0,
-            'created_at' => date('Y-m-d H:i:s')
-        ]);
     }
 }

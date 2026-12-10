@@ -25,8 +25,7 @@
             flex: 0 0 200px;
             font-size: 0.73rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+
             color: var(--c-text-muted);
             padding-top: 1px;
         }
@@ -98,8 +97,7 @@
             font-weight: 600;
             color: var(--c-text-muted);
             margin-top: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+
         }
         .step.done .step-label  { color: var(--c-primary); }
         .step.active .step-label { color: var(--c-primary); }
@@ -109,7 +107,6 @@
         .reject-box {
             background: #fff1f2;
             border: 1px solid #fecdd3;
-            border-left: 4px solid #f43f5e;
             border-radius: var(--r-md);
             padding: 14px 16px;
             font-size: 0.82rem;
@@ -222,7 +219,6 @@
             font-weight: 700;
             padding: 2px 8px;
             border-radius: 20px;
-            text-transform: uppercase;
         }
         .tl-badge.approve { background: #ecfdf5; color: #065f46; }
         .tl-badge.reject  { background: #fff1f2; color: #9f1239; }
@@ -270,7 +266,7 @@
             gap: 7px;
             text-decoration: none;
             transition: background 0.15s, transform 0.1s;
-            box-shadow: 0 2px 8px rgba(26,107,82,0.25);
+            box-shadow: 0 2px 8px rgba(8,116,86,0.25);
         }
         .btn-dl:hover { background: #145c44; transform: translateY(-1px); color: white; text-decoration: none; }
 
@@ -314,6 +310,8 @@
             .doc-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -410,22 +408,25 @@
 
                 <?php if($is_rejected): ?>
                     <!-- Rejection notice -->
-                    <?php if(!empty($logs)):
-                        $reject_log = null;
-                        foreach($logs as $log) {
-                            if($log->status == 'reject' && !is_system_log($log->catatan, $system_note_patterns)) {
-                                $reject_log = $log;
-                            }
+                    <?php
+                    // Cari catatan penolakan terakhir dari petugas (bukan catatan sistem).
+                    $reject_log = null;
+                    foreach (($logs ?? []) as $log) {
+                        if ($log->status == 'reject' && ! is_system_log($log->catatan, $system_note_patterns)) {
+                            $reject_log = $log;
                         }
-                        if($reject_log): ?>
+                    }
+                    ?>
+                    <!-- Kotak penolakan selalu tampil; catatan hanya jika tersedia -->
                     <div class="reject-box">
                         <strong><i class="fas fa-times-circle me-1"></i> <?= $this->lang->line('tka_rejection_title') ?: 'Pengajuan Ditolak' ?></strong>
+                        <?php if ($reject_log): ?>
                         <?= nl2br(htmlspecialchars($reject_log->catatan)) ?>
                         <div style="margin-top:7px; font-size:0.72rem; color:#b91c1c; opacity:0.8;">
-                            <?= $this->lang->line('tka_rejected_by') ?: 'Oleh:' ?> <?= ucfirst($reject_log->role) ?> &nbsp;·&nbsp; <?= date('d M Y, H:i', strtotime($reject_log->created_at)) ?>
+                            <?= $this->lang->line('tka_rejected_by') ?: 'Oleh:' ?> <?= e(ucfirst($reject_log->role)) ?> &nbsp;·&nbsp; <?= date('d M Y, H:i', strtotime($reject_log->created_at)) ?>
                         </div>
+                        <?php endif; ?>
                     </div>
-                    <?php endif; endif; ?>
                 <?php else: ?>
                     <!-- Stepper -->
                     <?php
@@ -547,12 +548,12 @@
             <div style="padding:4px 22px 16px;">
 
                 <!-- Identitas Dokumen -->
-                <div style="padding-top:14px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:14px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_identity_docs') ?: 'Dokumen Identitas' ?>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_passport_no') ?: 'Nomor Passport' ?></div>
-                    <div class="info-val <?= empty($tka->passport_no) ? 'empty' : '' ?>"><?= $tka->passport_no ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->passport_no) ? 'empty' : '' ?>"><?= (isset($tka->passport_no) && $tka->passport_no !== '') ? e($tka->passport_no) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_passport_expiry') ?: 'Masa Berlaku Passport' ?></div>
@@ -562,20 +563,20 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_kitas_no') ?: 'Nomor KITAS' ?></div>
-                    <div class="info-val <?= empty($tka->kitas_no) ? 'empty' : '' ?>"><?= $tka->kitas_no ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->kitas_no) ? 'empty' : '' ?>"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_stm_no') ?: 'Nomor STM' ?></div>
-                    <div class="info-val <?= empty($tka->stm_no) ? 'empty' : '' ?>"><?= $tka->stm_no ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->stm_no) ? 'empty' : '' ?>"><?= (isset($tka->stm_no) && $tka->stm_no !== '') ? e($tka->stm_no) : '—' ?></div>
                 </div>
 
                 <!-- RPTKA -->
-                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_rptka_data') ?: 'Data RPTKA' ?>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_rptka_no') ?: 'Nomor RPTKA' ?></div>
-                    <div class="info-val <?= empty($tka->rptka_no) ? 'empty' : '' ?>"><?= $tka->rptka_no ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->rptka_no) ? 'empty' : '' ?>"><?= (isset($tka->rptka_no) && $tka->rptka_no !== '') ? e($tka->rptka_no) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_rptka_date') ?: 'Tanggal RPTKA' ?></div>
@@ -585,16 +586,16 @@
                 </div>
 
                 <!-- Data Pribadi -->
-                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_personal_data') ?: 'Data Pribadi TKA' ?>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_position') ?: 'Jabatan' ?></div>
-                    <div class="info-val <?= empty($tka->jabatan) ? 'empty' : '' ?>"><?= $tka->jabatan ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->jabatan) ? 'empty' : '' ?>"><?= (isset($tka->jabatan) && $tka->jabatan !== '') ? e($tka->jabatan) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_birthplace') ?: 'Tempat Lahir' ?></div>
-                    <div class="info-val <?= empty($tka->tempat_lahir) ? 'empty' : '' ?>"><?= $tka->tempat_lahir ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->tempat_lahir) ? 'empty' : '' ?>"><?= (isset($tka->tempat_lahir) && $tka->tempat_lahir !== '') ? e($tka->tempat_lahir) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_birthdate') ?: 'Tanggal Lahir' ?></div>
@@ -604,11 +605,11 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_nationality') ?: 'Kebangsaan' ?></div>
-                    <div class="info-val <?= empty($tka->negara_asal) ? 'empty' : '' ?>"><?= $tka->negara_asal ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->negara_asal) ? 'empty' : '' ?>"><?= (isset($tka->negara_asal) && $tka->negara_asal !== '') ? e($tka->negara_asal) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_gender') ?: 'Jenis Kelamin' ?></div>
-                    <div class="info-val <?= empty($tka->jenis_kelamin) ? 'empty' : '' ?>"><?= $tka->jenis_kelamin ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->jenis_kelamin) ? 'empty' : '' ?>"><?= (isset($tka->jenis_kelamin) && $tka->jenis_kelamin !== '') ? e($tka->jenis_kelamin) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_address') ?: 'Alamat Tinggal' ?></div>
@@ -618,12 +619,12 @@
                 </div>
 
                 <!-- Notifikasi & Pekerjaan -->
-                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--c-primary);">
+                <div style="padding-top:18px; padding-bottom:4px; font-size:0.68rem; font-weight:700; color:var(--c-primary);">
                     <?= $this->lang->line('tka_notif_work') ?: 'Notifikasi & Pekerjaan' ?>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_no') ?: 'Nomor Notifikasi' ?></div>
-                    <div class="info-val <?= empty($tka->notifikasi_no) ? 'empty' : '' ?>"><?= $tka->notifikasi_no ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->notifikasi_no) ? 'empty' : '' ?>"><?= (isset($tka->notifikasi_no) && $tka->notifikasi_no !== '') ? e($tka->notifikasi_no) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_date') ?: 'Tanggal Notifikasi' ?></div>
@@ -633,15 +634,15 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_type') ?: 'Jenis Notifikasi' ?></div>
-                    <div class="info-val <?= empty($tka->jenis_notifikasi) ? 'empty' : '' ?>"><?= $tka->jenis_notifikasi ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->jenis_notifikasi) ? 'empty' : '' ?>"><?= (isset($tka->jenis_notifikasi) && $tka->jenis_notifikasi !== '') ? e($tka->jenis_notifikasi) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_expiry') ?: 'Masa Berlaku Notifikasi' ?></div>
-                    <div class="info-val <?= empty($tka->masa_berlaku_notifikasi) ? 'empty' : '' ?>"><?= $tka->masa_berlaku_notifikasi ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->masa_berlaku_notifikasi) ? 'empty' : '' ?>"><?= (isset($tka->masa_berlaku_notifikasi) && $tka->masa_berlaku_notifikasi !== '') ? e($tka->masa_berlaku_notifikasi) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_work_location') ?: 'Lokasi Kerja' ?></div>
-                    <div class="info-val <?= empty($tka->lokasi_kerja) ? 'empty' : '' ?>"><?= $tka->lokasi_kerja ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->lokasi_kerja) ? 'empty' : '' ?>"><?= (isset($tka->lokasi_kerja) && $tka->lokasi_kerja !== '') ? e($tka->lokasi_kerja) : '—' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_dkp_paid') ?: 'Lunas DKP-TKA' ?></div>
@@ -663,7 +664,7 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_business_field') ?: 'Bidang Usaha' ?></div>
-                    <div class="info-val <?= empty($tka->bidang_usaha) ? 'empty' : '' ?>"><?= $tka->bidang_usaha ?? '—' ?></div>
+                    <div class="info-val <?= empty($tka->bidang_usaha) ? 'empty' : '' ?>"><?= (isset($tka->bidang_usaha) && $tka->bidang_usaha !== '') ? e($tka->bidang_usaha) : '—' ?></div>
                 </div>
 
             </div>
@@ -723,7 +724,7 @@
                         </div>
                         <div class="tl-body">
                             <div class="tl-header">
-                                <span class="tl-role"><?= ucfirst($log->role) ?></span>
+                                <span class="tl-role"><?= e(ucfirst($log->role)) ?></span>
                                 <span class="tl-badge <?= $log->status == 'approve' ? 'approve' : 'reject' ?>">
                                     <?= $log->status == 'approve' ? ($this->lang->line('tka_approved') ?: 'Disetujui') : ($this->lang->line('tka_status_rejected') ?: 'Ditolak') ?>
                                 </span>

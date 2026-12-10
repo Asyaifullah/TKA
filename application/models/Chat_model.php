@@ -1,88 +1,117 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+/**
+ * Chat_model — percakapan antara PERUSAHAAN dan STAF Disnaker (admin/operator).
+ * Tabel: chat_messages
+ *
+ * Konsep "kotak masuk bersama": setiap perusahaan punya SATU utas percakapan
+ * dengan Disnaker. Admin maupun operator melihat dan membalas utas yang sama,
+ * sehingga perusahaan selalu melihat semua balasan staf.
+ *
+ *   - Pesan dari perusahaan → is_read_admin menandai sudah dibaca staf
+ *   - Pesan dari staf       → is_read_user menandai sudah dibaca perusahaan
+ *
+ * Semua query memakai parameter binding / Query Builder (anti SQL injection).
+ */
 class Chat_model extends CI_Model {
-    public function __construct() {
-        parent::__construct();
-        $this->load->database();
-    }
 
-    // Kirim pesan
+    /** @return int ID pesan (0 bila gagal) */
     public function send_message($from, $to, $message) {
-        $data = [
-            'from_user_id' => $from,
-            'to_user_id'   => $to,
+        $this->db->insert('chat_messages', [
+            'from_user_id' => (int) $from,
+            'to_user_id'   => (int) $to,
             'message'      => $message,
-            'created_at'   => date('Y-m-d H:i:s')
-        ];
-        $this->db->insert('chat_messages', $data);
-        return $this->db->insert_id();
+            'created_at'   => date('Y-m-d H:i:s'),
+        ]);
+        return (int) $this->db->insert_id();
     }
 
-    // Ambil percakapan antara dua user
-    public function get_conversation($user1, $user2, $limit = 100) {
-        $this->db->where("(from_user_id = $user1 AND to_user_id = $user2) OR (from_user_id = $user2 AND to_user_id = $user1)");
-        $this->db->order_by('created_at', 'ASC');
-        $this->db->limit($limit);
-        return $this->db->get('chat_messages')->result();
+    /**
+     * Utas percakapan satu perusahaan, urut kronologis.
+     *
+     * @param int $company_id ID akun perusahaan
+     * @param int $limit      Jumlah pesan terbaru yang diambil
+     * @param int $after_id   Hanya pesan dengan id > nilai ini (untuk polling)
+     */
+    public function get_thread($company_id, $limit = 100, $after_id = 0) {
+        $company_id = (int) $company_id;
+        $this->db->group_start()
+                 ->where('from_user_id', $company_id)
+                 ->or_where('to_user_id', $company_id)
+                 ->group_end();
+        if ($after_id > 0) {
+            $this->db->where('id >', (int) $after_id);
+        }
+        $rows = $this->db->order_by('id', 'DESC')->limit((int) $limit)->get('chat_messages')->result();
+        return array_reverse($rows);
     }
 
-    // Tandai pesan dari user ke admin sudah dibaca oleh admin
-    public function mark_as_read_admin($from_user_id, $to_admin_id) {
-        $this->db->where('from_user_id', $from_user_id);
-        $this->db->where('to_user_id', $to_admin_id);
-        $this->db->update('chat_messages', ['is_read_admin' => 1]);
+    /** Staf membuka utas → semua pesan dari perusahaan tsb ditandai dibaca. */
+    public function mark_read_by_staff($company_id) {
+        $this->db->where('from_user_id', (int) $company_id)
+                 ->where('is_read_admin', 0)
+                 ->update('chat_messages', ['is_read_admin' => 1]);
     }
 
-    // Tandai pesan dari admin ke user sudah dibaca oleh user
-    public function mark_as_read_user($from_admin_id, $to_user_id) {
-        $this->db->where('from_user_id', $from_admin_id);
-        $this->db->where('to_user_id', $to_user_id);
-        $this->db->update('chat_messages', ['is_read_user' => 1]);
+    /** Perusahaan membuka chat → semua balasan staf ditandai dibaca. */
+    public function mark_read_by_company($company_id) {
+        $this->db->where('to_user_id', (int) $company_id)
+                 ->where('is_read_user', 0)
+                 ->update('chat_messages', ['is_read_user' => 1]);
     }
 
-    // Jumlah pesan belum dibaca oleh admin
-    public function count_unread_admin($admin_id) {
-        return $this->db->where('to_user_id', $admin_id)
-                        ->where('is_read_admin', 0)
-                        ->count_all_results('chat_messages');
+    /** Jumlah pesan perusahaan yang belum dibaca staf (semua perusahaan). */
+    public function count_unread_for_staff() {
+        return $this->db->from('chat_messages m')
+                        ->join('users u', 'u.id = m.from_user_id')
+                        ->where('u.role', 'user')
+                        ->where('m.is_read_admin', 0)
+                        ->count_all_results();
     }
 
-    // Jumlah pesan belum dibaca oleh user
-    public function count_unread_user($user_id) {
-        return $this->db->where('to_user_id', $user_id)
+    /** Jumlah balasan staf yang belum dibaca perusahaan. */
+    public function count_unread_for_company($company_id) {
+        return $this->db->where('to_user_id', (int) $company_id)
                         ->where('is_read_user', 0)
                         ->count_all_results('chat_messages');
     }
 
-    // Ambil daftar perusahaan (user) yang pernah chat dengan admin, lengkap dengan pesan terakhir, waktu, dan unread count
-    public function get_users_with_last_message($admin_id) {
-        // Ambil semua user dengan role 'user'
-        $users = $this->db->select('id, nama, perusahaan')
-                          ->where('role', 'user')
-                          ->get('users')->result();
+    /**
+     * Daftar semua perusahaan + pesan terakhir, waktu, dan jumlah belum dibaca.
+     * Satu query (versi lama: 2 query per perusahaan / N+1). Terbaru di atas.
+     *
+     * @param int $staff_id ID staf yang melihat (untuk penanda "pesan dari saya")
+     */
+    public function get_company_threads($staff_id) {
+        $sql = "SELECT u.id, u.nama, u.perusahaan,
+                       COALESCE(last.message, '') AS last_message,
+                       COALESCE(last.created_at, '0000-00-00 00:00:00') AS last_message_time,
+                       (last.from_user_id = ?) AS last_message_from_me,
+                       COALESCE(unread.cnt, 0) AS unread_count
+                FROM users u
+                LEFT JOIN (
+                    SELECT CASE WHEN cu.role = 'user' THEN m.from_user_id ELSE m.to_user_id END AS company_id,
+                           MAX(m.id) AS last_id
+                    FROM chat_messages m
+                    JOIN users cu ON cu.id = m.from_user_id
+                    GROUP BY company_id
+                ) lm ON lm.company_id = u.id
+                LEFT JOIN chat_messages last ON last.id = lm.last_id
+                LEFT JOIN (
+                    SELECT from_user_id, COUNT(*) AS cnt
+                    FROM chat_messages
+                    WHERE is_read_admin = 0
+                    GROUP BY from_user_id
+                ) unread ON unread.from_user_id = u.id
+                WHERE u.role = 'user'
+                ORDER BY (lm.last_id IS NULL), lm.last_id DESC, u.perusahaan ASC";
 
-        foreach ($users as $user) {
-            // Pesan terakhir antara admin dan user ini
-            $sql = "SELECT message, created_at, from_user_id FROM chat_messages 
-                    WHERE (from_user_id = ? AND to_user_id = ?) OR (from_user_id = ? AND to_user_id = ?)
-                    ORDER BY created_at DESC LIMIT 1";
-            $last = $this->db->query($sql, [$admin_id, $user->id, $user->id, $admin_id])->row();
-
-            $user->last_message = $last ? $last->message : '';
-            $user->last_message_time = $last ? $last->created_at : '0000-00-00 00:00:00';
-            $user->last_message_from_me = ($last && $last->from_user_id == $admin_id);
-
-            // Hitung pesan belum dibaca oleh admin (dari user ke admin, is_read_admin = 0)
-            $unread = $this->db->select('COUNT(*) as unread')
-                               ->from('chat_messages')
-                               ->where('to_user_id', $admin_id)
-                               ->where('from_user_id', $user->id)
-                               ->where('is_read_admin', 0)
-                               ->get()->row();
-            $user->unread_count = $unread ? (int)$unread->unread : 0;
+        $users = $this->db->query($sql, [(int) $staff_id])->result();
+        foreach ($users as $u) {
+            $u->unread_count         = (int) $u->unread_count;
+            $u->last_message_from_me = (bool) $u->last_message_from_me;
         }
         return $users;
     }
 }
-?>

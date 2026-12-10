@@ -149,3 +149,26 @@ $lang['tka_replace_files'] = 'Ganti Berkas';
 $lang['tka_uploaded_files'] = 'Berkas Terupload';
 $lang['tka_no_files'] = 'Belum ada berkas yang diupload.';
 $lang['tka_edit_data'] = 'Edit Data TKA';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['tka_back'] = 'Kembali';
+$lang['tka_back_to_list'] = 'Kembali ke daftar';
+$lang['tka_complete_detail'] = 'Lengkapi Data Detail TKA';
+$lang['tka_complete_info'] = '<strong>Lengkapi semua data wajib (*)</strong> — setelah disimpan, pengajuan akan otomatis masuk ke antrian verifikasi.';
+$lang['tka_confirm_save_submit'] = 'Simpan data dan ajukan?';
+$lang['tka_edit_title'] = 'Edit TKA';
+$lang['tka_female'] = 'Perempuan';
+$lang['tka_male'] = 'Laki-laki';
+$lang['tka_identity'] = 'Identitas';
+$lang['tka_lock_msg1'] = 'Pengajuan sudah diproses lebih lanjut (status:';
+$lang['tka_lock_msg2'] = 'Data tidak dapat diedit. Hubungi admin jika diperlukan perubahan.';
+$lang['tka_log_new_submission'] = 'Pengajuan baru oleh perusahaan';
+$lang['tka_log_revision'] = 'Perbaikan setelah penolakan oleh ';
+$lang['tka_name'] = 'Nama TKA';
+$lang['tka_not_found'] = 'Data TKA tidak ditemukan.';
+$lang['tka_notif_new'] = 'Baru';
+$lang['tka_notif_extend'] = 'Perpanjangan';
+$lang['tka_notif_short'] = 'Jangka Pendek';
+$lang['tka_replace_note'] = 'Upload ulang untuk mengganti berkas lama. Kosongkan field jika tidak ingin mengubah. Maks. <strong>2 MB</strong> per file.';
+$lang['tka_select'] = '— Pilih —';
+$lang['upload_tka'] = 'Upload Pengajuan TKA';

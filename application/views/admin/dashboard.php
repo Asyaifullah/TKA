@@ -11,18 +11,18 @@
 
     <style>
     :root {
-        --bg:         #f4f6f9;
+        --bg:         #f6f8f7;
         --surface:    #ffffff;
-        --surface-2:  #f8fafc;
-        --border:     #e8ecf0;
+        --surface-2:  #f6f8f7;
+        --border:     #dde5e1;
         --border-2:   #d0d7e0;
         --ink:        #0f1923;
         --ink-2:      #3d4f60;
         --ink-3:      #7a8fa6;
-        --green:      #1a6b52;
+        --green:      #087456;
         --green-mid:  #22896a;
         --green-light:#e8f5f0;
-        --green-glow: rgba(26,107,82,0.12);
+        --green-glow: rgba(8,116,86,0.12);
         --amber:      #c06500;
         --amber-light:#fff4e6;
         --blue:       #1557a5;
@@ -115,7 +115,7 @@
     .admin-chip {
         display: flex; align-items: center; gap: 7px;
         background: var(--green-light);
-        border: 1px solid rgba(26,107,82,0.2);
+        border: 1px solid rgba(8,116,86,0.2);
         border-radius: var(--r-sm);
         padding: 5px 11px;
         font-size: 0.73rem; font-weight: 600;
@@ -183,7 +183,7 @@
     }
     .nd-header-left { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--ink); }
     .nd-icon { width: 26px; height: 26px; background: var(--green-light); color: var(--green); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11px; }
-    .nd-mark-all { font-size: 0.68rem; font-weight: 600; color: var(--green); text-decoration: none; padding: 3px 9px; border-radius: 20px; border: 1px solid rgba(26,107,82,0.2); background: var(--green-light); transition: background 0.15s; white-space: nowrap; }
+    .nd-mark-all { font-size: 0.68rem; font-weight: 600; color: var(--green); text-decoration: none; padding: 3px 9px; border-radius: 20px; border: 1px solid rgba(8,116,86,0.2); background: var(--green-light); transition: background 0.15s; white-space: nowrap; }
     .nd-mark-all:hover { background: #c5e8e1; }
     .nd-tabs { display: flex; border-bottom: 1px solid var(--border); }
     .nd-tab { flex: 1; padding: 9px 0; text-align: center; font-size: 0.72rem; font-weight: 600; color: var(--ink-3); cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; user-select: none; }
@@ -209,7 +209,7 @@
     .nd-item-msg { font-size: 0.71rem; color: var(--ink-3); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .nd-item-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
     .nd-item-time { font-size: 0.64rem; color: var(--ink-3); font-family: var(--mono); }
-    .nd-item-type { font-size: 0.6rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nd-item-type { font-size: 0.6rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
     .nd-item-type.chat   { background: var(--blue-light);  color: var(--blue); }
     .nd-item-type.system { background: var(--green-light); color: var(--green); }
     .nd-item-unread-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
@@ -244,7 +244,7 @@
     .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
     .stat-card:nth-child(1){animation-delay:0.05s;} .stat-card:nth-child(2){animation-delay:0.10s;}
     .stat-card:nth-child(3){animation-delay:0.15s;} .stat-card:nth-child(4){animation-delay:0.20s;}
-    .stat-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+    .stat-card::after { content: none; display: none; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 var(--r-lg) var(--r-lg); }
     .stat-card.c-total::after  { background: var(--green); }
     .stat-card.c-proses::after { background: var(--amber); }
     .stat-card.c-selesai::after{ background: var(--blue); }
@@ -254,7 +254,7 @@
     .stat-icon.proses  { background: var(--amber-light); color: var(--amber); }
     .stat-icon.selesai { background: var(--blue-light);  color: var(--blue); }
     .stat-icon.ditolak { background: var(--red-light);   color: var(--red); }
-    .stat-label { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-3); margin-bottom: 5px; }
+    .stat-label { font-size: 0.67rem; font-weight: 700; color: var(--ink-3); margin-bottom: 5px; }
     .stat-value { font-size: 2rem; font-weight: 800; letter-spacing: -1px; line-height: 1; font-family: var(--mono); }
     .stat-value.total   { color: var(--green); }
     .stat-value.proses  { color: var(--amber); }
@@ -267,11 +267,11 @@
     .surface-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .surface-title { font-size: 0.82rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
     .surface-title-icon { width: 26px; height: 26px; background: var(--green-light); color: var(--green); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; }
-    .surface-badge { font-size: 0.66rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: var(--green-light); color: var(--green); border: 1px solid rgba(26,107,82,0.15); white-space: nowrap; }
+    .surface-badge { font-size: 0.66rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: var(--green-light); color: var(--green); border: 1px solid rgba(8,116,86,0.15); white-space: nowrap; }
 
     /* ── Funnel table ── */
     .funnel-table { width: 100%; border-collapse: collapse; }
-    .funnel-table th { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-3); padding: 9px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .funnel-table th { font-size: 0.66rem; font-weight: 700; color: var(--ink-3); padding: 9px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     .funnel-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 0.8rem; }
     .funnel-table tbody tr:last-child td { border-bottom: none; }
     .funnel-table tbody tr { transition: background 0.12s; }
@@ -312,14 +312,14 @@
     .reject-item:last-child { border-bottom: none; }
     .reject-item:hover { background: var(--surface-2); }
     .reject-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 8px; }
-    .reject-role { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding: 2px 8px; border-radius: 4px; background: var(--red-light); color: var(--red); white-space: nowrap; }
+    .reject-role { font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--red-light); color: var(--red); white-space: nowrap; }
     .reject-date { font-size: 0.66rem; color: var(--ink-3); font-family: var(--mono); white-space: nowrap; }
     .reject-text { font-size: 0.78rem; color: var(--ink-2); line-height: 1.5; }
     .reject-quote { color: var(--green); margin-right: 3px; }
 
     /* ── Data table ── */
     .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-3); padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .data-table th { font-size: 0.66rem; font-weight: 700; color: var(--ink-3); padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     .data-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 0.79rem; color: var(--ink-2); }
     .data-table tbody tr:last-child td { border-bottom: none; }
     .data-table tbody tr { transition: background 0.12s; }
@@ -329,15 +329,15 @@
     .company-name { font-weight: 600; color: var(--ink); font-size: 0.79rem; }
     .ppill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; font-size: 0.69rem; font-weight: 600; white-space: nowrap; }
     .ppill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .ppill-draft::before{background:#94a3b8;} .ppill-draft{background:#f1f5f9;color:#475569;}
+    .ppill-draft::before{background:#8e9b95;} .ppill-draft{background:#eef2f0;color:#3d4b45;}
     .ppill-kasi::before{background:#f97316;}  .ppill-kasi{background:#fff7ed;color:#9a3412;}
     .ppill-kabid::before{background:#3b82f6;} .ppill-kabid{background:#eff6ff;color:#1e40af;}
-    .ppill-sekdis::before{background:#8b5cf6;}.ppill-sekdis{background:#f5f3ff;color:#5b21b6;}
+    .ppill-sekdis::before{background:#8b5cf6;}.ppill-sekdis{background:#eff6ff;color:#1e3a8a;}
     .ppill-kadis::before{background:#10b981;} .ppill-kadis{background:#ecfdf5;color:#065f46;}
     .ppill-selesai::before{background:#16a34a;}.ppill-selesai{background:#dcfce7;color:#14532d;}
     .ppill-ditolak::before{background:#f43f5e;}.ppill-ditolak{background:#fff1f2;color:#9f1239;}
     .date-cell { font-family: var(--mono); font-size: 0.71rem; color: var(--ink-3); }
-    .btn-view { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 600; color: var(--green); background: var(--green-light); border: 1px solid rgba(26,107,82,0.15); border-radius: var(--r-sm); padding: 4px 10px; text-decoration: none; transition: all 0.15s; white-space: nowrap; }
+    .btn-view { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 600; color: var(--green); background: var(--green-light); border: 1px solid rgba(8,116,86,0.15); border-radius: var(--r-sm); padding: 4px 10px; text-decoration: none; transition: all 0.15s; white-space: nowrap; }
     .btn-view:hover { background: var(--green); color: #fff; border-color: var(--green); }
     .empty-state { text-align: center; padding: 40px 20px; color: var(--ink-3); }
     .empty-state i { font-size: 1.8rem; margin-bottom: 10px; opacity: 0.35; display: block; }
@@ -440,6 +440,8 @@
         .data-table .col-tka { display: none; }
     }
     </style>
+<!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
+<link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
 </head>
 <body>
 
@@ -490,7 +492,7 @@
                         <div class="nd-empty"><i class="fas fa-bell-slash"></i><p><?= $this->lang->line('dash_no_notif') ?></p></div>
                     </div>
                     <div class="nd-footer">
-                        <a href="<?= base_url('admin/notifications') ?>"><?= $this->lang->line('dash_view_all_notif') ?> <i class="fas fa-arrow-right" style="font-size:9px;"></i></a>
+                        <a href="<?= base_url('chat') ?>"><?= $this->lang->line('dash_view_all_notif') ?> <i class="fas fa-arrow-right" style="font-size:9px;"></i></a>
                     </div>
                 </div>
             </div>
@@ -687,7 +689,7 @@
                         <?php foreach($recent_rejects as $reject): ?>
                         <div class="reject-item">
                             <div class="reject-meta">
-                                <span class="reject-role"><?= ucfirst($reject->role) ?></span>
+                                <span class="reject-role"><?= e(ucfirst($reject->role)) ?></span>
                                 <span class="reject-date"><?= date('d/m/Y H:i', strtotime($reject->created_at)) ?></span>
                             </div>
                             <div class="reject-text"><span class="reject-quote"><i class="fas fa-quote-left"></i></span><?= htmlspecialchars($reject->catatan) ?></div>
@@ -747,7 +749,7 @@
                             <tr>
                                 <td>
                                     <div class="company-cell">
-                                        <div class="company-icon"><?= $initials ?></div>
+                                        <div class="company-icon"><?= e($initials) ?></div>
                                         <div class="company-name"><?= htmlspecialchars($r->perusahaan) ?></div>
                                     </div>
                                 </td>
@@ -821,11 +823,11 @@
             interaction:{ mode:'index', intersect:false },
             plugins: {
                 legend:{ display:false },
-                tooltip:{ backgroundColor:'#0f1923', titleColor:'#fff', bodyColor:'#94a3b8', padding:12, cornerRadius:10 }
+                tooltip:{ backgroundColor:'#0f1923', titleColor:'#fff', bodyColor:'#8e9b95', padding:12, cornerRadius:10 }
             },
             scales: {
-                y:{ beginAtZero:true, grid:{ color:'#f0f2f5', drawBorder:false }, ticks:{ font:{ family:"'DM Mono',monospace", size:10 }, color:'#94a3b8', precision:0 }, border:{ display:false } },
-                x:{ grid:{ display:false }, ticks:{ font:{ family:"'Plus Jakarta Sans',sans-serif", size:10 }, color:'#94a3b8' }, border:{ display:false } }
+                y:{ beginAtZero:true, grid:{ color:'#f0f2f5', drawBorder:false }, ticks:{ font:{ family:"'DM Mono',monospace", size:10 }, color:'#8e9b95', precision:0 }, border:{ display:false } },
+                x:{ grid:{ display:false }, ticks:{ font:{ family:"'Plus Jakarta Sans',sans-serif", size:10 }, color:'#8e9b95' }, border:{ display:false } }
             }
         }
     });

@@ -70,3 +70,7 @@ $lang['admin_flash_deactivated'] = 'dinonaktifkan';
 $lang['admin_flash_account_toggled'] = 'berhasil';
 $lang['admin_flash_officer_deleted'] = 'berhasil dihapus.';
 $lang['admin_notif_type_label'] = 'Jenis Notifikasi';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['admin_flash_notif_sent_count'] = 'Notifikasi berhasil dikirim ke %d perusahaan.';
+$lang['operator_flash_letter_edit_status'] = 'Nomor surat hanya dapat diubah untuk pengajuan yang sudah selesai disetujui.';

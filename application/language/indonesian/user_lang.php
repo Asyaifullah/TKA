@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$lang['user_profile_title'] = 'Profil Saya — SITLAKEB TKA';
+$lang['user_profile_title'] = 'Profil Saya';
 $lang['user_profile_breadcrumb'] = 'Profil Saya';
 $lang['user_profile_heading'] = 'Profil Saya';
 $lang['user_profile_subtitle'] = 'Kelola informasi akun dan keamanan';
@@ -54,3 +54,35 @@ $lang['user_flash_tka_failed'] = 'Gagal menyimpan data TKA.';
 $lang['user_flash_file_required'] = 'File %s wajib diupload.';
 $lang['user_flash_upload_failed'] = 'Gagal upload %s: ';
 $lang['user_flash_upload_optional_failed'] = 'Gagal upload %s (opsional): ';
+
+// --- Kunci yang sebelumnya dipakai tetapi belum terdefinisi ---
+$lang['user_address'] = 'Alamat Perusahaan';
+$lang['user_btn_update_pw'] = 'Update Password';
+$lang['user_company'] = 'Nama Perusahaan';
+$lang['user_confirm_pw'] = 'Konfirmasi Password';
+$lang['user_current_pw'] = 'Password Saat Ini';
+$lang['user_new_pw'] = 'Password Baru';
+$lang['user_phone'] = 'Nomor HP';
+$lang['user_info_profile'] = 'Informasi Profil';
+$lang['user_flash_cannot_delete'] = 'Pengajuan yang sedang/sudah diproses tidak dapat dihapus.';
+$lang['user_flash_cannot_replace_file'] = 'Berkas tidak dapat diganti pada status pengajuan saat ini.';
+$lang['user_flash_fix_rejected'] = 'Silakan perbaiki data pengajuan lalu ajukan kembali.';
+$lang['user_flash_notif_read'] = 'Notifikasi ditandai sudah dibaca.';
+$lang['user_flash_password_wrong'] = 'Password saat ini salah.';
+$lang['user_flash_repaired'] = 'Perbaikan berhasil disimpan dan pengajuan dikirim ulang untuk verifikasi.';
+$lang['user_flash_tka_deleted'] = 'Data TKA berhasil dihapus.';
+$lang['user_flash_tka_updated'] = 'Data TKA berhasil diperbarui.';
+$lang['user_flash_upload_failed_msg'] = 'Gagal mengunggah %s: %s';
+$lang['user_flash_upload_success'] = 'Berkas berhasil diunggah. Silakan lengkapi data detail TKA.';
+$lang['user_js_alert_match'] = 'Konfirmasi password tidak cocok.';
+$lang['user_js_alert_min'] = 'Password baru minimal 8 karakter.';
+$lang['user_js_weak'] = 'Lemah';
+$lang['user_js_fair'] = 'Cukup';
+$lang['user_js_good'] = 'Sedang';
+$lang['user_js_strong'] = 'Kuat';
+$lang['user_js_match'] = 'Password cocok';
+$lang['user_js_no_match'] = 'Password tidak cocok';
+$lang['user_js_strength'] = 'Kekuatan:';
+$lang['user_pw_hint'] = 'Gunakan kombinasi huruf besar, huruf kecil, dan angka. Minimal';
+$lang['user_pw_hint_strong'] = '8 karakter';
+$lang['user_pw_min'] = '(min. 8 karakter)';
