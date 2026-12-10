@@ -38,8 +38,9 @@ class Pdf_generator {
      * @param  string $html         HTML string yang sudah di-render
      * @param  string $filename     Nama file output, contoh: 'Laporan_April_2026.pdf'
      * @param  string $orientation  'portrait' atau 'landscape'
+     * @param  string|array $paper  Nama kertas dompdf ('A4') atau [0, 0, lebar_pt, tinggi_pt]
      */
-    public function generate_from_html($html, $filename, $orientation = 'portrait') {
+    public function generate_from_html($html, $filename, $orientation = 'portrait', $paper = 'A4') {
 
         // ── 1. Embed semua gambar lokal sebagai base64 ──────────────────────
         //    Ganti src="http://..." atau src="/path/..." dengan data URI
@@ -64,7 +65,7 @@ class Pdf_generator {
         // ── 3. Render ──────────────────────────────────────────────────────
         $dompdf = new Dompdf($options);
         $dompdf->loadHtml($html, 'UTF-8');
-        $dompdf->setPaper('A4', $orientation);
+        $dompdf->setPaper($paper, $orientation);
         $dompdf->render();
 
         // ── 4. Stream ke browser sebagai download ─────────────────────────

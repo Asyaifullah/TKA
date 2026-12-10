@@ -16,7 +16,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  */
 class User extends MY_Controller {
 
-    const MAX_UPLOAD_KB = 2048;
+    const MAX_UPLOAD_KB = 2048;   // PDF
+    const MAX_IMAGE_KB  = 200;    // foto & KTP (JPG/PNG)
 
     /** Dokumen PDF yang wajib diunggah saat pengajuan baru. */
     const REQUIRED_PDF = ['surat_permohonan', 'passport', 'rptka', 'notifikasi', 'bukti_bayar', 'surat_kuasa', 'surat_wajib_lapor'];
@@ -197,7 +198,8 @@ class User extends MY_Controller {
         }
 
         $this->form_validation->set_rules('nama_tka', $this->lang->line('val_field_nama_tka'), 'required|trim|max_length[150]');
-        $this->form_validation->set_rules(Tka_model::detail_rules(FALSE));
+        // Wajib sama ketatnya dengan save_detail(): revisi tidak boleh mengosongkan kolom wajib
+        $this->form_validation->set_rules(Tka_model::detail_rules(TRUE));
         if ($this->form_validation->run() === FALSE) {
             $this->session->set_flashdata('error', validation_errors());
             redirect('user/edit_tka/' . $tka->id);
@@ -434,7 +436,7 @@ class User extends MY_Controller {
         $this->upload->initialize([
             'upload_path'      => $dir,
             'allowed_types'    => $type === 'img' ? 'jpg|jpeg|png' : 'pdf',
-            'max_size'         => self::MAX_UPLOAD_KB,
+            'max_size'         => $type === 'img' ? self::MAX_IMAGE_KB : self::MAX_UPLOAD_KB,
             'file_ext_tolower' => TRUE,
             'detect_mime'      => TRUE,  // cek isi file, bukan hanya ekstensi
             'mod_mime_fix'     => TRUE,

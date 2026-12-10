@@ -679,6 +679,8 @@
     var lang_invalid_pdf = "<?= $this->lang->line('tka_js_invalid_pdf') ?: 'Tipe file tidak diizinkan. Harap unggah file PDF (.pdf)' ?>";
     var lang_invalid_image = "<?= $this->lang->line('tka_js_invalid_image') ?: 'Tipe file tidak diizinkan. Harap unggah gambar JPG/JPEG/PNG' ?>";
     var lang_file_too_large = "<?= $this->lang->line('tka_js_file_too_large') ?: 'Ukuran file melebihi batas maksimum 2 MB' ?>";
+    var lang_image_too_large = "<?= $this->lang->line('tka_js_image_too_large') ?: 'Ukuran gambar melebihi batas maksimum 200 KB' ?>";
+    var MAX_PDF_BYTES = 2 * 1024 * 1024, MAX_IMG_BYTES = 200 * 1024;
 
 /* ── Sidebar toggle ── */
 (function(){
@@ -729,10 +731,10 @@ function validateAndSetFile(fieldName, inputElement, typeCategory) {
             }
         }
         
-        // Additional size validation (max 2MB)
-        if (isValid && file.size > 2 * 1024 * 1024) {
+        // Batas ukuran: PDF 2 MB, gambar 200 KB
+        if (isValid && file.size > (typeCategory === 'image' ? MAX_IMG_BYTES : MAX_PDF_BYTES)) {
             isValid = false;
-            errorMsg = lang_file_too_large;
+            errorMsg = (typeCategory === 'image') ? lang_image_too_large : lang_file_too_large;
         }
         
         if (!isValid) {
@@ -937,8 +939,8 @@ document.getElementById('uploadForm').addEventListener('submit', function(e){
                 var wrapErr = document.getElementById('wrap_'+imgFields[j].name);
                 if(wrapErr) wrapErr.classList.add('error-border');
                 hasError = true;
-            } else if (fileImg.size > 2 * 1024 * 1024) {
-                showFieldError(imgFields[j].name, 'Ukuran file melebihi 2 MB');
+            } else if (fileImg.size > MAX_IMG_BYTES) {
+                showFieldError(imgFields[j].name, lang_image_too_large);
                 var zoneErrSize = document.getElementById('zone_'+imgFields[j].name);
                 if(zoneErrSize) zoneErrSize.classList.add('error-zone');
                 hasError = true;

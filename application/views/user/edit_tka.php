@@ -813,7 +813,7 @@
                         <div>
                             <div class="file-item" id="fi_<?= $k ?>">
                                 <div class="file-item-label">
-                                    <?= $v ?> <span>(JPG/PNG, maks 2MB)</span>
+                                    <?= $v ?> <span>(JPG/PNG, maks 200KB)</span>
                                 </div>
                                 <input type="file" name="<?= $k ?>"
                                        accept="image/jpeg,image/jpg,image/png"
@@ -867,6 +867,8 @@
 var lang_js_invalid_pdf = "<?= $this->lang->line('tka_js_invalid_pdf') ?: 'Tipe file tidak diizinkan. Harap unggah file PDF (.pdf)' ?>";
 var lang_js_invalid_image = "<?= $this->lang->line('tka_js_invalid_image') ?: 'Tipe file tidak diizinkan. Harap unggah gambar JPG/JPEG/PNG' ?>";
 var lang_js_file_too_large = "<?= $this->lang->line('tka_js_file_too_large') ?: 'Ukuran file melebihi batas maksimum 2 MB' ?>";
+var lang_js_image_too_large = "<?= $this->lang->line('tka_js_image_too_large') ?: 'Ukuran gambar melebihi batas maksimum 200 KB' ?>";
+var MAX_PDF_BYTES = 2 * 1024 * 1024, MAX_IMG_BYTES = 200 * 1024;
 
 function setErr(k, msg) {
     var fi = document.getElementById('fi_' + k);
@@ -893,7 +895,7 @@ function vFile(inp, k, type) {
     } else {
         if (!/\.(jpg|jpeg|png)$/i.test(f.name)) { ok = false; msg = lang_js_invalid_image; }
     }
-    if (ok && f.size > 2 * 1024 * 1024) { ok = false; msg = lang_js_file_too_large; }
+    if (ok && f.size > (type === 'pdf' ? MAX_PDF_BYTES : MAX_IMG_BYTES)) { ok = false; msg = (type === 'pdf') ? lang_js_file_too_large : lang_js_image_too_large; }
 
     if (!ok) {
         inp.value = '';
@@ -944,7 +946,7 @@ if (fBerkas) {
             } else {
                 if (!/\.(jpg|jpeg|png)$/i.test(f.name)) { ok = false; msg = lang_js_invalid_image; }
             }
-            if (ok && f.size > 2 * 1024 * 1024) { ok = false; msg = lang_js_file_too_large; }
+            if (ok && f.size > (pdf ? MAX_PDF_BYTES : MAX_IMG_BYTES)) { ok = false; msg = pdf ? lang_js_file_too_large : lang_js_image_too_large; }
 
             if (!ok) { setErr(k, msg); err = true; } else { clrErr(k); }
         });

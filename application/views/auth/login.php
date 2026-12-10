@@ -604,7 +604,7 @@ label{
                         <i class="fas fa-lock input-icon"></i>
                         <input type="password" id="password" name="password" class="form-input"
                                placeholder="<?= $this->lang->line('auth_password_placeholder') ?>" required autocomplete="current-password">
-                        <button type="button" class="toggle-btn" onclick="togglePass('password', this)">
+                        <button type="button" class="toggle-btn" onclick="togglePass('password', this)" aria-label="<?= $this->lang->line('auth_show_password') ?>">
                             <i class="far fa-eye"></i>
                         </button>
                     </div>

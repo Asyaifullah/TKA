@@ -225,3 +225,24 @@ if ( ! function_exists('sisa_waktu_label'))
         return $diff->i . ' menit lagi';
     }
 }
+
+if ( ! function_exists('nama_bulan'))
+{
+    /** Nama bulan Indonesia, 1 → "Januari". */
+    function nama_bulan($bulan)
+    {
+        $nama = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+                 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        return $nama[(int) $bulan] ?? '';
+    }
+}
+
+if ( ! function_exists('tanggal_indo'))
+{
+    /** Tanggal format Indonesia, mis. "10 Desember 2026". Default: hari ini. */
+    function tanggal_indo($timestamp = NULL)
+    {
+        $ts = $timestamp ?? time();
+        return date('j', $ts) . ' ' . nama_bulan(date('n', $ts)) . ' ' . date('Y', $ts);
+    }
+}

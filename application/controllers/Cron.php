@@ -63,13 +63,9 @@ class Cron extends CI_Controller {
             
             // Kirim jika sisa waktu <= reminder_jam dan belum di-warned
             if ($diff_hours <= $sla->reminder_jam && empty($log->warned_at)) {
-                // Ambil data user approver (dari approval log level, cari user dengan role terkait)
-                $approver = $this->get_approver_by_level($log->tka_id, $log->level);
-                if ($approver) {
-                    $message = "Pengingat: Pengajuan TKA #{$log->tka_id} menunggu persetujuan Anda. "
-                             . "Batas waktu: " . sisa_waktu_label($log->sla_deadline);
-                    $this->Notification_model->add($approver->id, 'Pengingat Batas Waktu', $message, 'approval/detail/' . $log->tka_id, 'reminder');
-                }
+                $message = "Pengingat: Pengajuan TKA #{$log->tka_id} menunggu persetujuan Anda. "
+                         . "Batas waktu: " . sisa_waktu_label($log->sla_deadline);
+                $this->notify_level($log->level, 'Pengingat Batas Waktu', $message, 'approval/detail/' . $log->tka_id, 'reminder');
                 
                 // Tandai sudah di-warned
                 $this->Approval_log_model->set_warned($log->id);
@@ -90,11 +86,8 @@ class Cron extends CI_Controller {
             $this->Tka_model->set_overdue_flag($log->tka_id, 1);
             
             // Notifikasi ke approver
-            $approver = $this->get_approver_by_level($log->tka_id, $log->level);
-            if ($approver) {
-                $msg = "Peringatan: Pengajuan TKA #{$log->tka_id} telah melewati batas waktu persetujuan!";
-                $this->Notification_model->add($approver->id, 'Melewati Batas Waktu', $msg, 'approval/detail/' . $log->tka_id, 'overdue');
-            }
+            $msg = "Peringatan: Pengajuan TKA #{$log->tka_id} telah melewati batas waktu persetujuan!";
+            $this->notify_level($log->level, 'Melewati Batas Waktu', $msg, 'approval/detail/' . $log->tka_id, 'overdue');
             
             // Notifikasi ke user pemohon
             $tka = $this->Tka_model->get_detail_tka($log->tka_id);
@@ -119,23 +112,18 @@ class Cron extends CI_Controller {
             $level_asal = $log->level;
             $level_atas = $level_asal + 1;
             
-            // Cari user role di atas
-            $penerima = null;
-            if ($level_atas <= 4) {
-                $role_atas = ROLE_BY_LEVEL[$level_atas];
-                $penerima = $this->db->where('role', $role_atas)->get('users')->row();
-            } else {
-                // Kadis overdue -> admin
-                $penerima = $this->db->where('role', 'admin')->get('users')->row();
-            }
-            
+            // Penerima: role di atasnya (Kadis overdue -> admin). Hanya akun aktif.
+            $role_atas = ($level_atas <= 4) ? ROLE_BY_LEVEL[$level_atas] : 'admin';
+            $penerima  = $this->db->where('role', $role_atas)->where('is_active', 1)
+                                  ->order_by('id', 'ASC')->get('users')->row();
+
             if ($penerima) {
-                $tka = $this->Tka_model->get_detail_tka($log->tka_id);
                 $level_nama = isset(APPROVAL_LEVELS[$level_asal]) ? label_status_tka(APPROVAL_LEVELS[$level_asal]) : '';
                 $msg = "Eskalasi: Pengajuan TKA #{$log->tka_id} pada tahap {$level_nama} telah melewati batas waktu. "
                      . "Mohon segera ditindaklanjuti.";
-                $this->Notification_model->add($penerima->id, 'Eskalasi Pengajuan', $msg, NULL, 'eskalasi');
-                
+                $this->Notification_model->add_to_role($role_atas, 'Eskalasi Pengajuan', $msg, NULL, 'eskalasi');
+
+                // ke_user_id = salah satu penerima aktif (kolom hanya menampung satu id)
                 // Catat eskalasi
                 $this->db->insert('escalation_log', [
                     'tka_id' => $log->tka_id,
@@ -156,13 +144,13 @@ class Cron extends CI_Controller {
     }
 
     /**
-     * Mendapatkan user approver yang sedang bertugas pada level tertentu untuk TKA tertentu
-     * Placeholder: Anda harus menyesuaikan dengan logika assignment approval Anda
+     * Kirim notifikasi ke SEMUA pejabat AKTIF pada level approval tertentu
+     * (add_to_role sudah menyaring is_active = 1).
      */
-    private function get_approver_by_level($tka_id, $level) {
-        // Asumsi: user dengan role sesuai level (misal kasi, kabid)
+    private function notify_level($level, $title, $message, $link, $type) {
         $role = ROLE_BY_LEVEL[$level] ?? null;
-        if (!$role) return null;
-        return $this->db->where('role', $role)->get('users')->row();
+        if ($role) {
+            $this->Notification_model->add_to_role($role, $title, $message, $link, $type);
+        }
     }
 }

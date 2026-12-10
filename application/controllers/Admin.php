@@ -677,12 +677,14 @@ class Admin extends MY_Controller
             'tka' => $rows,
             'bulan' => $bulan,
             'tahun' => $tahun,
-            'bulan_nama' => date('F', mktime(0, 0, 0, (int) $bulan, 1)),
+            'bulan_nama' => nama_bulan($bulan),
+            'template'   => $this->Surat_template_model->get(), // nama & NIP Kepala Dinas untuk TTD
         ];
         $this->_log('CETAK_LAPORAN', null, null, "Cetak laporan bulanan $bulan-$tahun");
         $this->load->library('Pdf_generator');
         $html = $this->load->view('admin/laporan_bulanan_pdf', $data, true);
-        $this->pdf_generator->generate_from_html($html, "Laporan_Bulanan_{$tahun}-{$bulan}.pdf");
+        // Kertas F4 210 × 330 mm (595,28 × 935,43 pt), landscape
+        $this->pdf_generator->generate_from_html($html, "Laporan_Bulanan_{$tahun}-{$bulan}.pdf", 'landscape', [0, 0, 595.28, 935.43]);
     }
 
     // =========================================================================
