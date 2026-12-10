@@ -16,14 +16,15 @@
 
         /* ══════════════════════════════════════
            HALAMAN F4 Landscape 330 × 210 mm
+           Ukuran kertas diatur Pdf_generator. Margin halaman lewat
+           @page (reset "*" di atas ikut menolkan margin halaman dompdf).
+           Jangan beri .page lebar/tinggi tetap: konten jadi terpotong
+           di kanan dan muncul halaman kosong.
            ══════════════════════════════════════ */
-        .page {
-            width: 330mm;
-            min-height: 210mm;
-            margin: 0 auto;
-            padding: 9mm 15mm 9mm 15mm;
-            background: #fff;
-        }
+        @page { margin: 9mm 14mm !important; }
+
+        /* Font Times bawaan dompdf tidak punya ✓ ↻ ✕ → tampil "?" */
+        .pill, .summary-inner td { font-family: 'DejaVu Sans', sans-serif; }
 
         /* ══════════════════════════════════════
            KOP SURAT
@@ -31,10 +32,10 @@
         .kop-wrap { width:100%; border-collapse:collapse; }
         .kop-wrap td { padding:0; vertical-align:middle; }
 
-        .kop-td-logo   { width:80px; text-align:center; }
-        .kop-td-logo img { width:115px; height:auto; display:block; margin:0 auto; }
+        .kop-td-logo   { width:110px; text-align:center; }
+        .kop-td-logo img { width:96px; height:auto; display:block; margin:0 auto; }
         .kop-td-text   { text-align:center; padding:0 6px; }
-        .kop-td-filler { width:80px; }
+        .kop-td-filler { width:110px; }
 
         .k-prov     { font-size:8pt; letter-spacing:.05em; text-transform:uppercase; color:#555; margin-bottom:1px; }
         .k-instansi { font-size:17pt; font-weight:bold; letter-spacing:.02em; text-transform:uppercase; color:#1B3A6B; line-height:1.05; margin-bottom:1px; }
@@ -148,7 +149,7 @@
         .sig-role   { font-size:8.8pt; font-weight:bold; text-transform:uppercase;
                       letter-spacing:.02em; line-height:1.45; color:#1a1a2e; margin-bottom:2px; }
         .sig-gap    { height:46px; }
-        .sig-line   { border-top:1.5px solid #1a1a2e; padding-top:3px; margin-top:0; }
+        .sig-line   { border-top:1.5px solid #1a1a2e; padding-top:3px; margin:0 auto; width:240px; }
         .sig-name   { font-size:9.5pt; font-weight:bold; color:#1B3A6B; }
         .sig-nip    { font-size:7.8pt; color:#666; margin-top:2px; }
 
@@ -175,21 +176,6 @@
         .footer-inner td.f-mid   { text-align:center; }
         .footer-inner td.f-right { text-align:right; }
 
-        /* ══════════════════════════════════════
-           PRINT / SCREEN
-           ══════════════════════════════════════ */
-        @media print {
-            @page { size:330mm 210mm landscape; margin:0; }
-            body  { background:#fff; margin:0; }
-            .page { padding:8mm 14mm 8mm 14mm; box-shadow:none; margin:0; }
-        }
-        @media screen {
-            body { background:#B0B7C3; padding:24px 0 48px; }
-            .page {
-                margin:24px auto;
-                box-shadow:0 2px 6px rgba(0,0,0,.1), 0 14px 44px rgba(0,0,0,.2);
-            }
-        }
     </style>
 </head>
 <body>
@@ -234,7 +220,7 @@
         <tr class="meta-data-row">
             <td><?= $bulan_nama ?> <?= $tahun ?></td>
             <td><?= count($tka) ?> Data TKA</td>
-            <td><?= date('d F Y') ?></td>
+            <td><?= tanggal_indo() ?></td>
             <td><?= htmlspecialchars($this->session->userdata('nama') ?: 'Sistem') ?></td>
         </tr>
     </table>
@@ -260,13 +246,13 @@
     <table class="data-table">
         <thead>
             <tr>
-                <th style="width:3%; white-space:nowrap; padding:5px 5px;">No</th>
-                <th class="th-left" style="width:135px;">Nama Perusahaan</th>
-                <th class="th-left" style="width:110px;">Nama TKA</th>
-                <th style="width:45px;">Tanggal Pengajuan</th>
-                <th style="width:100px;">No. Paspor</th>
-                <th style="width:108px;">No. KITAS</th>
-                <th style="width:68px;">Status</th>
+                <th style="width:4%; white-space:nowrap; padding:5px 5px;">No</th>
+                <th class="th-left" style="width:24%;">Nama Perusahaan</th>
+                <th class="th-left" style="width:20%;">Nama TKA</th>
+                <th style="width:11%;">Tanggal Pengajuan</th>
+                <th style="width:14%;">No. Paspor</th>
+                <th style="width:14%;">No. KITAS</th>
+                <th style="width:13%;">Status</th>
             </tr>
         </thead>
         <tbody>
@@ -332,13 +318,14 @@
 
             <!-- TTD — selalu utuh -->
             <td class="bottom-td-sig">
-                <div class="sig-date">Bekasi, <?= date('d F Y') ?></div>
+                <div class="sig-date">Bekasi, <?= tanggal_indo() ?></div>
                 <div class="sig-role">Kepala Dinas Tenaga Kerja<br>Kota Bekasi</div>
                 <div class="sig-gap"></div>
                 <div class="sig-line">
-                    <div class="sig-name"><?= htmlspecialchars($this->session->userdata('nama') ?: '_____________________') ?></div>
-                    <?php if ($nip = $this->session->userdata('nip')): ?>
-                    <div class="sig-nip">NIP. <?= htmlspecialchars($nip) ?></div>
+                    <?php /* Penanda tangan = Kepala Dinas (menu Admin › TTD), bukan admin yang mencetak */ ?>
+                    <div class="sig-name"><?= e($template->kepala_dinas ?? NULL, '_____________________') ?></div>
+                    <?php if ( ! empty($template->nip_kepala_dinas)): ?>
+                    <div class="sig-nip">NIP. <?= e($template->nip_kepala_dinas) ?></div>
                     <?php endif; ?>
                 </div>
             </td>
