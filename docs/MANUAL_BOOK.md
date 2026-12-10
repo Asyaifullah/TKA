@@ -178,7 +178,7 @@ Klik pilihan **ID / EN** di bagian atas untuk beralih Bahasa Indonesia ↔ Engli
 | KTP penanggung jawab    | JPG / PNG | Wajib    |
 | Pas foto TKA            | JPG / PNG | Wajib    |
 
-   Ukuran maksimal **2 MB per berkas**. Berkas yang isinya tidak sesuai jenisnya (misalnya file lain yang diganti namanya menjadi `.pdf`) akan ditolak.
+   Ukuran maksimal **2 MB per berkas PDF** dan **200 KB per gambar** (foto dan KTP). Berkas yang isinya tidak sesuai jenisnya (misalnya file lain yang diganti namanya menjadi `.pdf`) akan ditolak.
 3. Klik **Upload**. Anda diarahkan ke formulir **Data Detail TKA**.
 4. Isi data detail (nomor paspor, KITAS, kebangsaan, jabatan, tempat & tanggal lahir, jenis kelamin, jenis notifikasi, status DKP, bidang usaha, dll.). Kolom bertanda `*` wajib.
 5. Klik **Simpan & Ajukan**. Status berubah menjadi **MENUNGGU_KASI**.
@@ -563,7 +563,7 @@ Lalu uji manual: login tiap peran, unggah → setujui 4 tahap → isi nomor sura
 | Kode OTP tidak masuk email                             | Cek `SMTP_USER`/`SMTP_PASS` (harus App Password), folder spam, dan log aplikasi                                  |
 | Tidak bisa login padahal password benar                | Akun terkunci 15 menit karena terlalu banyak percobaan, atau akun dinonaktifkan Admin                            |
 | Dokumen tidak bisa dibuka (404)                        | Berkas tidak ada di `uploads/` / Supabase, atau Anda bukan pemiliknya                                            |
-| Unggah gagal                                           | Berkas > 2 MB, format salah, atau isi berkas tidak sesuai ekstensinya                                           |
+| Unggah gagal                                           | PDF > 2 MB, gambar > 200 KB, format salah, atau isi berkas tidak sesuai ekstensinya                                       |
 | Tombol unduh surat tidak muncul / gagal                | Status belum SELESAI, nomor surat belum diisi, atau TTD Kepala Dinas belum diunggah                              |
 | Semua URL selain beranda 404 (Apache)                  | `mod_rewrite` belum aktif / `AllowOverride All` belum diset                                                       |
 | Gaya tampilan (CSS) hilang                             | `APP_URL` salah; pastikan sesuai alamat dan diakhiri `/`                                                         |

@@ -74,7 +74,7 @@ Fitur
 
 - Registrasi dan login pengguna
 - Pengajuan pelaporan TKA oleh perusahaan
-- Unggah dokumen (PDF dan gambar, maksimal 2 MB per berkas) dengan panduan pengisian
+- Unggah dokumen (PDF maksimal 2 MB, gambar JPG/PNG maksimal 200 KB per berkas) dengan panduan pengisian
 - Daftar dan status pengajuan
 - Pengelolaan data TKA
 - Persetujuan (approval) berjenjang

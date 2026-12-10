@@ -284,7 +284,7 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
 
     <!-- Logo -->
     <a href="<?= base_url('operator/dashboard') ?>" class="sb-logo">
-        <img src="<?= base_url('assets/images/logo_bekasi.png') ?>" alt="Logo Bekasi">
+        <img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Bekasi">
         <div class="sb-logo-text">
             <div class="sb-logo-title">SITLAKEB TKA</div>
             <div class="sb-logo-sub"><?= lang_line('sidebar_disnaker') ?></div>

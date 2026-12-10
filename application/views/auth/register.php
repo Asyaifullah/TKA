@@ -659,7 +659,7 @@ select.form-input{
                         <input type="password" name="password" id="password" class="form-input"
                                placeholder="<?= $this->lang->line('auth_password_min') ?>"
                                required style="padding-right:44px;">
-                        <button type="button" class="toggle-btn" onclick="togglePass('password', this)">
+                        <button type="button" class="toggle-btn" onclick="togglePass('password', this)" aria-label="<?= $this->lang->line('auth_show_password') ?>">
                             <i class="far fa-eye"></i>
                         </button>
                     </div>

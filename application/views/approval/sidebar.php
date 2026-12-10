@@ -296,7 +296,7 @@ function appr_active($uri) {
 <nav class="sidebar" id="approvalSidebar">
 
     <a class="sb-brand" href="<?= base_url('approval/dashboard') ?>">
-        <img src="<?= base_url('assets/images/logo_bekasi.png') ?>" alt="Logo Bekasi">
+        <img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Bekasi">
         <div class="sb-brand-text">
             <span class="sb-brand-name">SITLAKEB TKA</span>
             <span class="sb-brand-sub"><?= lang_line('sidebar_disnaker') ?></span>
