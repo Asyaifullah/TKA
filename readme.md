@@ -34,6 +34,7 @@ Daftar Isi
 - [Batasan Demo](#batasan-demo)
 - [Lisensi](#lisensi)
 - [Pengembang](#pengembang)
+- [Terima Kasih](#terima-kasih)
 
 Latar Belakang
 --------------
@@ -142,25 +143,61 @@ Aplikasi berjalan di dua lingkungan dengan kode yang sama. Lingkungan lokal mema
 Tampilan Aplikasi
 -----------------
 
+> Seluruh data pada tampilan di bawah adalah data contoh (dummy). Screenshot diambil dari versi terbaru (Desember 2026).
+
 **Halaman Login**
 
-Perusahaan masuk atau mendaftar akun, dengan pilihan bahasa Indonesia dan English.
+Perusahaan dan petugas masuk dari halaman yang sama, dengan pilihan bahasa Indonesia dan English. Perusahaan baru bisa mendaftar dari sini.
 
-![Halaman Login](docs/login.png)
+![Halaman Login](docs/login.jpg)
 
 **Dashboard Perusahaan**
 
-Perusahaan memantau jumlah pengajuan (total, diproses, selesai, ditolak), membaca panduan sebelum unggah data, dan mengelola daftar pengajuan TKA.
+Perusahaan melihat ringkasan pengajuan (total, diproses, selesai, ditolak), membaca panduan sebelum mengunggah data, lalu mengunduh surat keterangan dari daftar pengajuan.
 
 ![Dashboard Perusahaan](docs/dashboard-perusahaan.png)
 
 **Dashboard Admin**
 
-Admin memantau tahapan approval (Kasi, Kabid, Sekdis, Kadis), rata-rata waktu proses, tren pengajuan, dan pengajuan terbaru.
+Admin memantau tahapan approval (Kasi, Kabid, Sekdis, Kadis), rata-rata waktu proses, tren 6 bulan terakhir, alasan penolakan, dan pengajuan terbaru.
 
 ![Dashboard Admin](docs/dashboard-admin.png)
 
-> Seluruh data pada tampilan di atas adalah data contoh (dummy).
+**Seluruh Pengajuan TKA**
+
+Daftar semua pengajuan dengan pencarian, filter status, ekspor Excel, serta tombol surat, nomor surat, detail, edit, dan hapus.
+
+![Seluruh Pengajuan TKA](docs/semua-tka.png)
+
+**Detail Pengajuan**
+
+Tahapan approval, data lengkap TKA, dokumen yang diunggah, dan riwayat approval. Dari panel Aksi Cepat petugas bisa mengunduh surat dalam PDF atau Word.
+
+![Detail Pengajuan](docs/detail-tka.png)
+
+**Surat Keterangan (PDF)**
+
+Surat keterangan dibuat otomatis setelah pengajuan selesai: kop Disnaker, data TKA, foto, dan tanda tangan kepala dinas. Ukurannya sekitar 60 KB, siap dicetak.
+
+<p align="center"><img src="docs/surat-pdf.png" alt="Surat Keterangan PDF" width="520"></p>
+
+**Pengaturan Surat & TTD**
+
+Admin mengisi nama dan NIP kepala dinas serta mengunggah tanda tangan yang dicetak di setiap surat.
+
+![Pengaturan Surat & TTD](docs/pengaturan-ttd.png)
+
+**Log Aktivitas & Audit**
+
+Rekam jejak login, perubahan data, unggah/unduh berkas, dan persetujuan, lengkap dengan pencarian, filter aksi, dan alamat IP.
+
+![Log Aktivitas](docs/log-aktivitas.png)
+
+**Laporan Bulanan**
+
+Pilih periode lalu cetak laporan pengajuan TKA dalam format PDF.
+
+![Laporan Bulanan](docs/laporan.png)
 
 Database
 --------
@@ -270,3 +307,11 @@ Pengembang
 **Agun Syaifullah**
 S1 Sistem Informasi, Universitas Bina Sarana Informatika
 GitHub: [@Asyaifullah](https://github.com/Asyaifullah)
+
+Terima Kasih
+------------
+
+Terima kasih kepada orang-orang yang mendukung saya selama membangun aplikasi ini:
+
+- **Farid Ivan Rizqy**
+- **Zahrisa Alifia Syahra**
