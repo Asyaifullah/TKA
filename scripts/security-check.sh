@@ -33,7 +33,7 @@ for p in .env .env.example .git/HEAD .git/config composer.json composer.lock \
 done
 
 echo "== 2. Halaman internal wajib login (harus redirect / ditolak)"
-for p in dashboard admin approval operator user files/serve uploads/1/x.pdf cron/run; do
+for p in dashboard admin approval operator user files/serve uploads/1/x.pdf berkas/1/x.pdf cron/run; do
     c=$(status "$BASE/$p")
     if [ "$c" = "200" ]; then fail "/$p bisa dibuka tanpa login"
     elif [ "$c" = "000" ]; then fail "/$p tidak ada respons (cek koneksi)"

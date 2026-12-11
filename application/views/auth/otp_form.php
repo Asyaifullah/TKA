@@ -1,3 +1,11 @@
+<?php
+// Dipakai untuk 3 alur: registrasi (default), MFA login, reset password.
+$action_url = isset($action_url) ? $action_url : base_url('auth/verify_otp');
+$resend_url = isset($resend_url) ? $resend_url : base_url('auth/resend_otp');
+$back_url   = isset($back_url)   ? $back_url   : base_url('auth/register');
+$heading    = isset($heading)    ? $heading    : $this->lang->line('auth_otp_heading');
+$subtitle   = isset($subtitle)   ? $subtitle   : $this->lang->line('auth_otp_subtitle');
+?>
 <!DOCTYPE html>
 <html lang="<?= current_lang() == 'indonesian' ? 'id' : 'en' ?>">
 <head>
@@ -356,8 +364,8 @@
         </div>
 
         <div class="otp-title">
-            <h2><?= $this->lang->line('auth_otp_heading') ?></h2>
-            <p><?= $this->lang->line('auth_otp_subtitle') ?></p>
+            <h2><?= e($heading) ?></h2>
+            <p><?= e($subtitle) ?></p>
         </div>
 
         <?php if($this->session->flashdata('error')): ?>
@@ -381,7 +389,7 @@
             </div>
         <?php endif; ?>
 
-        <form action="<?= base_url('auth/verify_otp') ?>" method="post" id="otpForm">
+        <form action="<?= e($action_url) ?>" method="post" id="otpForm">
             <input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>"
                    value="<?= $this->security->get_csrf_hash(); ?>">
 
@@ -412,13 +420,13 @@
         <div class="resend-wrap">
             <?= $this->lang->line('auth_otp_no_code') ?>
             <span id="resendCounter"></span>
-            <a href="<?= base_url('auth/resend_otp') ?>" id="resendLink" style="display:none;">
+            <a href="<?= e($resend_url) ?>" id="resendLink" style="display:none;">
                 <?= $this->lang->line('auth_otp_resend') ?>
             </a>
         </div>
 
         <div class="back-link">
-            <a href="<?= base_url('auth/register') ?>">
+            <a href="<?= e($back_url) ?>">
                 <i class="fas fa-arrow-left" style="font-size:10px; margin-right:3px;"></i>
                 <?= $this->lang->line('common_back') ?>
             </a>

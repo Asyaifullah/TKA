@@ -144,3 +144,7 @@ define('OFFICER_ROLES', ['kasi', 'kabid', 'sekdis', 'kadis', 'admin', 'operator'
 
 // Kebijakan password: minimal 8 karakter, ada huruf besar, huruf kecil, dan angka
 define('PASSWORD_MIN_LENGTH', 8);
+
+// Batas umur sesi login (detik), dihitung dari saat login, walau pengguna aktif terus.
+// Sesi menganggur tetap berakhir setelah sess_expiration (2 jam) di config.php.
+defined('SESSION_ABSOLUTE_SECONDS') OR define('SESSION_ABSOLUTE_SECONDS', 8 * 3600);

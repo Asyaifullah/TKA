@@ -112,6 +112,10 @@ class Operator extends MY_Controller {
             'surat_teks_approved'    => 1,
         ]);
         if ($update) {
+            $this->audit('UPDATE_NOMOR_SURAT', 'tka', $tka->id, 'Nomor surat: ' . audit_diff($tka, [
+                'nomor_surat_keluar'     => $this->input->post('nomor_surat_keluar', TRUE),
+                'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan', TRUE),
+            ]));
             $this->Notification_model->add($tka->user_id, 'Nomor Surat Telah Ditentukan',
                 "Nomor surat untuk TKA {$tka->nama_tka} telah siap. Silakan download surat.",
                 'user/detail/' . $tka->id, 'approval');
@@ -132,6 +136,7 @@ class Operator extends MY_Controller {
             $this->session->set_flashdata('error', $this->lang->line($error_key));
             redirect('operator/semua_tka');
         }
+        $this->audit('DOWNLOAD_SURAT', 'tka', $tka->id, 'Mengunduh surat keterangan (Word)');
         $this->surat_service->download_word($tka);
     }
 

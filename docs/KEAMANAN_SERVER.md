@@ -1,8 +1,7 @@
-# Keamanan Server, Deployment & Pengujian — SITLAKEB TKA
+# Checklist Keamanan Aplikasi — SITLAKEB TKA
 
-Dokumen ini untuk admin server / tim IT yang men-deploy aplikasi.
-Bagian **A** = sudah ditangani di kode. Bagian **B** = WAJIB dikerjakan di server
-(tidak bisa diatur dari kode). Bagian **C** = rencana pengujian keamanan.
+Dokumen ini untuk tim IT / admin server dan bahan laporan serah terima.
+Status: ✅ sudah di kode · 🖥️ wajib dikerjakan di server · 🧪 diverifikasi lewat pengujian (bagian 10).
 
 Setelah setiap deploy, jalankan:
 
@@ -10,128 +9,277 @@ Setelah setiap deploy, jalankan:
 bash scripts/security-check.sh https://alamat-aplikasi/
 ```
 
----
+**Migrasi yang wajib dijalankan** (urut, dengan akun DBA, di database produksi):
 
-## A. Sudah ditangani di kode
-
-| No | Kontrol | Di mana |
-|----|---------|---------|
-| 9.1 | Debug mode mati di production (default `CI_ENV=production`, `display_errors=0`, `db_debug` hanya di development) | `index.php`, `application/config/database.php` |
-| 9.2 | File konfigurasi dilindungi: rahasia di `.env` (tidak di-commit), `.env`/`.sql`/`.json`/`.pem`/`.md`/`.sh`/backup ditolak Apache | `.htaccess`, `.gitignore` |
-| 9.3 | Direktori aplikasi dibatasi: `application`, `system`, `vendor`, `database`, `docs`, `scripts`, `.git` → 403; listing folder mati; `uploads/` hanya lewat controller yang cek login & hak akses, PHP tidak dieksekusi di sana | `.htaccess`, `uploads/.htaccess`, `Files.php` |
-| 9.4 | Library: `composer audit` bersih (Des 2026) | `composer.lock` |
-| 9.6 | HTTPS: HTTP otomatis dialihkan ke HTTPS (kecuali localhost/.test), HSTS, cookie `Secure`+`HttpOnly`+`SameSite` | `.htaccess`, `MY_Controller.php`, `config.php` |
-| 9.8 | Header `X-Powered-By` dihapus, `ServerSignature Off`, halaman error tidak menampilkan detail teknis | `.htaccess`, `MY_Controller.php` |
-| 9.9 | Endpoint monitoring `GET /health` → `200 {"status":"ok"}` / `503` bila database mati | `Health.php` |
-| 9.10 | Skrip backup database + uploads dengan rotasi 14 hari | `scripts/backup.sh` |
-| 9.7 | Skrip pengatur izin file | `scripts/set-permissions.sh` |
+1. `database/migrations/2026_12_10_security_hardening.sql` — tabel rate limit, perbaikan skema
+2. `database/migrations/2026_12_11_audit_log.sql` — audit log untuk semua pengguna + indeks
 
 ---
 
-## B. Wajib dikerjakan di server (checklist deploy)
+## 1. Standar acuan
 
-### 9.1 Debug mode
-- [ ] `.env` server: `CI_ENV=production`, `APP_URL=https://...` (diisi lengkap), `ENCRYPTION_KEY` acak 64 karakter.
-- [ ] `php.ini`: `display_errors = Off`, `log_errors = On`.
+| Standar | Penerapan |
+|---------|-----------|
+| OWASP Top 10 (2021/2025) | A01 Access Control → bagian 3; A02 Crypto → bcrypt, HTTPS; A03 Injection → bagian 4–5; A05 Misconfiguration → bagian 9; A07 Auth → bagian 2; A08 Integrity → bagian 6–7; A09 Logging → bagian 8 |
+| OWASP ASVS 4.0 (Level 2) | V2 Authentication, V3 Session, V4 Access Control, V5 Validation, V7 Logging, V12 Files, V14 Config |
+| OWASP WSTG | Rencana uji bagian 10 mengikuti kategori WSTG (ATHN, ATHZ, SESS, INPV, BUSL) |
+| ISO/IEC 27001:2022 | A.5.15 kontrol akses, A.8.5 autentikasi aman, A.8.13 backup, A.8.15 logging, A.8.16 monitoring, A.8.28 secure coding |
+| NIST CSF 2.0 | Identify (dokumen ini) · Protect (bagian 2–7, 9) · Detect (bagian 8, monitoring) · Respond/Recover (backup & DR) |
 
-### 9.4 Perbarui PHP & library
-- [ ] PHP versi yang masih didukung (8.3/8.4) dan selalu update patch: `sudo apt update && sudo apt upgrade`.
-- [ ] Deploy dengan `composer install --no-dev --optimize-autoloader` (paket test tidak ikut).
-- [ ] Tiap bulan: `composer audit` dan `composer update` untuk paket yang rentan.
+---
 
-### 9.5 Firewall (Ubuntu, `ufw`)
+## 2. Authentication & manajemen akun
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| Password hashing bcrypt (`password_hash`, rehash otomatis) | ✅ | `Auth::do_login` |
+| Validasi login, pesan error seragam (anti tebak email), waktu respons sama | ✅ | `Auth::do_login` |
+| Brute force: maks. 5 gagal/akun & 10/IP per 15 menit | ✅ | `Rate_limit`, `Auth` |
+| Kebijakan kekuatan password | ✅ | `password_policy_error()` |
+| Session timeout: menganggur 2 jam, **maks. 8 jam sejak login** | ✅ | `config.php`, `SESSION_ABSOLUTE_SECONDS` |
+| Session ID diganti setelah login / ganti password / reset | ✅ | `sess_regenerate(TRUE)` |
+| Logout menghancurkan session di server | ✅ | `Auth::logout` |
+| Reset password: pertanyaan keamanan **+ OTP 6 digit ke email** (acak kriptografis, 3 menit, sekali pakai, maks. 5 salah) | ✅ | `Auth::check_security_answer` → `challenge` |
+| Akun nonaktif tidak bisa login; **akun yang dinonaktifkan/diubah role saat sedang login langsung dikeluarkan** | ✅ | `MY_Controller::require_login` |
+| MFA (OTP email) untuk role tertentu | ✅ (diaktifkan lewat `.env`) | `MFA_ROLES` |
+
+🖥️ Aktifkan MFA di produksi setelah SMTP terbukti jalan dan email tiap petugas benar:
+`MFA_ROLES=admin,operator,kasi,kabid,sekdis,kadis`
+
+---
+
+## 3. Authorization & hak akses
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| RBAC: `user`, `kasi`, `kabid`, `sekdis`, `kadis`, `operator`, `admin` | ✅ | `require_role()` di constructor tiap controller |
+| Akses berdasarkan jabatan & tahap: pejabat hanya melihat/memproses pengajuan di tahapnya | ✅ | `Approval` (`STATUS_BY_ROLE`) |
+| Validasi di server (bukan hanya tombol disembunyikan) | ✅ | semua controller |
+| Cegah privilege escalation: role dibaca ulang dari DB tiap request, form tidak bisa mengubah role sendiri | ✅ | `require_login`, `Admin::update_officer` (hanya admin) |
+| Dokumen hanya bisa dibuka pemilik & petugas Disnaker (cegah IDOR) | ✅ | `Files::can_access_folder`, `get_own_tka_or_404` |
+| Aksi lewat link (hapus/reset/aktifkan) wajib token; aksi data wajib POST + CSRF | ✅ | `require_action_token`, `require_post` |
+
+---
+
+## 4. Keamanan database
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| SQL Injection: Query Builder / query binding `?` di semua query | ✅ | model & controller (tidak ada input yang disambung ke SQL) |
+| Validasi input server-side (`form_validation`, whitelist kolom berkas) | ✅ | controller, `Tka_model::detail_rules` |
+| Hak akses DB minimum; **audit log hanya INSERT/SELECT, riwayat approval tanpa DELETE** | 🖥️ | `database/db_user_least_privilege.sql` |
+| Kredensial DB di `.env` (tidak di-commit), koneksi TLS untuk DB cloud | ✅ | `.env`, `database.php` |
+| Backup berkala | 🖥️ | `scripts/backup.sh` (lihat bagian 9) |
+| Uji pemulihan | 🖥️ | tiap 3 bulan (bagian 9) |
+| Audit perubahan data: nilai **lama → baru** dicatat | ✅ | `audit_diff()` di User/Admin/Operator |
+
+---
+
+## 5. Keamanan aplikasi web
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| XSS: output di-escape `e()`, `global_xss_filtering` | ✅ | view, `config.php` |
+| CSRF: token CodeIgniter di semua POST, token aksi untuk link | ✅ | `config.php`, `MY_Controller` |
+| HTTPS + HSTS, HTTP dialihkan ke HTTPS | ✅ / 🖥️ sertifikat | `.htaccess`, `MY_Controller` |
+| Cookie session `HttpOnly`, `SameSite=Lax`, `Secure` (otomatis di HTTPS) | ✅ | `config.php` |
+| Security headers: nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy | ✅ | `MY_Controller::send_security_headers` |
+| CSP: skrip/style/font hanya dari aplikasi + CDN yang dipakai; data tidak bisa dikirim ke domain lain | ✅ | idem (masih `'unsafe-inline'`, lihat catatan) |
+| Error handling: detail error hanya ke log, tidak ke pengguna | ✅ | `index.php`, `db_debug` |
+| Rate limiting: login, registrasi, OTP, lupa password | ✅ | `Rate_limit` |
+
+Catatan CSP: `'unsafe-inline'` masih perlu karena banyak view memakai `<script>` dan
+`onclick` inline. Perbaikan lanjutan: pindahkan skrip ke file `.js` lalu hapus
+`'unsafe-inline'` dari `script-src`.
+
+---
+
+## 6. Keamanan dokumen TKA
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| Validasi ekstensi (PDF / JPG / PNG) | ✅ | `User::store_upload` |
+| Validasi MIME dari isi file + **magic bytes** | ✅ | library Upload (`detect_mime`) + `File_scanner` |
+| PDF berisi JavaScript / aksi otomatis / file tersemat ditolak | ✅ | `File_scanner::check_pdf` |
+| Gambar berisi kode PHP/skrip (polyglot) ditolak | ✅ | `File_scanner::check_image` |
+| Batas ukuran: PDF 2 MB, gambar 200 KB, TTD 1 MB | ✅ | `User`, `Admin` |
+| Nama file diganti acak otomatis | ✅ | `store_upload` |
+| Penyimpanan tidak bisa diakses langsung: `uploads/` ditolak Apache, berkas hanya lewat `/berkas/...` | ✅ | `uploads/.htaccess`, `Files` |
+| Unduhan dibatasi sesuai kewenangan | ✅ | `Files::can_access_folder` |
+| File di folder unggahan tidak bisa dieksekusi | ✅ | `uploads/.htaccess` |
+| Antivirus ClamAV | 🖥️ pasang ClamAV lalu isi `CLAMAV_BIN` | `File_scanner::antivirus` |
+| Log unggah, ganti, tolak, buka/unduh berkas | ✅ | `CREATE_TKA`, `REPLACE_BERKAS`, `UPLOAD_REJECTED`, `VIEW_BERKAS`, `DOWNLOAD_SURAT` |
+| Backup dokumen | 🖥️ | `scripts/backup.sh` (folder `uploads/`) |
+
+🖥️ ClamAV di Ubuntu:
+```bash
+sudo apt install clamav clamav-daemon && sudo systemctl enable --now clamav-daemon
+# .env
+CLAMAV_BIN=/usr/bin/clamdscan
+CLAMAV_REQUIRED=true
+```
+
+---
+
+## 7. Keamanan alur persetujuan
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| Berjenjang Kasi → Kabid → Sekdis → Kadis | ✅ | `NEXT_STATUS_BY_ROLE` |
+| Hanya pejabat dengan role tahap tersebut, akun aktif | ✅ | `Approval::__construct`, `require_login` |
+| Perubahan status atomik (cegah double approve / race condition / lompat tahap) | ✅ | `Tka_model::transition_status` |
+| Identitas & waktu pemberi persetujuan dicatat | ✅ | `approval_log.user_id`, `created_at` |
+| Riwayat status lengkap + catatan wajib saat menolak | ✅ | `approval_log`, `Approval::process` |
+| Manipulasi status: status tidak bisa diisi dari form; perusahaan hanya bisa DRAFT → MENUNGGU_KASI dan DITOLAK → DRAFT | ✅ | `User`, `Tka_model` |
+| **Data TKA SELESAI dikunci**: tidak bisa diedit atau dihapus (juga oleh admin) | ✅ | `Admin::_deny_if_final` |
+| **Nomor surat hanya untuk TKA SELESAI** (Admin & Operator) | ✅ | `update_nomor_surat` |
+| Perusahaan hanya bisa mengubah data sebelum diproses Kasi | ✅ | `User::update_tka`, `update_berkas` |
+
+---
+
+## 8. Audit log & monitoring
+
+Semua tercatat di tabel `admin_logs` (pelaku, role, aksi, target, keterangan, IP, waktu)
+dan bisa dilihat admin di menu **Log Aktivitas** (filter per aksi & tanggal).
+
+| Peristiwa | Kode aksi |
+|-----------|-----------|
+| Login berhasil / gagal / akun nonaktif | `LOGIN_SUCCESS`, `LOGIN_FAILED`, `LOGIN_BLOCKED` |
+| OTP (MFA / reset) dikirim / salah | `MFA_OTP_SENT`, `RESET_OTP_SENT`, `OTP_FAILED` |
+| Logout, session dicabut | `LOGOUT`, `SESSION_REVOKED` |
+| Registrasi, reset & ganti password | `REGISTER`, `PASSWORD_RESET`, `RESET_ANSWER_FAILED`, `CHANGE_PASSWORD(_FAILED)` |
+| Perubahan data perusahaan (lama → baru) | `UPDATE_PROFILE`, `EDIT_USER` |
+| Perubahan data TKA (lama → baru) | `CREATE_TKA`, `SUBMIT_TKA`, `EDIT_TKA`, `REOPEN_TKA`, `DELETE_TKA`, `CHANGE_TKA_DENIED` |
+| Unggah / unduh dokumen | `REPLACE_BERKAS`, `UPLOAD_REJECTED`, `VIEW_BERKAS`, `DOWNLOAD_SURAT` |
+| Persetujuan Kasi / Kabid / Sekdis / Kadis | `APPROVE`, `REJECT` + tabel `approval_log` (per level) |
+| Aktivitas administrator | `EDIT_OFFICER`, `TOGGLE_STATUS`, `RESET_PASSWORD`, `UPLOAD_TTD`, `UPDATE_NOMOR_SURAT`, ekspor, dll. |
+
+Password, OTP, dan jawaban keamanan **tidak pernah** ditulis ke log.
+
+🖥️ Retensi: simpan log minimal 1 tahun (ikut backup database). Bila tabel terlalu besar,
+arsipkan baris > 1 tahun ke tabel/file arsip — jangan dihapus tanpa persetujuan pimpinan.
+
+---
+
+## 9. Keamanan server & deployment
+
+| Kontrol | Status | Di mana |
+|---------|--------|---------|
+| Debug mati di production (default `CI_ENV=production`) | ✅ | `index.php` |
+| File konfigurasi & rahasia ditolak web server | ✅ | `.htaccess` |
+| Folder aplikasi (`application`, `system`, `vendor`, `database`, `docs`, `scripts`, `.git`) → 403 | ✅ | `.htaccess` |
+| PHP & library terbaru (`composer audit` bersih Des 2026) | ✅ / 🖥️ rutin | |
+| Firewall | 🖥️ | di bawah |
+| HTTPS | ✅ redirect / 🖥️ sertifikat | |
+| Permission file & folder | 🖥️ | `scripts/set-permissions.sh` |
+| Sembunyikan versi server | ✅ PHP / 🖥️ Apache | |
+| Monitoring (`/health`) | ✅ / 🖥️ daftarkan | `Health.php` |
+| Backup & DR | 🖥️ | `scripts/backup.sh` |
+
+### Checklist server
+
+**Debug & PHP**
+- [ ] `.env`: `CI_ENV=production`, `APP_URL=https://...`, `ENCRYPTION_KEY` acak 64 karakter.
+- [ ] `php.ini`: `display_errors = Off`, `log_errors = On`, `expose_php = Off`.
+- [ ] PHP 8.3/8.4 dengan update patch rutin; deploy `composer install --no-dev --optimize-autoloader`; `composer audit` tiap bulan.
+
+**Firewall (Ubuntu `ufw`)**
 ```bash
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw allow 22/tcp      # SSH — lebih baik batasi ke IP kantor: ufw allow from 1.2.3.4 to any port 22
+sudo ufw allow from <IP_KANTOR> to any port 22 proto tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw enable
 ```
-- [ ] MySQL (3306) **jangan** dibuka ke internet; `bind-address = 127.0.0.1` di `my.cnf`.
-- [ ] SSH: login pakai key, `PermitRootLogin no`, `PasswordAuthentication no`.
-- [ ] Pasang `fail2ban` untuk SSH.
+- [ ] MySQL tidak dibuka ke internet (`bind-address = 127.0.0.1`).
+- [ ] SSH pakai key, `PermitRootLogin no`, `PasswordAuthentication no`, pasang `fail2ban`.
 
-### 9.6 HTTPS
-- [ ] Sertifikat gratis: `sudo certbot --apache -d sitlakeb.domain.go.id` (perpanjang otomatis).
-- [ ] Cek nilai di https://www.ssllabs.com/ssltest/ — target **A**.
+**HTTPS**
+- [ ] `sudo certbot --apache -d sitlakeb.domain.go.id`, lalu cek SSL Labs (target A).
 
-### 9.7 Permission file
-```bash
-sudo bash scripts/set-permissions.sh www-data
+**Permission**
+- [ ] `sudo bash scripts/set-permissions.sh www-data`
+
+**Sembunyikan versi** (`/etc/apache2/conf-available/security.conf`)
+```apache
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
 ```
-Hasilnya: kode 640/750 milik admin (web server hanya bisa baca); hanya `uploads/`,
-`application/cache`, `application/logs` yang bisa ditulis web server. `.env` = 640.
 
-### 9.8 Sembunyikan versi server
-- [ ] Apache (`/etc/apache2/conf-available/security.conf`):
-  ```apache
-  ServerTokens Prod
-  ServerSignature Off
-  TraceEnable Off
-  ```
-- [ ] `php.ini`: `expose_php = Off`
-- [ ] `sudo systemctl reload apache2`, lalu `security-check.sh` harus PASS di "header Server".
+**Database**
+- [ ] Buat user aplikasi dengan `database/db_user_least_privilege.sql`, isi `DB_USER`/`DB_PASS` di `.env`. Jangan pakai root.
 
-### 9.9 Monitoring
-- [ ] Daftarkan `https://.../health` di UptimeRobot / Better Stack / Uptime Kuma (cek tiap 5 menit, notifikasi ke email/Telegram admin).
-- [ ] Cron SLA berjalan: `*/15 * * * * cd /var/www/sitlakeb && php index.php cron run >> /var/log/sitlakeb-cron.log 2>&1`
-- [ ] Pantau log: `application/logs/` (error aplikasi), `/var/log/apache2/error.log`.
-- [ ] Pantau sisa disk (folder `uploads/` dan backup bertambah terus).
+**Monitoring & alerting**
+- [ ] Daftarkan `https://.../health` di UptimeRobot / Better Stack / Uptime Kuma (tiap 5 menit, notifikasi email/Telegram).
+- [ ] Cron SLA: `*/15 * * * * cd /var/www/sitlakeb && php index.php cron run >> /var/log/sitlakeb-cron.log 2>&1`
+- [ ] Pantau `application/logs/`, `/var/log/apache2/error.log`, sisa disk.
+- [ ] Mingguan: admin memeriksa menu Log Aktivitas, terutama `LOGIN_FAILED`, `OTP_FAILED`, `UPLOAD_REJECTED`, `CHANGE_TKA_DENIED` yang berulang dari IP sama.
 
-### 9.10 Backup & disaster recovery
-- [ ] Jadwal harian: `30 1 * * * cd /var/www/sitlakeb && bash scripts/backup.sh >> /var/log/sitlakeb-backup.log 2>&1`
-- [ ] Salin backup ke **lokasi lain** (server lain / cloud) — backup di server yang sama ikut hilang bila server rusak.
-- [ ] **Uji pemulihan tiap 3 bulan** ke server/database uji:
+**Backup & disaster recovery**
+- [ ] Harian: `30 1 * * * cd /var/www/sitlakeb && bash scripts/backup.sh >> /var/log/sitlakeb-backup.log 2>&1`
+- [ ] Salin hasil backup ke lokasi lain (server/cloud lain).
+- [ ] Uji pemulihan tiap 3 bulan ke database uji:
   ```bash
   gunzip -c db-YYYYmmdd-HHMM.sql.gz | mysql -u USER -p NAMA_DB_UJI
   tar -xzf uploads-YYYYmmdd-HHMM.tar.gz -C /var/www/sitlakeb-uji
   ```
-- [ ] Target: RPO (data hilang maks.) = 24 jam, RTO (waktu pulih) = 4 jam.
-- [ ] Simpan salinan `.env` produksi di brankas sandi (bukan di git).
-- [ ] Deploy di Vercel + TiDB + Supabase: aktifkan backup otomatis di TiDB Cloud & Supabase, `scripts/backup.sh` tidak berlaku.
+- [ ] Target RPO 24 jam, RTO 4 jam. Simpan salinan `.env` di brankas sandi.
+- [ ] Deploy Vercel + TiDB + Supabase: aktifkan backup otomatis TiDB Cloud & Supabase.
 
 ---
 
-## C. Pengujian keamanan (poin 10)
+## 10. Pengujian keamanan
 
-**Aturan:** jalankan uji aktif (ZAP active scan, sqlmap, upload berbahaya) **hanya ke
-server staging / Laragon lokal**, bukan produksi — uji ini mengirim ribuan request dan
-bisa mengotori data. Ke produksi cukup `security-check.sh`.
+**Aturan:** uji aktif (ZAP active scan, sqlmap, upload berbahaya) hanya ke **staging /
+Laragon lokal**, bukan produksi. Ke produksi cukup `security-check.sh`.
 
-### Tahap 1 — Otomatis, bisa sekarang (gratis)
+### Sudah diuji (11 Des 2026, Laragon lokal)
 
-| Uji | Alat | Cara |
-|-----|------|------|
-| Konfigurasi & header | `scripts/security-check.sh` | Tiap deploy |
-| Vulnerability assessment | **OWASP ZAP** (Baseline lalu Full Scan, login sebagai tiap role) | `docker run -t zaproxy/zap-stable zap-baseline.py -t https://staging/` |
-| SQL Injection | **sqlmap** ke form login, pencarian, filter | `sqlmap -u "https://staging/..." --forms --crawl=2 --batch --level=2` |
-| Library | `composer audit` | Bulanan |
-| SSL/TLS | SSL Labs | Setelah pasang sertifikat |
+| Uji | Hasil |
+|-----|-------|
+| `security-check.sh`: file rahasia, folder internal, halaman wajib login, header, cookie, debug | PASS (kecuali header `Server` → perlu `ServerTokens Prod` di server) |
+| Login salah / akun nonaktif / berhasil / logout tercatat di audit log | PASS |
+| Brute force 6× → terkunci 15 menit | PASS |
+| Akun dinonaktifkan & role diubah saat sedang login → langsung dikeluarkan | PASS |
+| CSRF: POST tanpa token → 403 | PASS |
+| IDOR: perusahaan membuka berkas perusahaan lain → 404; `/uploads/...` langsung → 403; path traversal → 404 | PASS |
+| Upload: PDF ber-JavaScript, JS tersembunyi di object stream, `.php` diganti `.pdf`, PNG berisi PHP, GIF diganti `.jpg` → ditolak | PASS |
+| Upload: 22 dokumen asli yang ada → tidak ada yang salah tolak | PASS |
+| TKA SELESAI tidak bisa diedit/dihapus; nomor surat hanya saat SELESAI | PASS |
+| CSP: halaman perusahaan, admin, kasi, operator, beranda tanpa pelanggaran; skrip & kirim data ke domain asing diblokir | PASS |
+| Alur approval Kasi → Kabid tercatat dengan identitas & waktu | PASS |
 
-### Tahap 2 — Manual (checklist per fitur, ±1 hari)
+### Tahap berikutnya
 
-Siapkan 2 akun **perusahaan** (A & B), 1 **operator**, 1 **approver**, 1 **admin**.
+| # | Uji | Alat / cara |
+|---|-----|-------------|
+| 10.1 | SQL Injection | `sqlmap -u "https://staging/..." --forms --crawl=2 --batch --level=2` |
+| 10.2 | XSS | Isi `<script>alert(1)</script>` dan `"><img src=x onerror=alert(1)>` di nama perusahaan, nama TKA, chat, catatan approval; cek juga PDF/Excel/Word ekspor |
+| 10.4 | Authentication | Uji MFA & reset password via OTP email (butuh SMTP aktif) |
+| 10.9 | Vulnerability assessment | **OWASP ZAP** baseline + full scan dengan login tiap role: `docker run -t zaproxy/zap-stable zap-baseline.py -t https://staging/` |
+| 10.10 | Penetration testing | Pihak independen: **CSIRT/Diskominfo daerah** atau **BSSN** (instansi pemerintah), sebelum go-live resmi. Serahkan hasil di atas supaya pentest fokus ke logika bisnis approval. |
 
-| # | Uji | Langkah | Hasil yang benar |
-|---|-----|---------|------------------|
-| 10.1 | SQL Injection | Isi `' OR 1=1 -- ` dan `"` di login, pencarian, filter | Ditolak / error umum, tidak login, tidak ada pesan SQL |
-| 10.2 | XSS | Isi `<script>alert(1)</script>` dan `"><img src=x onerror=alert(1)>` di nama perusahaan, nama TKA, chat, catatan approval | Teks tampil apa adanya, tidak ada popup — cek juga di PDF/Excel/Word ekspor |
-| 10.3 | CSRF | Buat file HTML di situs lain yang mem-POST form ke aplikasi; buka link hapus tanpa `_t` | Ditolak 403 |
-| 10.4 | Authentication | Salah password 10× (rate limit?), OTP salah/kedaluwarsa, reset password, logout lalu tombol Back | Terkunci sementara, OTP sekali pakai, Back tidak menampilkan data |
-| 10.5 | Authorization | Login perusahaan lalu buka URL `/admin/...`, `/approval/...`, `/operator/...` | Ditolak |
-| 10.6 | Session | Cookie berubah setelah login (session fixation); idle 2 jam → logout; logout menghapus sesi di server | Sesuai |
-| 10.7 | File upload | Unggah `shell.php`, `shell.php.jpg`, gambar berisi kode PHP, file 10 MB, PDF palsu (txt diganti `.pdf`) | Ditolak; tidak ada yang bisa dieksekusi lewat URL |
-| 10.8 | Access control (IDOR) | Perusahaan A ganti angka ID di URL detail TKA / berkas `uploads/...` milik B | 403/404, data B tidak tampil — **uji paling penting**, karena menyangkut data paspor/KTP |
-| 10.9 | Vulnerability assessment | Hasil ZAP + sqlmap + composer audit dirangkum, perbaiki High/Medium | Tidak ada temuan High |
-| 10.10 | Penetration testing | Pihak ketiga | Lihat Tahap 3 |
+Catat setiap uji: tanggal, penguji, PASS/FAIL, bukti screenshot — lampirkan di laporan serah terima.
 
-Catat hasil di tabel: *tanggal, penguji, PASS/FAIL, bukti screenshot*. Ini juga jadi
-lampiran laporan serah terima.
+---
 
-### Tahap 3 — Penetration test (sebelum go-live resmi)
+## Prioritas penerapan
 
-Untuk aplikasi pemerintah yang menyimpan data pribadi WNA, minta pentest dari pihak
-independen: **CSIRT/Diskominfo daerah** atau **BSSN** (layanan penilaian kerentanan
-untuk instansi pemerintah), atau konsultan bersertifikat. Serahkan hasil Tahap 1 & 2
-supaya pentest fokus ke logika bisnis (alur approval, eskalasi, hak operator).
+| Prioritas | Komponen | Status |
+|-----------|----------|--------|
+| P0 | Authentication & Authorization | ✅ |
+| P0 | RBAC berdasarkan jabatan | ✅ |
+| P0 | SQL Injection Prevention | ✅ · 🧪 sqlmap |
+| P0 | XSS & CSRF Protection | ✅ · 🧪 uji XSS manual |
+| P0 | HTTPS & Session Security | ✅ · 🖥️ sertifikat |
+| P0 | Proteksi dokumen TKA | ✅ · 🖥️ ClamAV |
+| P0 | Validasi persetujuan berjenjang | ✅ |
+| P0 | Audit Log | ✅ · 🖥️ jalankan migrasi 2026_12_11 |
+| P0 | Database Backup | 🖥️ jadwalkan `backup.sh` |
+| P1 | MFA | ✅ · 🖥️ isi `MFA_ROLES` |
+| P1 | Security Headers | ✅ |
+| P1 | Vulnerability Scanning | 🧪 ZAP + `composer audit` |
+| P1 | Penetration Testing | 🧪 BSSN / CSIRT |
+| P1 | Monitoring & Alerting | ✅ `/health` · 🖥️ daftarkan uptime monitor |

@@ -186,7 +186,7 @@ Prasyarat: PHP 8.1+ (ekstensi `mysqli`, `gd`, `zip`, `mbstring`, `fileinfo`), My
 
 Panduan lengkap instalasi, penggunaan per peran, keamanan, dan serah terima ada di [docs/MANUAL_BOOK.md](docs/MANUAL_BOOK.md).
 
-Checklist keamanan server (HTTPS, firewall, permission, backup, monitoring) dan rencana pengujian keamanan ada di [docs/KEAMANAN_SERVER.md](docs/KEAMANAN_SERVER.md).
+Checklist keamanan lengkap (OWASP/ASVS, autentikasi, hak akses, dokumen, approval, audit log, server, backup) beserta hasil dan rencana pengujian ada di [docs/KEAMANAN_SERVER.md](docs/KEAMANAN_SERVER.md).
 
 Deploy ke Vercel
 ----------------

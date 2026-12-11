@@ -517,7 +517,7 @@
                     if(!$file) continue;
                     $ext      = strtolower(pathinfo($file, PATHINFO_EXTENSION));
                     $is_image = in_array($ext, ['jpg','jpeg','png']);
-                    $file_url = base_url('uploads/'.$tka->id.'/'.$file);
+                    $file_url = base_url('berkas/'.$tka->id.'/'.$file);
                 ?>
                 <div class="doc-item">
                     <?php if($is_image): ?>

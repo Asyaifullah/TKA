@@ -246,3 +246,36 @@ if ( ! function_exists('tanggal_indo'))
         return date('j', $ts) . ' ' . nama_bulan(date('n', $ts)) . ' ' . date('Y', $ts);
     }
 }
+
+if ( ! function_exists('audit_diff'))
+{
+    /**
+     * Ringkas perubahan data untuk audit log: "kolom: lama -> baru; ...".
+     * Hanya kolom yang nilainya benar-benar berubah. Kolom rahasia tidak dicatat.
+     *
+     * @param  array|object $old
+     * @param  array        $new
+     * @return string
+     */
+    function audit_diff($old, array $new)
+    {
+        $old    = (array) $old;
+        $secret = ['password', 'security_answer'];
+        $parts  = [];
+        foreach ($new as $key => $value) {
+            if (in_array($key, $secret, TRUE)) {
+                if (array_key_exists($key, $old) && (string) $old[$key] !== (string) $value) {
+                    $parts[] = "{$key}: (diubah)";
+                }
+                continue;
+            }
+            $before = array_key_exists($key, $old) ? (string) $old[$key] : '';
+            $after  = (string) $value;
+            if ($before !== $after) {
+                $short = function ($v) { return $v === '' ? '(kosong)' : mb_strimwidth($v, 0, 80, '...'); };
+                $parts[] = "{$key}: {$short($before)} -> {$short($after)}";
+            }
+        }
+        return $parts ? implode('; ', $parts) : '(tidak ada perubahan)';
+    }
+}

@@ -247,7 +247,7 @@ function is_system_log($catatan, $patterns) {
                                 <?php 
                                 $ext      = strtolower(pathinfo($file, PATHINFO_EXTENSION)); 
                                 $is_image = in_array($ext, ['jpg','jpeg','png']); 
-                                $url      = base_url('uploads/'.$tka->id.'/'.$file); 
+                                $url      = base_url('berkas/'.$tka->id.'/'.$file); 
                                 ?>
                                 <?php if($is_image): ?>
                                     <a href="<?= $url ?>" target="_blank">

@@ -360,8 +360,8 @@
 
         <div class="page-header" style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
             <div>
-                <div class="page-title">Log Aktivitas Admin</div>
-                <div class="page-subtitle">Rekam jejak seluruh tindakan yang dilakukan oleh admin</div>
+                <div class="page-title">Log Aktivitas &amp; Audit</div>
+                <div class="page-subtitle">Rekam jejak aktivitas seluruh pengguna: login, perubahan data, unggah/unduh berkas, dan persetujuan (1000 entri terbaru)</div>
             </div>
         </div>
 
@@ -429,21 +429,9 @@
                 </div>
                 <select id="actionFilter" class="filter-select">
                     <option value="">Semua Aksi</option>
-                    <option value="USER_REGISTER">USER_REGISTER</option>
-                    <option value="EDIT_USER">EDIT_USER</option>
-                    <option value="RESET_PASSWORD">RESET_PASSWORD</option>
-                    <option value="TOGGLE_STATUS">TOGGLE_STATUS</option>
-                    <option value="DELETE_USER">DELETE_USER</option>
-                    <option value="SEND_EMAIL">SEND_EMAIL</option>
-                    <option value="EXPORT_TKA_CSV">EXPORT_TKA_CSV</option>
-                    <option value="EXPORT_PERUSAHAAN_CSV">EXPORT_PERUSAHAAN_CSV</option>
-                    <option value="EDIT_TKA">EDIT_TKA</option>
-                    <option value="DELETE_TKA">DELETE_TKA</option>
-                    <option value="EDIT_TEMPLATE">EDIT_TEMPLATE</option>
-                    <option value="EDIT_FOOTER">EDIT_FOOTER</option>
-                    <option value="CETAK_LAPORAN">CETAK_LAPORAN</option>
-                    <option value="APPROVE">APPROVE</option>
-                    <option value="REJECT">REJECT</option>
+                    <?php foreach (($actions ?? []) as $act): ?>
+                    <option value="<?= e($act) ?>"><?= e($act) ?></option>
+                    <?php endforeach; ?>
                 </select>
                 <input type="date" id="dateFilter" class="filter-date" title="Filter tanggal">
                 <button id="resetFilterBtn" class="btn-reset-filter">

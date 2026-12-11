@@ -54,9 +54,20 @@ class MY_Controller extends CI_Controller {
         header('X-Frame-Options: DENY');
         header('Referrer-Policy: strict-origin-when-cross-origin');
         header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
-        // CSP dasar: larang halaman dipasang di iframe situs lain, larang plugin,
-        // dan form hanya boleh dikirim ke aplikasi ini sendiri.
-        header("Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
+        // CSP: skrip/style/font hanya dari aplikasi ini + CDN yang memang dipakai.
+        // Skrip yang disisipkan penyerang dari domain lain tidak akan dijalankan,
+        // data tidak bisa dikirim (connect/form) ke domain lain.
+        // 'unsafe-inline' masih diperlukan karena view memakai <script> & onclick inline.
+        $cdn = 'https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://code.jquery.com';
+        header('Content-Security-Policy: '
+            . "default-src 'self'; "
+            . "script-src 'self' 'unsafe-inline' {$cdn}; "
+            . "style-src 'self' 'unsafe-inline' {$cdn} https://fonts.googleapis.com; "
+            . "font-src 'self' data: {$cdn} https://fonts.gstatic.com; "
+            . "img-src 'self' data: blob:; "
+            . "connect-src 'self'; "
+            . "frame-src 'self'; "
+            . "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
         header_remove('X-Powered-By');
 
         if ($this->config->item('cookie_secure')) {
@@ -99,6 +110,32 @@ class MY_Controller extends CI_Controller {
         if ( ! $this->session->userdata('logged_in')) {
             redirect('auth/login');
         }
+
+        // Batas umur sesi (absolut), walau pengguna terus aktif
+        $login_at = (int) $this->session->userdata('login_at');
+        if ($login_at === 0 || time() - $login_at > SESSION_ABSOLUTE_SECONDS) {
+            $this->force_logout('Sesi Anda sudah berakhir. Silakan login kembali.');
+        }
+
+        // Status & role dicek ulang ke database di setiap request: akun yang
+        // dinonaktifkan / diubah role-nya oleh admin langsung kehilangan akses.
+        $row = $this->db->select('is_active, role')
+                        ->where('id', $this->current_user_id())
+                        ->get('users')->row();
+        if ( ! $row || (int) $row->is_active !== 1 || $row->role !== $this->session->userdata('role')) {
+            $this->audit('SESSION_REVOKED', 'user', $this->current_user_id(), 'Sesi dihentikan: akun nonaktif / role berubah / dihapus');
+            $this->force_logout('Akses akun Anda telah berubah. Silakan login kembali atau hubungi admin.');
+        }
+    }
+
+    /** Hancurkan sesi lalu kembali ke halaman login dengan pesan. */
+    protected function force_logout($message) {
+        // Kosongkan semua data sesi + ganti ID (data sesi lama dihapus dari DB),
+        // lalu bawa pesan lewat flashdata di sesi baru yang kosong.
+        $this->session->unset_userdata(array_keys($this->session->userdata()));
+        $this->session->sess_regenerate(TRUE);
+        $this->session->set_flashdata('error', $message);
+        redirect('auth/login');
     }
 
     /**
@@ -146,6 +183,36 @@ class MY_Controller extends CI_Controller {
         if ($expected === '' || ! hash_equals($expected, $given)) {
             show_error('Permintaan tidak valid atau sudah kedaluwarsa. Muat ulang halaman lalu coba lagi.', 403);
         }
+    }
+
+    // =====================================================================
+    // AUDIT LOG
+    // =====================================================================
+
+    /**
+     * Catat aktivitas ke tabel admin_logs (jejak audit seluruh pengguna).
+     *
+     * @param string      $action      Kode aksi, mis. LOGIN_SUCCESS, UPLOAD_BERKAS
+     * @param string|null $target_type user | tka | berkas | system
+     * @param int|null    $target_id
+     * @param string      $description Keterangan singkat (JANGAN berisi password/OTP)
+     * @param string|null $actor_name  Nama pelaku bila belum login (mis. email yang dicoba)
+     */
+    protected function audit($action, $target_type = NULL, $target_id = NULL, $description = '', $actor_name = NULL) {
+        $this->load->model('Admin_log_model');
+        $uid  = $this->current_user_id();
+        $role = (string) $this->session->userdata('role');
+        $name = $actor_name !== NULL ? $actor_name : (string) $this->session->userdata('nama');
+
+        $this->Admin_log_model->add_log([
+            'admin_id'    => $uid > 0 ? $uid : NULL,
+            'admin_name'  => mb_substr(($name !== '' ? $name : 'tamu') . ($role !== '' && $actor_name === NULL ? " ({$role})" : ''), 0, 100),
+            'action'      => mb_substr($action, 0, 100),
+            'target_type' => $target_type,
+            'target_id'   => $target_id !== NULL ? (int) $target_id : NULL,
+            'description' => mb_substr((string) $description, 0, 2000),
+            'ip_address'  => $this->input->ip_address(),
+        ]);
     }
 
     // =====================================================================

@@ -22,9 +22,10 @@ ServerSignature Off
     # 1) Tolak akses ke file/folder internal (kode sumber, git, dependensi, skrip server)
     RewriteRule ^(\.git|application|system|vendor|api|docs|database|scripts|tests|Read-only|file)(/|$) - [F,L,NC]
 
-    # 2) Berkas unggahan (data pribadi) SELALU lewat controller Files,
-    #    yang memeriksa login dan hak akses. Tidak boleh diakses langsung.
-    RewriteRule ^uploads/(.+)$ index.php/uploads/$1 [L]
+    # 2) Berkas unggahan (data pribadi) TIDAK boleh diakses langsung:
+    #    uploads/.htaccess menolak semua akses. Berkas dibuka lewat URL
+    #    /berkas/{id_tka}/{nama_file} yang ditangani controller Files
+    #    (cek login & hak akses) melalui aturan nomor 4 di bawah.
 
     # 3) Aset statis (css, js, gambar) dilayani langsung oleh Apache
     RewriteRule ^(assets/|favicon\.ico|robots\.txt) - [L,NC]
