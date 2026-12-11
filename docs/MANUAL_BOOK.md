@@ -129,7 +129,7 @@ Setiap orang **hanya bisa melihat menu dan data sesuai perannya**. Perusahaan A 
 3. **Bila akun Anda petugas dan MFA diaktifkan** (lihat 4.6), masukkan kode OTP 6 digit yang dikirim ke email Anda.
 4. Anda dibawa ke Dashboard sesuai peran.
 
-![Halaman login](login.png)
+![Halaman login](login.jpg)
 
 > 🔒 Salah password **5 kali dalam 15 menit** → akun dikunci sementara 15 menit. Pesan kesalahan sengaja dibuat umum ("Email atau password salah") agar orang lain tidak bisa mengetahui email mana yang terdaftar.
 
