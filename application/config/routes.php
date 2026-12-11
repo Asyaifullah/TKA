@@ -22,7 +22,12 @@ $route['approval']    = 'approval/index';
 // Ganti bahasa: /lang/switch/indonesian | /lang/switch/english
 $route['lang/switch/(:any)'] = 'language/switch_lang/$1';
 
-// Berkas unggahan SELALU lewat controller Files (cek login & hak akses)
+// Berkas unggahan SELALU lewat controller Files (cek login & hak akses).
+// URL resmi: /berkas/{id_tka}/{nama_file}. "berkas" bukan folder fisik, jadi
+// di Apache request pasti sampai ke controller; folder uploads/ sendiri
+// ditolak total oleh uploads/.htaccess. /uploads/... tetap dilayani untuk
+// tautan lama di Vercel (tanpa .htaccess).
+$route['berkas/(.+)']  = 'files/serve';
 $route['uploads/(.+)'] = 'files/serve';
 
 // Ekspor admin (nama method diawali huruf kecil)

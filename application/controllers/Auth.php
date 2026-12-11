@@ -11,6 +11,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  *  - OTP dibuat dengan random_int (kriptografis), berlaku 3 menit, maks 5 kali salah.
  *  - Jawaban pertanyaan keamanan disimpan sebagai hash.
  *  - Kredensial SMTP dibaca dari .env, tidak ditulis di kode.
+ *  - MFA: role yang tercantum di MFA_ROLES (.env) wajib memasukkan OTP email saat login.
+ *  - Reset password: setelah pertanyaan keamanan, wajib kode OTP yang dikirim ke email.
+ *  - Semua login berhasil/gagal, logout, registrasi, dan reset dicatat di audit log.
  */
 class Auth extends MY_Controller {
 
@@ -64,11 +67,13 @@ class Auth extends MY_Controller {
         if ( ! $valid) {
             $this->rate_limit->add_attempt('login_ip', self::LOGIN_LOCK_MINUTES);
             $this->rate_limit->add_attempt('login_user', self::LOGIN_LOCK_MINUTES, $email);
+            $this->audit('LOGIN_FAILED', 'user', $user ? $user->id : NULL, 'Login gagal: email/password salah', $email);
             $this->session->set_flashdata('error', $generic_error);
             redirect('auth/login');
         }
 
         if ((int) $user->is_active === 0) {
+            $this->audit('LOGIN_BLOCKED', 'user', $user->id, 'Login ditolak: akun nonaktif', $email);
             $this->session->set_flashdata('error', 'Akun Anda telah dinonaktifkan. Hubungi admin.');
             redirect('auth/login');
         }
@@ -80,21 +85,179 @@ class Auth extends MY_Controller {
 
         $this->rate_limit->reset_attempts('login_user', $email);
 
+        // MFA: password benar, tapi role ini wajib verifikasi OTP email dulu
+        if ($this->mfa_required($user->role)) {
+            $this->session->sess_regenerate(TRUE);
+            $this->start_challenge('login', $user);
+            return;
+        }
+
+        $this->complete_login($user);
+    }
+
+    public function logout() {
+        if ($this->session->userdata('logged_in')) {
+            $this->audit('LOGOUT', 'user', $this->current_user_id(), 'Logout');
+            // Kosongkan penanda HANYA bila milik sesi ini (perangkat lama yang
+            // sudah digantikan tidak boleh mengeluarkan perangkat yang baru).
+            $mine = (string) $this->session->userdata('session_token');
+            if ($mine !== '') {
+                $this->db->where('id', $this->current_user_id())
+                         ->where('session_token', hash('sha256', $mine))
+                         ->update('users', ['session_token' => NULL]);
+            }
+        }
+        $this->session->sess_destroy();
+        redirect('auth/login');
+    }
+
+    /** Login sah: ganti session ID, simpan identitas, catat audit. */
+    private function complete_login($user) {
         // Ganti session ID SEBELUM menyimpan identitas (cegah session fixation)
         $this->session->sess_regenerate(TRUE);
+        $this->session->unset_userdata('challenge');
+
+        // Satu akun = satu perangkat: penanda sesi baru menggantikan yang lama,
+        // sehingga perangkat lain yang masih login otomatis dikeluarkan.
+        $token = bin2hex(random_bytes(32));
+        $this->User_model->set_session_token($user->id, $token);
+
         $this->session->set_userdata([
+            'session_token' => $token,
             'logged_in'  => TRUE,
             'user_id'    => (int) $user->id,
             'nama'       => $user->nama,
             'role'       => $user->role,
             'perusahaan' => $user->perusahaan,
+            'login_at'   => time(),
         ]);
+        $this->audit('LOGIN_SUCCESS', 'user', $user->id, 'Login berhasil' . ($this->mfa_required($user->role) ? ' (dengan OTP email)' : ''));
         redirect('dashboard');
     }
 
-    public function logout() {
-        $this->session->sess_destroy();
-        redirect('auth/login');
+    /** Apakah role ini wajib MFA (OTP email)? Diatur lewat MFA_ROLES di .env. */
+    private function mfa_required($role) {
+        $roles = array_filter(array_map('trim', explode(',', strtolower((string) env('MFA_ROLES', '')))));
+        return in_array($role, $roles, TRUE);
+    }
+
+    // =====================================================================
+    // VERIFIKASI OTP EMAIL (MFA login & reset password)
+    // =====================================================================
+
+    /**
+     * Kirim OTP ke email pengguna lalu tampilkan form OTP.
+     *
+     * @param string $purpose 'login' | 'reset'
+     * @param object $user
+     */
+    private function start_challenge($purpose, $user) {
+        if ($this->rate_limit->is_limited('challenge_send', 5, 15, $user->email)) {
+            $this->session->unset_userdata('challenge');
+            $this->session->set_flashdata('error', 'Terlalu banyak permintaan kode OTP. Coba lagi setelah 15 menit.');
+            redirect($purpose === 'login' ? 'auth/login' : 'auth/forgot_password');
+        }
+
+        $otp = $this->generate_otp();
+        $subject = $purpose === 'login' ? 'Kode OTP Login SITLAKEB TKA' : 'Kode OTP Reset Password SITLAKEB TKA';
+        $intro   = $purpose === 'login'
+            ? 'Gunakan kode berikut untuk menyelesaikan login ke akun Anda.'
+            : 'Gunakan kode berikut untuk mengatur ulang password akun Anda. Abaikan email ini bila Anda tidak memintanya.';
+
+        if ( ! $this->send_otp_email($user->email, $otp, $subject, $intro)) {
+            $this->session->unset_userdata('challenge');
+            $this->session->set_flashdata('error', 'Gagal mengirim kode OTP ke email. Coba lagi beberapa saat lagi atau hubungi admin.');
+            redirect($purpose === 'login' ? 'auth/login' : 'auth/forgot_password');
+        }
+
+        $this->rate_limit->add_attempt('challenge_send', 15, $user->email);
+        $this->session->set_userdata('challenge', [
+            'purpose'  => $purpose,
+            'user_id'  => (int) $user->id,
+            'hash'     => hash('sha256', $otp),
+            'expiry'   => time() + self::OTP_TTL_SECONDS,
+            'attempts' => 0,
+        ]);
+        $this->audit($purpose === 'login' ? 'MFA_OTP_SENT' : 'RESET_OTP_SENT', 'user', $user->id, 'Kode OTP dikirim ke email', $user->email);
+        $this->session->set_flashdata('success', 'Kode OTP telah dikirim ke email ' . $this->mask_email($user->email) . '.');
+        redirect('auth/challenge');
+    }
+
+    public function challenge() {
+        $c = $this->session->userdata('challenge');
+        if ( ! is_array($c)) {
+            redirect('auth/login');
+        }
+        $is_login = $c['purpose'] === 'login';
+        $this->load->view('auth/otp_form', [
+            'remaining_seconds' => max(0, (int) $c['expiry'] - time()),
+            'action_url'        => base_url('auth/verify_challenge'),
+            'resend_url'        => base_url('auth/resend_challenge'),
+            'back_url'          => base_url($is_login ? 'auth/login' : 'auth/forgot_password'),
+            'heading'           => $is_login ? 'Verifikasi Login' : 'Verifikasi Reset Password',
+            'subtitle'          => 'Masukkan 6 digit kode OTP yang dikirim ke email akun Anda.',
+        ]);
+    }
+
+    public function verify_challenge() {
+        $this->require_post();
+        $c = $this->session->userdata('challenge');
+        if ( ! is_array($c)) {
+            redirect('auth/login');
+        }
+        if (time() > (int) $c['expiry']) {
+            $this->session->set_flashdata('error', 'Kode OTP sudah kedaluwarsa. Silakan kirim ulang.');
+            redirect('auth/challenge');
+        }
+        if ((int) $c['attempts'] >= self::OTP_MAX_ATTEMPTS) {
+            $this->session->set_flashdata('error', 'Terlalu banyak kode salah. Silakan kirim ulang OTP.');
+            redirect('auth/challenge');
+        }
+
+        $user = $this->User_model->get_by_id((int) $c['user_id']);
+        $otp  = preg_replace('/\D/', '', (string) $this->input->post('otp', TRUE));
+        if ( ! $user || ! hash_equals((string) $c['hash'], hash('sha256', $otp))) {
+            $c['attempts'] = (int) $c['attempts'] + 1;
+            $this->session->set_userdata('challenge', $c);
+            $this->audit('OTP_FAILED', 'user', (int) $c['user_id'], 'Kode OTP salah (' . $c['purpose'] . ')', $user ? $user->email : 'tidak dikenal');
+            $this->session->set_flashdata('error', 'Kode OTP salah.');
+            redirect('auth/challenge');
+        }
+
+        if ($c['purpose'] === 'login') {
+            if ((int) $user->is_active !== 1) {
+                $this->session->unset_userdata('challenge');
+                $this->session->set_flashdata('error', 'Akun Anda telah dinonaktifkan. Hubungi admin.');
+                redirect('auth/login');
+            }
+            $this->complete_login($user);
+            return;
+        }
+
+        // purpose = reset
+        $this->session->unset_userdata('challenge');
+        $this->session->sess_regenerate(TRUE);
+        $this->session->set_userdata(['reset_verified' => TRUE, 'reset_verified_at' => time()]);
+        redirect('auth/reset_password');
+    }
+
+    public function resend_challenge() {
+        $c = $this->session->userdata('challenge');
+        if ( ! is_array($c)) {
+            redirect('auth/login');
+        }
+        $user = $this->User_model->get_by_id((int) $c['user_id']);
+        if ( ! $user) {
+            $this->session->unset_userdata('challenge');
+            redirect('auth/login');
+        }
+        $this->start_challenge($c['purpose'], $user);
+    }
+
+    /** a****@gmail.com — tampilkan email tanpa membukanya penuh. */
+    private function mask_email($email) {
+        list($name, $domain) = array_pad(explode('@', $email, 2), 2, '');
+        return mb_substr($name, 0, 1) . str_repeat('*', max(3, mb_strlen($name) - 1)) . '@' . $domain;
     }
 
     // =====================================================================
@@ -203,10 +366,11 @@ class Auth extends MY_Controller {
             redirect('auth/login');
         }
 
-        $this->User_model->insert(array_merge($temp_data, [
+        $new_id = $this->User_model->insert(array_merge($temp_data, [
             'role'      => 'user',
             'is_active' => 1,
         ]));
+        $this->audit('REGISTER', 'user', $new_id ?: NULL, 'Registrasi perusahaan ' . $temp_data['perusahaan'] . ' (email terverifikasi OTP)', $temp_data['email']);
 
         $this->clear_registration_session();
         $this->session->set_flashdata('success', 'Verifikasi berhasil! Silakan login.');
@@ -292,6 +456,7 @@ class Auth extends MY_Controller {
         if ( ! $user || ! $this->User_model->verify_security_answer($user, $this->input->post('security_answer', TRUE))) {
             $this->rate_limit->add_attempt('security_answer_ip', 60);
             $this->Security_attempts_model->record_failed_attempt($email);
+            $this->audit('RESET_ANSWER_FAILED', 'user', $user ? $user->id : NULL, 'Jawaban keamanan salah', $email);
 
             $row = $this->Security_attempts_model->get_attempts($email);
             $attempts_left = max(1, 5 - ((int) ($row->attempts ?? 0) % 5));
@@ -300,9 +465,10 @@ class Auth extends MY_Controller {
         }
 
         $this->Security_attempts_model->reset_attempts($email);
-        $this->session->sess_regenerate(TRUE);
-        $this->session->set_userdata(['reset_verified' => TRUE, 'reset_verified_at' => time()]);
-        redirect('auth/reset_password');
+
+        // Langkah 2b: jawaban benar -> wajib OTP ke email pemilik akun (token aman,
+        // sekali pakai, 3 menit). Jawaban keamanan saja tidak cukup untuk reset.
+        $this->start_challenge('reset', $this->User_model->get_by_email($email));
     }
 
     /** Langkah 3: form password baru. */
@@ -329,6 +495,8 @@ class Auth extends MY_Controller {
 
         $email = $this->session->userdata('reset_email');
         $this->User_model->update_password_by_email($email, password_hash($this->input->post('password'), PASSWORD_DEFAULT));
+        $reset_user = $this->User_model->get_by_email($email);
+        $this->audit('PASSWORD_RESET', 'user', $reset_user ? $reset_user->id : NULL, 'Password direset lewat lupa password', $email);
 
         $this->session->unset_userdata(['reset_email', 'reset_verified', 'reset_verified_at']);
         $this->session->set_flashdata('success', 'Password berhasil direset. Silakan login.');
@@ -401,7 +569,9 @@ class Auth extends MY_Controller {
      *
      * @return bool
      */
-    private function send_otp_email($email, $otp) {
+    private function send_otp_email($email, $otp,
+                                    $subject = 'Kode OTP Verifikasi Akun SITLAKEB TKA',
+                                    $intro = 'Gunakan kode berikut untuk melanjutkan pendaftaran akun perusahaan.') {
         $smtp_user = (string) env('SMTP_USER', '');
         $smtp_pass = (string) env('SMTP_PASS', '');
         if ($smtp_user === '' || $smtp_pass === '') {
@@ -426,12 +596,12 @@ class Auth extends MY_Controller {
         $this->email->clear(TRUE);
         $this->email->from($smtp_user, env('SMTP_FROM_NAME', 'SITLAKEB TKA'));
         $this->email->to($email);
-        $this->email->subject('Kode OTP Verifikasi Akun SITLAKEB TKA');
+        $this->email->subject($subject);
         $this->email->message(
             '<div style="font-family:Arial,sans-serif;background:#f4f7f6;padding:30px;">'
             . '<div style="max-width:520px;margin:auto;background:white;border-radius:16px;padding:32px;text-align:center;">'
             . '<h2>Verifikasi OTP SITLAKEB TKA</h2>'
-            . '<p>Gunakan kode berikut untuk melanjutkan pendaftaran akun perusahaan.</p>'
+            . '<p>' . e($intro) . '</p>'
             . '<div style="font-size:38px;font-weight:bold;letter-spacing:8px;color:#087456;margin:24px 0;">' . e($otp) . '</div>'
             . '<p>Kode OTP berlaku selama <b>3 menit</b>. Jangan berikan kode ini kepada siapa pun.</p>'
             . '</div></div>'

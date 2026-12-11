@@ -4,7 +4,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 /**
  * Files — menyajikan berkas unggahan (/uploads/...) setelah cek hak akses.
  *
- * URL: /uploads/{folder}/{nama_file}  (lihat routes.php & .htaccess)
+ * URL: /berkas/{folder}/{nama_file}  (lihat routes.php & .htaccess)
  *   - folder angka = ID pengajuan TKA (dokumen pribadi TKA)
  *   - folder "ttd" = tanda tangan Kepala Dinas
  *
@@ -12,6 +12,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  *   - Wajib login.
  *   - Perusahaan HANYA boleh membuka berkas pengajuan miliknya sendiri.
  *   - Pegawai Disnaker boleh membuka semua berkas pengajuan.
+ *   - Setiap akses berkas TKA dicatat di audit log.
  *
  * Sumber berkas: Supabase Storage (bila aktif), lalu folder uploads/ lokal.
  */
@@ -21,9 +22,12 @@ class Files extends MY_Controller {
 
     public function __construct() {
         parent::__construct();
+        // Tanpa login: 404 (tidak membocorkan bahwa berkas ada)
         if ( ! $this->session->userdata('logged_in')) {
             show_404();
         }
+        // Akun yang dinonaktifkan / berubah role langsung kehilangan akses berkas
+        $this->require_login();
     }
 
     public function serve() {
@@ -59,6 +63,11 @@ class Files extends MY_Controller {
         }
         if ($body === NULL) {
             show_404();
+        }
+
+        // Jejak akses dokumen pribadi TKA (siapa membuka berkas apa, kapan)
+        if (ctype_digit($folder)) {
+            $this->audit('VIEW_BERKAS', 'tka', (int) $folder, 'Membuka/mengunduh berkas ' . $filename);
         }
 
         $this->output

@@ -47,6 +47,19 @@ class Admin extends MY_Controller
         ]);
     }
 
+    /**
+     * Data TKA yang sudah disetujui penuh (SELESAI) dikunci: isi surat izin
+     * tidak boleh berubah lagi setelah ditandatangani Kadis.
+     */
+    private function _deny_if_final(object $tka): void
+    {
+        if ($tka->status === 'SELESAI') {
+            $this->_log('CHANGE_TKA_DENIED', 'tka', (int) $tka->id, 'Percobaan mengubah/menghapus TKA yang sudah SELESAI ditolak');
+            $this->session->set_flashdata('error', 'Data TKA yang sudah disetujui (SELESAI) tidak dapat diubah atau dihapus.');
+            redirect('admin/detail_tka/' . (int) $tka->id);
+        }
+    }
+
     private function _get_tka_or_404(int $id): object
     {
         $tka = $this->Tka_model->get_by_id($id);
@@ -131,7 +144,7 @@ class Admin extends MY_Controller
     public function update_user(int $id): void
     {
         $this->require_post();
-        $this->_get_user_or_404($id, 'user');
+        $before = $this->_get_user_or_404($id, 'user');
         $rules = [
             ['field' => 'nama',       'label' => $this->lang->line('val_field_nama_pic'),   'rules' => 'required'],
             ['field' => 'perusahaan', 'label' => $this->lang->line('val_field_perusahaan'), 'rules' => 'required'],
@@ -140,13 +153,14 @@ class Admin extends MY_Controller
         ];
         if ( ! $this->_validate($rules, "admin/edit_user/$id")) return;
 
-        $this->User_model->update_user($id, [
+        $data = [
             'nama'       => $this->input->post('nama', TRUE),
             'perusahaan' => $this->input->post('perusahaan', TRUE),
             'no_hp'      => $this->input->post('no_hp', TRUE),
             'alamat'     => $this->input->post('alamat', TRUE),
-        ]);
-        $this->_log('EDIT_USER', 'user', $id, "Mengedit data perusahaan ID $id");
+        ];
+        $this->User_model->update_user($id, $data);
+        $this->_log('EDIT_USER', 'user', $id, "Mengedit data perusahaan ID $id: " . audit_diff($before, $data));
         $this->session->set_flashdata('success', $this->lang->line('admin_flash_company_updated'));
         redirect('admin/manage_users');
     }
@@ -161,7 +175,7 @@ class Admin extends MY_Controller
         $this->require_action_token();
         $user = $this->_get_user_or_404($id, 'user');
         $temp = generate_temp_password();
-        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT)]);
+        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT), 'session_token' => NULL]);
         $this->_log('RESET_PASSWORD', 'user', $id, "Reset password perusahaan {$user->perusahaan}");
         $this->session->set_flashdata('success', 'Password <strong>' . e($user->perusahaan) . '</strong> direset. '
             . 'Password sementara: <code>' . e($temp) . '</code> — sampaikan secara langsung/aman dan minta segera diganti.');
@@ -243,7 +257,7 @@ class Admin extends MY_Controller
     public function update_officer(int $id): void
     {
         $this->require_post();
-        $this->_get_officer_or_404($id);
+        $before = $this->_get_officer_or_404($id);
         $rules = [
             ['field' => 'nama',  'label' => $this->lang->line('val_field_nama'),  'rules' => 'required|trim'],
             ['field' => 'nip',   'label' => $this->lang->line('val_field_nip'),   'rules' => 'required|trim'],
@@ -252,14 +266,15 @@ class Admin extends MY_Controller
         ];
         if ( ! $this->_validate($rules, "admin/edit_officer/$id")) return;
 
-        $this->User_model->update_user($id, [
+        $data = [
             'nama'      => $this->input->post('nama', TRUE),
             'nip'       => $this->input->post('nip', TRUE),
             'no_hp'     => $this->input->post('no_hp', TRUE),
             'role'      => $this->input->post('role'),
             'is_active' => $this->input->post('is_active') ? 1 : 0,
-        ]);
-        $this->_log('EDIT_OFFICER', 'user', $id, "Mengedit data petugas ID $id");
+        ];
+        $this->User_model->update_user($id, $data);
+        $this->_log('EDIT_OFFICER', 'user', $id, "Mengedit data petugas ID $id: " . audit_diff($before, $data));
         $this->session->set_flashdata('success', $this->lang->line('admin_flash_officer_updated'));
         redirect('admin/manage_officers');
     }
@@ -275,7 +290,7 @@ class Admin extends MY_Controller
         }
         $user = $this->_get_officer_or_404($id);
         $temp = generate_temp_password();
-        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT)]);
+        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT), 'session_token' => NULL]);
         $this->_log('RESET_OFFICER_PASSWORD', 'user', $id, "Reset password petugas {$user->nama}");
         $this->session->set_flashdata('success', 'Password <strong>' . e($user->nama) . '</strong> direset. '
             . 'Password sementara: <code>' . e($temp) . '</code> — sampaikan secara aman dan minta segera diganti.');
@@ -351,6 +366,7 @@ class Admin extends MY_Controller
     public function edit_tka(int $id): void
     {
         $data['tka']    = $this->_get_tka_or_404($id);
+        $this->_deny_if_final($data['tka']);
         $data['berkas'] = $this->Berkas_model->get_by_tka($id);
         $this->load->view('admin/edit_tka', $data);
     }
@@ -359,6 +375,8 @@ class Admin extends MY_Controller
     {
         $this->require_action_token();
         $tka = $this->_get_tka_or_404($id);
+        // Hapus TKA ikut menghapus riwayat approval (FK CASCADE) -> SELESAI dikunci
+        $this->_deny_if_final($tka);
         $this->delete_tka_files($id, $this->Berkas_model->get_by_tka($id));
         $this->Tka_model->delete($id);
         $this->_log('DELETE_TKA', 'tka', $id, "Menghapus TKA {$tka->nama_tka}");
@@ -380,6 +398,11 @@ class Admin extends MY_Controller
     {
         $this->require_post();
         $tka = $this->_get_tka_or_404($tka_id);
+        // Nomor surat hanya untuk pengajuan yang sudah disetujui penuh (sama dengan Operator)
+        if ($tka->status !== 'SELESAI') {
+            $this->session->set_flashdata('error', $this->lang->line('operator_flash_letter_edit_status'));
+            redirect('admin/semua_tka');
+        }
         $rules = [
             ['field' => 'nomor_surat_keluar',     'label' => 'Nomor Surat Keluar',     'rules' => 'required|trim|max_length[100]'],
             ['field' => 'nomor_surat_permohonan', 'label' => 'Nomor Surat Permohonan', 'rules' => 'required|trim|max_length[100]'],
@@ -391,7 +414,10 @@ class Admin extends MY_Controller
             'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan', TRUE),
             'surat_teks_approved'    => 1,
         ]);
-        $this->_log('UPDATE_NOMOR_SURAT', 'tka', $tka_id, "Menetapkan nomor surat TKA ID $tka_id");
+        $this->_log('UPDATE_NOMOR_SURAT', 'tka', $tka_id, "Nomor surat TKA ID $tka_id: " . audit_diff($tka, [
+            'nomor_surat_keluar'     => $this->input->post('nomor_surat_keluar', TRUE),
+            'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan', TRUE),
+        ]));
         $this->Notification_model->add($tka->user_id, 'Nomor Surat Telah Ditentukan',
             "Nomor surat untuk TKA {$tka->nama_tka} telah siap. Silakan download surat.",
             "user/detail/$tka_id", 'approval');
@@ -418,10 +444,21 @@ class Admin extends MY_Controller
     private function store_upload($field)
     {
         if ( ! $this->upload->do_upload($field)) return FALSE;
+        $d = $this->upload->data();
+
+        // Periksa isi file (magic bytes, kode tersembunyi, antivirus)
+        $this->load->library('file_scanner');
+        $scan_error = $this->file_scanner->scan($d['full_path'], 'img');
+        if ($scan_error !== NULL) {
+            @unlink($d['full_path']);
+            $this->_log('UPLOAD_REJECTED', null, null, "Berkas {$field} ditolak pemindai: {$scan_error}");
+            $this->upload->set_error($scan_error, 'error');
+            return FALSE;
+        }
+
         $this->load->library('supabase_storage');
         if ( ! $this->supabase_storage->enabled()) return TRUE;
 
-        $d = $this->upload->data();
         $remote = 'uploads/' . basename(dirname($d['full_path'])) . '/' . $d['file_name'];
         $ok = $this->supabase_storage->upload($d['full_path'], $remote, $d['file_type']);
         @unlink($d['full_path']);
@@ -693,7 +730,8 @@ class Admin extends MY_Controller
 
     public function logs(): void
     {
-        $data['logs'] = $this->Admin_log_model->get_all_logs(200);
+        $data['logs']    = $this->Admin_log_model->get_all_logs(1000);
+        $data['actions'] = $this->Admin_log_model->get_actions();
         $this->load->view('admin/logs', $data);
     }
 
@@ -804,12 +842,14 @@ class Admin extends MY_Controller
     public function save_detail(int $id): void
     {
         $this->require_post();
-        $this->_get_tka_or_404($id);
+        $tka = $this->_get_tka_or_404($id);
+        $this->_deny_if_final($tka);
 
         if ( ! $this->_validate(Tka_model::detail_rules(TRUE), "admin/edit_tka/$id")) return;
 
-        if ($this->Tka_model->update_detail($id, Tka_model::detail_from_input($this->input))) {
-            $this->_log('EDIT_TKA', 'tka', $id, "Mengedit data TKA ID $id");
+        $detail = Tka_model::detail_from_input($this->input);
+        if ($this->Tka_model->update_detail($id, $detail)) {
+            $this->_log('EDIT_TKA', 'tka', $id, "Mengedit data TKA ID $id (status {$tka->status}): " . audit_diff($tka, $detail));
             $this->session->set_flashdata('success', $this->lang->line('admin_flash_tka_save_success'));
         } else {
             $this->session->set_flashdata('error', $this->lang->line('admin_flash_tka_save_failed'));

@@ -146,7 +146,11 @@ class Approval extends MY_Controller {
     // =====================================================================
 
     public function logs() {
-        $this->load->view('approval/logs', $this->view_data(['logs' => $this->Admin_log_model->get_all_logs()]));
+        // Pejabat hanya melihat riwayat persetujuan. Audit lengkap (login, IP,
+        // akses berkas) hanya untuk Admin di menu Log Aktivitas.
+        $this->load->view('approval/logs', $this->view_data([
+            'logs' => $this->Admin_log_model->get_logs_by_actions(['APPROVE', 'REJECT']),
+        ]));
     }
 
     public function dashboard() {

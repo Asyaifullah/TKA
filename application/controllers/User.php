@@ -87,6 +87,8 @@ class User extends MY_Controller {
         }
 
         $this->Berkas_model->insert($upload_data);
+        $this->audit('CREATE_TKA', 'tka', $tka_id, 'Pengajuan baru "' . $this->input->post('nama_tka', TRUE) . '", berkas: '
+            . implode(', ', array_keys(array_diff_key($upload_data, ['tka_id' => 1]))));
         $this->session->set_flashdata('success', $this->lang->line('user_flash_upload_success'));
         redirect('user/detail_form/' . $tka_id);
     }
@@ -150,8 +152,10 @@ class User extends MY_Controller {
             redirect('user/detail_form/' . $tka->id);
         }
 
-        if ($this->Tka_model->update_detail($tka->id, Tka_model::detail_from_input($this->input))
+        $detail = Tka_model::detail_from_input($this->input);
+        if ($this->Tka_model->update_detail($tka->id, $detail)
             && $this->Tka_model->transition_status($tka->id, 'DRAFT', 'MENUNGGU_KASI')) {
+            $this->audit('SUBMIT_TKA', 'tka', $tka->id, 'Data TKA dilengkapi & diajukan ke Kasi. ' . audit_diff($tka, $detail));
             $this->Approval_log_model->insert_with_sla(
                 $tka->id, 1, 'MENUNGGU_KASI', NULL,
                 $this->lang->line('tka_log_new_submission') ?: 'Pengajuan baru oleh perusahaan'
@@ -177,6 +181,7 @@ class User extends MY_Controller {
             $this->session->set_flashdata('error', $this->lang->line('user_flash_not_rejected'));
             redirect('user/data_tka');
         }
+        $this->audit('REOPEN_TKA', 'tka', $tka->id, 'Pengajuan ditolak dibuka kembali untuk diperbaiki (DITOLAK -> DRAFT)');
         $this->session->set_flashdata('info', $this->lang->line('user_flash_fix_rejected'));
         redirect('user/edit_tka/' . $tka->id);
     }
@@ -208,6 +213,7 @@ class User extends MY_Controller {
         $data = Tka_model::detail_from_input($this->input);
         $data['nama_tka'] = $this->input->post('nama_tka', TRUE);
         $this->Tka_model->update_detail($tka->id, $data);
+        $this->audit('EDIT_TKA', 'tka', $tka->id, audit_diff($tka, $data));
 
         // Bila sebelumnya ditolak, kirim ulang ke Kasi
         $last_reject = $this->Approval_log_model->get_last_reject($tka->id);
@@ -238,6 +244,7 @@ class User extends MY_Controller {
 
         $this->delete_tka_files($tka->id, $this->Berkas_model->get_by_tka($tka->id));
         $this->Tka_model->delete($tka->id);
+        $this->audit('DELETE_TKA', 'tka', $tka->id, 'Menghapus draft TKA "' . $tka->nama_tka . '" beserta berkasnya');
         $this->session->set_flashdata('success', $this->lang->line('user_flash_tka_deleted'));
         redirect('user/data_tka');
     }
@@ -274,6 +281,7 @@ class User extends MY_Controller {
                 $this->Berkas_model->insert(['tka_id' => $tka->id, $field => $stored]);
             }
             $this->remove_stored_file($tka->id, $old_file);
+            $this->audit('REPLACE_BERKAS', 'tka', $tka->id, "Mengganti berkas {$field}: " . ($old_file ?: '(kosong)') . " -> {$stored}");
             $updated = TRUE;
         }
 
@@ -336,6 +344,7 @@ class User extends MY_Controller {
             $this->session->set_flashdata('error', $this->lang->line($error_key));
             redirect('user/data_tka');
         }
+        $this->audit('DOWNLOAD_SURAT', 'tka', $tka->id, 'Mengunduh surat keterangan (Word)');
         $this->surat_service->download_word($tka);
     }
 
@@ -360,12 +369,19 @@ class User extends MY_Controller {
 
         $user = $this->User_model->get_by_id($this->current_user_id());
         if ( ! password_verify($this->input->post('current_password'), $user->password)) {
+            $this->audit('CHANGE_PASSWORD_FAILED', 'user', $user->id, 'Ganti password gagal: password lama salah');
             $this->session->set_flashdata('error', $this->lang->line('user_flash_password_wrong'));
             redirect('user/profile');
         }
 
         $this->User_model->update_password($user->id, password_hash($this->input->post('new_password'), PASSWORD_DEFAULT));
         $this->session->sess_regenerate(TRUE);
+        // Perangkat lain dikeluarkan (token dikosongkan di update_password),
+        // perangkat ini tetap login dengan penanda baru.
+        $token = bin2hex(random_bytes(32));
+        $this->User_model->set_session_token($user->id, $token);
+        $this->session->set_userdata('session_token', $token);
+        $this->audit('CHANGE_PASSWORD', 'user', $user->id, 'Password diganti oleh pemilik akun');
         $this->session->set_flashdata('success', $this->lang->line('user_flash_password_changed'));
         redirect('user/profile');
     }
@@ -388,7 +404,9 @@ class User extends MY_Controller {
             'no_hp'      => $this->input->post('no_hp', TRUE),
             'alamat'     => $this->input->post('alamat', TRUE),
         ];
+        $before = $this->User_model->get_by_id($this->current_user_id());
         $this->User_model->update($this->current_user_id(), $data);
+        $this->audit('UPDATE_PROFILE', 'user', $this->current_user_id(), 'Data perusahaan diubah: ' . audit_diff($before, $data));
         $this->session->set_userdata(['nama' => $data['nama'], 'perusahaan' => $data['perusahaan']]);
         $this->session->set_flashdata('success', $this->lang->line('user_flash_profile_updated'));
         redirect('user/profile');
@@ -450,6 +468,17 @@ class User extends MY_Controller {
         }
 
         $file = $this->upload->data();
+
+        // Periksa isi file (magic bytes, skrip tersembunyi, antivirus)
+        $this->load->library('file_scanner');
+        $scan_error = $this->file_scanner->scan($file['full_path'], $type);
+        if ($scan_error !== NULL) {
+            @unlink($file['full_path']);
+            $this->audit('UPLOAD_REJECTED', 'tka', (int) $tka_id, "Berkas {$field} ditolak pemindai: {$scan_error}");
+            $this->upload->set_error($scan_error, 'error');
+            return FALSE;
+        }
+
         $this->load->library('supabase_storage');
         if ($this->supabase_storage->enabled()) {
             $ok = $this->supabase_storage->upload($file['full_path'], 'uploads/' . (int) $tka_id . '/' . $file['file_name'], $file['file_type']);

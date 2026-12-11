@@ -5,15 +5,27 @@
 # Jangan tampilkan daftar isi folder
 Options -Indexes
 
+# Jangan tampilkan versi Apache/OS di halaman error bawaan server
+ServerSignature Off
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # 1) Tolak akses ke file/folder internal (kode sumber, git, dependensi)
-    RewriteRule ^(\.git|application|system|vendor|api|docs|database|Read-only|file)(/|$) - [F,L,NC]
+    # 0) Paksa HTTPS di server. Localhost (Laragon) tetap boleh HTTP.
+    #    X-Forwarded-Proto dipakai bila di belakang proxy/load balancer/Cloudflare.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !\.test(:[0-9]+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-    # 2) Berkas unggahan (data pribadi) SELALU lewat controller Files,
-    #    yang memeriksa login dan hak akses. Tidak boleh diakses langsung.
-    RewriteRule ^uploads/(.+)$ index.php/uploads/$1 [L]
+    # 1) Tolak akses ke file/folder internal (kode sumber, git, dependensi, skrip server)
+    RewriteRule ^(\.git|application|system|vendor|api|docs|database|scripts|tests|Read-only|file)(/|$) - [F,L,NC]
+
+    # 2) Berkas unggahan (data pribadi) TIDAK boleh diakses langsung:
+    #    uploads/.htaccess menolak semua akses. Berkas dibuka lewat URL
+    #    /berkas/{id_tka}/{nama_file} yang ditangani controller Files
+    #    (cek login & hak akses) melalui aturan nomor 4 di bawah.
 
     # 3) Aset statis (css, js, gambar) dilayani langsung oleh Apache
     RewriteRule ^(assets/|favicon\.ico|robots\.txt) - [L,NC]
@@ -25,7 +37,7 @@ Options -Indexes
 </IfModule>
 
 # Tolak file sensitif di root (dump database, konfigurasi, catatan)
-<FilesMatch "(^\.|\.(sql|log|sh|bak|ini|env|md|lock|json|pem|dist)$|^note$)">
+<FilesMatch "(^\.|\.(sql|log|sh|ps1|bak|ini|env|md|lock|json|pem|dist|gz|zip|tar)$|^note$)">
     <IfModule authz_core_module>
         Require all denied
     </IfModule>

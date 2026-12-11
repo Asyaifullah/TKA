@@ -393,7 +393,7 @@
                         $file   = isset($berkas->$field) ? $berkas->$field : '';
                         $ext    = $file ? strtolower(pathinfo($file, PATHINFO_EXTENSION)) : '';
                         $isImg  = in_array($ext, ['jpg','jpeg','png']);
-                        $url    = $file ? base_url('uploads/'.$tka->id.'/'.$file) : '';
+                        $url    = $file ? base_url('berkas/'.$tka->id.'/'.$file) : '';
                     ?>
                     <div class="doc-item">
                         <div class="doc-preview <?= $file ? ($isImg ? 'dp-img' : 'dp-pdf') : 'dp-none' ?>">

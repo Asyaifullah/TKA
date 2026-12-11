@@ -23,9 +23,23 @@ class User_model extends CI_Model {
         return $this->db->get_where('users', ['id' => (int)$id])->row();
     }
 
+    /**
+     * Simpan penanda sesi aktif (hash SHA-256). Satu akun = satu sesi:
+     * sesi lain yang penandanya tidak cocok akan dikeluarkan (MY_Controller).
+     * NULL = semua sesi akun ini dikeluarkan.
+     *
+     * @param int         $id
+     * @param string|null $token Token mentah yang disimpan di sesi, atau NULL
+     */
+    public function set_session_token($id, $token) {
+        return $this->db->where('id', (int) $id)
+                        ->update('users', ['session_token' => $token === NULL ? NULL : hash('sha256', $token)]);
+    }
+
     public function update_password($id, $new_password) {
+        // Password berubah -> semua sesi lama akun ini dikeluarkan
         $this->db->where('id', $id);
-        return $this->db->update('users', ['password' => $new_password]);
+        return $this->db->update('users', ['password' => $new_password, 'session_token' => NULL]);
     }
 
     public function count_users_by_role($role) {
@@ -115,8 +129,9 @@ class User_model extends CI_Model {
     }
 
     public function update_password_by_email($email, $new_password) {
+        // Password berubah -> semua sesi lama akun ini dikeluarkan
         $this->db->where('email', $email);
-        return $this->db->update('users', ['password' => $new_password]);
+        return $this->db->update('users', ['password' => $new_password, 'session_token' => NULL]);
     }
 
     // =========================================================================

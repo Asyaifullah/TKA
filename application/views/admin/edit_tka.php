@@ -555,7 +555,7 @@
                                 </div>
                                 <div class="file-item-info">
                                     <div class="file-item-label"><?= $label ?></div>
-                                    <a href="<?= base_url('uploads/'.$tka->id.'/'.$berkas->$key) ?>"
+                                    <a href="<?= base_url('berkas/'.$tka->id.'/'.$berkas->$key) ?>"
                                        target="_blank" class="file-item-link">
                                         <?= htmlspecialchars($berkas->$key) ?>
                                     </a>
