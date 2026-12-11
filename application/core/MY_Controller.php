@@ -119,9 +119,21 @@ class MY_Controller extends CI_Controller {
 
         // Status & role dicek ulang ke database di setiap request: akun yang
         // dinonaktifkan / diubah role-nya oleh admin langsung kehilangan akses.
-        $row = $this->db->select('is_active, role, session_token')
-                        ->where('id', $this->current_user_id())
-                        ->get('users')->row();
+        $query = $this->db->select('is_active, role, session_token')
+                          ->where('id', $this->current_user_id())
+                          ->get('users');
+        $single_session = TRUE;
+        if ($query === FALSE) {
+            // Kolom users.session_token belum ada (migrasi 2026_12_12 belum
+            // dijalankan). Jangan sampai seluruh halaman error 500: tetap cek
+            // status & role, lewati pembatasan satu perangkat.
+            log_message('error', 'users.session_token tidak ada: jalankan database/migrations/2026_12_12_single_session.sql');
+            $single_session = FALSE;
+            $query = $this->db->select('is_active, role')
+                              ->where('id', $this->current_user_id())
+                              ->get('users');
+        }
+        $row = $query ? $query->row() : NULL;
         if ( ! $row || (int) $row->is_active !== 1 || $row->role !== $this->session->userdata('role')) {
             $this->audit('SESSION_REVOKED', 'user', $this->current_user_id(), 'Sesi dihentikan: akun nonaktif / role berubah / dihapus');
             $this->force_logout('Akses akun Anda telah berubah. Silakan login kembali atau hubungi admin.');
@@ -129,6 +141,9 @@ class MY_Controller extends CI_Controller {
 
         // Satu akun = satu perangkat. Penanda sesi berubah bila akun login di
         // perangkat lain, atau dikosongkan bila password diganti/direset.
+        if ( ! $single_session) {
+            return;
+        }
         $mine = (string) $this->session->userdata('session_token');
         if ($mine === '' || $row->session_token === NULL
             || ! hash_equals((string) $row->session_token, hash('sha256', $mine))) {
