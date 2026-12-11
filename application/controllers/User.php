@@ -335,6 +335,19 @@ class User extends MY_Controller {
     // UNDUH SURAT
     // =====================================================================
 
+    public function download_surat_pdf($id) {
+        $tka = $this->get_own_tka_or_404($id);
+
+        $this->load->library('surat_service');
+        $error_key = $this->surat_service->cek_siap_unduh($tka);
+        if ($error_key !== NULL) {
+            $this->session->set_flashdata('error', $this->lang->line($error_key));
+            redirect('user/data_tka');
+        }
+        $this->audit('DOWNLOAD_SURAT', 'tka', $tka->id, 'Mengunduh surat keterangan (PDF)');
+        $this->surat_service->download_pdf($tka);
+    }
+
     public function download_surat_word($id) {
         $tka = $this->get_own_tka_or_404($id);
 

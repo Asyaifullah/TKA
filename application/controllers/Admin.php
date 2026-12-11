@@ -535,8 +535,21 @@ class Admin extends MY_Controller
     }
 
     // =========================================================================
-    // DOWNLOAD SURAT (WORD)
+    // DOWNLOAD SURAT (PDF & WORD)
     // =========================================================================
+
+    public function download_surat_pdf(int $id): void
+    {
+        $tka = $this->_get_tka_or_404($id);
+        $this->load->library('surat_service');
+        $error_key = $this->surat_service->cek_siap_unduh($tka);
+        if ($error_key !== NULL) {
+            $this->session->set_flashdata('error', $this->lang->line('admin_flash_letter_error'));
+            redirect('admin/semua_tka');
+        }
+        $this->_log('DOWNLOAD_SURAT', 'tka', $id, "Mengunduh surat TKA ID $id (PDF)");
+        $this->surat_service->download_pdf($tka);
+    }
 
     public function download_surat_word(int $id): void
     {

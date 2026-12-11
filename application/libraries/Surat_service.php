@@ -2,7 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
- * Surat_service — membuat & mengunduh Surat Keterangan TKA (format Word).
+ * Surat_service — membuat & mengunduh Surat Keterangan TKA (PDF dan Word).
  *
  * Sebelumnya logika ini disalin tiga kali (User, Admin, Operator). Sekarang
  * cukup satu tempat:
@@ -88,13 +88,109 @@ class Surat_service {
     }
 
     /**
+     * Kirim surat sebagai PDF (isi sama dengan template Word) lalu hentikan
+     * eksekusi. Gambar diperkecil agar file tetap kecil (umumnya < 300 KB).
+     *
+     * @param object $tka Baris tabel tka
+     */
+    public function download_pdf($tka) {
+        $user   = $this->CI->User_model->get_by_id($tka->user_id);
+        $berkas = $this->CI->Berkas_model->get_by_tka($tka->id);
+        $tmpl   = $this->CI->Surat_template_model->get();
+        $temp_files = [];
+
+        try {
+            $ttd = NULL;
+            if ( ! empty($tmpl->ttd_path) && ($local = $this->local_file($tmpl->ttd_path, $temp_files))) {
+                $ttd = $this->image_data_uri($local, 500, 'png');
+            }
+            $foto = NULL;
+            if ($berkas && ! empty($berkas->foto)) {
+                $foto_rel = 'uploads/' . (int) $tka->id . '/' . basename($berkas->foto);
+                if ($local = $this->local_file($foto_rel, $temp_files)) {
+                    $foto = $this->image_data_uri($local, 340, 'jpeg');
+                }
+            }
+            $html = $this->CI->load->view('surat/surat_pdf', [
+                'd'    => $this->build_text_data($tka, $user, $tmpl),
+                'logo' => $this->image_data_uri(FCPATH . 'assets/images/logo_kota_bekasi.png', 240, 'png'),
+                'ttd'  => $ttd,
+                'foto' => $foto,
+            ], TRUE);
+        } finally {
+            foreach ($temp_files as $f) {
+                @unlink($f);
+            }
+        }
+
+        $this->CI->load->library('pdf_generator');
+        // Ukuran kertas sama dengan template Word: 8,5 x 14 inci (612 x 1008 pt)
+        $this->CI->pdf_generator->generate_from_html(
+            $html,
+            'Surat_TKA_' . safe_download_name($tka->nama_tka) . '.pdf',
+            'portrait',
+            [0, 0, 612, 1008]
+        );
+    }
+
+    /**
+     * Gambar -> data URI, diperkecil ke lebar maksimum. PNG tetap transparan
+     * (untuk TTD), JPEG untuk foto. Tanpa ekstensi GD: kirim apa adanya.
+     *
+     * @return string|null
+     */
+    private function image_data_uri($path, $max_width, $format) {
+        if ( ! is_file($path)) {
+            return NULL;
+        }
+        $raw = file_get_contents($path);
+        if ( ! function_exists('imagecreatefromstring') || ! ($img = @imagecreatefromstring($raw))) {
+            $mime = function_exists('mime_content_type') ? mime_content_type($path) : 'image/png';
+            return 'data:' . $mime . ';base64,' . base64_encode($raw);
+        }
+
+        $w = imagesx($img);
+        $h = imagesy($img);
+        if ($w > $max_width) {
+            $nw = $max_width;
+            $nh = max(1, (int) round($h * $max_width / $w));
+            $dst = imagecreatetruecolor($nw, $nh);
+            if ($format === 'png') {
+                imagealphablending($dst, FALSE);
+                imagesavealpha($dst, TRUE);
+                imagefill($dst, 0, 0, imagecolorallocatealpha($dst, 0, 0, 0, 127));
+            } else {
+                imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+            }
+            imagecopyresampled($dst, $img, 0, 0, 0, 0, $nw, $nh, $w, $h);
+            imagedestroy($img);
+            $img = $dst;
+        } elseif ($format === 'png') {
+            imagesavealpha($img, TRUE);
+        }
+
+        ob_start();
+        if ($format === 'png') {
+            imagepng($img, NULL, 9);
+            $mime = 'image/png';
+        } else {
+            imagejpeg($img, NULL, 82);
+            $mime = 'image/jpeg';
+        }
+        imagedestroy($img);
+        return 'data:' . $mime . ';base64,' . base64_encode(ob_get_clean());
+    }
+
+    /**
      * Susun nilai untuk setiap placeholder di template surat.
      *
      * @return array<string,string>
      */
     public function build_text_data($tka, $user, $tmpl) {
         $tgl = function ($value) {
-            return $value ? date('d-m-Y', strtotime($value)) : '-';
+            // Kosong / 0000-00-00 / tidak valid -> '-' (bukan 01-01-1970)
+            $ts = $value ? strtotime($value) : FALSE;
+            return ($ts !== FALSE && $ts > 0) ? date('d-m-Y', $ts) : '-';
         };
 
         $nomor_surat = ! empty($tka->nomor_surat_manual)
@@ -126,7 +222,7 @@ class Surat_service {
             'alamat_tinggal'           => $tka->alamat_tinggal ?? '-',
             'bidang_usaha'             => $tka->bidang_usaha ?? '-',
             'alamat_perusahaan'        => $user->alamat ?? '-',
-            'tanggal_surat'            => ! empty($tka->tanggal_surat_manual) ? $tgl($tka->tanggal_surat_manual) : date('d-m-Y'),
+            'tanggal_surat'            => $tgl($tka->tanggal_surat_manual ?? NULL) !== '-' ? $tgl($tka->tanggal_surat_manual) : date('d-m-Y'),
             'kepala_dinas'             => $tmpl->kepala_dinas ?? 'Kepala Dinas',
             'nip_kepala_dinas'         => $tmpl->nip_kepala_dinas ?? '-',
             'nomor_surat_keluar'       => $tka->nomor_surat_keluar ?? '',

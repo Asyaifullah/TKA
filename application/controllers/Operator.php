@@ -126,6 +126,20 @@ class Operator extends MY_Controller {
         redirect('operator/semua_tka');
     }
 
+    public function download_surat_pdf($id) {
+        $tka = $this->Tka_model->get_by_id((int) $id);
+        if ( ! $tka) show_404();
+
+        $this->load->library('surat_service');
+        $error_key = $this->surat_service->cek_siap_unduh($tka);
+        if ($error_key !== NULL) {
+            $this->session->set_flashdata('error', $this->lang->line($error_key));
+            redirect('operator/semua_tka');
+        }
+        $this->audit('DOWNLOAD_SURAT', 'tka', $tka->id, 'Mengunduh surat keterangan (PDF)');
+        $this->surat_service->download_pdf($tka);
+    }
+
     public function download_surat_word($id) {
         $tka = $this->Tka_model->get_by_id((int) $id);
         if ( ! $tka) show_404();

@@ -83,7 +83,7 @@ Fitur
 - Daftar dan status pengajuan
 - Pengelolaan data TKA
 - Persetujuan (approval) berjenjang
-- Unduh surat keterangan digital setelah pengajuan selesai
+- Unduh surat keterangan dalam format PDF (siap cetak, di bawah 100 KB) setelah pengajuan selesai; petugas juga bisa mengunduh versi Word
 - Dashboard perusahaan: ringkasan pengajuan (total, diproses, selesai, ditolak)
 - Dashboard admin: tahapan approval, rata-rata waktu proses, dan tren pengajuan
 - Laporan bulanan PDF (F4 landscape) dan ekspor Excel/CSV

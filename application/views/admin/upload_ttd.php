@@ -429,10 +429,10 @@
 
                     <div class="section-sublabel">TTD Saat Ini</div>
 
-                    <?php if(!empty($ttd_path) && file_exists(FCPATH . $ttd_path)): ?>
+                    <?php if(!empty($ttd_path)): ?>
                     <div class="ttd-preview-wrap">
                         <div class="ttd-img-box">
-                            <img src="<?= base_url($ttd_path) ?>" alt="TTD Kepala Dinas">
+                            <img src="<?= base_url('berkas/ttd/' . basename($ttd_path)) ?>" alt="TTD Kepala Dinas">
                         </div>
                         <div class="ttd-info">
                             <div class="ttd-badge"><i class="fas fa-check-circle" style="font-size:9px;"></i> TTD Aktif</div>
@@ -546,7 +546,7 @@
                             </div>
                             <div>
                                 <div style="font-size:0.65rem;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Status</div>
-                                <?php if(!empty($ttd_path) && file_exists(FCPATH . $ttd_path)): ?>
+                                <?php if(!empty($ttd_path)): ?>
                                     <span style="display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#15803d;border-radius:20px;padding:3px 10px;font-size:0.68rem;font-weight:700;">
                                         <span style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span> TTD Aktif
                                     </span>
