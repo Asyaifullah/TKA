@@ -329,8 +329,8 @@
         </div>
         <div class="topnav-actions">
             <?php if($tka->status == 'SELESAI' && $tka->surat_teks_approved == 1): ?>
-                <a href="<?= base_url('user/download_surat_word/'.$tka->id) ?>" class="btn-dl">
-                    <i class="fas fa-download"></i> <?= $this->lang->line('tka_download_letter') ?: 'Download Surat (Word)' ?>
+                <a href="<?= base_url('user/download_surat_pdf/'.$tka->id) ?>" class="btn-dl">
+                    <i class="fas fa-download"></i> <?= $this->lang->line('tka_download_letter') ?: 'Download Surat (PDF)' ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -751,8 +751,8 @@
         <!-- ── Bottom actions ── -->
         <div style="display:flex; gap:10px; flex-wrap:wrap; padding-bottom:8px;">
             <?php if($tka->status == 'SELESAI' && $tka->surat_teks_approved == 1): ?>
-                <a href="<?= base_url('user/download_surat_word/'.$tka->id) ?>" class="btn-dl">
-                    <i class="fas fa-download"></i> <?= $this->lang->line('tka_download_letter') ?: 'Download Surat (Word)' ?>
+                <a href="<?= base_url('user/download_surat_pdf/'.$tka->id) ?>" class="btn-dl">
+                    <i class="fas fa-download"></i> <?= $this->lang->line('tka_download_letter') ?: 'Download Surat (PDF)' ?>
                 </a>
             <?php else: ?>
                 <span class="btn-disabled">

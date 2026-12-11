@@ -508,7 +508,7 @@
                                 <!-- Desktop: ikon + teks kecil -->
                                 <div class="act-strip-desktop" style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;">
                                     <?php if($t->status == 'SELESAI' && $t->surat_teks_approved == 1): ?>
-                                        <a href="<?= base_url('admin/download_surat_word/'.$t->id) ?>" class="act-btn-text ab-download">
+                                        <a href="<?= base_url('admin/download_surat_pdf/'.$t->id) ?>" class="act-btn-text ab-download">
                                             <i class="fas fa-download" style="font-size:10px;"></i> Surat
                                         </a>
                                     <?php endif; ?>
@@ -530,7 +530,7 @@
                                 <!-- Mobile: tombol lebar dengan label -->
                                 <div class="act-strip-mobile">
                                     <?php if($t->status == 'SELESAI' && $t->surat_teks_approved == 1): ?>
-                                        <a href="<?= base_url('admin/download_surat_word/'.$t->id) ?>" class="act-btn-text ab-download">
+                                        <a href="<?= base_url('admin/download_surat_pdf/'.$t->id) ?>" class="act-btn-text ab-download">
                                             <i class="fas fa-download"></i><span class="abl"> Surat</span>
                                         </a>
                                     <?php endif; ?>

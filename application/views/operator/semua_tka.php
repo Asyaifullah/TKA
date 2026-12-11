@@ -353,7 +353,7 @@
                             <td class="cell-action" data-label="Aksi">
                                 <div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;">
                                     <?php if($t->status == 'SELESAI' && $t->surat_teks_approved == 1): ?>
-                                        <a href="<?= base_url('operator/download_surat_word/'.$t->id) ?>" class="act-btn-text ab-download" title="Download Surat"><i class="fas fa-download" style="font-size:10px;"></i> Surat</a>
+                                        <a href="<?= base_url('operator/download_surat_pdf/'.$t->id) ?>" class="act-btn-text ab-download" title="Download Surat"><i class="fas fa-download" style="font-size:10px;"></i> Surat</a>
                                     <?php endif; ?>
                                     <a href="<?= base_url('operator/edit_nomor_surat/'.$t->id) ?>" class="act-btn-text ab-nomor" title="Edit Nomor Surat"><i class="fas fa-pen-alt" style="font-size:10px;"></i> Nomor</a>
                                     <a href="<?= base_url('operator/detail_tka/'.$t->id) ?>" class="act-btn ab-detail" title="Detail"><i class="fas fa-eye"></i></a>

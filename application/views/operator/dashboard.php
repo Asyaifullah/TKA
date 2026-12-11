@@ -300,7 +300,7 @@
                                     <td class="cell-action" data-label="Aksi">
                                         <div class="btn-row">
                                             <?php if ($t->status == 'SELESAI' && !empty($t->surat_teks_approved) && $t->surat_teks_approved == 1): ?>
-                                                <a href="<?= base_url('operator/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_op_download_letter') ?>">
+                                                <a href="<?= base_url('operator/download_surat_pdf/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_op_download_letter') ?>">
                                                     <i class="fas fa-download"></i> Surat
                                                 </a>
                                             <?php endif; ?>
@@ -351,7 +351,7 @@
                                 </div>
                                 <div class="tka-card-actions">
                                     <?php if ($t->status == 'SELESAI' && !empty($t->surat_teks_approved) && $t->surat_teks_approved == 1): ?>
-                                        <a href="<?= base_url('operator/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_op_download_letter') ?>">
+                                        <a href="<?= base_url('operator/download_surat_pdf/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_op_download_letter') ?>">
                                             <i class="fas fa-download"></i>
                                         </a>
                                     <?php endif; ?>

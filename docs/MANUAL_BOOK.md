@@ -102,7 +102,7 @@ Setiap orang **hanya bisa melihat menu dan data sesuai perannya**. Perusahaan A 
  3. Perbaiki & ajukan ◄─────────┘                           │ setuju
     ulang                                                   ▼
                                                        [SELESAI] ──►  4. Isi nomor surat
- 5. Unduh surat (Word) ◄──────────────────────────────────────────────────────┘
+ 5. Unduh surat (PDF)  ◄──────────────────────────────────────────────────────┘
 ```
 
 | Status            | Artinya                                                                       |
@@ -213,7 +213,7 @@ Data dan dokumen masih bisa diubah selama status **DRAFT** atau **MENUNGGU_KASI*
 3. Ganti dokumen dan/atau perbaiki data, lalu **Simpan**. Pengajuan dikirim ulang ke Kasi.
 
 ### 5.6 Mengunduh surat
-Setelah status **SELESAI** dan Operator/Admin mengisi **nomor surat**, tombol **Unduh Surat (Word)** muncul di detail pengajuan.
+Setelah status **SELESAI** dan Operator/Admin mengisi **nomor surat**, tombol **Download Surat (PDF)** muncul di detail pengajuan. Surat berupa PDF siap cetak (ukuran 8,5 × 14 inci, umumnya di bawah 100 KB) lengkap dengan foto TKA dan tanda tangan Kepala Dinas.
 
 ### 5.7 Menghapus pengajuan
 Hanya pengajuan **DRAFT** yang bisa dihapus. Pengajuan yang ditolak cukup diperbaiki (5.5).
@@ -255,7 +255,7 @@ Petugas belum memiliki menu ganti password sendiri. Untuk mengganti/lupa passwor
 | Dashboard        | Ringkasan pengajuan, prioritas: SELESAI yang belum punya nomor surat                        |
 | Semua Pengajuan  | Melihat seluruh pengajuan dan dokumennya (hanya baca)                                       |
 | Edit Nomor Surat | Mengisi **Nomor Surat Keluar** dan **Nomor Surat Permohonan** — **hanya untuk status SELESAI** |
-| Unduh Surat      | Mengunduh surat Word yang sudah lengkap                                                     |
+| Unduh Surat      | Mengunduh surat PDF; di halaman detail tersedia juga versi Word bila surat perlu diedit     |
 | Kirim Notifikasi | Pengumuman ke satu atau semua perusahaan                                                    |
 | Chat Perusahaan  | Membalas pertanyaan perusahaan                                                              |
 
@@ -280,7 +280,7 @@ Setelah nomor surat diisi, perusahaan otomatis diberi notifikasi bahwa surat sia
 - **Laporan Bulanan**: rekap PDF ukuran F4 landscape dengan tanda tangan Kepala Dinas.
 
 ### 8.3 Pengaturan Surat & TTD
-Unggah gambar tanda tangan Kepala Dinas (PNG/JPG, maks. 1 MB) dan isi nama serta NIP Kepala Dinas. Dipakai otomatis pada surat Word dan laporan.
+Unggah gambar tanda tangan Kepala Dinas (PNG/JPG, maks. 1 MB) dan isi nama serta NIP Kepala Dinas. Dipakai otomatis pada surat (PDF & Word) dan laporan. Setelah diunggah, pratinjau TTD tampil di halaman ini.
 
 ### 8.4 Pengaturan SLA
 Atur batas waktu (jam) dan waktu pengingat untuk setiap level persetujuan.
@@ -473,6 +473,8 @@ mysql -u <dba> -p <nama_db> < database/migrations/2026_12_10_security_hardening.
 mysql -u <dba> -p <nama_db> < database/migrations/2026_12_11_audit_log.sql
 mysql -u <dba> -p <nama_db> < database/migrations/2026_12_12_single_session.sql
 ```
+
+> **TiDB (demo Vercel):** TiDB tidak mendukung *stored procedure*, jadi file di atas gagal di sana. Gunakan `database/migrations/tidb_2026_12_11-12.sql` lewat TiDB Cloud → SQL Editor.
 
 ### 13.3 Membuat akun Admin pertama
 Buat hash password, lalu masukkan ke database:

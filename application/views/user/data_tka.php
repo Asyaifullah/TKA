@@ -299,7 +299,7 @@
                                                 <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('tka_btn_fix') ?></a>
                                             <?php endif; ?>
                                             <?php if($t->status == 'SELESAI'): ?>
-                                                <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('tka_btn_letter') ?></a>
+                                                <a href="<?= base_url('user/download_surat_pdf/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('tka_btn_letter') ?></a>
                                             <?php endif; ?>
                                         <?php endif; ?>
                                     </div>

@@ -83,7 +83,7 @@ Fitur
 - Daftar dan status pengajuan
 - Pengelolaan data TKA
 - Persetujuan (approval) berjenjang
-- Unduh surat keterangan digital setelah pengajuan selesai
+- Unduh surat keterangan dalam format PDF (siap cetak, di bawah 100 KB) setelah pengajuan selesai; petugas juga bisa mengunduh versi Word
 - Dashboard perusahaan: ringkasan pengajuan (total, diproses, selesai, ditolak)
 - Dashboard admin: tahapan approval, rata-rata waktu proses, dan tren pengajuan
 - Laporan bulanan PDF (F4 landscape) dan ekspor Excel/CSV
@@ -237,7 +237,7 @@ Deploy ke Vercel
 
 Kredensial tidak disimpan di repository. Koneksi TLS ke database memakai sertifikat CA publik `isrgrootx1.pem`.
 
-Sebelum deploy versi terbaru, jalankan migrasi di `database/migrations/` pada database TiDB (termasuk preview deployment yang memakai database yang sama).
+Sebelum deploy versi terbaru, jalankan `database/migrations/tidb_2026_12_11-12.sql` di TiDB Cloud → SQL Editor. File migrasi MySQL lain memakai stored procedure yang tidak didukung TiDB.
 
 Dokumen Serah Terima
 --------------------

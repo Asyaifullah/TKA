@@ -516,8 +516,11 @@
                 <div class="surface-body" style="padding:16px;display:flex;flex-direction:column;gap:8px;">
 
                     <?php if($isSelesai && isset($tka->surat_teks_approved) && $tka->surat_teks_approved == 1): ?>
-                        <a href="<?= base_url('operator/download_surat_word/'.$tka->id) ?>" class="btn-primary" style="justify-content:center;">
-                            <i class="fas fa-download"></i> Download Surat
+                        <a href="<?= base_url('operator/download_surat_pdf/'.$tka->id) ?>" class="btn-primary" style="justify-content:center;">
+                            <i class="fas fa-file-pdf"></i> Download Surat (PDF)
+                        </a>
+                        <a href="<?= base_url('operator/download_surat_word/'.$tka->id) ?>" class="btn-secondary" style="justify-content:center;">
+                            <i class="fas fa-file-word"></i> Download Word (untuk diedit)
                         </a>
                     <?php endif; ?>
 

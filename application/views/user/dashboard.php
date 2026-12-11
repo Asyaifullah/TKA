@@ -384,7 +384,7 @@
                                         <?php elseif($t->status=='DITOLAK'): ?>
                                             <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-wrench"></i> <?= $this->lang->line('dash_btn_fix') ?></a>
                                         <?php elseif($t->status=='SELESAI'): ?>
-                                            <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('dash_btn_letter') ?></a>
+                                            <a href="<?= base_url('user/download_surat_pdf/'.$t->id) ?>" class="btn-xs bx-surat" target="_blank"><i class="fas fa-download"></i> <?= $this->lang->line('dash_btn_letter') ?></a>
                                         <?php elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])): ?>
                                             <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-edit"><i class="fas fa-edit"></i> <?= $this->lang->line('dash_btn_edit') ?></a>
                                         <?php endif; ?>
@@ -443,7 +443,7 @@
                                 <?php elseif($t->status=='DITOLAK'): ?>
                                     <a href="<?= action_url('user/perbaiki_tka/'.$t->id) ?>" class="btn-xs bx-edit" title="<?= $this->lang->line('dash_btn_fix') ?>"><i class="fas fa-wrench"></i></a>
                                 <?php elseif($t->status=='SELESAI'): ?>
-                                    <a href="<?= base_url('user/download_surat_word/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_btn_letter') ?>" target="_blank"><i class="fas fa-download"></i></a>
+                                    <a href="<?= base_url('user/download_surat_pdf/'.$t->id) ?>" class="btn-xs bx-surat" title="<?= $this->lang->line('dash_btn_letter') ?>" target="_blank"><i class="fas fa-download"></i></a>
                                 <?php elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])): ?>
                                     <a href="<?= base_url('user/edit_tka/'.$t->id) ?>" class="btn-xs bx-edit" title="<?= $this->lang->line('dash_btn_edit') ?>"><i class="fas fa-edit"></i></a>
                                 <?php endif; ?>
