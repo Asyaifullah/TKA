@@ -237,7 +237,7 @@ Deploy ke Vercel
 
 Kredensial tidak disimpan di repository. Koneksi TLS ke database memakai sertifikat CA publik `isrgrootx1.pem`.
 
-Sebelum deploy versi terbaru, jalankan migrasi di `database/migrations/` pada database TiDB (termasuk preview deployment yang memakai database yang sama).
+Sebelum deploy versi terbaru, jalankan `database/migrations/tidb_2026_12_11-12.sql` di TiDB Cloud → SQL Editor. File migrasi MySQL lain memakai stored procedure yang tidak didukung TiDB.
 
 Dokumen Serah Terima
 --------------------

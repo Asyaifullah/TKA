@@ -474,6 +474,8 @@ mysql -u <dba> -p <nama_db> < database/migrations/2026_12_11_audit_log.sql
 mysql -u <dba> -p <nama_db> < database/migrations/2026_12_12_single_session.sql
 ```
 
+> **TiDB (demo Vercel):** TiDB tidak mendukung *stored procedure*, jadi file di atas gagal di sana. Gunakan `database/migrations/tidb_2026_12_11-12.sql` lewat TiDB Cloud → SQL Editor.
+
 ### 13.3 Membuat akun Admin pertama
 Buat hash password, lalu masukkan ke database:
 
