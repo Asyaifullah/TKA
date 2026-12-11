@@ -119,12 +119,24 @@ class MY_Controller extends CI_Controller {
 
         // Status & role dicek ulang ke database di setiap request: akun yang
         // dinonaktifkan / diubah role-nya oleh admin langsung kehilangan akses.
-        $row = $this->db->select('is_active, role')
+        $row = $this->db->select('is_active, role, session_token')
                         ->where('id', $this->current_user_id())
                         ->get('users')->row();
         if ( ! $row || (int) $row->is_active !== 1 || $row->role !== $this->session->userdata('role')) {
             $this->audit('SESSION_REVOKED', 'user', $this->current_user_id(), 'Sesi dihentikan: akun nonaktif / role berubah / dihapus');
             $this->force_logout('Akses akun Anda telah berubah. Silakan login kembali atau hubungi admin.');
+        }
+
+        // Satu akun = satu perangkat. Penanda sesi berubah bila akun login di
+        // perangkat lain, atau dikosongkan bila password diganti/direset.
+        $mine = (string) $this->session->userdata('session_token');
+        if ($mine === '' || $row->session_token === NULL
+            || ! hash_equals((string) $row->session_token, hash('sha256', $mine))) {
+            $reason = $row->session_token === NULL ? 'password diganti/direset atau sudah logout' : 'akun login di perangkat lain';
+            $this->audit('SESSION_REPLACED', 'user', $this->current_user_id(), "Sesi dihentikan: {$reason}");
+            $this->force_logout($row->session_token === NULL
+                ? 'Sesi Anda berakhir karena password akun diganti. Silakan login kembali.'
+                : 'Akun Anda baru saja login di perangkat lain, sehingga sesi di perangkat ini diakhiri. Bila itu bukan Anda, segera ganti password.');
         }
     }
 

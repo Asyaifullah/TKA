@@ -376,6 +376,11 @@ class User extends MY_Controller {
 
         $this->User_model->update_password($user->id, password_hash($this->input->post('new_password'), PASSWORD_DEFAULT));
         $this->session->sess_regenerate(TRUE);
+        // Perangkat lain dikeluarkan (token dikosongkan di update_password),
+        // perangkat ini tetap login dengan penanda baru.
+        $token = bin2hex(random_bytes(32));
+        $this->User_model->set_session_token($user->id, $token);
+        $this->session->set_userdata('session_token', $token);
         $this->audit('CHANGE_PASSWORD', 'user', $user->id, 'Password diganti oleh pemilik akun');
         $this->session->set_flashdata('success', $this->lang->line('user_flash_password_changed'));
         redirect('user/profile');

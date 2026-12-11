@@ -13,6 +13,7 @@ bash scripts/security-check.sh https://alamat-aplikasi/
 
 1. `database/migrations/2026_12_10_security_hardening.sql` — tabel rate limit, perbaikan skema
 2. `database/migrations/2026_12_11_audit_log.sql` — audit log untuk semua pengguna + indeks
+3. `database/migrations/2026_12_12_single_session.sql` — satu akun satu perangkat (**wajib sebelum deploy kode**)
 
 ---
 
@@ -41,6 +42,9 @@ bash scripts/security-check.sh https://alamat-aplikasi/
 | Logout menghancurkan session di server | ✅ | `Auth::logout` |
 | Reset password: pertanyaan keamanan **+ OTP 6 digit ke email** (acak kriptografis, 3 menit, sekali pakai, maks. 5 salah) | ✅ | `Auth::check_security_answer` → `challenge` |
 | Akun nonaktif tidak bisa login; **akun yang dinonaktifkan/diubah role saat sedang login langsung dikeluarkan** | ✅ | `MY_Controller::require_login` |
+| **Satu akun = satu perangkat**: login baru mengeluarkan perangkat lama (dengan pesan & audit `SESSION_REPLACED`) | ✅ | `users.session_token`, `Auth::complete_login` |
+| Ganti password: perangkat lain keluar, perangkat yang dipakai tetap login. Reset oleh admin / lupa password: semua perangkat keluar | ✅ | `User_model::update_password`, `Admin::reset_*` |
+| Reset password oleh admin: **tidak ada password default**, dibuat password sementara acak (mis. `Tka7-xK9mPq2r`) yang tampil sekali ke admin | ✅ | `generate_temp_password()` |
 | MFA (OTP email) untuk role tertentu | ✅ (diaktifkan lewat `.env`) | `MFA_ROLES` |
 
 🖥️ Aktifkan MFA di produksi setelah SMTP terbukti jalan dan email tiap petugas benar:
@@ -146,7 +150,7 @@ dan bisa dilihat admin di menu **Log Aktivitas** (filter per aksi & tanggal).
 |-----------|-----------|
 | Login berhasil / gagal / akun nonaktif | `LOGIN_SUCCESS`, `LOGIN_FAILED`, `LOGIN_BLOCKED` |
 | OTP (MFA / reset) dikirim / salah | `MFA_OTP_SENT`, `RESET_OTP_SENT`, `OTP_FAILED` |
-| Logout, session dicabut | `LOGOUT`, `SESSION_REVOKED` |
+| Logout, session dicabut, digantikan perangkat lain | `LOGOUT`, `SESSION_REVOKED`, `SESSION_REPLACED` |
 | Registrasi, reset & ganti password | `REGISTER`, `PASSWORD_RESET`, `RESET_ANSWER_FAILED`, `CHANGE_PASSWORD(_FAILED)` |
 | Perubahan data perusahaan (lama → baru) | `UPDATE_PROFILE`, `EDIT_USER` |
 | Perubahan data TKA (lama → baru) | `CREATE_TKA`, `SUBMIT_TKA`, `EDIT_TKA`, `REOPEN_TKA`, `DELETE_TKA`, `CHANGE_TKA_DENIED` |
@@ -243,6 +247,7 @@ Laragon lokal**, bukan produksi. Ke produksi cukup `security-check.sh`.
 | Login salah / akun nonaktif / berhasil / logout tercatat di audit log | PASS |
 | Brute force 6× → terkunci 15 menit | PASS |
 | Akun dinonaktifkan & role diubah saat sedang login → langsung dikeluarkan | PASS |
+| Login di perangkat kedua → perangkat pertama keluar dengan pesan; perangkat lama yang menekan logout tidak mengeluarkan perangkat baru; ganti password → perangkat lain keluar, perangkat sendiri tetap; password lama ditolak | PASS |
 | CSRF: POST tanpa token → 403 | PASS |
 | IDOR: perusahaan membuka berkas perusahaan lain → 404; `/uploads/...` langsung → 403; path traversal → 404 | PASS |
 | Upload: PDF ber-JavaScript, JS tersembunyi di object stream, `.php` diganti `.pdf`, PNG berisi PHP, GIF diganti `.jpg` → ditolak | PASS |

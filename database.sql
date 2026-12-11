@@ -269,7 +269,8 @@ CREATE TABLE `users` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `security_question` varchar(255) DEFAULT NULL,
-  `security_answer` varchar(255) DEFAULT NULL
+  `security_answer` varchar(255) DEFAULT NULL,
+  `session_token` char(64) DEFAULT NULL COMMENT 'SHA-256 penanda sesi aktif (satu akun = satu perangkat)'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --

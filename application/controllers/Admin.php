@@ -175,7 +175,7 @@ class Admin extends MY_Controller
         $this->require_action_token();
         $user = $this->_get_user_or_404($id, 'user');
         $temp = generate_temp_password();
-        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT)]);
+        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT), 'session_token' => NULL]);
         $this->_log('RESET_PASSWORD', 'user', $id, "Reset password perusahaan {$user->perusahaan}");
         $this->session->set_flashdata('success', 'Password <strong>' . e($user->perusahaan) . '</strong> direset. '
             . 'Password sementara: <code>' . e($temp) . '</code> — sampaikan secara langsung/aman dan minta segera diganti.');
@@ -290,7 +290,7 @@ class Admin extends MY_Controller
         }
         $user = $this->_get_officer_or_404($id);
         $temp = generate_temp_password();
-        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT)]);
+        $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT), 'session_token' => NULL]);
         $this->_log('RESET_OFFICER_PASSWORD', 'user', $id, "Reset password petugas {$user->nama}");
         $this->session->set_flashdata('success', 'Password <strong>' . e($user->nama) . '</strong> direset. '
             . 'Password sementara: <code>' . e($temp) . '</code> — sampaikan secara aman dan minta segera diganti.');

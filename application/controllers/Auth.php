@@ -98,6 +98,14 @@ class Auth extends MY_Controller {
     public function logout() {
         if ($this->session->userdata('logged_in')) {
             $this->audit('LOGOUT', 'user', $this->current_user_id(), 'Logout');
+            // Kosongkan penanda HANYA bila milik sesi ini (perangkat lama yang
+            // sudah digantikan tidak boleh mengeluarkan perangkat yang baru).
+            $mine = (string) $this->session->userdata('session_token');
+            if ($mine !== '') {
+                $this->db->where('id', $this->current_user_id())
+                         ->where('session_token', hash('sha256', $mine))
+                         ->update('users', ['session_token' => NULL]);
+            }
         }
         $this->session->sess_destroy();
         redirect('auth/login');
@@ -108,7 +116,14 @@ class Auth extends MY_Controller {
         // Ganti session ID SEBELUM menyimpan identitas (cegah session fixation)
         $this->session->sess_regenerate(TRUE);
         $this->session->unset_userdata('challenge');
+
+        // Satu akun = satu perangkat: penanda sesi baru menggantikan yang lama,
+        // sehingga perangkat lain yang masih login otomatis dikeluarkan.
+        $token = bin2hex(random_bytes(32));
+        $this->User_model->set_session_token($user->id, $token);
+
         $this->session->set_userdata([
+            'session_token' => $token,
             'logged_in'  => TRUE,
             'user_id'    => (int) $user->id,
             'nama'       => $user->nama,
