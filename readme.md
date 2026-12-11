@@ -23,12 +23,14 @@ Daftar Isi
 - [Fitur](#fitur)
 - [Alur Pengajuan](#alur-pengajuan)
 - [Teknologi](#teknologi)
+- [Keamanan](#keamanan)
 - [Arsitektur dan Catatan Teknis](#arsitektur-dan-catatan-teknis)
 - [Tampilan Aplikasi](#tampilan-aplikasi)
 - [Database](#database)
 - [Struktur Proyek](#struktur-proyek)
 - [Menjalankan Secara Lokal](#menjalankan-secara-lokal)
 - [Deploy ke Vercel](#deploy-ke-vercel)
+- [Dokumen Serah Terima](#dokumen-serah-terima)
 - [Batasan Demo](#batasan-demo)
 - [Lisensi](#lisensi)
 - [Pengembang](#pengembang)
@@ -57,6 +59,7 @@ Buka [sitlakeb-project.vercel.app](https://sitlakeb-project.vercel.app) dan masu
 | Admin Operator   | [admin@operator.com](mailto:admin@operator.com)                 | Admin@1234 |
 | Perusahaan       | [ratonik883@afronewz.com](mailto:ratonik883@afronewz.com)       | @Iones2026 |
 
+> Satu akun hanya bisa aktif di satu perangkat. Bila orang lain sedang memakai akun demo yang sama, salah satu dari kalian akan otomatis keluar.
 
 
 Peran Pengguna
@@ -72,15 +75,19 @@ Peran Pengguna
 Fitur
 -----
 
-- Registrasi dan login pengguna
+- Registrasi dengan verifikasi email (OTP) dan login pengguna
+- Verifikasi dua langkah (OTP email) untuk petugas, dapat diaktifkan per peran
+- Lupa password dengan pertanyaan keamanan + kode OTP email
 - Pengajuan pelaporan TKA oleh perusahaan
-- Unggah dokumen (PDF maksimal 2 MB, gambar JPG/PNG maksimal 200 KB per berkas) dengan panduan pengisian
+- Unggah dokumen (PDF maksimal 2 MB, gambar JPG/PNG maksimal 200 KB per berkas); isi berkas diperiksa otomatis
 - Daftar dan status pengajuan
 - Pengelolaan data TKA
 - Persetujuan (approval) berjenjang
 - Unduh surat keterangan digital setelah pengajuan selesai
 - Dashboard perusahaan: ringkasan pengajuan (total, diproses, selesai, ditolak)
 - Dashboard admin: tahapan approval, rata-rata waktu proses, dan tren pengajuan
+- Laporan bulanan PDF (F4 landscape) dan ekspor Excel/CSV
+- Log aktivitas (audit) seluruh pengguna, termasuk perubahan data lama → baru
 - Profil pengguna
 - Chat dengan admin
 - Notifikasi, termasuk pengiriman oleh admin atau admin operator
@@ -107,13 +114,27 @@ Teknologi
 | Hosting demo        | Vercel dengan runtime komunitas `vercel-php`, region Singapura                   |
 | Metode pengembangan | Waterfall (analisis kebutuhan, perancangan, pengembangan, pengujian, serah terima) |
 
+Keamanan
+--------
+
+Diterapkan mengacu OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, dan NIST CSF:
+
+- **Akun dan sesi:** password bcrypt, pembatasan percobaan login, satu akun satu perangkat, sesi berakhir saat menganggur 2 jam atau 8 jam sejak login, sesi langsung dicabut bila akun dinonaktifkan, peran diubah, atau password diganti.
+- **Hak akses:** peran dicek di server pada setiap halaman, pejabat hanya memproses tahapnya sendiri, perusahaan hanya bisa membuka data dan berkas miliknya.
+- **Dokumen TKA:** ekstensi, MIME, dan isi berkas diperiksa (PDF berisi skrip dan gambar berisi kode ditolak, antivirus ClamAV opsional); folder `uploads/` tertutup, berkas hanya dibuka lewat `/berkas/...` dengan cek hak akses.
+- **Persetujuan:** perubahan status atomik, catatan wajib saat menolak, data yang sudah SELESAI dikunci.
+- **Audit log:** login berhasil/gagal, perubahan data, unggah/unduh berkas, dan setiap persetujuan tercatat.
+- **Web dan server:** HTTPS dipaksa, CSP dan header keamanan, CSRF, perlindungan SQL injection dan XSS, endpoint `/health`, skrip backup dan pemeriksaan keamanan.
+
+Checklist lengkap beserta hasil uji: [docs/KEAMANAN_SERVER.md](docs/KEAMANAN_SERVER.md).
+
 Arsitektur dan Catatan Teknis
 -----------------------------
 
 Aplikasi berjalan di dua lingkungan dengan kode yang sama. Lingkungan lokal memakai MySQL dan folder `uploads/`. Lingkungan demo di Vercel berjalan sebagai fungsi serverless, sehingga beberapa bagian dipisahkan:
 
 - **Database terpisah.** Vercel tidak menyediakan database, jadi demo memakai TiDB Cloud Starter (kompatibel MySQL) dengan koneksi TLS. Kredensial dibaca dari environment variable, dan tanpa variabel itu aplikasi memakai database lokal.
-- **Penyimpanan berkas terpisah.** Filesystem Vercel hanya bisa dibaca, sehingga berkas unggahan dikirim ke bucket privat Supabase Storage lewat library `Supabase_storage`. Berkas disajikan kembali oleh controller `Files`, yang memeriksa status login dan memastikan perusahaan hanya dapat membuka berkas pengajuannya sendiri.
+- **Penyimpanan berkas terpisah.** Filesystem Vercel hanya bisa dibaca, sehingga berkas unggahan dikirim ke bucket privat Supabase Storage lewat library `Supabase_storage`. Di kedua lingkungan, berkas disajikan lewat URL `/berkas/{id}/{nama}` oleh controller `Files`, yang memeriksa status login dan memastikan perusahaan hanya dapat membuka berkas pengajuannya sendiri.
 - **Titik masuk serverless.** `api/index.php` meneruskan semua permintaan ke `index.php` CodeIgniter dan menormalkan `SCRIPT_NAME` agar routing URL berjalan benar di Vercel.
 - **Perbedaan Windows dan Linux.** Nama file bersifat case-sensitive di Linux, sehingga seluruh nama file controller, model, dan library memakai huruf awal kapital sesuai konvensi CodeIgniter 3.
 - **Zona waktu.** Sesi database diatur ke WIB (+07:00) agar waktu pengajuan tampil benar.
@@ -144,15 +165,17 @@ Admin memantau tahapan approval (Kasi, Kabid, Sekdis, Kadis), rata-rata waktu pr
 Database
 --------
 
-Database terdiri dari 12 tabel:
+Database terdiri dari 13 tabel:
 
 | Kelompok          | Tabel                                                  |
 | ----------------- | ------------------------------------------------------ |
-| Pengguna dan sesi | `users`, `ci_sessions`                             |
-| Pengajuan         | `tka`, `berkas`, `surat_template`                |
-| Persetujuan       | `approval_log`, `approval_sla`, `escalation_log` |
-| Komunikasi        | `chat_messages`, `notifications`                   |
-| Log dan keamanan  | `admin_logs`, `security_attempts`                  |
+| Pengguna dan sesi | `users`, `ci_sessions`                                 |
+| Pengajuan         | `tka`, `berkas`, `surat_template`                      |
+| Persetujuan       | `approval_log`, `approval_sla`, `escalation_log`       |
+| Komunikasi        | `chat_messages`, `notifications`                       |
+| Log dan keamanan  | `admin_logs` (audit), `rate_limits`, `security_attempts` |
+
+Skema lengkap ada di `database.sql`. Database yang sudah berjalan diperbarui dengan file di `database/migrations/` (urut berdasarkan tanggal).
 
 Struktur Proyek
 ---------------
@@ -162,7 +185,9 @@ TKA/
 ├── api/            # Titik masuk untuk Vercel (meneruskan ke index.php)
 ├── application/    # Controller, model, view, library, dan konfigurasi (CodeIgniter 3)
 ├── assets/         # CSS, JavaScript, dan gambar
-├── docs/           # Screenshot untuk README
+├── database/       # Migrasi skema dan skrip user database hak minimum
+├── docs/           # Manual book, checklist keamanan, PDF serah terima, screenshot
+├── scripts/        # backup.sh, set-permissions.sh, security-check.sh (server Linux)
 ├── system/         # Inti framework CodeIgniter
 ├── uploads/        # Berkas unggahan lokal (tidak ikut repository)
 ├── database.sql    # Struktur database
@@ -180,13 +205,11 @@ Prasyarat: PHP 8.1+ (ekstensi `mysqli`, `gd`, `zip`, `mbstring`, `fileinfo`), My
 2. Jalankan `composer install`.
 3. Salin `.env.example` menjadi `.env`, lalu isi nilainya (database, `ENCRYPTION_KEY`, SMTP). Untuk lokal set `CI_ENV=development`.
 4. Buat database (misalnya `experimen_tka`), lalu import `database.sql`.
-   Untuk database lama, jalankan juga `database/migrations/2026_12_10_security_hardening.sql`.
+   Untuk database lama, jalankan semua file di `database/migrations/` secara berurutan. File `2026_12_12_single_session.sql` wajib dijalankan sebelum kode terbaru dipakai.
 5. Jalankan Apache dan MySQL, lalu buka proyek di browser.
 6. (Opsional) Jadwalkan pemeriksa SLA: `php index.php cron run` setiap 15–60 menit.
 
 Panduan lengkap instalasi, penggunaan per peran, keamanan, dan serah terima ada di [docs/MANUAL_BOOK.md](docs/MANUAL_BOOK.md).
-
-Checklist keamanan lengkap (OWASP/ASVS, autentikasi, hak akses, dokumen, approval, audit log, server, backup) beserta hasil dan rencana pengujian ada di [docs/KEAMANAN_SERVER.md](docs/KEAMANAN_SERVER.md).
 
 Deploy ke Vercel
 ----------------
@@ -214,6 +237,17 @@ Deploy ke Vercel
 
 Kredensial tidak disimpan di repository. Koneksi TLS ke database memakai sertifikat CA publik `isrgrootx1.pem`.
 
+Sebelum deploy versi terbaru, jalankan migrasi di `database/migrations/` pada database TiDB (termasuk preview deployment yang memakai database yang sama).
+
+Dokumen Serah Terima
+--------------------
+
+| Dokumen | Format |
+| ------- | ------ |
+| Manual Book (panduan pengguna & teknis) | [PDF](docs/serah-terima/Manual_Book_SITLAKEB_TKA.pdf) · [Markdown](docs/MANUAL_BOOK.md) |
+| Checklist Keamanan & Hasil Uji | [PDF](docs/serah-terima/Checklist_Keamanan_SITLAKEB_TKA.pdf) · [Markdown](docs/KEAMANAN_SERVER.md) |
+| Berita Acara Serah Terima (isian) | [PDF](docs/serah-terima/Berita_Acara_Serah_Terima_SITLAKEB_TKA.pdf) |
+
 Batasan Demo
 ------------
 
@@ -221,6 +255,8 @@ Batasan Demo
 - Project Supabase paket gratis dapat tidur setelah sekitar seminggu tanpa aktivitas, sehingga unggahan gagal sampai project diaktifkan kembali.
 - Vercel membatasi ukuran satu permintaan (sekitar 4,5 MB), sehingga total berkas dalam satu pengajuan harus kecil.
 - Akses pertama setelah lama tidak dipakai bisa lebih lambat karena cold start serverless.
+- Satu akun hanya aktif di satu perangkat, sehingga akun demo yang dipakai bersamaan akan saling mengeluarkan.
+- Antivirus ClamAV dan cron SLA tidak tersedia di Vercel.
 - Seluruh data pada repository dan demo ini adalah data contoh (dummy).
 
 Lisensi

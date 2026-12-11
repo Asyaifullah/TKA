@@ -29,6 +29,14 @@ class Admin_log_model extends CI_Model {
         return $this->db->get('admin_logs')->result();
     }
 
+    /** Log untuk aksi tertentu saja (mis. menu Log Approval milik pejabat). */
+    public function get_logs_by_actions(array $actions, $limit = 500) {
+        return $this->db->where_in('action', $actions)
+                        ->order_by('created_at', 'DESC')
+                        ->limit($limit)
+                        ->get('admin_logs')->result();
+    }
+
     /** Daftar kode aksi yang pernah tercatat (untuk pilihan filter). */
     public function get_actions() {
         $rows = $this->db->distinct()->select('action')->order_by('action')->get('admin_logs')->result();
