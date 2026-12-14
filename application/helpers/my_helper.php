@@ -279,3 +279,59 @@ if ( ! function_exists('audit_diff'))
         return $parts ? implode('; ', $parts) : '(tidak ada perubahan)';
     }
 }
+
+if ( ! function_exists('fitur_aktif'))
+{
+    /**
+     * Apakah fitur yang butuh migrasi 2026_12_14 sudah bisa dipakai?
+     * Kode tetap jalan di database yang belum dimigrasi (fitur disembunyikan),
+     * agar deploy tidak memicu error 500 seperti kasus session_token.
+     *
+     * @param  string $fitur 'verifikasi' | 'pengingat' | 'siklus'
+     * @return bool
+     */
+    function fitur_aktif($fitur)
+    {
+        static $cache = [];
+        if (array_key_exists($fitur, $cache)) {
+            return $cache[$fitur];
+        }
+        $db = get_instance()->db;
+        switch ($fitur) {
+            case 'verifikasi':
+                $ok = $db->field_exists('kode_verifikasi', 'tka');
+                break;
+            case 'pengingat':
+                $ok = $db->field_exists('kitas_expiry', 'tka') && $db->table_exists('pengingat_log');
+                break;
+            case 'siklus':
+                $ok = $db->field_exists('status_kerja', 'tka') && $db->table_exists('tka_mutasi');
+                break;
+            default:
+                $ok = FALSE;
+        }
+        return $cache[$fitur] = (bool) $ok;
+    }
+}
+
+if ( ! function_exists('sisa_hari'))
+{
+    /**
+     * Selisih hari dari hari ini ke tanggal (Y-m-d). Negatif = sudah lewat.
+     *
+     * @param  string|null $date
+     * @return int|null NULL bila tanggal kosong/tidak valid
+     */
+    function sisa_hari($date)
+    {
+        if (empty($date) || ! preg_match('/^\d{4}-\d{2}-\d{2}/', $date)) {
+            return NULL;
+        }
+        $target = DateTime::createFromFormat('!Y-m-d', substr($date, 0, 10));
+        if ( ! $target || (int) $target->format('Y') < 1900) {
+            return NULL;
+        }
+        $today = new DateTime('today');
+        return (int) $today->diff($target)->format('%r%a');
+    }
+}

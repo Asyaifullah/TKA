@@ -27,6 +27,9 @@ $route['lang/switch/(:any)'] = 'language/switch_lang/$1';
 // di Apache request pasti sampai ke controller; folder uploads/ sendiri
 // ditolak total oleh uploads/.htaccess. /uploads/... tetap dilayani untuk
 // tautan lama di Vercel (tanpa .htaccess).
+// Halaman publik cek keaslian surat (dari QR di surat PDF)
+$route['verifikasi/(:any)'] = 'verifikasi/index/$1';
+
 $route['berkas/(.+)']  = 'files/serve';
 $route['uploads/(.+)'] = 'files/serve';
 

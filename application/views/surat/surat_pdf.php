@@ -3,7 +3,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 /**
  * Surat Keterangan Laporan Keberadaan TKA — versi PDF (dompdf).
  * Isi & tata letak mengikuti application/template/template_surat.docx.
- * Variabel: $d (teks placeholder), $logo, $ttd, $foto (data URI atau NULL).
+ * Variabel: $d (teks placeholder), $logo, $ttd, $foto, $qr (data URI atau NULL),
+ *           $url_verifikasi (alamat halaman cek keaslian, atau NULL).
  */
 $v = function ($key) use ($d) { return e($d[$key] ?? '-'); };
 $rows = [
@@ -60,6 +61,12 @@ $rows = [
     .nama { font-weight: bold; text-decoration: underline; }
     .tembusan { margin-top: 18px; font-size: 10.5pt; }
     .tembusan ol { margin: 2px 0 0 18px; padding: 0; }
+    .akhir { width: 100%; margin-top: 18px; }
+    .akhir td { vertical-align: top; }
+    .akhir .tembusan { margin-top: 0; }
+    .qr { width: 210px; text-align: center; font-size: 8pt; line-height: 1.2; }
+    .qr img { width: 84px; height: 84px; }
+    .qr .kecil { font-size: 7pt; word-wrap: break-word; }
 </style>
 </head>
 <body>
@@ -114,16 +121,29 @@ Peraturan Daerah Kota Bekasi Nomor 11 Tahun 2024 tentang Penyelenggaraan Ketenag
     </tr>
 </table>
 
-<div class="tembusan">
-    Tembusan:
-    <ol>
-        <li>Wali Kota Bekasi</li>
-        <li>Wakil Wali Kota Bekasi</li>
-        <li>Sekretaris Daerah Kota Bekasi</li>
-        <li>Plt. Inspektur Kota Bekasi</li>
-        <li>Kepala Badan Kesatuan Bangsa dan Politik Kota Bekasi</li>
-    </ol>
-</div>
+<table class="akhir">
+    <tr>
+        <td>
+            <div class="tembusan">
+                Tembusan:
+                <ol>
+                    <li>Wali Kota Bekasi</li>
+                    <li>Wakil Wali Kota Bekasi</li>
+                    <li>Sekretaris Daerah Kota Bekasi</li>
+                    <li>Plt. Inspektur Kota Bekasi</li>
+                    <li>Kepala Badan Kesatuan Bangsa dan Politik Kota Bekasi</li>
+                </ol>
+            </div>
+        </td>
+        <?php if ( ! empty($qr)): ?>
+        <td class="qr">
+            <img src="<?= $qr ?>" alt="QR verifikasi"><br>
+            Pindai untuk memeriksa keaslian surat<br>
+            <span class="kecil"><?= e($url_verifikasi) ?></span>
+        </td>
+        <?php endif; ?>
+    </tr>
+</table>
 
 </body>
 </html>
