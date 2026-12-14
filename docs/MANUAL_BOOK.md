@@ -215,6 +215,17 @@ Data dan dokumen masih bisa diubah selama status **DRAFT** atau **MENUNGGU_KASI*
 ### 5.6 Mengunduh surat
 Setelah status **SELESAI** dan Operator/Admin mengisi **nomor surat**, tombol **Download Surat (PDF)** muncul di detail pengajuan. Surat berupa PDF siap cetak (ukuran 8,5 × 14 inci, umumnya di bawah 100 KB) lengkap dengan foto TKA dan tanda tangan Kepala Dinas.
 
+### 5.6a Melapor perubahan setelah surat terbit
+Di detail TKA berstatus **SELESAI**, klik **Lapor Perubahan** lalu pilih:
+- **Pindah lokasi / alamat**: isi lokasi kerja atau alamat tinggal yang baru.
+- **Perpanjangan dokumen**: isi nomor dan tanggal berlaku paspor, KITAS, atau notifikasi yang baru.
+- **Berhenti / pulang**: isi tanggal berhenti (paling lambat 31 hari ke depan) dan alasannya, lalu centang konfirmasi. Setelah ini status TKA menjadi **Berhenti**, QR di surat menampilkan "tidak berlaku lagi", dan laporan tidak bisa diubah lagi.
+
+Hanya isian yang berubah yang disimpan. Setiap laporan tercatat di riwayat dan diteruskan ke Disnaker.
+
+### 5.6b Pengingat masa berlaku
+Isi tanggal berlaku **KITAS** dan **notifikasi** di form TKA. Dashboard menampilkan dokumen yang habis dalam 60 hari, dan sistem mengirim pengingat H-60, H-30, H-7, dan hari-H (aplikasi, email, serta WhatsApp bila diaktifkan).
+
 ### 5.7 Menghapus pengajuan
 Hanya pengajuan **DRAFT** yang bisa dihapus. Pengajuan yang ditolak cukup diperbaiki (5.5).
 
@@ -244,6 +255,9 @@ Hanya pengajuan **DRAFT** yang bisa dihapus. Pengajuan yang ditolak cukup diperb
 ### 6.2 Dashboard & Log Approval
 - **Dashboard**: jumlah antrean, disetujui, ditolak, dan grafik bulanan.
 - **Log Approval**: riwayat keputusan approve/reject.
+
+### 6.2a Statistik TKA
+Menu **Statistik TKA** (juga untuk Admin dan Operator) menampilkan jumlah TKA per kebangsaan, bidang usaha, lokasi, jabatan, perusahaan, serta tren per tahun. Filter tahun dan cakupan (masih bekerja / termasuk yang berhenti); tombol **Cetak PDF** untuk laporan pimpinan.
 
 ### 6.3 Password petugas
 Petugas belum memiliki menu ganti password sendiri. Untuk mengganti/lupa password, minta **Admin** melakukan Reset Password (4.5).
@@ -438,6 +452,9 @@ tkaremake/
 | `CLAMAV_REQUIRED` | Tidak       | `true` = tolak unggahan bila antivirus tidak jalan                    |
 | `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_BUCKET` | Vercel | Penyimpanan berkas di Supabase (key hanya di server) |
 | `PROXY_IPS`       | Tidak       | IP proxy tepercaya, dipisah koma                                      |
+| `CRON_SECRET`     | Vercel      | Minimal 16 karakter acak; Vercel Cron memanggil `/tugas/harian` dengan token ini |
+| `WA_TOKEN`        | Tidak       | Token gateway WhatsApp (Fonnte). Kosong = WhatsApp mati               |
+| `WA_API_URL`      | Tidak       | Bawaan `https://api.fonnte.com/send`                                  |
 
 ## 13. Database dan migrasi
 
@@ -467,14 +484,16 @@ Jalankan **berurutan**, dengan akun DBA, **setelah backup**. Semua aman dijalank
 | `2026_12_10_security_hardening.sql` | Tabel `rate_limits`, perbaikan kolom, indeks | Sekali |
 | `2026_12_11_audit_log.sql` | `admin_logs.admin_id` boleh kosong + indeks log | Sekali |
 | `2026_12_12_single_session.sql` | Kolom `users.session_token` | **Wajib sebelum kode versi ini dipasang** — tanpa kolom ini semua halaman login error |
+| `2026_12_14_verifikasi_pengingat_siklus.sql` | Kolom kode verifikasi, KITAS/notifikasi berlaku s/d, status kerja; tabel `tka_mutasi`, `pengingat_log` | Sekali. Sebelum dijalankan, fitur QR/pengingat/laporan perubahan otomatis disembunyikan |
 
 ```
 mysql -u <dba> -p <nama_db> < database/migrations/2026_12_10_security_hardening.sql
 mysql -u <dba> -p <nama_db> < database/migrations/2026_12_11_audit_log.sql
 mysql -u <dba> -p <nama_db> < database/migrations/2026_12_12_single_session.sql
+mysql -u <dba> -p <nama_db> < database/migrations/2026_12_14_verifikasi_pengingat_siklus.sql
 ```
 
-> **TiDB (demo Vercel):** TiDB tidak mendukung *stored procedure*, jadi file di atas gagal di sana. Gunakan `database/migrations/tidb_2026_12_11-12.sql` lewat TiDB Cloud → SQL Editor.
+> **TiDB (demo Vercel):** TiDB tidak mendukung *stored procedure*, jadi file di atas gagal di sana. Gunakan `database/migrations/tidb_2026_12_11-12.sql` lalu `tidb_2026_12_14.sql` lewat TiDB Cloud → SQL Editor.
 
 ### 13.3 Membuat akun Admin pertama
 Buat hash password, lalu masukkan ke database:
@@ -499,6 +518,10 @@ Fungsi: pengingat SLA, tandai terlambat, eskalasi ke Admin, bersihkan rate-limit
 
 - **Linux:** `*/15 * * * * cd /var/www/sitlakeb && php index.php cron run >> /var/log/sitlakeb-cron.log 2>&1`
 - **Windows (Task Scheduler):** Program `C:\laragon\bin\php\php-8.x\php.exe`, Argumen `index.php cron run`, *Start in* folder proyek, ulangi tiap 15 menit.
+
+Cron yang sama juga mengirim **pengingat masa berlaku** dokumen TKA. Isi `APP_URL` agar tautan di email benar saat dijalankan dari command line.
+
+**Vercel:** tidak ada command line; `vercel.json` menjadwalkan `/tugas/harian` sekali sehari (08.00 WIB) untuk pengingat. Isi `CRON_SECRET` di Environment Variables Vercel, tanpa itu alamat tersebut 404.
 
 ## 15. Keamanan — ringkasan
 
