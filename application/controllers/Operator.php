@@ -77,6 +77,8 @@ class Operator extends MY_Controller {
         $data['perusahaan_nama']= $user ? $user->perusahaan : '-';
         $data['berkas']         = $this->Berkas_model->get_by_tka($id);
         $data['logs']           = $this->Approval_log_model->get_by_tka($id);
+        $this->load->model('Mutasi_model');
+        $data['riwayat']        = $this->Mutasi_model->riwayat($id);
         $this->load->view('operator/detail_tka', $data);
     }
 

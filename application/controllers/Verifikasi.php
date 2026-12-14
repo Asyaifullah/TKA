@@ -52,6 +52,8 @@ class Verifikasi extends MY_Controller {
         $d = $this->surat_service->build_text_data($row, $row, $this->Surat_template_model->get());
 
         $berhenti = fitur_aktif('siklus') && ($row->status_kerja ?? 'AKTIF') === 'BERHENTI';
+        $this->load->model('Mutasi_model');
+        $perubahan = $this->Mutasi_model->terakhir($row->id);
         $this->load->view('verifikasi/index', [
             'hasil'    => $berhenti ? 'tidak_berlaku' : 'sah',
             'surat'    => [
@@ -63,6 +65,7 @@ class Verifikasi extends MY_Controller {
                 'perusahaan'  => $row->perusahaan ?: '-',
                 'lokasi'      => $row->lokasi_kerja ?: '-',
             ],
+            'perubahan' => $perubahan ? date('d-m-Y', strtotime($perubahan)) : NULL,
             'berhenti' => $berhenti ? [
                 'tanggal' => ! empty($row->tanggal_berhenti) ? date('d-m-Y', strtotime($row->tanggal_berhenti)) : '-',
                 'alasan'  => $row->alasan_berhenti ?: '-',

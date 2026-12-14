@@ -73,6 +73,9 @@ $judul = [
             <tr><td class="k">Jabatan</td><td class="v"><?= e($surat['jabatan']) ?></td></tr>
             <tr><td class="k">Perusahaan</td><td class="v"><?= e($surat['perusahaan']) ?></td></tr>
             <tr><td class="k">Lokasi kerja</td><td class="v"><?= e($surat['lokasi']) ?></td></tr>
+            <?php if ( ! empty($perubahan)): ?>
+            <tr><td class="k">Laporan perubahan</td><td class="v">Ada, terakhir <?= e($perubahan) ?>. Data di atas adalah data terbaru, bisa berbeda dengan yang tercetak di surat.</td></tr>
+            <?php endif; ?>
             <?php if ( ! empty($berhenti)): ?>
             <tr><td class="k">Berhenti bekerja sejak</td><td class="v"><?= e($berhenti['tanggal']) ?></td></tr>
             <tr><td class="k">Alasan</td><td class="v"><?= e($berhenti['alasan']) ?></td></tr>

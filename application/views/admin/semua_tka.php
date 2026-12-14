@@ -453,6 +453,7 @@
                                 $bClass = 'badge-proses'; $bLabel = 'Proses'; $bDot = '#3b82f6'; $filterKey = 'proses';
                             } elseif($t->status == 'SELESAI') {
                                 $bClass = 'badge-selesai'; $bLabel = 'Selesai'; $bDot = '#10b981'; $filterKey = 'selesai';
+                                if (($t->status_kerja ?? 'AKTIF') === 'BERHENTI') { $bClass = 'badge-draft'; $bLabel = 'Selesai · Berhenti'; $bDot = '#9f1239'; }
                             } elseif($t->status == 'DITOLAK') {
                                 $bClass = 'badge-ditolak'; $bLabel = 'Ditolak'; $bDot = '#f43f5e'; $filterKey = 'ditolak';
                             } else {

@@ -431,6 +431,8 @@
                 </div>
             </div>
 
+            <?php $this->load->view('partials/riwayat_mutasi', ['tka' => $tka, 'riwayat' => $riwayat ?? []]); ?>
+
             <!-- ── Riwayat Approval ── -->
             <div class="surface">
                 <div class="surface-header">

@@ -392,6 +392,9 @@
             </div>
         </div>
 
+        <?php $this->load->view('partials/flash'); ?>
+        <?php $this->load->view('partials/riwayat_mutasi', ['tka' => $tka, 'riwayat' => $riwayat ?? [], 'tombol' => base_url('user/lapor_perubahan/' . (int) $tka->id)]); ?>
+
         <!-- ── 1. Progress Stepper ── -->
         <div class="surface detail-section">
             <div class="surface-header">
