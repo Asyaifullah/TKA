@@ -10,6 +10,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  *   3. Disetujui berjenjang (controller Approval)                    → SELESAI
  *   4. download_surat_word()       : unduh surat keterangan
  *   Bila DITOLAK: perbaiki_tka() → edit_tka()/update_tka() → MENUNGGU_KASI lagi.
+ *   Setelah SELESAI: lapor_perubahan() untuk pindah lokasi, perpanjangan
+ *   dokumen, atau berhenti bekerja (tabel tka_mutasi).
  *
  * Keamanan: setiap aksi atas satu TKA WAJIB lewat get_own_tka_or_404(),
  * sehingga perusahaan hanya bisa mengakses data miliknya sendiri (cegah IDOR).
@@ -118,10 +120,12 @@ class User extends MY_Controller {
         $tka->stage_label = $stage['label'];
         $tka->stage_color = $stage['color'];
 
+        $this->load->model('Mutasi_model');
         $this->load->view('user/detail_tka', [
-            'tka'    => $tka,
-            'berkas' => $this->Berkas_model->get_by_tka($tka->id),
-            'logs'   => $this->Approval_log_model->get_by_tka($tka->id),
+            'tka'     => $tka,
+            'berkas'  => $this->Berkas_model->get_by_tka($tka->id),
+            'logs'    => $this->Approval_log_model->get_by_tka($tka->id),
+            'riwayat' => $this->Mutasi_model->riwayat($tka->id),
         ]);
     }
 
@@ -359,6 +363,110 @@ class User extends MY_Controller {
         }
         $this->audit('DOWNLOAD_SURAT', 'tka', $tka->id, 'Mengunduh surat keterangan (Word)');
         $this->surat_service->download_word($tka);
+    }
+
+    // =====================================================================
+    // LAPOR PERUBAHAN SETELAH SELESAI (pindah lokasi, perpanjangan, berhenti)
+    // =====================================================================
+
+    public function lapor_perubahan($id) {
+        $tka = $this->get_tka_bisa_dilapor_or_redirect($id);
+        $this->load->view('user/lapor_perubahan', [
+            'tka'     => $tka,
+            'riwayat' => $this->Mutasi_model->riwayat($tka->id),
+        ]);
+    }
+
+    public function simpan_perubahan($id) {
+        $this->require_post();
+        $tka   = $this->get_tka_bisa_dilapor_or_redirect($id);
+        $jenis = (string) $this->input->post('jenis', TRUE);
+        $back  = 'user/lapor_perubahan/' . $tka->id;
+        $date  = 'regex_match[/^\d{4}-\d{2}-\d{2}$/]';
+
+        switch ($jenis) {
+            case 'PINDAH_LOKASI':
+                $this->form_validation->set_rules('lokasi_kerja', 'Lokasi kerja baru', 'required|trim|max_length[100]');
+                $this->form_validation->set_rules('alamat_tinggal', 'Alamat tinggal', 'trim|max_length[1000]');
+                break;
+            case 'PERPANJANGAN':
+                foreach (['passport_no' => 'Nomor paspor', 'kitas_no' => 'Nomor KITAS', 'notifikasi_no' => 'Nomor notifikasi'] as $f => $l) {
+                    $this->form_validation->set_rules($f, $l, 'trim|max_length[50]');
+                }
+                foreach (['passport_expiry' => 'Masa berlaku paspor', 'kitas_expiry' => 'Masa berlaku KITAS',
+                          'notifikasi_date' => 'Tanggal notifikasi', 'notifikasi_expiry' => 'Notifikasi berlaku s/d'] as $f => $l) {
+                    $this->form_validation->set_rules($f, $l, 'trim|' . $date);
+                }
+                break;
+            case 'BERHENTI':
+                $this->form_validation->set_rules('tanggal_berhenti', 'Tanggal berhenti', 'required|trim|' . $date);
+                $this->form_validation->set_rules('alasan_berhenti', 'Alasan', 'required|in_list[' . implode(',', Mutasi_model::ALASAN_BERHENTI) . ']');
+                $this->form_validation->set_rules('konfirmasi', 'Konfirmasi', 'required');
+                break;
+            default:
+                $this->session->set_flashdata('error', 'Jenis laporan tidak dikenal.');
+                redirect($back);
+        }
+        $this->form_validation->set_rules('keterangan', 'Keterangan', 'trim|max_length[1000]');
+        if ($this->form_validation->run() === FALSE) {
+            $this->session->set_flashdata('error', validation_errors());
+            redirect($back);
+        }
+
+        // Ambil hanya kolom yang diisi DAN berbeda dari data sekarang
+        $baru = [];
+        foreach (Mutasi_model::KOLOM[$jenis] as $f) {
+            $v = trim((string) $this->input->post($f, TRUE));
+            if ($v !== '' && $v !== (string) ($tka->$f ?? '')) {
+                $baru[$f] = $v;
+            }
+        }
+        if ($jenis === 'BERHENTI' && strtotime($baru['tanggal_berhenti'] ?? $tka->tanggal_berhenti ?? 'now') > strtotime('+31 days')) {
+            $this->session->set_flashdata('error', 'Tanggal berhenti paling lambat 31 hari dari hari ini.');
+            redirect($back);
+        }
+        if ($baru === []) {
+            $this->session->set_flashdata('info', 'Tidak ada data yang berubah, laporan tidak disimpan.');
+            redirect($back);
+        }
+
+        $keterangan = (string) $this->input->post('keterangan', TRUE);
+        if ( ! $this->Mutasi_model->catat($tka, $jenis, $baru, $keterangan, $this->current_user_id())) {
+            $this->session->set_flashdata('error', $this->lang->line('common_operation_failed'));
+            redirect($back);
+        }
+
+        $label = Mutasi_model::JENIS[$jenis];
+        $this->audit('LAPOR_' . $jenis, 'tka', $tka->id, $label . '. ' . audit_diff($tka, $baru));
+        $pesan = "{$label} dilaporkan untuk TKA {$tka->nama_tka} (ID {$tka->id})"
+               . ($jenis === 'BERHENTI' ? ', alasan: ' . $baru['alasan_berhenti'] : '') . '.';
+        foreach (['admin' => 'admin/detail_tka/', 'operator' => 'operator/detail_tka/'] as $role => $link) {
+            $this->Notification_model->add_to_role($role, 'Laporan Perubahan TKA', $pesan, $link . $tka->id, 'info');
+        }
+
+        $this->session->set_flashdata('success', $jenis === 'BERHENTI'
+            ? 'Laporan berhenti bekerja tersimpan. Surat keterangan TKA ini kini berstatus tidak berlaku.'
+            : 'Laporan perubahan tersimpan dan sudah diteruskan ke Disnaker.');
+        redirect('user/detail/' . $tka->id);
+    }
+
+    /**
+     * TKA milik sendiri yang sudah SELESAI dan masih AKTIF. Selain itu
+     * kembali ke detail dengan pesan.
+     */
+    private function get_tka_bisa_dilapor_or_redirect($id) {
+        $tka = $this->get_own_tka_or_404($id);
+        $this->load->model('Mutasi_model');
+        if ( ! $this->Mutasi_model->aktif()) {
+            show_404();
+        }
+        if ($tka->status !== 'SELESAI' || ($tka->status_kerja ?? 'AKTIF') !== 'AKTIF') {
+            $this->session->set_flashdata('error', $tka->status !== 'SELESAI'
+                ? 'Laporan perubahan hanya untuk pengajuan yang sudah selesai.'
+                : 'TKA ini sudah dilaporkan berhenti bekerja.');
+            redirect('user/detail/' . $tka->id);
+        }
+        return $tka;
     }
 
     // =====================================================================

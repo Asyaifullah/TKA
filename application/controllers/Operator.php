@@ -54,6 +54,9 @@ class Operator extends MY_Controller {
         ";
         $data['recent_tka'] = $this->db->query($sql)->result();
 
+        $this->load->library('pengingat_service');
+        $data['peringatan'] = $this->pengingat_service->akan_habis();
+
         $this->load->view('operator/dashboard', $data);
     }
 
@@ -74,6 +77,8 @@ class Operator extends MY_Controller {
         $data['perusahaan_nama']= $user ? $user->perusahaan : '-';
         $data['berkas']         = $this->Berkas_model->get_by_tka($id);
         $data['logs']           = $this->Approval_log_model->get_by_tka($id);
+        $this->load->model('Mutasi_model');
+        $data['riwayat']        = $this->Mutasi_model->riwayat($id);
         $this->load->view('operator/detail_tka', $data);
     }
 
@@ -116,9 +121,10 @@ class Operator extends MY_Controller {
                 'nomor_surat_keluar'     => $this->input->post('nomor_surat_keluar', TRUE),
                 'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan', TRUE),
             ]));
-            $this->Notification_model->add($tka->user_id, 'Nomor Surat Telah Ditentukan',
+            $this->load->library('pemberitahuan');
+            $this->pemberitahuan->ke_user($tka->user_id, 'Nomor Surat Telah Ditentukan',
                 "Nomor surat untuk TKA {$tka->nama_tka} telah siap. Silakan download surat.",
-                'user/detail/' . $tka->id, 'approval');
+                'user/detail/' . $tka->id, 'approval', ['wa' => TRUE]);
             $this->session->set_flashdata('success', $this->lang->line('admin_flash_letter_updated'));
         } else {
             $this->session->set_flashdata('error', $this->lang->line('common_operation_failed'));

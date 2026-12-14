@@ -14,7 +14,8 @@
 		"php": ">=5.3.7",
 		"phpoffice/phpword": "*",
 		"dompdf/dompdf": "^3.1.6",
-		"phpoffice/phpspreadsheet": "^2.4.7"
+		"phpoffice/phpspreadsheet": "^2.4.7",
+		"chillerlan/php-qrcode": "^5.0"
 	},
 	"suggest": {
 		"paragonie/random_compat": "Provides better randomness in PHP 5.x"

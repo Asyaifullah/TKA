@@ -18,6 +18,19 @@ class Tka_model extends CI_Model {
         'masa_berlaku_notifikasi', 'lunas_dkp', 'bidang_usaha',
     ];
 
+    /** Kolom tambahan dari migrasi 2026_12_14 (masa berlaku untuk pengingat). */
+    const EXPIRY_FIELDS = ['kitas_expiry', 'notifikasi_expiry'];
+
+    /**
+     * Kolom detail yang aktif: DETAIL_FIELDS + EXPIRY_FIELDS bila kolomnya
+     * sudah ada di database (sebelum migrasi, kolom baru diabaikan).
+     *
+     * @return string[]
+     */
+    public static function detail_fields() {
+        return fitur_aktif('pengingat') ? array_merge(self::DETAIL_FIELDS, self::EXPIRY_FIELDS) : self::DETAIL_FIELDS;
+    }
+
     /**
      * Aturan validasi (form_validation) untuk data detail TKA.
      * Dipakai controller User dan Admin agar aturannya selalu sama.
@@ -40,6 +53,8 @@ class Tka_model extends CI_Model {
             'lunas_dkp'               => ['Lunas DKP',               $req . 'in_list[Lunas,Belum Lunas]'],
             'bidang_usaha'            => ['Bidang Usaha',            $req . 'trim|max_length[100]'],
             'passport_expiry'         => ['Masa Berlaku Passport',   'trim|' . $date],
+            'kitas_expiry'            => ['Masa Berlaku KITAS',      'trim|' . $date],
+            'notifikasi_expiry'       => ['Masa Berlaku Notifikasi (tanggal)', 'trim|' . $date],
             'rptka_date'              => ['Tanggal RPTKA',           'trim|' . $date],
             'notifikasi_date'         => ['Tanggal Notifikasi',      'trim|' . $date],
             'stm_no'                  => ['Nomor STM',               'trim|max_length[50]'],
@@ -63,7 +78,7 @@ class Tka_model extends CI_Model {
      */
     public static function detail_from_input(CI_Input $input) {
         $data = [];
-        foreach (self::DETAIL_FIELDS as $field) {
+        foreach (self::detail_fields() as $field) {
             $value = $input->post($field, TRUE);
             $data[$field] = ($value === NULL || trim($value) === '') ? NULL : trim($value);
         }

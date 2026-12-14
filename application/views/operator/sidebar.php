@@ -330,6 +330,13 @@ $op_nama = $ci->session->userdata('nama') ?? 'Operator';
             <span><?= lang_line('sidebar_send_notif') ?></span>
         </a>
 
+        <a href="<?= base_url('statistik') ?>"
+           class="sb-link <?= op_is_active('statistik') ?>"
+           data-tooltip="<?= lang_line('sidebar_statistics') ?: 'Statistik TKA' ?>">
+            <div class="sb-icon"><i class="fas fa-chart-pie"></i></div>
+            <span><?= lang_line('sidebar_statistics') ?: 'Statistik TKA' ?></span>
+        </a>
+
         <hr class="sb-divider">
 
         <a href="<?= base_url('auth/logout') ?>"

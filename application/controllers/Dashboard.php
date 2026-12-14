@@ -19,8 +19,10 @@ class Dashboard extends MY_Controller {
     public function index() {
         switch ($this->session->userdata('role')) {
             case 'user':
+                $this->load->library('pengingat_service');
                 $this->load->view('user/dashboard', [
-                    'tka' => $this->Tka_model->get_by_user($this->current_user_id()),
+                    'tka'        => $this->Tka_model->get_by_user($this->current_user_id()),
+                    'peringatan' => $this->pengingat_service->akan_habis($this->current_user_id()),
                 ]);
                 return;
 
@@ -47,6 +49,7 @@ class Dashboard extends MY_Controller {
         $selesai = $stage_counts['SELESAI'];
         $ditolak = $stage_counts['DITOLAK'];
         $chart6  = $this->Tka_model->get_chart_data_6months();
+        $this->load->library('pengingat_service');
 
         return [
             'all_tka'          => $this->Tka_model->get_all_with_company(),
@@ -71,6 +74,7 @@ class Dashboard extends MY_Controller {
             'closed_won'       => json_encode($chart6['closed_won']),
             'closed_lost'      => json_encode($chart6['closed_lost']),
             'in_progress'      => json_encode($chart6['in_progress']),
+            'peringatan'       => $this->pengingat_service->akan_habis(),
         ];
     }
 

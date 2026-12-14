@@ -342,11 +342,21 @@
                         ['fa-passport',          'Nomor Passport',            $v($tka->passport_no, true)],
                         ['fa-calendar-xmark',    'Masa Berlaku Passport',     $vDate($tka->passport_expiry)],
                         ['fa-id-card',           'Nomor KITAS',               $v($tka->kitas_no, true)],
+                    ];
+                    if (fitur_aktif('pengingat')) {
+                        $rows[] = ['fa-calendar-xmark', 'Masa Berlaku KITAS',        $vDate($tka->kitas_expiry ?? NULL)];
+                    }
+                    $rows = array_merge($rows, [
                         ['fa-file-contract',     'Nomor STM',                 $v($tka->stm_no, true)],
                         ['fa-file-signature',    'Nomor RPTKA',               $v($tka->rptka_no, true)],
                         ['fa-calendar-check',    'Tanggal RPTKA',             $vDate($tka->rptka_date)],
                         ['fa-bell',              'Nomor Notifikasi',          $v($tka->notifikasi_no, true)],
                         ['fa-calendar-day',      'Tanggal Notifikasi',        $vDate($tka->notifikasi_date)],
+                    ]);
+                    if (fitur_aktif('pengingat')) {
+                        $rows[] = ['fa-calendar-xmark', 'Notifikasi Berlaku s/d',    $vDate($tka->notifikasi_expiry ?? NULL)];
+                    }
+                    $rows = array_merge($rows, [
                         ['fa-briefcase',         'Jabatan',                   $v($tka->jabatan)],
                         ['fa-earth-asia',        'Kebangsaan',                $v($tka->negara_asal)],
                         ['fa-map-pin',           'Tempat Lahir',              $v($tka->tempat_lahir)],
@@ -357,7 +367,7 @@
                         ['fa-hourglass-half',    'Masa Berlaku Notifikasi',   $v($tka->masa_berlaku_notifikasi)],
                         ['fa-circle-check',      'Lunas DKP-TKA',             $v($tka->lunas_dkp)],
                         ['fa-industry',          'Bidang Usaha',              $v($tka->bidang_usaha)],
-                    ];
+                    ]);
                     foreach($rows as $r): ?>
                     <div class="info-row">
                         <div class="info-icon"><i class="fas <?= $r[0] ?>"></i></div>
@@ -422,6 +432,8 @@
                     <?php endforeach; ?>
                 </div>
             </div>
+
+            <?php $this->load->view('partials/riwayat_mutasi', ['tka' => $tka, 'riwayat' => $riwayat ?? []]); ?>
 
             <!-- ── Riwayat Approval (Sistem, Approve, Tolak) ── -->
             <div class="surface">

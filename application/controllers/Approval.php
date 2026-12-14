@@ -230,10 +230,12 @@ class Approval extends MY_Controller {
 
         if ($next_status === 'SELESAI') {
             $this->Tka_model->reset_estimasi($tka->id);
-            $this->Notification_model->add($tka->user_id, 'Pengajuan Disetujui',
-                "Pengajuan TKA Anda (ID: {$tka->id}) telah disetujui oleh {$role_name} dan telah selesai. "
+            // Kabar penting: juga lewat WhatsApp bila WA_TOKEN diisi
+            $this->load->library('pemberitahuan');
+            $this->pemberitahuan->ke_user($tka->user_id, 'Pengajuan Disetujui',
+                "Pengajuan TKA Anda (ID: {$tka->id}, {$tka->nama_tka}) telah disetujui oleh {$role_name} dan telah selesai. "
                 . 'Surat izin dapat diunduh setelah Nomor Surat ditentukan.',
-                'user/detail/' . $tka->id, 'approval');
+                'user/detail/' . $tka->id, 'approval', ['wa' => TRUE]);
             return;
         }
 
@@ -250,10 +252,11 @@ class Approval extends MY_Controller {
 
     private function after_reject($tka, $catatan) {
         $this->Tka_model->reset_estimasi($tka->id);
-        $this->Notification_model->add($tka->user_id, 'Pengajuan Ditolak',
-            "Pengajuan TKA Anda (ID: {$tka->id}) telah ditolak oleh {$this->role_display()}.\n"
+        $this->load->library('pemberitahuan');
+        $this->pemberitahuan->ke_user($tka->user_id, 'Pengajuan Ditolak',
+            "Pengajuan TKA Anda (ID: {$tka->id}, {$tka->nama_tka}) telah ditolak oleh {$this->role_display()}.\n"
             . "Alasan: {$catatan}\nSilakan perbaiki dan kirim ulang pengajuan revisi.",
-            'user/detail/' . $tka->id, 'reject');
+            'user/detail/' . $tka->id, 'reject', ['wa' => TRUE]);
     }
 
     /** Statistik ringkas untuk dashboard pejabat. */

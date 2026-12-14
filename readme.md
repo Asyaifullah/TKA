@@ -88,6 +88,11 @@ Fitur
 - Dashboard perusahaan: ringkasan pengajuan (total, diproses, selesai, ditolak)
 - Dashboard admin: tahapan approval, rata-rata waktu proses, dan tren pengajuan
 - Laporan bulanan PDF (F4 landscape) dan ekspor Excel/CSV
+- QR code di surat keterangan: siapa pun bisa memindai untuk memeriksa keaslian surat (halaman verifikasi publik)
+- Pengingat masa berlaku paspor, KITAS, dan notifikasi TKA (H-60, H-30, H-7, hari-H) lewat aplikasi, email, dan WhatsApp
+- Laporan perubahan setelah surat terbit: pindah lokasi kerja, perpanjangan dokumen, dan TKA berhenti/pulang
+- Statistik TKA untuk pimpinan (kebangsaan, bidang usaha, lokasi, perusahaan, tren tahunan) dengan cetak PDF
+- Notifikasi WhatsApp (opsional, gateway Fonnte) untuk pengajuan selesai, ditolak, dan nomor surat siap
 - Log aktivitas (audit) seluruh pengguna, termasuk perubahan data lama → baru
 - Profil pengguna
 - Chat dengan admin

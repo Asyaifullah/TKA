@@ -392,6 +392,9 @@
             </div>
         </div>
 
+        <?php $this->load->view('partials/flash'); ?>
+        <?php $this->load->view('partials/riwayat_mutasi', ['tka' => $tka, 'riwayat' => $riwayat ?? [], 'tombol' => base_url('user/lapor_perubahan/' . (int) $tka->id)]); ?>
+
         <!-- ── 1. Progress Stepper ── -->
         <div class="surface detail-section">
             <div class="surface-header">
@@ -565,6 +568,16 @@
                     <div class="info-key"><?= $this->lang->line('tka_kitas_no') ?: 'Nomor KITAS' ?></div>
                     <div class="info-val <?= empty($tka->kitas_no) ? 'empty' : '' ?>"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '—' ?></div>
                 </div>
+                <?php if (fitur_aktif('pengingat')): ?>
+                <?php foreach (['kitas_expiry' => [$this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS'], 'notifikasi_expiry' => [$this->lang->line('tka_notif_expiry') ?: 'Notifikasi Berlaku s/d']] as $kol => $lbl): ?>
+                <div class="info-row">
+                    <div class="info-key"><?= e($lbl[0]) ?></div>
+                    <div class="info-val <?= empty($tka->$kol) ? 'empty' : '' ?>">
+                        <?= ! empty($tka->$kol) ? date('d M Y', strtotime($tka->$kol)) : '—' ?>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+                <?php endif; ?>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_stm_no') ?: 'Nomor STM' ?></div>
                     <div class="info-val <?= empty($tka->stm_no) ? 'empty' : '' ?>"><?= (isset($tka->stm_no) && $tka->stm_no !== '') ? e($tka->stm_no) : '—' ?></div>

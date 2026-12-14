@@ -120,3 +120,10 @@ $lang['dash_verify_kasi'] = 'Verifikasi Kasi';
 $lang['dash_verify_kabid'] = 'Verifikasi Kabid';
 $lang['dash_verify_sekdis'] = 'Verifikasi Sekdis';
 $lang['dash_verify_kadis'] = 'Verifikasi Kadis';
+
+// Pengingat masa berlaku dokumen
+$lang['pz_title']     = 'Dokumen TKA akan habis (60 hari ke depan)';
+$lang['pz_expired']   = 'Habis %d hari lalu';
+$lang['pz_today']     = 'Habis hari ini';
+$lang['pz_days_left'] = '%d hari lagi';
+$lang['pz_more']      = '+ %d dokumen lainnya';

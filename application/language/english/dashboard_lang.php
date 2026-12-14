@@ -120,3 +120,10 @@ $lang['dash_verify_kasi'] = 'Section Head Review';
 $lang['dash_verify_kabid'] = 'Division Head Review';
 $lang['dash_verify_sekdis'] = 'Office Secretary Review';
 $lang['dash_verify_kadis'] = 'Head of Office Review';
+
+// Document expiry reminders
+$lang['pz_title']     = 'TKA documents expiring (next 60 days)';
+$lang['pz_expired']   = 'Expired %d days ago';
+$lang['pz_today']     = 'Expires today';
+$lang['pz_days_left'] = '%d days left';
+$lang['pz_more']      = '+ %d more documents';

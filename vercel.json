@@ -1,10 +1,26 @@
 {
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "functions": {
-    "api/index.php": { "runtime": "vercel-php@0.8.0" }
+    "api/index.php": {
+      "runtime": "vercel-php@0.8.0"
+    }
   },
   "routes": [
-    { "src": "/assets/(.*)", "dest": "/assets/$1" },
-    { "src": "/(.*)", "dest": "/api/index.php" }
+    {
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/tugas/harian",
+      "schedule": "0 1 * * *"
+    }
   ]
 }

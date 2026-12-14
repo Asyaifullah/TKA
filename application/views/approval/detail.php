@@ -281,6 +281,10 @@ function is_system_log($catatan, $patterns) {
                         <tr><th>Nomor Passport</th><td data-label="Nomor Passport"><?= (isset($tka->passport_no) && $tka->passport_no !== '') ? e($tka->passport_no) : '<span class="field-hint">Belum diisi</span>' ?></td></tr>
                         <tr><th>Masa Berlaku Passport</th><td data-label="Masa Berlaku Passport"><?= $tka->passport_expiry ? date('d-m-Y', strtotime($tka->passport_expiry)) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Nomor KITAS</th><td data-label="Nomor KITAS"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '<span class="field-hint">Belum diisi</span>' ?></td></tr>
+                        <?php if (fitur_aktif('pengingat')): ?>
+                        <tr><th>Masa Berlaku KITAS</th><td data-label="Masa Berlaku KITAS"><?= ! empty($tka->kitas_expiry) ? date('d-m-Y', strtotime($tka->kitas_expiry)) : '<span class="field-hint">-</span>' ?></td></tr>
+                        <tr><th>Notifikasi Berlaku s/d</th><td data-label="Notifikasi Berlaku s/d"><?= ! empty($tka->notifikasi_expiry) ? date('d-m-Y', strtotime($tka->notifikasi_expiry)) : '<span class="field-hint">-</span>' ?></td></tr>
+                        <?php endif; ?>
                         <tr><th>Nomor STM</th><td data-label="Nomor STM"><?= (isset($tka->stm_no) && $tka->stm_no !== '') ? e($tka->stm_no) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Nomor RPTKA</th><td data-label="Nomor RPTKA"><?= (isset($tka->rptka_no) && $tka->rptka_no !== '') ? e($tka->rptka_no) : '<span class="field-hint">-</span>' ?></td></tr>
                         <tr><th>Tanggal RPTKA</th><td data-label="Tanggal RPTKA"><?= $tka->rptka_date ? date('d-m-Y', strtotime($tka->rptka_date)) : '<span class="field-hint">-</span>' ?></td></tr>

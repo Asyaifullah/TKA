@@ -33,3 +33,4 @@ $lang['sidebar_edit_letter_no'] = 'Edit Letter Number';
 $lang['sidebar_approval'] = 'Approval';
 $lang['sidebar_pending_list'] = 'Pending List';
 $lang['sidebar_approval_log'] = 'Approval Log';
+$lang['sidebar_statistics'] = 'TKA Statistics';

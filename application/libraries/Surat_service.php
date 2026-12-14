@@ -111,11 +111,15 @@ class Surat_service {
                     $foto = $this->image_data_uri($local, 340, 'jpeg');
                 }
             }
+            $kode = $this->pastikan_kode_verifikasi($tka);
+            $url_verifikasi = $kode ? base_url('verifikasi/' . $kode) : NULL;
             $html = $this->CI->load->view('surat/surat_pdf', [
                 'd'    => $this->build_text_data($tka, $user, $tmpl),
                 'logo' => $this->image_data_uri(FCPATH . 'assets/images/logo_kota_bekasi.png', 240, 'png'),
                 'ttd'  => $ttd,
                 'foto' => $foto,
+                'qr'   => $url_verifikasi ? $this->qr_data_uri($url_verifikasi) : NULL,
+                'url_verifikasi' => $url_verifikasi,
             ], TRUE);
         } finally {
             foreach ($temp_files as $f) {
@@ -131,6 +135,57 @@ class Surat_service {
             'portrait',
             [0, 0, 612, 1008]
         );
+    }
+
+    /**
+     * Kode verifikasi surat (32 karakter heksadesimal, acak). Dibuat sekali
+     * saat surat pertama kali diunduh, lalu tetap sama untuk unduhan
+     * berikutnya agar QR di surat yang sudah dicetak tetap berlaku.
+     *
+     * @param  object $tka Baris tabel tka (diperbarui di tempat)
+     * @return string|null NULL bila migrasi 2026_12_14 belum dijalankan
+     */
+    public function pastikan_kode_verifikasi($tka) {
+        if ( ! fitur_aktif('verifikasi')) {
+            return NULL;
+        }
+        if ( ! empty($tka->kode_verifikasi)) {
+            return $tka->kode_verifikasi;
+        }
+        $kode = bin2hex(random_bytes(16));
+        // Hanya isi bila masih kosong (aman bila dua unduhan berjalan bersamaan)
+        $this->CI->db->where('id', (int) $tka->id)
+                     ->group_start()->where('kode_verifikasi IS NULL', NULL, FALSE)->or_where('kode_verifikasi', '')->group_end()
+                     ->update('tka', ['kode_verifikasi' => $kode]);
+        $row = $this->CI->db->select('kode_verifikasi')->where('id', (int) $tka->id)->get('tka')->row();
+        $tka->kode_verifikasi = $row ? $row->kode_verifikasi : NULL;
+        return $tka->kode_verifikasi;
+    }
+
+    /**
+     * QR code (PNG, data URI) untuk dicetak di surat.
+     *
+     * @return string|null NULL bila library/GD tidak tersedia
+     */
+    private function qr_data_uri($text) {
+        if ( ! class_exists('chillerlan\\QRCode\\QRCode') || ! function_exists('imagecreatetruecolor')) {
+            log_message('error', 'QR verifikasi tidak dibuat: chillerlan/php-qrcode atau ekstensi GD tidak tersedia.');
+            return NULL;
+        }
+        try {
+            $options = new \chillerlan\QRCode\QROptions([
+                'outputType'   => \chillerlan\QRCode\Output\QROutputInterface::GDIMAGE_PNG,
+                'eccLevel'     => \chillerlan\QRCode\Common\EccLevel::M,
+                'scale'        => 5,
+                'addQuietzone' => TRUE,
+                'quietzoneSize'=> 1,
+                'outputBase64' => TRUE,
+            ]);
+            return (new \chillerlan\QRCode\QRCode($options))->render($text);
+        } catch (Throwable $e) {
+            log_message('error', 'QR verifikasi gagal dibuat: ' . $e->getMessage());
+            return NULL;
+        }
     }
 
     /**
@@ -222,12 +277,34 @@ class Surat_service {
             'alamat_tinggal'           => $tka->alamat_tinggal ?? '-',
             'bidang_usaha'             => $tka->bidang_usaha ?? '-',
             'alamat_perusahaan'        => $user->alamat ?? '-',
-            'tanggal_surat'            => $tgl($tka->tanggal_surat_manual ?? NULL) !== '-' ? $tgl($tka->tanggal_surat_manual) : date('d-m-Y'),
+            'tanggal_surat'            => $this->tanggal_surat($tka, $tgl),
             'kepala_dinas'             => $tmpl->kepala_dinas ?? 'Kepala Dinas',
             'nip_kepala_dinas'         => $tmpl->nip_kepala_dinas ?? '-',
             'nomor_surat_keluar'       => $tka->nomor_surat_keluar ?? '',
             'nomor_surat_permohonan'   => $tka->nomor_surat_permohonan ?? '',
         ];
+    }
+
+    /**
+     * Tanggal surat: tanggal manual dari petugas bila ada; selain itu tanggal
+     * persetujuan Kepala Dinas, agar tanggal di surat tetap sama setiap kali
+     * diunduh dan cocok dengan halaman verifikasi. Hari ini hanya cadangan.
+     */
+    private function tanggal_surat($tka, callable $tgl) {
+        $manual = $tgl($tka->tanggal_surat_manual ?? NULL);
+        if ($manual !== '-') {
+            return $manual;
+        }
+        if ( ! empty($tka->id)) {
+            $log = $this->CI->db->select('created_at')
+                ->where(['tka_id' => (int) $tka->id, 'role' => 'kadis', 'status' => 'approve'])
+                ->order_by('id', 'DESC')->limit(1)->get('approval_log');
+            $row = $log ? $log->row() : NULL;
+            if ($row && $tgl($row->created_at) !== '-') {
+                return $tgl($row->created_at);
+            }
+        }
+        return date('d-m-Y');
     }
 
     /**

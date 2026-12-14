@@ -652,6 +652,14 @@
                                    value="<?= htmlspecialchars($tka->kitas_no) ?>"
                                    <?= !$can_edit ? 'disabled' : '' ?>>
                         </div>
+                        <?php if (fitur_aktif('pengingat')): ?>
+                        <div class="fgroup">
+                            <label class="fl"><?= $this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS' ?></label>
+                            <input type="date" name="kitas_expiry" class="f-input"
+                                   value="<?= e($tka->kitas_expiry ?? '') ?>"
+                                   <?= !$can_edit ? 'disabled' : '' ?>>
+                        </div>
+                        <?php endif; ?>
                         <div class="fgroup">
                             <label class="fl"><?= $this->lang->line('tka_stm_no') ?: 'Nomor STM' ?></label>
                             <input type="text" name="stm_no" class="f-input"
@@ -691,6 +699,14 @@
                                    value="<?= $tka->notifikasi_date ?>"
                                    <?= !$can_edit ? 'disabled' : '' ?>>
                         </div>
+                        <?php if (fitur_aktif('pengingat')): ?>
+                        <div class="fgroup">
+                            <label class="fl"><?= $this->lang->line('tka_notif_expiry') ?: 'Notifikasi Berlaku s/d' ?></label>
+                            <input type="date" name="notifikasi_expiry" class="f-input"
+                                   value="<?= e($tka->notifikasi_expiry ?? '') ?>"
+                                   <?= !$can_edit ? 'disabled' : '' ?>>
+                        </div>
+                        <?php endif; ?>
                     </div>
 
                     <div class="field-grid cols-3">

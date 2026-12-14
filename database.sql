@@ -246,7 +246,48 @@ CREATE TABLE `tka` (
   `tanggal_surat_manual` date DEFAULT NULL,
   `nomor_surat_keluar` varchar(100) DEFAULT NULL,
   `nomor_surat_permohonan` varchar(100) DEFAULT NULL,
-  `surat_teks_approved` tinyint(1) DEFAULT 0
+  `surat_teks_approved` tinyint(1) DEFAULT 0,
+  `kode_verifikasi` char(32) DEFAULT NULL COMMENT 'Kode QR verifikasi surat',
+  `kitas_expiry` date DEFAULT NULL COMMENT 'Masa berlaku KITAS',
+  `notifikasi_expiry` date DEFAULT NULL COMMENT 'Masa berlaku notifikasi',
+  `status_kerja` enum('AKTIF','BERHENTI') NOT NULL DEFAULT 'AKTIF',
+  `tanggal_berhenti` date DEFAULT NULL,
+  `alasan_berhenti` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tka_mutasi` (laporan perubahan setelah SELESAI)
+--
+
+CREATE TABLE `tka_mutasi` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `tka_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL COMMENT 'Pelapor',
+  `jenis` varchar(30) NOT NULL COMMENT 'PINDAH_LOKASI | PERPANJANGAN | BERHENTI',
+  `data_lama` text DEFAULT NULL COMMENT 'JSON',
+  `data_baru` text DEFAULT NULL COMMENT 'JSON',
+  `keterangan` text DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_mutasi_tka` (`tka_id`, `created_at`),
+  KEY `idx_mutasi_jenis` (`jenis`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Table structure for table `pengingat_log` (pengingat masa berlaku yang sudah dikirim)
+--
+
+CREATE TABLE `pengingat_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `tka_id` int(11) NOT NULL,
+  `jenis` varchar(20) NOT NULL COMMENT 'PASPOR | KITAS | NOTIFIKASI',
+  `tanggal_habis` date NOT NULL,
+  `batas_hari` smallint(6) NOT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_pengingat` (`tka_id`, `jenis`, `tanggal_habis`, `batas_hari`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -375,7 +416,9 @@ ALTER TABLE `surat_template`
 ALTER TABLE `tka`
   ADD PRIMARY KEY (`id`),
   ADD KEY `user_id` (`user_id`),
-  ADD KEY `idx_tka_status_created` (`status`, `created_at`);
+  ADD KEY `idx_tka_status_created` (`status`, `created_at`),
+  ADD UNIQUE KEY `uniq_tka_kode_verifikasi` (`kode_verifikasi`),
+  ADD KEY `idx_tka_status_kerja` (`status`, `status_kerja`);
 
 --
 -- Indexes for table `users`

@@ -8,7 +8,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  *
  * Jadwalkan tiap 15-60 menit (Task Scheduler Windows / crontab Linux).
  * Proses: (1) kirim pengingat mendekati deadline, (2) tandai yang lewat
- * deadline, (3) eskalasi ke atasan, (4) bersihkan data rate-limit kedaluwarsa.
+ * deadline, (3) eskalasi ke atasan, (4) bersihkan data rate-limit kedaluwarsa,
+ * (5) pengingat masa berlaku dokumen TKA.
  */
 class Cron extends CI_Controller {
 
@@ -42,6 +43,10 @@ class Cron extends CI_Controller {
             $this->db->where('expires_at <', time())->delete('rate_limits');
         }
         $this->db->where('timestamp <', time() - 86400)->delete('ci_sessions');
+
+        // 5. Pengingat masa berlaku paspor/KITAS/notifikasi (aplikasi, email, WA)
+        $this->load->library('pengingat_service');
+        echo '[PENGINGAT] Terkirim: ' . $this->pengingat_service->kirim(NULL, TRUE) . "\n";
 
         echo "[CRON] Selesai.\n";
     }
