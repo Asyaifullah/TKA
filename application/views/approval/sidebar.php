@@ -334,6 +334,11 @@ function appr_active($uri) {
             <span class="sb-label"><?= lang_line('sidebar_approval_log') ?></span>
         </a>
 
+        <a class="sb-link <?= appr_active('statistik') ?>" href="<?= base_url('statistik') ?>">
+            <span class="sb-icon"><i class="fas fa-chart-pie"></i></span>
+            <span class="sb-label"><?= lang_line('sidebar_statistics') ?: 'Statistik TKA' ?></span>
+        </a>
+
         <div class="sb-divider"></div>
 
         <a href="<?= base_url('auth/logout') ?>"

@@ -620,6 +620,12 @@ function adm_is_active($uri)
             <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
         </div>
         <div class="sb-section-group" data-group="lainnya">
+            <a href="<?= base_url('statistik') ?>"
+               class="sb-link <?= adm_is_active('statistik') ?>"
+               data-tooltip="<?= lang_line('sidebar_statistics') ?: 'Statistik TKA' ?>">
+                <div class="sb-icon"><i class="fas fa-chart-pie"></i></div>
+                <span><?= lang_line('sidebar_statistics') ?: 'Statistik TKA' ?></span>
+            </a>
             <a href="<?= base_url('admin/laporan') ?>"
                class="sb-link <?= adm_is_active('admin/laporan') ?>"
                data-tooltip="<?= lang_line('sidebar_monthly_report') ?>">

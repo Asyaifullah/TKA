@@ -33,3 +33,4 @@ $lang['sidebar_edit_letter_no'] = 'Edit Nomor Surat';
 $lang['sidebar_approval'] = 'Approval';
 $lang['sidebar_pending_list'] = 'Daftar Menunggu';
 $lang['sidebar_approval_log'] = 'Log Approval';
+$lang['sidebar_statistics'] = 'Statistik TKA';
