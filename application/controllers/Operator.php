@@ -121,9 +121,10 @@ class Operator extends MY_Controller {
                 'nomor_surat_keluar'     => $this->input->post('nomor_surat_keluar', TRUE),
                 'nomor_surat_permohonan' => $this->input->post('nomor_surat_permohonan', TRUE),
             ]));
-            $this->Notification_model->add($tka->user_id, 'Nomor Surat Telah Ditentukan',
+            $this->load->library('pemberitahuan');
+            $this->pemberitahuan->ke_user($tka->user_id, 'Nomor Surat Telah Ditentukan',
                 "Nomor surat untuk TKA {$tka->nama_tka} telah siap. Silakan download surat.",
-                'user/detail/' . $tka->id, 'approval');
+                'user/detail/' . $tka->id, 'approval', ['wa' => TRUE]);
             $this->session->set_flashdata('success', $this->lang->line('admin_flash_letter_updated'));
         } else {
             $this->session->set_flashdata('error', $this->lang->line('common_operation_failed'));
