@@ -14,8 +14,9 @@ ALTER TABLE `tka` ADD COLUMN IF NOT EXISTS `status_kerja` enum('AKTIF','BERHENTI
 ALTER TABLE `tka` ADD COLUMN IF NOT EXISTS `tanggal_berhenti` date DEFAULT NULL;
 ALTER TABLE `tka` ADD COLUMN IF NOT EXISTS `alasan_berhenti` varchar(255) DEFAULT NULL;
 
-ALTER TABLE `tka` ADD UNIQUE INDEX IF NOT EXISTS `uniq_tka_kode_verifikasi` (`kode_verifikasi`);
-ALTER TABLE `tka` ADD INDEX IF NOT EXISTS `idx_tka_status_kerja` (`status`, `status_kerja`);
+-- TiDB tidak menerima "ADD UNIQUE INDEX IF NOT EXISTS"; pakai CREATE INDEX
+CREATE UNIQUE INDEX IF NOT EXISTS `uniq_tka_kode_verifikasi` ON `tka` (`kode_verifikasi`);
+CREATE INDEX IF NOT EXISTS `idx_tka_status_kerja` ON `tka` (`status`, `status_kerja`);
 
 CREATE TABLE IF NOT EXISTS `tka_mutasi` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
