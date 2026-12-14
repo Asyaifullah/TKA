@@ -551,6 +551,8 @@
             </div>
         </div>
 
+        <?php $this->load->view('partials/peringatan_izin', ['peringatan' => $peringatan ?? [], 'link_detail' => 'admin/detail_tka/', 'tampil_perusahaan' => TRUE]); ?>
+
         <!-- Funnel + KPI -->
         <div class="row-stretch">
             <div class="col-funnel">

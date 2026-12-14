@@ -424,6 +424,14 @@
                                     value="<?= htmlspecialchars($tka->kitas_no ?? '') ?>"
                                     placeholder="Masukkan Nomor KITAS (Angka/Huruf)">
                             </div>
+
+                            <?php if (fitur_aktif('pengingat')): ?>
+                            <div class="fgroup">
+                                <label class="fl">Masa Berlaku KITAS</label>
+                                <input type="date" name="kitas_expiry" class="f-input"
+                                    value="<?= e($tka->kitas_expiry ?? '') ?>">
+                            </div>
+                            <?php endif; ?>
                             
                             <div class="fgroup">
                                 <label class="fl">Nomor STM</label>
@@ -471,6 +479,13 @@
                                 <input type="date" name="notifikasi_date" class="f-input"
                                        value="<?= $tka->notifikasi_date ?? '' ?>">
                             </div>
+                            <?php if (fitur_aktif('pengingat')): ?>
+                            <div class="fgroup">
+                                <label class="fl">Notifikasi Berlaku s/d</label>
+                                <input type="date" name="notifikasi_expiry" class="f-input"
+                                       value="<?= e($tka->notifikasi_expiry ?? '') ?>">
+                            </div>
+                            <?php endif; ?>
                         </div>
 
                         <!-- Jenis & masa berlaku -->

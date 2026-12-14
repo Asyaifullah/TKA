@@ -241,6 +241,8 @@
             </div>
         </div>
 
+        <?php $this->load->view('partials/peringatan_izin', ['peringatan' => $peringatan ?? [], 'link_detail' => 'operator/detail_tka/', 'tampil_perusahaan' => TRUE]); ?>
+
         <!-- Tabel pengajuan terbaru -->
         <div class="surface">
             <div class="surface-header">

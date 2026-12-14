@@ -307,6 +307,8 @@
             </div>
         </div>
 
+        <?php $this->load->view('partials/peringatan_izin', ['peringatan' => $peringatan ?? [], 'link_detail' => 'user/detail/']); ?>
+
         <!-- Tabel / Card List TKA -->
         <div class="surface">
             <div class="surface-header">

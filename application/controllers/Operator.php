@@ -54,6 +54,9 @@ class Operator extends MY_Controller {
         ";
         $data['recent_tka'] = $this->db->query($sql)->result();
 
+        $this->load->library('pengingat_service');
+        $data['peringatan'] = $this->pengingat_service->akan_habis();
+
         $this->load->view('operator/dashboard', $data);
     }
 

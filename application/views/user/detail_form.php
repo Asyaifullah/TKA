@@ -370,6 +370,13 @@
                                 <label class="form-label required"><?= $this->lang->line('tka_kitas_no') ?: 'Nomor Kitas' ?></label>
                                 <input type="text" name="kitas_no" class="form-control" required placeholder="2D4564511LA8-B">
                             </div>
+                            <?php if (fitur_aktif('pengingat')): ?>
+                            <div class="field">
+                                <label class="form-label"><?= $this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS' ?></label>
+                                <input type="date" name="kitas_expiry" class="form-control">
+                                <small class="text-muted" style="display:block;font-size:.75rem;margin-top:4px;"><?= $this->lang->line('tka_expiry_hint') ?: 'Untuk pengingat otomatis sebelum habis' ?></small>
+                            </div>
+                            <?php endif; ?>
                             <div class="field">
                                 <label class="form-label required"><?= $this->lang->line('tka_stm_no') ?: 'Nomor STM' ?></label>
                                  <input type="text" name="stm_no" class="form-control" required placeholder="<?= $this->lang->line('tka_stm_no') ?: 'Nomor STM' ?>">
@@ -436,6 +443,12 @@
                                         <label class="form-label required"><?= $this->lang->line('tka_notif_date') ?: 'Tgl Notifikasi' ?></label>
                                         <input type="date" name="notifikasi_date" class="form-control" required>
                                     </div>
+                                    <?php if (fitur_aktif('pengingat')): ?>
+                                    <div class="field">
+                                        <label class="form-label"><?= $this->lang->line('tka_notif_expiry') ?: 'Notifikasi Berlaku s/d' ?></label>
+                                        <input type="date" name="notifikasi_expiry" class="form-control">
+                                    </div>
+                                    <?php endif; ?>
                                     <div class="field">
                                         <label class="form-label required"><?= $this->lang->line('tka_notif_type') ?: 'Jenis' ?></label>
                                         <select name="jenis_notifikasi" class="form-select" required>
