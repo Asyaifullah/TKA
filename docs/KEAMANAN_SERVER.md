@@ -14,6 +14,9 @@ bash scripts/security-check.sh https://alamat-aplikasi/
 1. `database/migrations/2026_12_10_security_hardening.sql` — tabel rate limit, perbaikan skema
 2. `database/migrations/2026_12_11_audit_log.sql` — audit log untuk semua pengguna + indeks
 3. `database/migrations/2026_12_12_single_session.sql` — satu akun satu perangkat (**wajib sebelum deploy kode**)
+4. `database/migrations/2026_12_14_verifikasi_pengingat_siklus.sql` — QR verifikasi, pengingat masa berlaku, laporan perubahan (sebelum dijalankan, fitur ini otomatis disembunyikan)
+
+TiDB (demo Vercel): `tidb_2026_12_11-12.sql` lalu `tidb_2026_12_14.sql`.
 
 ---
 
@@ -90,7 +93,10 @@ bash scripts/security-check.sh https://alamat-aplikasi/
 | Security headers: nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy | ✅ | `MY_Controller::send_security_headers` |
 | CSP: skrip/style/font hanya dari aplikasi + CDN yang dipakai; data tidak bisa dikirim ke domain lain | ✅ | idem (masih `'unsafe-inline'`, lihat catatan) |
 | Error handling: detail error hanya ke log, tidak ke pengguna | ✅ | `index.php`, `db_debug` |
-| Rate limiting: login, registrasi, OTP, lupa password | ✅ | `Rate_limit` |
+| Rate limiting: login, registrasi, OTP, lupa password, verifikasi QR (20 kode salah / 15 menit / IP) | ✅ | `Rate_limit`, `Verifikasi` |
+| Halaman verifikasi publik: kode acak 128-bit (bukan ID berurutan), `X-Robots-Tag: noindex`, hanya data seperlunya (tanpa paspor, tanggal lahir, alamat) | ✅ | `Verifikasi`, `Surat_service::pastikan_kode_verifikasi` |
+| Endpoint terjadwal: `/cron/run` hanya CLI; `/tugas/harian` 404 tanpa `Authorization: Bearer CRON_SECRET` (min. 16 karakter, `hash_equals`) | ✅ / 🖥️ isi `CRON_SECRET` | `Cron`, `Tugas` |
+| Statistik hanya untuk petugas & pejabat; berisi angka agregat, tanpa data pribadi | ✅ | `Statistik` |
 
 Catatan CSP: `'unsafe-inline'` masih perlu karena banyak view memakai `<script>` dan
 `onclick` inline. Perbaikan lanjutan: pindahkan skrip ke file `.js` lalu hapus
@@ -138,6 +144,7 @@ CLAMAV_REQUIRED=true
 | **Data TKA SELESAI dikunci**: tidak bisa diedit atau dihapus (juga oleh admin) | ✅ | `Admin::_deny_if_final` |
 | **Nomor surat hanya untuk TKA SELESAI** (Admin & Operator) | ✅ | `update_nomor_surat` |
 | Perusahaan hanya bisa mengubah data sebelum diproses Kasi | ✅ | `User::update_tka`, `update_berkas` |
+| Laporan perubahan setelah SELESAI: hanya TKA milik sendiri, hanya kolom yang diizinkan per jenis, data lama → baru disimpan di `tka_mutasi`; status Berhenti final dan tidak bisa dilaporkan ulang | ✅ | `User::simpan_perubahan`, `Mutasi_model::catat` |
 
 ---
 
@@ -156,6 +163,8 @@ dan bisa dilihat admin di menu **Log Aktivitas** (filter per aksi & tanggal).
 | Perubahan data TKA (lama → baru) | `CREATE_TKA`, `SUBMIT_TKA`, `EDIT_TKA`, `REOPEN_TKA`, `DELETE_TKA`, `CHANGE_TKA_DENIED` |
 | Unggah / unduh dokumen | `REPLACE_BERKAS`, `UPLOAD_REJECTED`, `VIEW_BERKAS`, `DOWNLOAD_SURAT` |
 | Persetujuan Kasi / Kabid / Sekdis / Kadis | `APPROVE`, `REJECT` + tabel `approval_log` (per level) |
+| Laporan perubahan TKA setelah surat terbit (lama → baru) | `LAPOR_PINDAH_LOKASI`, `LAPOR_PERPANJANGAN`, `LAPOR_BERHENTI` + tabel `tka_mutasi` |
+| Cetak laporan & statistik | `CETAK_LAPORAN`, `CETAK_STATISTIK` |
 | Aktivitas administrator | `EDIT_OFFICER`, `TOGGLE_STATUS`, `RESET_PASSWORD`, `UPLOAD_TTD`, `UPDATE_NOMOR_SURAT`, ekspor, dll. |
 
 Password, OTP, dan jawaban keamanan **tidak pernah** ditulis ke log.
@@ -255,6 +264,17 @@ Laragon lokal**, bukan produksi. Ke produksi cukup `security-check.sh`.
 | TKA SELESAI tidak bisa diedit/dihapus; nomor surat hanya saat SELESAI | PASS |
 | CSP: halaman perusahaan, admin, kasi, operator, beranda tanpa pelanggaran; skrip & kirim data ke domain asing diblokir | PASS |
 | Alur approval Kasi → Kabid tercatat dengan identitas & waktu | PASS |
+
+### Diuji 14 Des 2026 (fitur QR, pengingat, laporan perubahan, statistik)
+
+| Uji | Hasil |
+|-----|-------|
+| QR di PDF dipindai → URL verifikasi benar → "Surat Sah"; kode salah / bukan heksadesimal → 404 | PASS |
+| `/tugas/harian` tanpa token / token salah → 404; `/cron/run` lewat HTTP → 404 | PASS |
+| Pengingat dijalankan dua kali → kiriman kedua 0 (tidak dobel); email & WhatsApp diuji ke server tiruan | PASS |
+| Laporan berhenti tanpa konfirmasi, alasan di luar daftar, atau tanggal terlalu jauh → ditolak, status tetap Aktif | PASS |
+| TKA berhenti → QR "Surat Tidak Berlaku Lagi"; form laporan tidak bisa dibuka lagi | PASS |
+| `/statistik` oleh perusahaan & tamu → dialihkan ke login; parameter tahun berisi SQL → diabaikan | PASS |
 
 ### Tahap berikutnya
 

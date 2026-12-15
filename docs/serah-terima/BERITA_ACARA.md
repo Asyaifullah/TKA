@@ -17,8 +17,8 @@ Pihak Pertama menyerahkan kepada Pihak Kedua, dan Pihak Kedua menerima dari Piha
 
 | No | Item yang diserahkan | Keterangan | Diterima (✓) |
 | -- | -------------------- | ---------- | ------------ |
-| 1 | Kode sumber aplikasi | Repository git, cabang `fix/audit-ponytail` | |
-| 2 | Skema & migrasi database | `database.sql`, `database/migrations/` (3 file), `database/db_user_least_privilege.sql` | |
+| 1 | Kode sumber aplikasi | Repository git, cabang `main` | |
+| 2 | Skema & migrasi database | `database.sql`, `database/migrations/` (4 file MySQL + 2 file TiDB), `database/db_user_least_privilege.sql` | |
 | 3 | Skrip server | `scripts/backup.sh`, `scripts/set-permissions.sh`, `scripts/security-check.sh` | |
 | 4 | Manual Book | `Manual_Book_SITLAKEB_TKA.pdf` / `.docx` | |
 | 5 | Checklist Keamanan & Hasil Uji | `Checklist_Keamanan_SITLAKEB_TKA.pdf` | |
@@ -30,7 +30,8 @@ Pihak Pertama menyerahkan kepada Pihak Kedua, dan Pihak Kedua menerima dari Piha
 **Kondisi aplikasi saat diserahkan**
 
 - Fungsi utama (registrasi, pengajuan, persetujuan 4 tahap, nomor surat, unduh surat, laporan, chat, notifikasi) berjalan.
-- Kontrol keamanan sesuai checklist telah diterapkan dan diuji di lingkungan lokal pada 11 Desember 2026.
+- Fitur lanjutan (QR verifikasi surat, pengingat masa berlaku dokumen, laporan perubahan TKA, statistik pimpinan, notifikasi WhatsApp opsional) berjalan.
+- Kontrol keamanan sesuai checklist telah diterapkan dan diuji di lingkungan lokal pada 11 dan 14 Desember 2026.
 - Hal yang masih menjadi tanggung jawab Pihak Kedua tercantum di Manual Book Bab 15.1 dan Bab 19.
 
 Dengan ditandatanganinya berita acara ini, tanggung jawab pengelolaan, keamanan kredensial, dan pemeliharaan aplikasi beralih kepada Pihak Kedua.
