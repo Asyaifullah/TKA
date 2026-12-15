@@ -122,18 +122,21 @@ def manual():
     toc = text.split("## Daftar Isi", 1)[1].split("\n---\n", 1)[0]
     html = md_to_html("# BAGIAN A" + body)
     html = re.sub(r"<h1>(BAGIAN [ABC][^<]*)</h1>", r'<h1 class="part">\1</h1>', html)
-    head = cover("MANUAL BOOK", [("Versi dokumen", "3.0 (serah terima)"), ("Tanggal", "11 Desember 2026"),
+    # Versi & tanggal diambil dari tabel di awal MANUAL_BOOK.md agar tidak perlu diubah di dua tempat
+    versi = re.search(r"\|\s*Versi dokumen\s*\|\s*([^|]+?)\s*\|", text).group(1)
+    tanggal = re.search(r"\|\s*Tanggal\s*\|\s*([^|]+?)\s*\|", text).group(1)
+    head = cover("MANUAL BOOK", [("Versi dokumen", versi), ("Tanggal", tanggal),
                                  ("Teknologi", "PHP 8.4, CodeIgniter 3, MySQL 8"),
                                  ("Disusun oleh", "Agun Syaifullah")])
     head += f'<div class="toc"><h1>Daftar Isi</h1>{md_to_html(toc)}<h2>Cara Membaca Dokumen Ini</h2>{md_to_html(intro)}</div>'
     raw, full = render("manual", head + html)
-    n = number_pages(raw, OUT / "Manual_Book_SITLAKEB_TKA.pdf", "Manual Book SITLAKEB TKA — v3.0")
+    n = number_pages(raw, OUT / "Manual_Book_SITLAKEB_TKA.pdf", "Manual Book SITLAKEB TKA — v" + versi.split()[0])
     return n, head + html
 
 def checklist():
     text = (DOCS / "KEAMANAN_SERVER.md").read_text(encoding="utf-8")
     html = md_to_html(text)
-    head = cover("CHECKLIST KEAMANAN<br>&amp; HASIL PENGUJIAN", [("Tanggal", "11 Desember 2026"),
+    head = cover("CHECKLIST KEAMANAN<br>&amp; HASIL PENGUJIAN", [("Tanggal", "15 Desember 2026"),
              ("Acuan", "OWASP Top 10, ASVS, WSTG, ISO/IEC 27001, NIST CSF")])
     raw, _ = render("checklist", head + html)
     return number_pages(raw, OUT / "Checklist_Keamanan_SITLAKEB_TKA.pdf", "Checklist Keamanan SITLAKEB TKA")
