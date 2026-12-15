@@ -569,7 +569,7 @@
                     <div class="info-val <?= empty($tka->kitas_no) ? 'empty' : '' ?>"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '—' ?></div>
                 </div>
                 <?php if (fitur_aktif('pengingat')): ?>
-                <?php foreach (['kitas_expiry' => [$this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS'], 'notifikasi_expiry' => [$this->lang->line('tka_notif_expiry') ?: 'Notifikasi Berlaku s/d']] as $kol => $lbl): ?>
+                <?php foreach (['kitas_expiry' => [$this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS'], 'notifikasi_expiry' => [$this->lang->line('tka_notif_valid_until') ?: 'Notifikasi Berlaku s/d']] as $kol => $lbl): ?>
                 <div class="info-row">
                     <div class="info-key"><?= e($lbl[0]) ?></div>
                     <div class="info-val <?= empty($tka->$kol) ? 'empty' : '' ?>">

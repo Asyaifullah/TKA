@@ -701,7 +701,7 @@
                         </div>
                         <?php if (fitur_aktif('pengingat')): ?>
                         <div class="fgroup">
-                            <label class="fl"><?= $this->lang->line('tka_notif_expiry') ?: 'Notifikasi Berlaku s/d' ?></label>
+                            <label class="fl"><?= $this->lang->line('tka_notif_valid_until') ?: 'Notifikasi Berlaku s/d' ?></label>
                             <input type="date" name="notifikasi_expiry" class="f-input"
                                    value="<?= e($tka->notifikasi_expiry ?? '') ?>"
                                    <?= !$can_edit ? 'disabled' : '' ?>>
