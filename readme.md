@@ -46,6 +46,8 @@ Solusi
 
 Sistem ini memungkinkan perusahaan melapor dan mengunggah dokumen secara online, sementara Disnaker memantau dan memproses data TKA dalam satu sistem terpusat, lengkap dengan alur persetujuan berjenjang yang tercatat.
 
+Pemantauan tidak berhenti saat surat terbit. Keaslian surat bisa diperiksa siapa pun lewat QR code, perusahaan diingatkan sebelum KITAS atau notifikasi habis, perubahan seperti pindah lokasi atau TKA pulang dilaporkan lewat aplikasi, dan pimpinan melihat statistik TKA di Kota Bekasi tanpa harus meminta rekap manual.
+
 Coba Demo
 ---------
 
@@ -68,35 +70,41 @@ Peran Pengguna
 
 | Peran                                 | Keterangan                                                                          |
 | ------------------------------------- | ----------------------------------------------------------------------------------- |
-| Perusahaan                            | Registrasi, mengajukan pelaporan TKA, mengunggah dokumen, memantau status pengajuan |
-| Admin Operator                        | Mengelola data operasional dan mengirim notifikasi                                  |
-| Approval (Kasi, Kabid, Sekdis, Kadis) | Meninjau dan menyetujui pengajuan secara berjenjang                                 |
-| Admin Sistem                          | Mengelola sistem dan pengguna secara keseluruhan                                    |
+| Perusahaan                            | Registrasi, mengajukan pelaporan TKA, mengunggah dokumen, memantau status, melapor perubahan setelah surat terbit |
+| Admin Operator                        | Mengisi nomor surat, mengirim notifikasi, membalas chat, melihat statistik           |
+| Approval (Kasi, Kabid, Sekdis, Kadis) | Meninjau dan menyetujui pengajuan secara berjenjang, melihat statistik TKA           |
+| Admin Sistem                          | Mengelola sistem, pengguna, laporan, statistik, dan log aktivitas                   |
+| Publik                                | Memeriksa keaslian surat dengan memindai QR code (tanpa login)                       |
 
 Fitur
 -----
 
-- Registrasi dengan verifikasi email (OTP) dan login pengguna
+**Akun dan keamanan**
+- Registrasi dengan verifikasi email (OTP), login, dan lupa password (pertanyaan keamanan + OTP email)
 - Verifikasi dua langkah (OTP email) untuk petugas, dapat diaktifkan per peran
-- Lupa password dengan pertanyaan keamanan + kode OTP email
-- Pengajuan pelaporan TKA oleh perusahaan
-- Unggah dokumen (PDF maksimal 2 MB, gambar JPG/PNG maksimal 200 KB per berkas); isi berkas diperiksa otomatis
-- Daftar dan status pengajuan
-- Pengelolaan data TKA
-- Persetujuan (approval) berjenjang
-- Unduh surat keterangan dalam format PDF (siap cetak, di bawah 100 KB) setelah pengajuan selesai; petugas juga bisa mengunduh versi Word
-- Dashboard perusahaan: ringkasan pengajuan (total, diproses, selesai, ditolak)
-- Dashboard admin: tahapan approval, rata-rata waktu proses, dan tren pengajuan
+- Satu akun satu perangkat; sesi dicabut otomatis bila akun dinonaktifkan, peran diubah, atau password diganti
+
+**Pengajuan dan persetujuan**
+- Pengajuan pelaporan TKA oleh perusahaan, dengan unggah dokumen (PDF maks. 2 MB, JPG/PNG maks. 200 KB); isi berkas diperiksa otomatis
+- Persetujuan berjenjang Kasi → Kabid → Sekdis → Kadis, dengan batas waktu (SLA), pengingat, dan eskalasi
+- Revisi setelah ditolak: perusahaan memperbaiki data/dokumen lalu mengajukan ulang
+- Surat keterangan PDF siap cetak (di bawah 100 KB) dengan tanda tangan Kepala Dinas; petugas juga bisa mengunduh versi Word
+
+**Setelah surat terbit**
+- **QR verifikasi** di setiap surat: dipindai dengan kamera HP untuk memastikan surat asli, dan menampilkan "tidak berlaku lagi" bila TKA sudah berhenti
+- **Pengingat masa berlaku** paspor, KITAS, dan notifikasi TKA pada H-60, H-30, H-7, dan hari-H, lewat aplikasi, email, dan WhatsApp
+- **Laporan perubahan**: pindah lokasi kerja/alamat, perpanjangan dokumen, dan TKA berhenti/pulang, lengkap dengan riwayat data lama → baru
+
+**Monitoring dan pelaporan**
+- Dashboard per peran: ringkasan pengajuan, tahapan approval, rata-rata waktu proses, tren, dan dokumen yang akan habis masa berlakunya
+- **Statistik TKA** untuk pimpinan: kebangsaan, bidang usaha, lokasi, jabatan, perusahaan, dan tren per tahun, dengan cetak PDF
 - Laporan bulanan PDF (F4 landscape) dan ekspor Excel/CSV
-- QR code di surat keterangan: siapa pun bisa memindai untuk memeriksa keaslian surat (halaman verifikasi publik)
-- Pengingat masa berlaku paspor, KITAS, dan notifikasi TKA (H-60, H-30, H-7, hari-H) lewat aplikasi, email, dan WhatsApp
-- Laporan perubahan setelah surat terbit: pindah lokasi kerja, perpanjangan dokumen, dan TKA berhenti/pulang
-- Statistik TKA untuk pimpinan (kebangsaan, bidang usaha, lokasi, perusahaan, tren tahunan) dengan cetak PDF
-- Notifikasi WhatsApp (opsional, gateway Fonnte) untuk pengajuan selesai, ditolak, dan nomor surat siap
 - Log aktivitas (audit) seluruh pengguna, termasuk perubahan data lama → baru
-- Profil pengguna
-- Chat dengan admin
-- Notifikasi, termasuk pengiriman oleh admin atau admin operator
+
+**Komunikasi**
+- Notifikasi di aplikasi, termasuk pengumuman dari admin atau admin operator
+- Notifikasi WhatsApp (opsional, gateway Fonnte) untuk pengajuan selesai, ditolak, nomor surat siap, dan pengingat masa berlaku
+- Chat perusahaan dengan petugas
 - Pilihan bahasa (Indonesia dan English)
 
 Alur Pengajuan
@@ -106,7 +114,9 @@ Alur Pengajuan
 2. Perusahaan mengajukan pelaporan TKA dan mengunggah dokumen.
 3. Pengajuan ditinjau dan disetujui secara berjenjang oleh pejabat approval (Kasi, Kabid, Sekdis, Kadis).
 4. Perusahaan memantau status pengajuan dan menerima notifikasi.
-5. Setelah selesai, surat keterangan dapat diunduh dan Disnaker memantau seluruh data TKA secara terpusat.
+5. Setelah selesai dan nomor surat diisi petugas, surat keterangan ber-QR dapat diunduh.
+6. Selama TKA bekerja, sistem mengingatkan sebelum dokumen habis, dan perusahaan melapor bila TKA pindah lokasi, memperpanjang dokumen, atau berhenti.
+7. Disnaker memantau seluruh data TKA secara terpusat lewat dashboard, statistik, dan laporan.
 
 Teknologi
 ---------
@@ -118,6 +128,10 @@ Teknologi
 | Database            | MySQL (lokal), TiDB Cloud Starter (demo, kompatibel MySQL)                         |
 | Penyimpanan berkas  | Folder `uploads/` (lokal), Supabase Storage dengan bucket privat (demo)          |
 | Hosting demo        | Vercel dengan runtime komunitas `vercel-php`, region Singapura                   |
+| Dokumen dan ekspor  | Dompdf (PDF), PHPWord (Word), PhpSpreadsheet (Excel), chillerlan/php-qrcode (QR)    |
+| Grafik              | Chart.js                                                                           |
+| Email dan WhatsApp  | SMTP (Gmail App Password), gateway WhatsApp Fonnte (opsional)                      |
+| Tugas terjadwal     | Cron server (`php index.php cron run`) atau Vercel Cron (`/tugas/harian`)          |
 | Metode pengembangan | Waterfall (analisis kebutuhan, perancangan, pengembangan, pengujian, serah terima) |
 
 Keamanan
@@ -129,7 +143,9 @@ Diterapkan mengacu OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, dan NIST
 - **Hak akses:** peran dicek di server pada setiap halaman, pejabat hanya memproses tahapnya sendiri, perusahaan hanya bisa membuka data dan berkas miliknya.
 - **Dokumen TKA:** ekstensi, MIME, dan isi berkas diperiksa (PDF berisi skrip dan gambar berisi kode ditolak, antivirus ClamAV opsional); folder `uploads/` tertutup, berkas hanya dibuka lewat `/berkas/...` dengan cek hak akses.
 - **Persetujuan:** perubahan status atomik, catatan wajib saat menolak, data yang sudah SELESAI dikunci.
-- **Audit log:** login berhasil/gagal, perubahan data, unggah/unduh berkas, dan setiap persetujuan tercatat.
+- **Audit log:** login berhasil/gagal, perubahan data, unggah/unduh berkas, setiap persetujuan, laporan perubahan TKA, dan cetak statistik tercatat.
+- **Verifikasi surat:** kode QR acak 128-bit (tidak bisa ditebak dari ID), halaman verifikasi tidak diindeks mesin pencari, percobaan kode salah dibatasi per IP, dan nomor paspor tidak ditampilkan.
+- **Tugas terjadwal:** `/cron/run` hanya bisa dari command line; `/tugas/harian` untuk Vercel Cron hanya merespons token `CRON_SECRET` yang benar.
 - **Web dan server:** HTTPS dipaksa, CSP dan header keamanan, CSRF, perlindungan SQL injection dan XSS, endpoint `/health`, skrip backup dan pemeriksaan keamanan.
 
 Checklist lengkap beserta hasil uji: [docs/KEAMANAN_SERVER.md](docs/KEAMANAN_SERVER.md).
@@ -144,6 +160,9 @@ Aplikasi berjalan di dua lingkungan dengan kode yang sama. Lingkungan lokal mema
 - **Titik masuk serverless.** `api/index.php` meneruskan semua permintaan ke `index.php` CodeIgniter dan menormalkan `SCRIPT_NAME` agar routing URL berjalan benar di Vercel.
 - **Perbedaan Windows dan Linux.** Nama file bersifat case-sensitive di Linux, sehingga seluruh nama file controller, model, dan library memakai huruf awal kapital sesuai konvensi CodeIgniter 3.
 - **Zona waktu.** Sesi database diatur ke WIB (+07:00) agar waktu pengajuan tampil benar.
+- **Fitur menunggu migrasi.** Fitur yang membutuhkan kolom atau tabel baru (QR, pengingat, laporan perubahan) dicek dengan `fitur_aktif()` dan otomatis disembunyikan sampai migrasinya dijalankan, sehingga kode baru tidak memicu error 500 di database lama.
+- **Tugas terjadwal di dua lingkungan.** Server biasa menjalankan `php index.php cron run` (SLA + pengingat). Vercel tidak punya command line, sehingga `vercel.json` memanggil `/tugas/harian` sekali sehari untuk pengingat masa berlaku.
+- **Pengingat tidak dobel.** Setiap tahap pengingat (H-60, H-30, H-7, hari-H) dicatat di `pengingat_log` dengan kunci unik, sehingga cron yang berjalan berulang tidak mengirim pesan yang sama dua kali.
 
 Tampilan Aplikasi
 -----------------
@@ -158,7 +177,7 @@ Perusahaan dan petugas masuk dari halaman yang sama, dengan pilihan bahasa Indon
 
 **Dashboard Perusahaan**
 
-Perusahaan melihat ringkasan pengajuan (total, diproses, selesai, ditolak), membaca panduan sebelum mengunggah data, lalu mengunduh surat keterangan dari daftar pengajuan.
+Perusahaan melihat ringkasan pengajuan (total, diproses, selesai, ditolak), daftar dokumen TKA yang akan habis masa berlakunya dalam 60 hari, lalu mengunduh surat keterangan dari daftar pengajuan.
 
 ![Dashboard Perusahaan](docs/dashboard-perusahaan.png)
 
@@ -186,6 +205,28 @@ Surat keterangan dibuat otomatis setelah pengajuan selesai: kop Disnaker, data T
 
 <p align="center"><img src="docs/surat-pdf.png" alt="Surat Keterangan PDF" width="520"></p>
 
+**Verifikasi Keaslian Surat (QR)**
+
+Setiap surat memuat QR code. Saat dipindai, halaman publik ini menampilkan data surat dari sistem sehingga surat palsu atau yang sudah diubah mudah dikenali. Bila TKA sudah berhenti, statusnya berubah menjadi "Surat Tidak Berlaku Lagi".
+
+<p align="center"><img src="docs/verifikasi-surat.png" alt="Verifikasi keaslian surat" width="560"></p>
+
+**Laporan Perubahan TKA**
+
+Setelah surat terbit, perusahaan melapor bila TKA pindah lokasi kerja, memperpanjang paspor/KITAS/notifikasi, atau berhenti bekerja. Hanya isian yang berubah yang disimpan, dan laporan diteruskan ke admin dan operator.
+
+![Laporan Perubahan TKA](docs/lapor-perubahan.png)
+
+Riwayat perubahan tampil di detail TKA dengan data lama dicoret dan data baru di sebelahnya.
+
+![Riwayat Perubahan](docs/riwayat-perubahan.png)
+
+**Statistik TKA**
+
+Untuk pimpinan dan petugas: jumlah TKA tercatat, yang masih bekerja dan sudah berhenti, sebaran per kebangsaan, bidang usaha, lokasi, jabatan, perusahaan, serta tren per tahun. Bisa difilter per tahun dan dicetak ke PDF.
+
+![Statistik TKA](docs/statistik.png)
+
 **Pengaturan Surat & TTD**
 
 Admin mengisi nama dan NIP kepala dinas serta mengunggah tanda tangan yang dicetak di setiap surat.
@@ -207,12 +248,13 @@ Pilih periode lalu cetak laporan pengajuan TKA dalam format PDF.
 Database
 --------
 
-Database terdiri dari 13 tabel:
+Database terdiri dari 15 tabel:
 
 | Kelompok          | Tabel                                                  |
 | ----------------- | ------------------------------------------------------ |
 | Pengguna dan sesi | `users`, `ci_sessions`                                 |
 | Pengajuan         | `tka`, `berkas`, `surat_template`                      |
+| Setelah surat terbit | `tka_mutasi` (laporan perubahan), `pengingat_log` (pengingat terkirim) |
 | Persetujuan       | `approval_log`, `approval_sla`, `escalation_log`       |
 | Komunikasi        | `chat_messages`, `notifications`                       |
 | Log dan keamanan  | `admin_logs` (audit), `rate_limits`, `security_attempts` |
@@ -247,9 +289,9 @@ Prasyarat: PHP 8.1+ (ekstensi `mysqli`, `gd`, `zip`, `mbstring`, `fileinfo`), My
 2. Jalankan `composer install`.
 3. Salin `.env.example` menjadi `.env`, lalu isi nilainya (database, `ENCRYPTION_KEY`, SMTP). Untuk lokal set `CI_ENV=development`.
 4. Buat database (misalnya `experimen_tka`), lalu import `database.sql`.
-   Untuk database lama, jalankan semua file di `database/migrations/` secara berurutan. File `2026_12_12_single_session.sql` wajib dijalankan sebelum kode terbaru dipakai.
+   Untuk database lama, jalankan semua file di `database/migrations/` secara berurutan. File `2026_12_12_single_session.sql` wajib dijalankan sebelum kode terbaru dipakai; `2026_12_14_verifikasi_pengingat_siklus.sql` mengaktifkan QR, pengingat, dan laporan perubahan.
 5. Jalankan Apache dan MySQL, lalu buka proyek di browser.
-6. (Opsional) Jadwalkan pemeriksa SLA: `php index.php cron run` setiap 15–60 menit.
+6. (Opsional) Jadwalkan `php index.php cron run` setiap 15–60 menit untuk pengingat SLA dan pengingat masa berlaku dokumen.
 
 Panduan lengkap instalasi, penggunaan per peran, keamanan, dan serah terima ada di [docs/MANUAL_BOOK.md](docs/MANUAL_BOOK.md).
 
@@ -275,11 +317,15 @@ Deploy ke Vercel
    | `SUPABASE_URL`    | URL project Supabase                             |
    | `SUPABASE_KEY`    | Secret key Supabase (hanya di server)            |
    | `SUPABASE_BUCKET` | Nama bucket (`berkas`)                           |
+   | `CRON_SECRET`     | Token acak minimal 16 karakter untuk Vercel Cron |
+   | `WA_TOKEN`        | (Opsional) token WhatsApp Fonnte                  |
 5. Deploy. Region fungsi diatur ke Singapura (`sin1`) di `vercel.json` agar dekat dengan database.
 
 Kredensial tidak disimpan di repository. Koneksi TLS ke database memakai sertifikat CA publik `isrgrootx1.pem`.
 
-Sebelum deploy versi terbaru, jalankan `database/migrations/tidb_2026_12_11-12.sql` di TiDB Cloud → SQL Editor. File migrasi MySQL lain memakai stored procedure yang tidak didukung TiDB.
+Sebelum deploy versi terbaru, jalankan `database/migrations/tidb_2026_12_11-12.sql` lalu `tidb_2026_12_14.sql` di TiDB Cloud → SQL Editor. File migrasi MySQL lain memakai stored procedure yang tidak didukung TiDB.
+
+`vercel.json` menjadwalkan `/tugas/harian` setiap hari pukul 08.00 WIB untuk mengirim pengingat masa berlaku. Dependensi Composer dikunci di `composer.lock`; bila build gagal karena cache, lakukan Redeploy tanpa "Use existing Build Cache".
 
 Dokumen Serah Terima
 --------------------
@@ -298,7 +344,8 @@ Batasan Demo
 - Vercel membatasi ukuran satu permintaan (sekitar 4,5 MB), sehingga total berkas dalam satu pengajuan harus kecil.
 - Akses pertama setelah lama tidak dipakai bisa lebih lambat karena cold start serverless.
 - Satu akun hanya aktif di satu perangkat, sehingga akun demo yang dipakai bersamaan akan saling mengeluarkan.
-- Antivirus ClamAV dan cron SLA tidak tersedia di Vercel.
+- Antivirus ClamAV tidak tersedia di Vercel. Vercel Cron hanya menjalankan pengingat masa berlaku sekali sehari; pengingat dan eskalasi SLA per tahap hanya berjalan di server dengan cron.
+- Email dan WhatsApp hanya terkirim bila `SMTP_*` dan `WA_TOKEN` diisi.
 - Seluruh data pada repository dan demo ini adalah data contoh (dummy).
 
 Lisensi
