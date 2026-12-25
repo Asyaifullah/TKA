@@ -15,22 +15,6 @@
         .page-content { flex: 1 0 auto; }
         footer, .site-footer { flex-shrink: 0; }
 
-        /* ── Burger button (mobile only, di dalam topnav) ── */
-        .topnav-burger {
-            display: none;
-            width: 34px; height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f6f8f7);
-            align-items: center; justify-content: center;
-            color: var(--c-text-muted); font-size: 13px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .topnav-burger:hover {
-            background: var(--c-primary-light);
-            color: var(--c-primary);
-        }
 
         /* ── Form rows ── */
         .form-row {
@@ -60,7 +44,7 @@
         }
         .form-field { flex: 1; }
         .form-label-inline {
-            font-size: 0.67rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
 
             color: var(--c-text-muted); margin-bottom: 5px; display: block;
         }
@@ -68,7 +52,7 @@
         .form-control-clean {
             width: 100%;
             font-family: var(--font-body, 'DM Sans', sans-serif);
-            font-size: 0.84rem; font-weight: 500;
+            font-size:14px; font-weight: 500;
             color: var(--c-text);
             background: var(--c-surface, #fff);
             border: 1px solid var(--c-border);
@@ -82,18 +66,18 @@
         }
         .form-control-clean.mono {
             font-family: 'Courier New', monospace;
-            font-size: 0.8rem; color: var(--c-primary);
+            font-size:14px; color: var(--c-primary);
         }
         input[type="file"].form-control-clean { padding: 6px 11px; cursor: pointer; }
         input[type="file"].form-control-clean::-webkit-file-upload-button {
             background: var(--c-primary-light); color: var(--c-primary);
             border: none; border-radius: 4px;
-            padding: 3px 10px; font-size: 0.75rem; font-weight: 700;
+            padding: 3px 10px; font-size:13px; font-weight: 700;
             font-family: var(--font-head); cursor: pointer; margin-right: 10px;
         }
 
         .field-hint {
-            font-size: 0.69rem; color: var(--c-text-muted);
+            font-size:13px; color: var(--c-text-muted);
             margin-top: 4px; display: flex; align-items: flex-start; gap: 4px;
             line-height: 1.5;
         }
@@ -102,10 +86,10 @@
         .flash-alert {
             display: flex; align-items: flex-start; gap: 12px;
             border-radius: var(--r-lg); padding: 14px 18px;
-            margin-bottom: 20px; font-size: 0.82rem;
+            margin-bottom: 20px; font-size:14px;
         }
-        .flash-success { background: #f0fdf4; border: 1px solid #a7f3d0; color: #065f46; }
-        .flash-error   { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+        .flash-success { background: #e7f4ee; border: 1px solid #b5dccb; color: #0a6847; }
+        .flash-error   { background: #fcebea; border: 1px solid #f0bfbb; color: #a32019; }
         .flash-alert .fa-icon { margin-top: 1px; font-size: 14px; flex-shrink: 0; }
 
         /* ── TTD preview ── */
@@ -130,20 +114,20 @@
         }
         .ttd-img-box img { max-width: 160px; max-height: 80px; object-fit: contain; }
         .ttd-info { flex: 1; min-width: 0; }
-        .ttd-info-title { font-family: var(--font-head); font-size: 0.84rem; font-weight: 700; color: var(--c-text); margin-bottom: 4px; }
-        .ttd-info-desc  { font-size: 0.76rem; color: var(--c-text-muted); margin-bottom: 12px; line-height: 1.6; }
+        .ttd-info-title { font-family: var(--font-head); font-size:14px; font-weight: 700; color: var(--c-text); margin-bottom: 4px; }
+        .ttd-info-desc  { font-size:14px; color: var(--c-text-muted); margin-bottom: 12px; line-height: 1.6; }
         .ttd-badge {
             display: inline-flex; align-items: center; gap: 5px;
-            background: #dcfce7; color: #15803d;
+            background: #e7f4ee; color: #0a6847;
             border-radius: 20px; padding: 3px 10px;
-            font-size: 0.68rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             margin-bottom: 10px;
         }
-        .ttd-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+        .ttd-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #0f8a63; }
 
         .ttd-empty {
             display: flex; align-items: center; gap: 14px;
-            background: var(--c-bg, #f6f8f7);
+            background: var(--c-bg, #f5f7f6);
             border: 1.5px dashed var(--c-border);
             border-radius: var(--r-md);
             margin: 14px 22px;
@@ -155,39 +139,39 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 16px; flex-shrink: 0;
         }
-        .ttd-empty-text { font-size: 0.79rem; color: var(--c-text-muted); line-height: 1.5; }
+        .ttd-empty-text { font-size:14px; color: var(--c-text-muted); line-height: 1.5; }
 
         .section-divider { border: none; border-top: 1px solid var(--c-border); margin: 0; }
         .section-sublabel {
             padding: 12px 22px 4px;
-            font-size: 0.65rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
 
             color: var(--c-text-muted);
         }
 
         .btn-hapus {
             display: inline-flex; align-items: center; gap: 5px;
-            background: #fff1f2; color: #9f1239;
-            border: 1px solid #fecdd3; border-radius: var(--r-sm);
-            padding: 5px 12px; font-size: 0.72rem; font-weight: 700;
+            background: #fcebea; color: #a32019;
+            border: 1px solid #f0bfbb; border-radius: var(--r-sm);
+            padding: 5px 12px; font-size:13px; font-weight: 700;
             cursor: pointer; text-decoration: none;
             transition: background 0.15s, border-color 0.15s;
         }
-        .btn-hapus:hover { background: #ffe4e6; border-color: #fda4af; color: #be123c; }
+        .btn-hapus:hover { background: #fcebea; border-color: #f0bfbb; color: #a32019; }
         .btn-hapus i { font-size: 10px; }
 
         .btn-upload {
             display: inline-flex; align-items: center; gap: 6px;
-            background: #eff6ff; color: #1e40af;
-            border: 1px solid #bfdbfe; border-radius: var(--r-sm);
-            padding: 7px 16px; font-size: 0.75rem; font-weight: 700;
+            background: #e8f0fa; color: #1c4f8f;
+            border: 1px solid #bcd2ec; border-radius: var(--r-sm);
+            padding: 7px 16px; font-size:13px; font-weight: 700;
             cursor: pointer; transition: background 0.15s, border-color 0.15s;
         }
-        .btn-upload:hover { background: #dbeafe; border-color: #93c5fd; }
+        .btn-upload:hover { background: #e8f0fa; border-color: #bcd2ec; }
 
         /* ── Page hero banner ── */
         .page-hero {
-            background: #1e40af;
+            background: #1c4f8f;
             border-radius: 16px;
             padding: 20px 24px;
             margin-bottom: 20px;
@@ -209,7 +193,7 @@
         }
         .page-hero-info { z-index: 1; }
         .page-hero-title { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 2px; font-family: var(--font-head); }
-        .page-hero-sub   { font-size: 0.75rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+        .page-hero-sub   { font-size:13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
 
         /* ── Layout grid ── */
         .two-col-layout {
@@ -226,7 +210,6 @@
 
             /* topnav */
             .topnav { padding: 0 12px !important; }
-            .topnav-burger { display: flex; }
 
             /* page content */
             .page-content { padding: 12px !important; }
@@ -234,11 +217,11 @@
             /* hero */
             .page-hero { padding: 16px; border-radius: 14px; margin-bottom: 14px; gap: 12px; }
             .page-hero-icon { width: 42px; height: 42px; font-size: 1.1rem; border-radius: 12px; }
-            .page-hero-title { font-size: 0.9rem; }
-            .page-hero-sub   { font-size: 0.72rem; }
+            .page-hero-title { font-size:14.5px; }
+            .page-hero-sub   { font-size:13px; }
 
             /* flash */
-            .flash-alert { padding: 12px 14px; font-size: 0.79rem; border-radius: 12px; margin-bottom: 14px; }
+            .flash-alert { padding: 12px 14px; font-size:14px; border-radius: 12px; margin-bottom: 14px; }
 
             /* layout: 1 kolom, card kanan naik ke atas di mobile */
             .two-col-layout {
@@ -261,11 +244,11 @@
 
             /* input: 16px cegah zoom iOS */
             .form-control-clean { font-size: 16px !important; padding: 9px 12px !important; }
-            .form-control-clean.mono { font-size: 14px !important; }
+            .form-control-clean.mono { font-size:14.5px !important; }
 
             /* labels */
-            .form-label-inline { font-size: 0.64rem !important; }
-            .field-hint { font-size: 0.66rem !important; }
+            .form-label-inline { font-size:13px !important; }
+            .field-hint { font-size:13px !important; }
 
             /* form icon lebih kecil */
             .form-icon { width: 28px !important; height: 28px !important; font-size: 11px !important; margin-top: 14px !important; }
@@ -279,11 +262,11 @@
             }
             .ttd-img-box { min-width: 100% !important; min-height: 80px !important; }
             .ttd-img-box img { max-width: 100% !important; }
-            .ttd-info-desc { font-size: 0.73rem !important; margin-bottom: 10px !important; }
+            .ttd-info-desc { font-size:13px !important; margin-bottom: 10px !important; }
 
             /* ttd empty */
             .ttd-empty { margin: 12px 16px !important; padding: 14px 16px !important; }
-            .ttd-empty-text { font-size: 0.76rem !important; }
+            .ttd-empty-text { font-size:14px !important; }
 
             /* section sublabel */
             .section-sublabel { padding: 10px 16px 4px !important; }
@@ -293,14 +276,14 @@
                 width: 100% !important;
                 justify-content: center !important;
                 padding: 12px 16px !important;
-                font-size: 0.86rem !important;
+                font-size:14.5px !important;
                 border-radius: 12px !important;
             }
             .btn-upload {
                 width: 100% !important;
                 justify-content: center !important;
                 padding: 12px 16px !important;
-                font-size: 0.82rem !important;
+                font-size:14px !important;
                 border-radius: 12px !important;
             }
             div[style*="padding:14px 22px"] {
@@ -328,10 +311,6 @@
     <!-- Burger terintegrasi di topnav, mobile only -->
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Burger terintegrasi di topnav, mobile only -->
-            <button class="topnav-burger" id="adminBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <i class="fas fa-chevron-right" style="font-size:8px;"></i>
             <strong>Pengaturan Surat &amp; TTD</strong>
         </div>
@@ -380,7 +359,7 @@
                         </div>
                     </div>
 
-                    <div style="padding:12px 22px 0; font-size:0.77rem; color:var(--c-text-muted); line-height:1.6;">
+                    <div style="padding:12px 22px 0; font-size:14px; color:var(--c-text-muted); line-height:1.6;">
                         Nama dan NIP ini akan tercetak otomatis pada bagian tanda tangan di setiap surat keterangan TKA.
                     </div>
 
@@ -399,7 +378,7 @@
                                 </div>
                             </div>
                             <div class="fr-cell" style="border-bottom:1px solid var(--c-border);">
-                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;"><i class="fas fa-fingerprint"></i></div>
+                                <div class="form-icon" style="background:#e8f0fa;color:#1c4f8f;"><i class="fas fa-fingerprint"></i></div>
                                 <div class="form-field">
                                     <label class="form-label-inline" for="nip_kepala">NIP Kepala Dinas</label>
                                     <input type="text" id="nip_kepala" name="nip_kepala_dinas"
@@ -422,7 +401,7 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-signature" style="color:#1e40af;"></i>
+                            <i class="fas fa-signature" style="color:#1c4f8f;"></i>
                             Tanda Tangan (TTD)
                         </div>
                     </div>
@@ -461,7 +440,7 @@
                         <input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
 
                         <div class="form-row">
-                            <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
+                            <div class="form-icon" style="background:#e8f0fa;color:#1c4f8f;">
                                 <i class="fas fa-upload"></i>
                             </div>
                             <div class="form-field">
@@ -493,38 +472,38 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-lightbulb" style="color:#f59e0b;"></i>
+                            <i class="fas fa-lightbulb" style="color:#b97a0a;"></i>
                             Panduan
                         </div>
                     </div>
                     <div class="guide-body" style="padding:14px 18px;">
-                        <div style="font-size:0.78rem;color:var(--c-text-muted);line-height:1.8;">
+                        <div style="font-size:14px;color:var(--c-text-muted);line-height:1.8;">
 
-                            <div style="font-size:0.7rem;font-weight:700;color:var(--c-text);margin-bottom:8px;">
+                            <div style="font-size:13px;font-weight:700;color:var(--c-text);margin-bottom:8px;">
                                 Data Kepala Dinas
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:7px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span>Nama dan NIP akan tercetak otomatis pada bagian bawah surat.</span>
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:16px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span>Perubahan langsung berlaku pada surat yang baru di-generate.</span>
                             </div>
 
-                            <div style="font-size:0.7rem;font-weight:700;color:var(--c-text);margin-bottom:8px;">
+                            <div style="font-size:13px;font-weight:700;color:var(--c-text);margin-bottom:8px;">
                                 Tanda Tangan (TTD)
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:7px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span>Gunakan <strong>PNG background transparan</strong> untuk hasil terbaik.</span>
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:7px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span>Ukuran file maksimal <strong>1 MB</strong>.</span>
                             </div>
                             <div style="display:flex;gap:8px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span>Upload baru akan <strong>mengganti</strong> TTD yang lama secara otomatis.</span>
                             </div>
                         </div>
@@ -535,41 +514,41 @@
                 <div class="surface" style="margin-top:16px;">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-circle-info" style="color:#3b82f6;"></i>
+                            <i class="fas fa-circle-info" style="color:#2f6db5;"></i>
                             Status TTD
                         </div>
                     </div>
                     <div style="padding:0;">
                         <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--c-border);">
-                            <div style="width:30px;height:30px;border-radius:var(--r-sm);background:var(--c-primary-light);color:var(--c-primary);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">
+                            <div style="width:30px;height:30px;border-radius:var(--r-sm);background:var(--c-primary-light);color:var(--c-primary);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">
                                 <i class="fas fa-signature"></i>
                             </div>
                             <div>
-                                <div style="font-size:0.65rem;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Status</div>
+                                <div style="font-size:13px;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Status</div>
                                 <?php if(!empty($ttd_path)): ?>
-                                    <span style="display:inline-flex;align-items:center;gap:5px;background:#dcfce7;color:#15803d;border-radius:20px;padding:3px 10px;font-size:0.68rem;font-weight:700;">
-                                        <span style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span> TTD Aktif
+                                    <span style="display:inline-flex;align-items:center;gap:5px;background:#e7f4ee;color:#0a6847;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:700;">
+                                        <span style="width:6px;height:6px;border-radius:50%;background:#0f8a63;"></span> TTD Aktif
                                     </span>
                                 <?php else: ?>
-                                    <span style="display:inline-flex;align-items:center;gap:5px;background:#eef2f0;color:#3d4b45;border-radius:20px;padding:3px 10px;font-size:0.68rem;font-weight:700;">
-                                        <span style="width:6px;height:6px;border-radius:50%;background:#8e9b95;"></span> Belum Ada TTD
+                                    <span style="display:inline-flex;align-items:center;gap:5px;background:#eef2f0;color:#3d4b45;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:700;">
+                                        <span style="width:6px;height:6px;border-radius:50%;background:#66736d;"></span> Belum Ada TTD
                                     </span>
                                 <?php endif; ?>
                             </div>
                         </div>
                         <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 18px;">
-                            <div style="width:30px;height:30px;border-radius:var(--r-sm);background:#eff6ff;color:#1e40af;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">
+                            <div style="width:30px;height:30px;border-radius:var(--r-sm);background:#e8f0fa;color:#1c4f8f;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">
                                 <i class="fas fa-user-tie"></i>
                             </div>
                             <div style="min-width:0;">
-                                <div style="font-size:0.65rem;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Kepala Dinas</div>
-                                <div style="font-size:0.82rem;font-weight:500;color:var(--c-text);word-break:break-word;">
+                                <div style="font-size:13px;font-weight:700;color:var(--c-text-muted);margin-bottom:4px;">Kepala Dinas</div>
+                                <div style="font-size:14px;font-weight:500;color:var(--c-text);word-break:break-word;">
                                     <?= !empty($template->kepala_dinas)
                                         ? htmlspecialchars($template->kepala_dinas)
                                         : '<span style="color:var(--c-text-muted);font-style:italic;">Belum diisi</span>' ?>
                                 </div>
                                 <?php if(!empty($template->nip_kepala_dinas)): ?>
-                                <div style="font-size:0.72rem;font-family:'Courier New',monospace;color:var(--c-primary);margin-top:2px;">
+                                <div style="font-size:13px;font-family:'Courier New',monospace;color:var(--c-primary);margin-top:2px;">
                                     <?= htmlspecialchars($template->nip_kepala_dinas) ?>
                                 </div>
                                 <?php endif; ?>
@@ -588,19 +567,5 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-(function(){
-    /* ── Burger: panggil fungsi dari sidebar ── */
-    var burger = document.getElementById('adminBurger');
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-            }
-        });
-    }
-})();
-</script>
 </body>
 </html>

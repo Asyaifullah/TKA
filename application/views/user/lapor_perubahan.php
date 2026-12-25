@@ -27,20 +27,20 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
         .lp-jenis label { display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--c-border); border-radius:12px; padding:12px; cursor:pointer; background:#fff; }
         .lp-jenis label:hover { border-color: var(--c-primary); }
         .lp-jenis input { margin-top:3px; accent-color: var(--c-primary); }
-        .lp-jenis .judul { font-weight:700; font-size:.88rem; }
-        .lp-jenis .sub { font-size:.76rem; color:var(--c-text-muted); line-height:1.4; }
+        .lp-jenis .judul { font-weight:700; font-size:14.5px; }
+        .lp-jenis .sub { font-size:14px; color:var(--c-text-muted); line-height:1.4; }
         .lp-jenis label.aktif { border-color: var(--c-primary); background: var(--c-primary-light); }
-        .lp-jenis label.bahaya.aktif { border-color:#e11d48; background:#fff1f2; }
+        .lp-jenis label.bahaya.aktif { border-color:#c5352c; background:#fcebea; }
         .lp-bagian { display:none; }
         .lp-bagian.tampil { display:block; }
         .lp-baris { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
         @media (max-width: 640px) { .lp-baris { grid-template-columns: 1fr; } }
         .lp-field { margin-bottom:14px; }
-        .lp-field label { display:block; font-size:.8rem; font-weight:600; margin-bottom:6px; color:var(--c-text-mid); }
-        .lp-field .now { display:block; font-size:.74rem; color:var(--c-text-muted); margin-top:4px; }
+        .lp-field label { display:block; font-size:14px; font-weight:600; margin-bottom:6px; color:var(--c-text-mid); }
+        .lp-field .now { display:block; font-size:13px; color:var(--c-text-muted); margin-top:4px; }
         .lp-field input, .lp-field select, .lp-field textarea { width:100%; }
-        .lp-peringatan { background:#fff1f2; border:1px solid #fecdd3; color:#9f1239; border-radius:10px; padding:10px 12px; font-size:.84rem; margin-bottom:14px; line-height:1.5; }
-        .lp-kv { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid #eef2f0; font-size:.85rem; }
+        .lp-peringatan { background:#fcebea; border:1px solid #f0bfbb; color:#a32019; border-radius:10px; padding:10px 12px; font-size:14px; margin-bottom:14px; line-height:1.5; }
+        .lp-kv { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid #eef2f0; font-size:14px; }
         .lp-kv:first-child { border-top:0; }
         .lp-kv span:first-child { color:var(--c-text-muted); }
         .lp-kv span:last-child { font-weight:600; text-align:right; }
@@ -138,7 +138,7 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
                                         <?php endforeach; ?>
                                     </select></div>
                             </div>
-                            <label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin-bottom:14px;">
+                            <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:14px;">
                                 <input type="checkbox" name="konfirmasi" value="1" style="margin-top:3px;">
                                 Saya menyatakan <?= e($tka->nama_tka) ?> sudah/akan berhenti bekerja di perusahaan kami pada tanggal di atas.
                             </label>
@@ -173,9 +173,8 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
             </div>
         </div>
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 (function () {
@@ -196,7 +195,7 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
         document.getElementById('alasan_berhenti').required = berhenti;
         form.querySelector('input[name="konfirmasi"]').required = berhenti;
         btn.disabled = !nilai;
-        btn.style.background = berhenti ? '#e11d48' : '';
+        btn.style.background = berhenti ? '#c5352c' : '';
         btn.innerHTML = berhenti ? '<i class="fas fa-user-slash"></i> Laporkan Berhenti' : '<i class="fas fa-paper-plane"></i> Kirim Laporan';
     }
     radios.forEach(function (r) { r.addEventListener('change', function () { pilih(r.value); }); });

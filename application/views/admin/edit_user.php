@@ -17,30 +17,9 @@
            Mobile  : 1 kolom stack
         ============================================================ */
 
-        /* ── Hamburger ────────────────────────────────────────── */
-        .topnav-burger {
-            display: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2);
-            align-items: center;
-            justify-content: center;
-            color: var(--c-text-muted);
-            font-size: 13px;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.15s, color 0.15s;
-        }
 
-        .topnav-burger:hover {
-            background: var(--c-primary-light);
-            color: var(--c-primary);
-        }
 
         @media (max-width: 768px) {
-            .topnav-burger { display: flex; }
         }
 
         /* ── Company hero banner ──────────────────────────────── */
@@ -108,7 +87,7 @@
         }
 
         .ch-sub {
-            font-size: 0.76rem;
+            font-size:14px;
             color: rgba(255,255,255,0.75);
             display: flex;
             align-items: center;
@@ -123,7 +102,7 @@
             gap: 5px;
             padding: 4px 11px;
             border-radius: 20px;
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 700;
             background: rgba(255,255,255,0.22);
             color: #fff;
@@ -191,7 +170,7 @@
 
         .f-label {
             display: block;
-            font-size: 0.65rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -204,7 +183,7 @@
         .f-textarea {
             width: 100%;
             font-family: var(--font-body);
-            font-size: 0.84rem;
+            font-size:14px;
             font-weight: 500;
             color: var(--c-text);
             background: var(--c-surface);
@@ -224,7 +203,7 @@
         }
 
         .f-input.mono,
-        .f-select.mono { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--c-primary); }
+        .f-select.mono { font-family: 'Courier New', monospace; font-size:14px; color: var(--c-primary); }
 
         .f-textarea {
             resize: vertical;
@@ -240,8 +219,8 @@
         }
 
         .field-error {
-            font-size: 0.69rem;
-            color: #f43f5e;
+            font-size:13px;
+            color: #c5352c;
             margin-top: 4px;
             display: flex;
             align-items: center;
@@ -261,7 +240,7 @@
             height: 40px;
             font-family: var(--font-body);
             font-weight: 700;
-            font-size: 0.84rem;
+            font-size:14px;
             color: #fff;
             cursor: pointer;
             transition: opacity 0.15s, transform 0.1s;
@@ -283,7 +262,7 @@
             height: 40px;
             font-family: var(--font-body);
             font-weight: 600;
-            font-size: 0.84rem;
+            font-size:14px;
             color: var(--c-text-muted);
             cursor: pointer;
             text-decoration: none;
@@ -302,7 +281,7 @@
             width: 100%;
             padding: 8px 12px;
             border-radius: 30px;
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
@@ -310,10 +289,10 @@
             font-family: var(--font-body);
         }
 
-        .btn-deactivate { background: #fee2e2; color: #b91c1c; }
-        .btn-deactivate:hover { background: #fecaca; color: #b91c1c; }
-        .btn-activate   { background: #e0f2fe; color: #0369a1; }
-        .btn-activate:hover { background: #bae6fd; color: #0369a1; }
+        .btn-deactivate { background: #fcebea; color: #a32019; }
+        .btn-deactivate:hover { background: #f0bfbb; color: #a32019; }
+        .btn-activate   { background: #e8f0fa; color: #1c4f8f; }
+        .btn-activate:hover { background: #bcd2ec; color: #1c4f8f; }
 
         /* Status divider dalam action card */
         .status-divider {
@@ -323,7 +302,7 @@
         }
 
         .status-label {
-            font-size: 0.65rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -342,23 +321,23 @@
         .info-row:last-child { border-bottom: none; }
 
         .info-label {
-            font-size: 0.65rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
             margin-bottom: 3px;
         }
 
-        .info-value { font-size: 0.84rem; font-weight: 500; }
+        .info-value { font-size:14px; font-weight: 500; }
 
         /* Alert validasi */
         .alert-val {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
+            background: #fcebea;
+            border: 1px solid #f0bfbb;
             border-radius: var(--r-md);
             padding: 11px 14px;
-            font-size: 0.82rem;
-            color: #991b1b;
+            font-size:14px;
+            color: #a32019;
             margin-bottom: 16px;
         }
 
@@ -401,10 +380,6 @@
     <!-- ── Topnav ───────────────────────────────────────────── -->
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Hamburger — hanya muncul di mobile -->
-            <button class="topnav-burger" id="sidebarBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
 
             <a href="<?= base_url('admin/dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;">
                 <i class="fas fa-home"></i>
@@ -420,7 +395,7 @@
         </div>
         <div class="topnav-actions">
             <!--<a href="<?= site_url('admin/detail_perusahaan/'.$user->id) ?>"
-               class="btn-secondary" style="height:34px;padding:0 12px;font-size:0.78rem;">
+               class="btn-secondary" style="height:34px;padding:0 12px;font-size:14px;">
                 <i class="fas fa-arrow-left"></i>
                 <span class="desktop-label">Kembali</span>
             </a>-->
@@ -543,15 +518,15 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-lock" style="color:#f59e0b;"></i>
+                            <i class="fas fa-lock" style="color:#b97a0a;"></i>
                             Ubah Password
-                            <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:20px;font-size:0.65rem;font-weight:600;margin-left:4px;">Opsional</span>
+                            <span style="background:#fdf3dc;color:#7a4d00;padding:2px 8px;border-radius:20px;font-size:13px;font-weight:600;margin-left:4px;">Opsional</span>
                         </div>
                     </div>
 
                     <div class="form-grid">
                         <div class="form-row">
-                            <div class="form-icon" style="background:#fef3c7;color:#d97706;">
+                            <div class="form-icon" style="background:#fdf3dc;color:#b97a0a;">
                                 <i class="fas fa-key"></i>
                             </div>
                             <div class="form-field">
@@ -565,7 +540,7 @@
                             </div>
                         </div>
                         <div class="form-row">
-                            <div class="form-icon" style="background:#fef3c7;color:#d97706;">
+                            <div class="form-icon" style="background:#fdf3dc;color:#b97a0a;">
                                 <i class="fas fa-key"></i>
                             </div>
                             <div class="form-field">
@@ -634,7 +609,7 @@
                     </div>
 
                     <div class="info-row">
-                        <div class="form-icon" style="background:#eff6ff;color:#3b82f6;margin-top:0;">
+                        <div class="form-icon" style="background:#e8f0fa;color:#2f6db5;margin-top:0;">
                             <i class="fas fa-id-badge"></i>
                         </div>
                         <div>
@@ -644,7 +619,7 @@
                     </div>
 
                     <div class="info-row">
-                        <div class="form-icon" style="background:#eff6ff;color:#1e40af;margin-top:0;">
+                        <div class="form-icon" style="background:#e8f0fa;color:#1c4f8f;margin-top:0;">
                             <i class="fas fa-calendar-plus"></i>
                         </div>
                         <div>
@@ -656,12 +631,12 @@
                     </div>
 
                     <div class="info-row">
-                        <div class="form-icon" style="background:<?= $user->is_active ? '#ecfdf5' : '#fef2f2' ?>;color:<?= $user->is_active ? '#16a34a' : '#dc2626' ?>;margin-top:0;">
+                        <div class="form-icon" style="background:<?= $user->is_active ? '#e7f4ee' : '#fcebea' ?>;color:<?= $user->is_active ? '#0f8a63' : '#c5352c' ?>;margin-top:0;">
                             <i class="fas fa-<?= $user->is_active ? 'check-circle' : 'ban' ?>"></i>
                         </div>
                         <div>
                             <div class="info-label">Status</div>
-                            <div class="info-value" style="color:<?= $user->is_active ? '#16a34a' : '#dc2626' ?>;">
+                            <div class="info-value" style="color:<?= $user->is_active ? '#0f8a63' : '#c5352c' ?>;">
                                 <?= $user->is_active ? 'Aktif' : 'Nonaktif' ?>
                             </div>
                         </div>
@@ -681,45 +656,6 @@
 
 <script>
 (function () {
-
-    /* ── Hamburger — buka sidebar di mobile ──────────────── */
-    var burger = document.getElementById('sidebarBurger');
-    if (burger) {
-        burger.addEventListener('click', function (e) {
-            e.stopPropagation();
-
-            /* 1. Coba hook ke fungsi global dari shared sidebar */
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-                return;
-            }
-
-            /* 2. Fallback: toggle class mobile-open + buat overlay */
-            var sidebar = document.getElementById('mainSidebar');
-            if (!sidebar) return;
-
-            var isOpen = sidebar.classList.contains('mobile-open');
-
-            if (isOpen) {
-                /* Tutup */
-                sidebar.classList.remove('mobile-open');
-                var ov = document.getElementById('sidebarOverlay');
-                if (ov) ov.remove();
-            } else {
-                /* Buka */
-                sidebar.classList.add('mobile-open');
-
-                var overlay = document.createElement('div');
-                overlay.id = 'sidebarOverlay';
-                overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:998;';
-                overlay.addEventListener('click', function () {
-                    sidebar.classList.remove('mobile-open');
-                    overlay.remove();
-                });
-                document.body.appendChild(overlay);
-            }
-        });
-    }
 
     /* ── Sidebar toggle (desktop collapse) ──────────────── */
     var sidebarEl = document.getElementById('mainSidebar');

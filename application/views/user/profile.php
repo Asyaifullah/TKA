@@ -33,7 +33,7 @@
         }
 
         .profile-email {
-            font-size: 0.8rem;
+            font-size:14px;
             color: var(--c-text-muted);
             margin-top: 2px;
         }
@@ -41,7 +41,7 @@
         /* ── Field label ──────────────────────────────────────── */
         .f-label {
             display: block;
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 600;
             color: var(--c-text-muted);
 
@@ -52,7 +52,7 @@
             font-weight: 400;
             text-transform: none;
             letter-spacing: 0;
-            font-size: 0.7rem;
+            font-size:13px;
         }
 
         /* ── Input ────────────────────────────────────────────── */
@@ -62,7 +62,7 @@
             border-radius: var(--r-md);
             padding: 9px 12px;
             font-family: var(--font-body);
-            font-size: 0.875rem;
+            font-size:14.5px;
             color: var(--c-text);
             background: var(--c-surface);
             outline: none;
@@ -103,7 +103,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.82rem;
+            font-size:14px;
             transition: color 0.15s;
         }
 
@@ -127,7 +127,7 @@
             transition: width 0.25s, background 0.25s;
         }
 
-        .pw-strength-label { font-size: 0.7rem; color: var(--c-text-muted); }
+        .pw-strength-label { font-size:13px; color: var(--c-text-muted); }
 
         /* ── Tombol simpan ────────────────────────────────────── */
         .btn-save {
@@ -141,7 +141,7 @@
             background: var(--c-primary);
             color: #fff;
             font-family: var(--font-body);
-            font-size: 0.84rem;
+            font-size:14px;
             font-weight: 600;
             cursor: pointer;
             transition: opacity 0.15s, transform 0.1s;
@@ -157,13 +157,13 @@
             gap: 10px;
             padding: 11px 14px;
             border-radius: var(--r-md);
-            font-size: 0.84rem;
+            font-size:14px;
             margin-bottom: 16px;
             line-height: 1.5;
         }
 
-        .alert-success-c { background:#f0fdf4; border:1px solid #a7f3d0; color:#065f46; }
-        .alert-danger-c  { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; }
+        .alert-success-c { background:#e7f4ee; border:1px solid #b5dccb; color:#0a6847; }
+        .alert-danger-c  { background:#fcebea; border:1px solid #f0bfbb; color:#a32019; }
 
         /* ── Grid layout utama ────────────────────────────────── */
         .profil-grid {
@@ -329,8 +329,8 @@
 
                     <!-- Tips keamanan ringkas -->
                     <div style="display:flex;gap:9px;align-items:flex-start;padding:10px 12px;background:var(--c-surface-2);border-radius:var(--r-md);margin-bottom:18px;">
-                        <i class="fas fa-shield-halved" style="color:var(--c-primary);font-size:0.85rem;margin-top:2px;flex-shrink:0;"></i>
-                        <p style="font-size:0.76rem;color:var(--c-text-muted);margin:0;line-height:1.6;">
+                        <i class="fas fa-user-shield" style="color:var(--c-primary);font-size:0.85rem;margin-top:2px;flex-shrink:0;"></i>
+                        <p style="font-size:14px;color:var(--c-text-muted);margin:0;line-height:1.6;">
                             <?= $this->lang->line('user_pw_hint') ?: 'Gunakan kombinasi huruf besar, angka, dan simbol. Minimal' ?> <strong><?= $this->lang->line('user_pw_hint_strong') ?: '8 karakter' ?></strong>.
                         </p>
                     </div>
@@ -391,7 +391,7 @@
                                     <i class="far fa-eye"></i>
                                 </button>
                             </div>
-                            <div id="pw-match-msg" style="font-size:0.7rem;margin-top:4px;display:none;"></div>
+                            <div id="pw-match-msg" style="font-size:13px;margin-top:4px;display:none;"></div>
                         </div>
 
                         <button type="submit" class="btn-save">
@@ -405,9 +405,8 @@
         </div><!-- /profil-grid -->
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
     var lang_pw_weak = "<?= $this->lang->line('user_js_weak') ?: 'Lemah' ?>";
@@ -451,10 +450,10 @@ function checkStrength(val) {
     if (/[^A-Za-z0-9]/.test(val)) score++;
 
     var levels = [
-        { pct:'25%',  color:'#ef4444', text: lang_pw_weak },
-        { pct:'50%',  color:'#f97316', text: lang_pw_fair },
-        { pct:'75%',  color:'#eab308', text: lang_pw_good },
-        { pct:'100%', color:'#22c55e', text: lang_pw_strong }
+        { pct:'25%',  color:'#c5352c', text: lang_pw_weak },
+        { pct:'50%',  color:'#b97a0a', text: lang_pw_fair },
+        { pct:'75%',  color:'#b97a0a', text: lang_pw_good },
+        { pct:'100%', color:'#0f8a63', text: lang_pw_strong }
     ];
 
     var lvl = levels[score - 1] || levels[0];
@@ -475,10 +474,10 @@ function checkMatch() {
 
     if (pw1 === pw2) {
         msg.textContent = '✓ ' + lang_pw_match;
-        msg.style.color = '#16a34a';
+        msg.style.color = '#0f8a63';
     } else {
         msg.textContent = '✗ ' + lang_pw_no_match;
-        msg.style.color = '#dc2626';
+        msg.style.color = '#c5352c';
     }
 }
 

@@ -35,7 +35,7 @@
         .search-wrap .s-clear {
             position: absolute; right: 9px; top: 50%;
             transform: translateY(-50%);
-            color: var(--c-text-muted); font-size: 11px;
+            color: var(--c-text-muted); font-size:13px;
             cursor: pointer; display: none;
             background: var(--c-border); border: none; border-radius: 50%;
             width: 18px; height: 18px;
@@ -48,23 +48,23 @@
         .search-input {
             width: 100%;
             font-family: var(--font-body, 'DM Sans', sans-serif);
-            font-size: 0.82rem; font-weight: 500;
-            color: var(--c-text); background: var(--c-bg, #f6f8f7);
+            font-size:14px; font-weight: 500;
+            color: var(--c-text); background: var(--c-bg, #f5f7f6);
             border: 1px solid var(--c-border); border-radius: var(--r-sm);
             padding: 7px 32px; outline: none;
             transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
         }
         .search-input:focus { background: #fff; border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-light); }
-        .search-input::placeholder { color: #c9d4cf; }
+        .search-input::placeholder { color:#66736d; }
 
         /* ── Counter pill ── */
-        .tbl-counter { font-size: 0.75rem; color: var(--c-text-muted); white-space: nowrap; }
+        .tbl-counter { font-size:13px; color: var(--c-text-muted); white-space: nowrap; }
         .tbl-counter strong { color: var(--c-text); }
 
         /* ── Table ── */
         .data-table thead th {
-            background: #fafcff; color: var(--c-text-muted);
-            font-size: 0.68rem; font-weight: 700;
+            background: #f5f7f6; color: var(--c-text-muted);
+            font-size:13px; font-weight: 700;
 
             padding: 11px 16px; border-bottom: 1px solid var(--c-border);
             white-space: nowrap; text-align: left;
@@ -72,10 +72,10 @@
         .data-table tbody td {
             padding: 12px 16px; vertical-align: middle;
             border-bottom: 1px solid #eef2f0;
-            font-size: 0.83rem; color: var(--c-text);
+            font-size:14px; color: var(--c-text);
         }
         .data-table tbody tr:last-child td { border-bottom: none; }
-        .data-table tbody tr:hover td { background: #f8fffe; }
+        .data-table tbody tr:hover td { background: #e7f4ee; }
 
         /* ── Company cell ── */
         .company-cell { display: flex; align-items: center; gap: 10px; }
@@ -85,57 +85,57 @@
             font-family: var(--font-head); font-size: 0.72rem; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;        }
-        .co-name { font-weight: 600; color: var(--c-text); font-size: 0.84rem; line-height: 1.3; }
-        .co-id   { font-size: 0.68rem; color: var(--c-text-muted); font-family: 'Courier New', monospace; }
+        .co-name { font-weight: 600; color: var(--c-text); font-size:14px; line-height: 1.3; }
+        .co-id   { font-size:13px; color: var(--c-text-muted); font-family: 'Courier New', monospace; }
 
         /* ── PIC cell ── */
         .pic-wrap { display: flex; align-items: center; gap: 8px; }
         .pic-avatar {
             width: 26px; height: 26px; border-radius: 50%;
-            background: #eff6ff; color: #3b82f6;
+            background: #e8f0fa; color: #2f6db5;
             font-size: 9px; font-weight: 700;
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;        }
-        .pic-name { font-size: 0.82rem; color: var(--c-text); font-weight: 500; }
+        .pic-name { font-size:14px; color: var(--c-text); font-weight: 500; }
 
         /* ── Contact cell ── */
-        .contact-email { font-size: 0.79rem; color: var(--c-text); }
-        .contact-phone { font-size: 0.73rem; color: var(--c-text-muted); margin-top: 2px; }
+        .contact-email { font-size:14px; color: var(--c-text); }
+        .contact-phone { font-size:13px; color: var(--c-text-muted); margin-top: 2px; }
 
         /* ── Status badge ── */
         .sts-badge {
             display: inline-flex; align-items: center; gap: 5px;
             padding: 3px 10px; border-radius: 6px;
-            font-size: 0.68rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             font-family: var(--font-head); white-space: nowrap;
         }
         .sts-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-        .sts-aktif           { background: #ecfdf5; color: #065f46; }
-        .sts-aktif::before   { background: #10b981; }
-        .sts-nonaktif        { background: #fff1f2; color: #9f1239; }
-        .sts-nonaktif::before{ background: #f43f5e; }
+        .sts-aktif           { background: #e7f4ee; color: #0a6847; }
+        .sts-aktif::before   { background: #0f8a63; }
+        .sts-nonaktif        { background: #fcebea; color: #a32019; }
+        .sts-nonaktif::before{ background: #c5352c; }
 
         /* ── Action buttons ── */
         .act-btn {
             display: inline-flex; align-items: center; justify-content: center;
             width: 28px; height: 28px; border-radius: 6px; border: 1px solid;
-            font-size: 11px; text-decoration: none;
+            font-size:13px; text-decoration: none;
             transition: background 0.15s, border-color 0.15s, transform 0.1s;
             flex-shrink: 0; cursor: pointer;
         }
         .act-btn:hover { transform: translateY(-1px); text-decoration: none; }
-        .ab-detail { background: #eef2f0; color: #3d4b45; border-color: #dde5e1; }
-        .ab-detail:hover { background: var(--c-primary-light); border-color: #a7d9cf; color: var(--c-primary); }
-        .ab-edit   { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-        .ab-edit:hover   { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-        .ab-reset  { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
-        .ab-reset:hover  { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
-        .ab-off    { background: #eef2f0; color: #3d4b45; border-color: #dde5e1; }
-        .ab-off:hover    { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-        .ab-on     { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-        .ab-on:hover     { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
-        .ab-delete { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
-        .ab-delete:hover { background: #ffe4e6; border-color: #fda4af; color: #9f1239; }
+        .ab-detail { background: #eef2f0; color: #3d4b45; border-color: #dfe5e2; }
+        .ab-detail:hover { background: var(--c-primary-light); border-color: #b5dccb; color: var(--c-primary); }
+        .ab-edit   { background: #fdf3dc; color: #7a4d00; border-color: #efd596; }
+        .ab-edit:hover   { background: #fdf3dc; border-color: #efd596; color: #7a4d00; }
+        .ab-reset  { background: #e8f0fa; color: #1c4f8f; border-color: #bcd2ec; }
+        .ab-reset:hover  { background: #e8f0fa; border-color: #bcd2ec; color: #1c4f8f; }
+        .ab-off    { background: #eef2f0; color: #3d4b45; border-color: #dfe5e2; }
+        .ab-off:hover    { background: #fcebea; color: #a32019; border-color: #f0bfbb; }
+        .ab-on     { background: #e7f4ee; color: #0a6847; border-color: #b5dccb; }
+        .ab-on:hover     { background: #e7f4ee; border-color: #b5dccb; color: #0a6847; }
+        .ab-delete { background: #fcebea; color: #a32019; border-color: #f0bfbb; }
+        .ab-delete:hover { background: #fcebea; border-color: #f0bfbb; color: #a32019; }
 
         /* ── Pagination ── */
         .paging-wrap {
@@ -143,43 +143,33 @@
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 10px; background: var(--c-surface-2);
         }
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
         .paging-controls { display: flex; align-items: center; gap: 4px; }
         .page-btn {
             display: inline-flex; align-items: center; justify-content: center;
             min-width: 30px; height: 30px; padding: 0 8px;
             border: 1px solid var(--c-border-strong); border-radius: var(--r-sm);
             background: var(--c-surface); font-family: var(--font-body);
-            font-size: 0.75rem; font-weight: 500; color: var(--c-text-mid);
+            font-size:13px; font-weight: 500; color: var(--c-text-mid);
             cursor: pointer; transition: all 0.12s; user-select: none;
         }
         .page-btn:hover:not(:disabled):not(.active) { background: var(--c-primary-light); border-color: var(--c-primary); color: var(--c-primary); }
         .page-btn.active { background: var(--c-primary); border-color: var(--c-primary); color: white; font-weight: 700; }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--c-text-muted); }
+        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size:13px; color: var(--c-text-muted); }
         .per-page-select {
             padding: 3px 22px 3px 8px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-sm); background: var(--c-surface);
-            font-size: 0.72rem; color: var(--c-text); outline: none; appearance: none;
+            font-size:13px; color: var(--c-text); outline: none; appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
         }
 
         .no-result-cell { padding: 48px 20px !important; text-align: center; }
-        .no-result-cell .nri { font-size: 2rem; color: #c9d4cf; margin-bottom: 10px; }
-        .no-result-cell p { font-size: 0.84rem; color: var(--c-text-muted); margin: 0; }
-        mark.hl { background: #fef9c3; color: #92400e; border-radius: 2px; padding: 0 1px; }
+        .no-result-cell .nri { font-size: 2rem; color:#66736d; margin-bottom: 10px; }
+        .no-result-cell p { font-size:14px; color: var(--c-text-muted); margin: 0; }
+        mark.hl { background: #fdf3dc; color: #7a4d00; border-radius: 2px; padding: 0 1px; }
 
-        /* ── Hamburger button (mobile) ── */
-        .btn-hamburger {
-            display: none;
-            width: 36px; height: 36px; border-radius: 9px;
-            border: 1px solid var(--c-border); background: var(--c-surface);
-            align-items: center; justify-content: center;
-            color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* helper: mobile-only meta */
         .mobile-meta { display: none; }
@@ -191,8 +181,6 @@
         ══════════════════════════════════════════ */
         @media (max-width: 768px) {
 
-            /* Hamburger tampil */
-            .btn-hamburger { display: flex; }
 
             /* Topnav */
             .topnav { padding: 0 14px; gap: 10px; }
@@ -210,13 +198,13 @@
                 margin-bottom: 14px !important;
             }
             .page-heading-wrap h1 { font-size: 1rem; }
-            .page-heading-wrap p  { font-size: 0.73rem; }
+            .page-heading-wrap p  { font-size:13px; }
 
             /* Toolbar */
             .tbl-toolbar { flex-direction: column; align-items: stretch; padding: 12px 14px; gap: 8px; }
             .search-wrap { max-width: 100%; }
-            .search-input { font-size: 0.84rem; padding: 9px 32px; }
-            .tbl-counter  { font-size: 0.72rem; text-align: right; }
+            .search-input { font-size:14px; padding: 9px 32px; }
+            .tbl-counter  { font-size:13px; text-align: right; }
 
             /* ── Table → Card list ── */
             .data-table thead { display: none; }
@@ -225,12 +213,12 @@
             .data-table tbody tr {
                 display: block;
                 padding: 14px;
-                border-bottom: 1px solid #f0f3f6;
+                border-bottom: 1px solid #dfe5e2;
                 background: var(--c-surface);
                 transition: background .12s;
             }
             .data-table tbody tr:last-child { border-bottom: none; }
-            .data-table tbody tr:hover      { background: #fafcfc; }
+            .data-table tbody tr:hover      { background: #f5f7f6; }
 
             .data-table tbody td { display: block; padding: 0; border: none; }
 
@@ -246,7 +234,7 @@
                 gap: 6px; margin-bottom: 10px;
             }
             .mobile-meta .pic-wrap { flex: 1; min-width: 0; }
-            .mobile-meta .pic-name { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .mobile-meta .pic-name { font-size:14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
             /* Sembunyikan kolom PIC & Status (ditampilkan di mobile-meta) */
             .data-table tbody td[data-label="PIC"],
@@ -260,8 +248,8 @@
                 padding: 9px 12px;
                 margin-bottom: 10px;
             }
-            .contact-email { font-size: 0.79rem; }
-            .contact-phone { font-size: 0.73rem; margin-top: 4px; }
+            .contact-email { font-size:14px; }
+            .contact-phone { font-size:13px; margin-top: 4px; }
 
             /* ── Zona 4: Aksi — full-width strip ── */
             .data-table tbody td[data-label="Aksi"] { padding: 0; }
@@ -269,16 +257,16 @@
             .act-strip-mobile {
                 display: flex; gap: 7px;
                 padding-top: 10px;
-                border-top: 1px dashed #edf0f4;
+                border-top: 1px dashed #dfe5e2;
             }
             /* Setiap tombol melebar merata */
             .act-strip-mobile .act-btn {
                 flex: 1; width: auto; height: 34px;
-                border-radius: 7px; font-size: 12px;
+                border-radius: 7px; font-size:13px;
                 gap: 5px;
             }
             .act-strip-mobile .act-btn .abl {
-                font-size: 0.67rem; font-weight: 700;
+                font-size:13px; font-weight: 700;
                 font-family: var(--font-head); white-space: nowrap;
             }
             /* Desktop strip tetap sembunyikan di mobile */
@@ -298,7 +286,7 @@
         /* ≤ 420px: sembunyikan label teks tombol, cukup ikon */
         @media (max-width: 420px) {
             .act-strip-mobile .act-btn .abl { display: none; }
-            .act-strip-mobile .act-btn { font-size: 14px; }
+            .act-strip-mobile .act-btn { font-size:14.5px; }
         }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
@@ -312,10 +300,6 @@
 
     <header class="topnav">
         <div style="display:flex; align-items:center; gap:10px;">
-            <!-- Hamburger: memanggil window.openAdminSidebar() dari sidebar.php -->
-            <button class="btn-hamburger" id="btnHamburger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <div class="topnav-breadcrumb">
                 <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;"><i class="fas fa-home"></i></a>
                 <i class="fas fa-chevron-right" style="font-size:8px;"></i>
@@ -328,12 +312,12 @@
 
         <!-- Flash messages -->
         <?php if($this->session->flashdata('success')): ?>
-        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:var(--r-md);padding:11px 16px;font-size:0.82rem;color:#065f46;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+        <div style="background:#e7f4ee;border:1px solid #b5dccb;border-radius:var(--r-md);padding:11px 16px;font-size:14px;color:#0a6847;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
             <i class="fas fa-check-circle"></i> <?= $this->session->flashdata('success') ?>
         </div>
         <?php endif; ?>
         <?php if($this->session->flashdata('error')): ?>
-        <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:var(--r-md);padding:11px 16px;font-size:0.82rem;color:#9f1239;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+        <div style="background:#fcebea;border:1px solid #f0bfbb;border-radius:var(--r-md);padding:11px 16px;font-size:14px;color:#a32019;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
             <i class="fas fa-exclamation-circle"></i> <?= $this->session->flashdata('error') ?>
         </div>
         <?php endif; ?>
@@ -341,11 +325,11 @@
         <!-- Page heading -->
         <div class="page-heading-wrap" style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
             <div>
-                <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--c-text);margin-bottom:3px;">
+                <div class="page-title">
                     <i class="fas fa-building" style="color:var(--c-primary);margin-right:8px;"></i>
                     Manajemen Perusahaan
                 </div>
-                <div style="font-size:0.78rem;color:var(--c-text-muted);">
+                <div class="page-subtitle">
                     Total <strong><?= count($users) ?></strong> perusahaan terdaftar
                 </div>
             </div>
@@ -392,7 +376,7 @@
                         <tr data-search="<?= strtolower(htmlspecialchars($u->perusahaan . ' ' . $u->nama . ' ' . $u->email . ' ' . $u->no_hp)) ?>">
 
                             <!-- # -->
-                            <td class="col-no" style="text-align:center;font-size:0.75rem;color:var(--c-text-muted);"><?= $no++ ?></td>
+                            <td class="col-no" style="text-align:center;font-size:13px;color:var(--c-text-muted);"><?= $no++ ?></td>
 
                             <!-- Perusahaan -->
                             <td data-label="Perusahaan">
@@ -505,8 +489,8 @@
 
             <!-- No result (JS) -->
             <div id="jsNoResult" style="display:none;padding:48px 20px;text-align:center;">
-                <div style="font-size:2rem;color:#c9d4cf;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
-                <p id="jsNoResultMsg" style="font-size:0.84rem;color:var(--c-text-muted);margin:0;"></p>
+                <div style="font-size:2rem;color:#66736d;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
+                <p id="jsNoResultMsg" style="font-size:14px;color:var(--c-text-muted);margin:0;"></p>
             </div>
 
             <!-- Pagination -->
@@ -535,13 +519,6 @@
 
 <script>
 (function () {
-
-    /* ── Hamburger: panggil fungsi dari sidebar.php ── */
-    document.getElementById('btnHamburger')?.addEventListener('click', function () {
-        if (typeof window.openAdminSidebar === 'function') {
-            window.openAdminSidebar();
-        }
-    });
 
     /* ── Sinkronisasi desktop vs mobile untuk elemen duplikat ── */
     function syncView() {

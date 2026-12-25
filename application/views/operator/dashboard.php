@@ -20,7 +20,7 @@
             gap: 10px;
             background: var(--c-surface-2);
         }
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
         .paging-controls { display: flex; align-items: center; gap: 4px; }
         .page-btn {
             display: inline-flex; align-items: center; justify-content: center;
@@ -29,7 +29,7 @@
             border-radius: var(--r-sm);
             background: var(--c-surface);
             font-family: var(--font-body);
-            font-size: 0.75rem; font-weight: 500;
+            font-size:13px; font-weight: 500;
             color: var(--c-text-mid);
             cursor: pointer;
             transition: background 0.12s, border-color 0.12s, color 0.12s;
@@ -45,13 +45,13 @@
             color: white; font-weight: 700;
         }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--c-text-muted); }
+        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size:13px; color: var(--c-text-muted); }
         .per-page-select {
             padding: 3px 22px 3px 8px;
             border: 1px solid var(--c-border-strong);
             border-radius: var(--r-sm);
             background: var(--c-surface);
-            font-size: 0.72rem; color: var(--c-text);
+            font-size:13px; color: var(--c-text);
             outline: none; appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
@@ -74,13 +74,13 @@
             gap: 10px;
         }
         .tka-card-name {
-            font-size: 0.9rem;
+            font-size:14.5px;
             font-weight: 600;
             color: var(--c-text);
             line-height: 1.3;
         }
         .tka-card-company {
-            font-size: 0.75rem;
+            font-size:13px;
             color: var(--c-text-muted);
             margin-top: 2px;
         }
@@ -91,7 +91,7 @@
             gap: 8px;
         }
         .tka-card-date {
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text-muted);
             display: flex;
             align-items: center;
@@ -117,7 +117,7 @@
                 padding: 14px 14px !important;
                 border-radius: 16px !important;
             }
-            .stat-label { font-size: 0.72rem !important; }
+            .stat-label { font-size:13px !important; }
             .stat-value { font-size: 1.5rem !important; }
             .stat-icon { width: 32px !important; height: 32px !important; font-size: 0.85rem !important; }
 
@@ -137,7 +137,7 @@
                 border-radius: 0 0 16px 16px;
             }
             .paging-controls { flex-wrap: wrap; }
-            .page-btn { min-width: 32px; height: 32px; font-size: 0.72rem; }
+            .page-btn { min-width: 32px; height: 32px; font-size:13px; }
 
             /* info banner */
             .info-banner {
@@ -146,7 +146,7 @@
                 gap: 12px !important;
             }
             .info-banner ul { padding-left: 14px; margin-bottom: 0; }
-            .info-banner ul li { font-size: 0.78rem; margin-bottom: 3px; }
+            .info-banner ul li { font-size:14px; margin-bottom: 3px; }
 
             /* surface header: tata letak bersih di mobile */
             .surface-header {
@@ -154,21 +154,21 @@
                 flex-wrap: wrap !important;
                 gap: 8px !important;
             }
-            .surface-title { font-size: 0.88rem !important; }
+            .surface-title { font-size:14.5px !important; }
 
             /* btn-secondary di header full width di mobile */
             .surface-header .btn-secondary {
                 width: 100% !important;
                 justify-content: center !important;
                 padding: 10px 14px !important;
-                font-size: 0.8rem !important;
+                font-size:14px !important;
                 border-radius: 10px !important;
             }
 
             /* page header */
             .page-header { margin-bottom: 14px !important; }
             .page-title { font-size: 1.2rem !important; }
-            .page-subtitle { font-size: 0.8rem !important; }
+            .page-subtitle { font-size:14px !important; }
         }
 
         @media (max-width: 400px) {
@@ -249,7 +249,7 @@
                 <div class="surface-title">
                     <i class="fas fa-clock"></i> <?= $this->lang->line('dash_recent_submissions') ?>
                 </div>
-                <a href="<?= base_url('operator/semua_tka') ?>" class="btn-secondary" style="padding:6px 14px;font-size:0.75rem;">
+                <a href="<?= base_url('operator/semua_tka') ?>" class="btn-secondary" style="padding:6px 14px;font-size:13px;">
                     <?= $this->lang->line('dash_view_all') ?> <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
@@ -398,9 +398,8 @@
             </div>
         </div>
     </div><!-- /page-content -->
+    <?php $this->load->view('footer'); ?>
 </div><!-- /page-wrapper -->
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 (function() {

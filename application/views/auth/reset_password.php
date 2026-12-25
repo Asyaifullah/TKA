@@ -389,7 +389,7 @@
     <div class="reset-card">
 
         <div class="reset-icon">
-            <i class="fas fa-shield-halved"></i>
+            <i class="fas fa-user-shield"></i>
         </div>
 
         <div class="reset-title">

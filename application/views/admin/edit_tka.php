@@ -10,19 +10,6 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/shared.css') ?>">
     <style>
 
-        /* ── Burger (mobile only) ── */
-        .topnav-burger {
-            display: none;
-            width: 34px; height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f6f8f7);
-            align-items: center; justify-content: center;
-            color: var(--c-text-muted); font-size: 13px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .topnav-burger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         .page-content { padding: 20px 28px 32px; }
 
@@ -42,18 +29,18 @@
         .tka-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .badge-status {
             display: inline-flex; align-items: center; gap: 4px;
-            font-size: 0.66rem; font-weight: 700; padding: 2px 9px;
+            font-size:13px; font-weight: 700; padding: 2px 9px;
             border-radius: 20px; background: var(--c-primary-light);
             color: var(--c-primary);
         }
-        .meta-date { font-size: 0.76rem; color: var(--c-text-muted); }
+        .meta-date { font-size:14px; color: var(--c-text-muted); }
 
         /* ── Info banner ── */
         .info-banner {
             display: flex; align-items: flex-start; gap: 10px;
             background: #eff8ff; border: 1px solid #bee3f8;
             border-radius: var(--r-md); padding: 11px 15px;
-            font-size: 0.8rem; color: #1a5276;
+            font-size:14px; color: #1a5276;
             margin-bottom: 18px; line-height: 1.5;
         }
         .info-banner i { color: #2980b9; margin-top: 1px; flex-shrink: 0; }
@@ -61,12 +48,12 @@
         /* ── Alert ── */
         .alert-custom {
             display: flex; align-items: flex-start; gap: 9px;
-            border-radius: var(--r-md); font-size: 0.82rem;
+            border-radius: var(--r-md); font-size:14px;
             padding: 11px 14px; margin-bottom: 12px; line-height: 1.5;
         }
         .alert-custom i { margin-top: 1px; flex-shrink: 0; }
-        .alert-err { background: #fff5f5; border: 1px solid #feb2b2; color: #822727; }
-        .alert-ok  { background: #f0fff4; border: 1px solid #9ae6b4; color: #1a5c35; }
+        .alert-err { background: #fcebea; border: 1px solid #f0bfbb; color: #822727; }
+        .alert-ok  { background: #e7f4ee; border: 1px solid #9ae6b4; color: #1a5c35; }
 
         /* ── Surface ── */
         .surface {
@@ -86,7 +73,7 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 0.78rem; flex-shrink: 0;
         }
-        .surface-title { font-size: 0.87rem; font-weight: 700; color: var(--c-text); margin: 0; }
+        .surface-title { font-size:14.5px; font-weight: 700; color: var(--c-text); margin: 0; }
         .surface-body  { padding: 20px 22px; }
 
         /* ── Form divider ── */
@@ -95,7 +82,7 @@
             margin: 18px 0 14px;
         }
         .form-divider span {
-            font-size: 0.66rem; font-weight: 700; color: var(--c-text-muted);
+            font-size:13px; font-weight: 700; color: var(--c-text-muted);
             white-space: nowrap;
         }
         .form-divider::before, .form-divider::after { content: ''; flex: 1; height: 1px; background: var(--c-border); }
@@ -105,18 +92,18 @@
         .fgroup { margin-bottom: 14px; }
         .fgroup:last-child { margin-bottom: 0; }
         .fl {
-            display: block; font-size: 0.71rem; font-weight: 600;
+            display: block; font-size:13px; font-weight: 600;
 
             color: var(--c-text-muted); margin-bottom: 5px;
         }
-        .fl .req { color: #e53e3e; margin-left: 1px; }
+        .fl .req { color: #c5352c; margin-left: 1px; }
 
         /* ── Inputs ── */
         .f-input, .f-select, .f-textarea {
             width: 100%;
             border: 1px solid var(--c-border); border-radius: var(--r-md);
             padding: 9px 12px;
-            font-family: var(--font-body); font-size: 0.875rem;
+            font-family: var(--font-body); font-size:14.5px;
             color: var(--c-text); background: var(--c-surface); outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
             -webkit-appearance: none;
@@ -152,21 +139,21 @@
             background: var(--c-surface-2); border: 1px solid var(--c-border);
             border-radius: var(--r-md); padding: 10px 12px;
             display: flex; align-items: center; gap: 10px;
-            font-size: 0.78rem; transition: border-color .15s, background .15s;
+            font-size:14px; transition: border-color .15s, background .15s;
         }
         .file-item:hover { border-color: var(--c-primary); background: var(--c-primary-light); }
         .file-item-icon {
             width: 30px; height: 30px; border-radius: 7px;
             background: var(--c-surface); border: 1px solid var(--c-border);
             display: flex; align-items: center; justify-content: center;
-            color: #e53e3e; font-size: 0.82rem; flex-shrink: 0;
+            color: #c5352c; font-size: 0.82rem; flex-shrink: 0;
         }
-        .file-item-icon.is-img { color: #3b82f6; }
+        .file-item-icon.is-img { color: #2f6db5; }
         .file-item-info        { overflow: hidden; min-width: 0; }
-        .file-item-label       { font-weight: 600; color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.76rem; }
-        .file-item-link        { color: var(--c-primary); text-decoration: none; font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+        .file-item-label       { font-weight: 600; color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size:14px; }
+        .file-item-link        { color: var(--c-primary); text-decoration: none; font-size:13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
         .file-item-link:hover  { text-decoration: underline; }
-        .no-file               { font-size: 0.8rem; color: var(--c-text-muted); padding: 12px 0; display: flex; align-items: center; gap: 7px; }
+        .no-file               { font-size:14px; color: var(--c-text-muted); padding: 12px 0; display: flex; align-items: center; gap: 7px; }
 
         /* ── Form actions ── */
         .form-actions {
@@ -175,15 +162,15 @@
             display: flex; align-items: center; justify-content: space-between;
             flex-wrap: wrap; gap: 12px; margin-bottom: 8px;
         }
-        .form-actions-hint { font-size: 0.76rem; color: var(--c-text-muted); display: flex; align-items: center; gap: 6px; }
-        .form-actions-hint i { color: #d97706; }
+        .form-actions-hint { font-size:14px; color: var(--c-text-muted); display: flex; align-items: center; gap: 6px; }
+        .form-actions-hint i { color: #b97a0a; }
         .btn-group-right { display: flex; align-items: center; gap: 8px; }
 
         .btn-save {
             display: inline-flex; align-items: center; gap: 7px;
             background: var(--c-primary); color: #fff; border: none;
             border-radius: var(--r-md); padding: 0 20px; height: 40px;
-            font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+            font-family: var(--font-body); font-size:14px; font-weight: 600;
             cursor: pointer; transition: opacity .15s, transform .1s;
         }
         .btn-save:hover:not(:disabled)  { opacity: 0.88; }
@@ -194,7 +181,7 @@
             color: var(--c-text-muted); background: transparent;
             border: 1px solid var(--c-border); border-radius: var(--r-md);
             padding: 0 18px; height: 40px;
-            font-family: var(--font-body); font-size: 0.84rem; font-weight: 500;
+            font-family: var(--font-body); font-size:14px; font-weight: 500;
             cursor: pointer; text-decoration: none;
             transition: border-color .15s, color .15s;
         }
@@ -211,7 +198,6 @@
 
             /* topnav */
             .topnav { padding: 0 12px !important; }
-            .topnav-burger { display: flex; }
             .topnav-breadcrumb .bc-hide { display: none; }
 
             /* page content */
@@ -220,16 +206,16 @@
             /* page header */
             .page-header      { margin-bottom: 14px; gap: 10px; }
             .tka-avatar       { width: 44px; height: 44px; font-size: 1.1rem; border-radius: 12px; }
-            .tka-name         { font-size: 0.9rem; }
-            .meta-date        { font-size: 0.7rem; }
+            .tka-name         { font-size:14.5px; }
+            .meta-date        { font-size:13px; }
 
             /* info banner */
-            .info-banner      { font-size: 0.76rem; padding: 10px 13px; margin-bottom: 14px; }
+            .info-banner      { font-size:14px; padding: 10px 13px; margin-bottom: 14px; }
 
             /* surface */
             .surface          { border-radius: 14px !important; margin-bottom: 12px; }
             .surface-header   { padding: 11px 16px !important; }
-            .surface-title    { font-size: 0.84rem !important; }
+            .surface-title    { font-size:14px !important; }
             .surface-body     { padding: 14px 16px !important; }
 
             /* form divider */
@@ -238,7 +224,7 @@
 
             /* field group */
             .fgroup           { margin-bottom: 12px; }
-            .fl               { font-size: 0.67rem !important; margin-bottom: 4px; }
+            .fl               { font-size:13px !important; margin-bottom: 4px; }
 
             /* Semua grid → 1 kolom */
             .two-col,
@@ -253,8 +239,8 @@
             /* File grid: 2 kolom di mobile */
             .file-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; }
             .file-item { padding: 9px 10px; gap: 8px; }
-            .file-item-label { font-size: 0.72rem; }
-            .file-item-link  { font-size: 0.66rem; }
+            .file-item-label { font-size:13px; }
+            .file-item-link  { font-size:13px; }
 
             /* Form actions */
             .form-actions {
@@ -264,7 +250,7 @@
             .btn-group-right  { flex-direction: column-reverse; gap: 8px; }
             .btn-save, .btn-back {
                 width: 100% !important; justify-content: center;
-                height: 46px !important; font-size: 0.9rem !important;
+                height: 46px !important; font-size:14.5px !important;
                 border-radius: 12px !important;
             }
         }
@@ -285,10 +271,6 @@
 
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Burger mobile -->
-            <button class="topnav-burger" id="adminBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;">
                 <i class="fas fa-home"></i>
             </a>
@@ -314,9 +296,9 @@
             <div class="page-header-left">
                 <div class="tka-avatar"><?= e(strtoupper(substr($tka->nama_tka, 0, 1))) ?></div>
                 <div>
-                    <div class="tka-name"><?= htmlspecialchars($tka->nama_tka) ?></div>
+                    <h1 class="page-title"><?= htmlspecialchars($tka->nama_tka) ?></h1>
                     <div class="tka-meta">
-                        <span class="badge-status"><?= htmlspecialchars($tka->status) ?></span>
+                        <span class="badge badge-proses"><?= e(ucwords(strtolower(str_replace('_', ' ', $tka->status)))) ?></span>
                         <span class="meta-date">
                             <i class="fas fa-calendar-alt" style="margin-right:3px;"></i>
                             Diajukan <?= date('d M Y', strtotime($tka->created_at)) ?>
@@ -592,7 +574,7 @@
             <div class="form-actions">
                 <div class="form-actions-hint">
                     <i class="fas fa-exclamation-triangle"></i>
-                    Field bertanda <strong style="color:#e53e3e;margin:0 2px;">*</strong> wajib diisi
+                    Field bertanda <strong style="color:#c5352c;margin:0 2px;">*</strong> wajib diisi
                 </div>
                 <div class="btn-group-right">
                     <a href="<?= base_url('admin/semua_tka') ?>" class="btn-back">
@@ -608,21 +590,11 @@
 
         <?php endif; ?>
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 (function(){
-    /* ── Burger ── */
-    var burger = document.getElementById('adminBurger');
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') window.openAdminSidebar();
-        });
-    }
-
     /* ── Sidebar collapse (desktop) ── */
     var sidebar = document.getElementById('adminSidebar');
     var toggle  = document.getElementById('adminSidebarToggle');

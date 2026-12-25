@@ -34,7 +34,7 @@
             border-radius: var(--r-md);
             background: var(--c-surface);
             font-family: var(--font-body);
-            font-size: 0.78rem;
+            font-size:14px;
             color: var(--c-text);
             outline: none;
             width: 220px;
@@ -56,7 +56,7 @@
         .chip {
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.7rem; font-weight: 600;
+            font-size:13px; font-weight: 600;
             border: 1px solid var(--c-border-strong);
             background: var(--c-surface);
             color: var(--c-text-muted);
@@ -80,7 +80,7 @@
             gap: 10px;
             background: var(--c-surface-2);
         }
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
         .paging-controls { display: flex; align-items: center; gap: 4px; }
         .page-btn {
             display: inline-flex; align-items: center; justify-content: center;
@@ -89,7 +89,7 @@
             border-radius: var(--r-sm);
             background: var(--c-surface);
             font-family: var(--font-body);
-            font-size: 0.75rem; font-weight: 500;
+            font-size:13px; font-weight: 500;
             color: var(--c-text-mid);
             cursor: pointer;
             transition: background 0.12s, border-color 0.12s, color 0.12s;
@@ -105,13 +105,13 @@
             color: white; font-weight: 700;
         }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--c-text-muted); }
+        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size:13px; color: var(--c-text-muted); }
         .per-page-select {
             padding: 3px 22px 3px 8px;
             border: 1px solid var(--c-border-strong);
             border-radius: var(--r-sm);
             background: var(--c-surface);
-            font-size: 0.72rem; color: var(--c-text);
+            font-size:13px; color: var(--c-text);
             outline: none; appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
@@ -130,7 +130,7 @@
                 gap: 4px;
             }
             .chip {
-                font-size: 0.65rem;
+                font-size:13px;
                 padding: 3px 10px;
             }
             .paging-wrap {
@@ -140,7 +140,7 @@
             .page-btn {
                 min-width: 28px;
                 height: 28px;
-                font-size: 0.7rem;
+                font-size:13px;
             }
             .surface-header {
                 flex-direction: column;
@@ -185,7 +185,7 @@
                     <i class="fas fa-layer-group"></i>
                     <?= $this->lang->line('tka_list_title') ?>
                     <?php if(!empty($tka)): ?>
-                        <span style="background:var(--c-primary-light); color:var(--c-primary); padding:2px 8px; border-radius:20px; font-size:0.68rem;">
+                        <span style="background:var(--c-primary-light); color:var(--c-primary); padding:2px 8px; border-radius:20px; font-size:13px;">
                             <?= count($tka) ?>
                         </span>
                     <?php endif; ?>
@@ -199,11 +199,11 @@
             <!-- Filter chips -->
             <?php if(!empty($tka)): ?>
             <div class="filter-chips">
-                <div class="chip active" data-filter="all"><?= $this->lang->line('tka_filter_all') ?></div>
-                <div class="chip" data-filter="DRAFT"><?= $this->lang->line('tka_filter_draft') ?></div>
-                <div class="chip" data-filter="proses"><?= $this->lang->line('tka_filter_process') ?></div>
-                <div class="chip" data-filter="SELESAI"><?= $this->lang->line('tka_filter_done') ?></div>
-                <div class="chip" data-filter="DITOLAK"><?= $this->lang->line('tka_filter_rejected') ?></div>
+                <button type="button" class="chip active" data-filter="all"><?= $this->lang->line('tka_filter_all') ?></button>
+                <button type="button" class="chip" data-filter="DRAFT"><?= $this->lang->line('tka_filter_draft') ?></button>
+                <button type="button" class="chip" data-filter="proses"><?= $this->lang->line('tka_filter_process') ?></button>
+                <button type="button" class="chip" data-filter="SELESAI"><?= $this->lang->line('tka_filter_done') ?></button>
+                <button type="button" class="chip" data-filter="DITOLAK"><?= $this->lang->line('tka_filter_rejected') ?></button>
             </div>
             <?php endif; ?>
 
@@ -263,13 +263,13 @@
                                 <td class="cell-name" data-label="<?= $this->lang->line('tka_col_name') ?>"><?= htmlspecialchars($t->nama_tka) ?></td>
                                 <td data-label="<?= $this->lang->line('tka_col_status') ?>">
                                     <?php if($t->status == 'DRAFT'): ?>
-                                        <span class="badge badge-draft"><span class="badge-dot" style="background:#8e9b95;"></span><?= $this->lang->line('tka_status_draft') ?></span>
+                                        <span class="badge badge-draft"><span class="badge-dot" style="background:#66736d;"></span><?= $this->lang->line('tka_status_draft') ?></span>
                                     <?php elseif(in_array($t->status, $proses_statuses)): ?>
-                                        <span class="badge badge-proses"><span class="badge-dot" style="background:#3b82f6;"></span><?= $this->lang->line('tka_status_process') ?></span>
+                                        <span class="badge badge-proses"><span class="badge-dot" style="background:#2f6db5;"></span><?= $this->lang->line('tka_status_process') ?></span>
                                     <?php elseif($t->status == 'SELESAI'): ?>
-                                        <span class="badge badge-selesai"><span class="badge-dot" style="background:#10b981;"></span><?= $this->lang->line('tka_status_done') ?></span>
+                                        <span class="badge badge-selesai"><span class="badge-dot" style="background:#0f8a63;"></span><?= $this->lang->line('tka_status_done') ?></span>
                                     <?php elseif($t->status == 'DITOLAK'): ?>
-                                        <span class="badge badge-ditolak"><span class="badge-dot" style="background:#f43f5e;"></span><?= $this->lang->line('tka_status_rejected') ?></span>
+                                        <span class="badge badge-ditolak"><span class="badge-dot" style="background:#c5352c;"></span><?= $this->lang->line('tka_status_rejected') ?></span>
                                     <?php else: ?>
                                         <span class="badge badge-draft"><?= htmlspecialchars($t->status) ?></span>
                                     <?php endif; ?>
@@ -329,7 +329,7 @@
                 </div>
 
                 <!-- no-result -->
-                <div id="noResult" style="display:none; padding:40px; text-align:center; color:var(--c-text-muted); font-size:0.82rem;">
+                <div id="noResult" style="display:none; padding:40px; text-align:center; color:var(--c-text-muted); font-size:14px;">
                     <i class="fas fa-search" style="font-size:1.5rem; margin-bottom:10px; display:block;"></i>
                     <?= $this->lang->line('tka_no_match') ?>
                 </div>
@@ -338,9 +338,8 @@
         </div>
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
     var lang_tka_showing = "<?= $this->lang->line('tka_showing') ?>";

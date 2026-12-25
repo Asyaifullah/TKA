@@ -89,6 +89,8 @@ class Operator extends MY_Controller {
             $this->session->set_flashdata('error', $this->lang->line('operator_flash_letter_edit_status'));
             redirect('operator/semua_tka');
         }
+        $user = $this->User_model->get_by_id($tka->user_id);
+        $tka->perusahaan = $user ? $user->perusahaan : '-';
         $data['tka'] = $tka;
         $this->load->view('operator/edit_nomor_surat', $data);
     }

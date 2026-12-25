@@ -56,7 +56,7 @@
     align-items: flex-start; text-align: left;
     padding: 96px 56px 56px; color: #fff;
     background:
-        linear-gradient(rgba(12, 32, 25, .62), rgba(12, 32, 25, .62)),
+        linear-gradient(rgba(14, 43, 34, .78), rgba(14, 43, 34, .78)),
         url("../images/bg-pemerintahan2.webp") center / cover no-repeat;
 }
 .left-section .logo-box img { width: 64px; height: 64px; margin: 0 0 24px; filter: none; }
@@ -104,7 +104,7 @@
 .register-card { max-height: none !important; overflow: visible !important; }
 .register-page .right-section { justify-content: flex-start; padding-top: 32px; }
 .register-page .left-section { position: sticky; top: 0; height: 100vh; }
-.form-title h2 { font-size: 28px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+.form-title h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 0 0 6px; }
 .form-title p { font-size: 15px; color: var(--muted); margin: 0; }
 
 /* Judul kelompok di formulir pendaftaran */
@@ -148,7 +148,7 @@
 .otp-icon::before, .otp-icon::after, .forgot-icon::before, .forgot-icon::after,
 .reset-icon::before, .reset-icon::after { display: none !important; }
 .otp-title, .forgot-title, .reset-title { text-align: left; margin-bottom: 24px; }
-.otp-title h2, .forgot-title h2, .reset-title h2 { font-size: 24px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+.otp-title h2, .forgot-title h2, .reset-title h2 { font-size: 26px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); margin: 0 0 6px; }
 .otp-title p, .forgot-title p, .reset-title p { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0; }
 
 .back-link { margin-top: 20px; text-align: left; }
@@ -178,9 +178,9 @@
 .field label, .label-row label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
 .label-row { display: flex; justify-content: space-between; align-items: baseline; }
 .label-row label { margin-bottom: 6px; }
-.forgot-link { font-size: 13px; font-weight: 600; color: var(--green) !important; text-decoration: none; }
+.forgot-link { font-size: 14px; font-weight: 600; color: var(--green) !important; text-decoration: none; }
 .forgot-link:hover { text-decoration: underline; }
-.req { color: #b91c1c; }
+.req { color: #a32019 !important; }
 
 .form-input {
     height: 46px; width: 100%;
@@ -193,7 +193,7 @@ textarea.form-input { height: auto; min-height: 92px; padding-top: 12px !importa
 select.form-input { appearance: auto; }
 .input-icon { color: var(--faint) !important; font-size: 14px !important; }
 .toggle-btn, .toggle-password { color: var(--muted) !important; background: none !important; }
-.hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.hint { margin-top: 6px; font-size: 14px; color: var(--muted); }
 .hint i { color: var(--faint); }
 
 .btn-submit {
@@ -215,11 +215,11 @@ select.form-input { appearance: auto; }
     border-radius: 8px !important; border: 1px solid; border-left-width: 1px !important;
     font-size: 14px; line-height: 1.5; box-shadow: none !important;
 }
-.alert-err   { background: #fef2f2 !important; border-color: #fecaca !important; color: #991b1b !important; }
-.alert-success-msg, .alert-success { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #065f46 !important; }
-.alert-info  { background: #eff6ff !important; border-color: #bfdbfe !important; color: #1e40af !important; }
-.alert-warn  { background: #fffbeb !important; border-color: #fde68a !important; color: #92400e !important; }
-.alert-lock  { background: #fef2f2 !important; border-color: #fecaca !important; color: #991b1b !important; }
+.alert-err   { background: #fcebea !important; border-color: #f0bfbb !important; color: #a32019 !important; }
+.alert-success-msg, .alert-success { background: #e7f4ee !important; border-color: #b5dccb !important; color: #0a6847 !important; }
+.alert-info  { background: #e8f0fa !important; border-color: #bcd2ec !important; color: #1c4f8f !important; }
+.alert-warn  { background: #fdf3dc !important; border-color: #efd596 !important; color: #7a4d00 !important; }
+.alert-lock  { background: #fcebea !important; border-color: #f0bfbb !important; color: #a32019 !important; }
 .alert-box i, .alert-err i, .alert-success-msg i { margin-top: 3px; }
 
 /* Ringkasan akun di verifikasi pertanyaan keamanan */
@@ -241,7 +241,7 @@ select.form-input { appearance: auto; }
         display: flex !important; min-height: 0;
         padding: 84px 24px 28px;
         background-image:
-            linear-gradient(rgba(12, 32, 25, .62), rgba(12, 32, 25, .62)),
+            linear-gradient(rgba(14, 43, 34, .78), rgba(14, 43, 34, .78)),
             url("../images/bg-pemerintahan2-kecil.webp");
     }
     .left-section .logo-box { display: block; }
@@ -257,4 +257,9 @@ select.form-input { appearance: auto; }
     .back-home { top: 14px; left: 14px; }
     .otp-card, .forgot-card, .reset-card { padding: 24px !important; }
     .otp-input { height: 50px !important; font-size: 20px !important; }
+}
+@media (max-width: 960px) {
+    .back-home, .lang-switcher a, .forgot-link, .form-footer a, .back-link a { min-height: 44px; display: inline-flex; align-items: center; }
+    .label-row { align-items: center; }
+    .toggle-btn, .toggle-password { min-width: 44px; min-height: 44px; }
 }

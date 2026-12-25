@@ -24,30 +24,29 @@ $judul_periode = ($tahun ? 'Tahun ' . $tahun : 'Semua tahun') . ' · ' . ($cakup
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         .st-filter { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
-        .st-filter label { display:block; font-size:.75rem; font-weight:600; color:var(--c-text-muted); margin-bottom:4px; }
+        .st-filter label { display:block; font-size:13px; font-weight:600; color:var(--c-text-muted); margin-bottom:4px; }
         .st-filter select { min-width:170px; }
         .st-cards { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:14px; margin:18px 0; }
         @media (max-width: 1100px) { .st-cards { grid-template-columns: repeat(3, minmax(0,1fr)); } }
         @media (max-width: 640px)  { .st-cards { grid-template-columns: repeat(2, minmax(0,1fr)); } }
         .st-card { background:#fff; border:1px solid var(--c-border); border-radius:14px; padding:16px; }
-        .st-card .lbl { font-size:.75rem; color:var(--c-text-muted); font-weight:600; }
+        .st-card .lbl { font-size:13px; color:var(--c-text-muted); font-weight:600; }
         .st-card .val { font-size:1.7rem; font-weight:800; margin-top:4px; color:var(--c-text); }
         .st-card .val.hijau { color:var(--c-primary); }
-        .st-card .val.merah { color:#be123c; }
+        .st-card .val.merah { color:#a32019; }
         .st-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:18px; }
         @media (max-width: 960px) { .st-grid { grid-template-columns: 1fr; } }
         .st-box { background:#fff; border:1px solid var(--c-border); border-radius:14px; overflow:hidden; }
         .st-box h2 { margin:0; padding:14px 18px; font-size:.92rem; font-weight:700; border-bottom:1px solid var(--c-border); display:flex; gap:8px; align-items:center; }
         .st-box .isi { padding:14px 18px; }
         .st-chart { position:relative; height:280px; }
-        .st-kosong { color:var(--c-text-muted); font-size:.85rem; padding:30px 0; text-align:center; }
-        .st-tabel { width:100%; border-collapse:collapse; font-size:.86rem; }
+        .st-kosong { color:var(--c-text-muted); font-size:14px; padding:30px 0; text-align:center; }
+        .st-tabel { width:100%; border-collapse:collapse; font-size:14.5px; }
         .st-tabel td, .st-tabel th { padding:8px 4px; border-top:1px solid #eef2f0; text-align:left; }
-        .st-tabel th { font-size:.72rem; color:var(--c-text-muted); text-transform:uppercase; letter-spacing:.03em; border-top:0; }
+        .st-tabel th { font-size:13px; color:var(--c-text-muted); text-transform:uppercase; letter-spacing:.03em; border-top:0; }
         .st-tabel td.n { text-align:right; font-weight:700; width:70px; }
         .st-bar { height:6px; background:var(--c-primary-light); border-radius:4px; margin-top:4px; }
         .st-bar span { display:block; height:100%; background:var(--c-primary); border-radius:4px; }
-        .topnav-burger { display:none; width:36px; height:36px; border:1px solid var(--c-border); background:#fff; border-radius:9px; margin-right:6px; cursor:pointer; }
         @media (max-width: 768px) { .topnav-burger { display:inline-flex; align-items:center; justify-content:center; } }
     </style>
 <link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
@@ -59,9 +58,6 @@ $judul_periode = ($tahun ? 'Tahun ' . $tahun : 'Semua tahun') . ' · ' . ($cakup
 <div class="page-wrapper">
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <?php if ($role === 'admin'): ?>
-            <button class="topnav-burger" id="sidebarBurger" aria-label="Buka menu" onclick="if (window.openAdminSidebar) window.openAdminSidebar();"><i class="fas fa-bars"></i></button>
-            <?php endif; ?>
             <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;"><i class="fas fa-home"></i></a>
             <i class="fas fa-chevron-right" style="font-size:8px;"></i>
             <strong>Statistik TKA</strong>
@@ -158,14 +154,13 @@ $judul_periode = ($tahun ? 'Tahun ' . $tahun : 'Semua tahun') . ' · ' . ($cakup
 
         <p class="field-hint" style="margin-top:16px;">Dibuat <?= e($dibuat) ?> WIB. Angka dihitung dari isian perusahaan; penulisan yang berbeda (mis. "Cikarang" dan "Cikarang Pusat") terhitung terpisah.</p>
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 (function () {
     if (typeof Chart === 'undefined') return;
-    var hijau = '#087456', palet = ['#087456', '#22896a', '#5fb79a', '#a7dcc8', '#f59e0b', '#3b82f6', '#8b5cf6', '#ef4444', '#14b8a6', '#64748b', '#cbd5e1'];
+    var hijau = '#087456', palet = ['#087456', '#8fc7b3', '#2f6db5', '#b97a0a', '#56645e', '#c5352c', '#5fb79a', '#7da7d9', '#d9b36a', '#56645e', '#b9c5bf'];
     Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
     document.querySelectorAll('canvas[data-type]').forEach(function (c) {
         var type = c.getAttribute('data-type');
@@ -179,7 +174,7 @@ $judul_periode = ($tahun ? 'Tahun ' . $tahun : 'Semua tahun') . ' · ' . ($cakup
                 backgroundColor: type === 'doughnut' ? palet : (type === 'line' ? 'rgba(8,116,86,.12)' : hijau),
                 borderColor: type === 'doughnut' ? '#fff' : hijau,
                 borderWidth: type === 'line' ? 2 : (type === 'doughnut' ? 2 : 0),
-                borderRadius: type === 'bar' ? 6 : 0, fill: type === 'line', tension: .3, pointRadius: 4
+                borderRadius: type === 'bar' ? 4 : 0, maxBarThickness: 32, fill: type === 'line', tension: .3, pointRadius: 4
             }] },
             options: {
                 maintainAspectRatio: false, indexAxis: horizontal ? 'y' : 'x',

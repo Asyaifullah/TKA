@@ -13,16 +13,16 @@
     <style>
     :root {
         --green:       #087456;
-        --green-light: #e6f4f1;
-        --green-mid:   #cde8e0;
+        --green-light: #e7f4ee;
+        --green-mid:   #b5dccb;
         --ink:         #14211c;
         --ink-2:       #3d4f60;
-        --ink-3:       #6b7a73;
-        --ink-4:       #8e9b95;
-        --border:      #dde5e1;
-        --bg:          #f6f8f7;
+        --ink-3:       #56645e;
+        --ink-4:       #66736d;
+        --border:      #dfe5e2;
+        --bg:          #f5f7f6;
         --surface:     #ffffff;
-        --danger:      #f43f5e;
+        --danger:      #c5352c;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,22 +41,11 @@
         gap: 10px; z-index: 200;
     }
     .topnav-left { display: flex; align-items: center; gap: 12px; }
-    .topnav-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--ink-3); font-weight: 500; }
+    .topnav-breadcrumb { display: flex; align-items: center; gap: 8px; font-size:14px; color: var(--ink-3); font-weight: 500; }
     .topnav-breadcrumb strong { color: var(--ink); }
-    .topnav-breadcrumb .sep { font-size: 7px; color: var(--border); }
-    .topnav-meta { font-size: 0.71rem; color: var(--ink-3); background: #eef2f0; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); white-space: nowrap; }
+    .topnav-breadcrumb .sep { font-size:13px; color: var(--border); }
+    .topnav-meta { font-size:13px; color: var(--ink-3); background: #eef2f0; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); white-space: nowrap; }
 
-    /* ── Hamburger — SELALU ADA DI DOM, disembunyi di desktop via CSS ── */
-    .btn-hamburger {
-        display: none; /* desktop: tersembunyi */
-        width: 34px; height: 34px; border-radius: 9px;
-        border: 1px solid var(--border); background: var(--surface);
-        align-items: center; justify-content: center;
-        color: var(--ink-3); font-size: 15px;
-        cursor: pointer; flex-shrink: 0;
-        transition: background .15s, color .15s;
-    }
-    .btn-hamburger:hover { background: var(--green-light); color: var(--green); }
 
     /* ── Chat shell ── */
     .chat-shell {
@@ -72,27 +61,27 @@
         overflow: hidden; height: 100%;
     }
     .ul-header { padding: 13px 15px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-    .ul-header-title { font-size: 0.83rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .ul-header-title { font-size:14px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
     .ul-header-title i { color: var(--green); font-size: 11px; }
-    .ul-count { font-size: 0.66rem; font-weight: 700; background: var(--green-light); color: var(--green); padding: 2px 8px; border-radius: 20px; }
+    .ul-count { font-size:13px; font-weight: 700; background: var(--green-light); color: var(--green); padding: 2px 8px; border-radius: 20px; }
     .ul-search-wrap { padding: 9px 12px; border-bottom: 1px solid var(--border); position: relative; flex-shrink: 0; }
     .ul-search-wrap i { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--ink-4); font-size: 10px; pointer-events: none; }
-    .ul-search { width: 100%; border: 1px solid #dde5e1; border-radius: 9px; padding: 7px 10px 7px 28px; font-size: 0.78rem; font-family: inherit; background: #f6f8f7; outline: none; transition: border-color 0.15s; }
+    .ul-search { width: 100%; border: 1px solid #dfe5e2; border-radius: 9px; padding: 7px 10px 7px 28px; font-size:14px; font-family: inherit; background: #f5f7f6; outline: none; transition: border-color 0.15s; }
     .ul-search:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px rgba(8,116,86,0.08); }
     .ul-items { flex: 1; overflow-y: auto; min-height: 0; }
     .ul-items::-webkit-scrollbar { width: 3px; }
-    .ul-items::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 3px; }
+    .ul-items::-webkit-scrollbar-thumb { background: #dfe5e2; border-radius: 3px; }
 
     .user-item { padding: 11px 14px; border-bottom: 1px solid #eef2f0; cursor: pointer; display: flex; gap: 10px; align-items: center; transition: background 0.12s; }
     .user-item:last-child { border-bottom: none; }
-    .user-item:hover  { background: #f6f8f7; }
+    .user-item:hover  { background: #f5f7f6; }
     .user-item.active { background: var(--green-light); }
     .user-avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
     .user-info { flex: 1; min-width: 0; }
-    .user-info-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-info-preview { font-size: 0.68rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .user-info-time { font-size: 0.6rem; color: var(--ink-4); margin-top: 2px; }
-    .unread-badge { background: var(--danger); color: #fff; border-radius: 20px; padding: 2px 7px; font-size: 0.62rem; font-weight: 700; flex-shrink: 0; }
+    .user-info-name { font-size:14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-info-preview { font-size:13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .user-info-time { font-size:13px; color: var(--ink-4); margin-top: 2px; }
+    .unread-badge { background: var(--danger); color: #fff; border-radius: 20px; padding: 2px 7px; font-size:13px; font-weight: 700; flex-shrink: 0; }
 
     /* ── Chat panel ── */
     .chat-panel {
@@ -103,17 +92,17 @@
     .chat-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 11px; flex-shrink: 0; background: var(--surface); }
     .chat-header-avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
     .chat-header-info { flex: 1; min-width: 0; }
-    .chat-header-name { font-size: 0.88rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
-    .chat-header-pic  { font-size: 0.7rem; color: var(--ink-3); margin: 1px 0 0; }
-    .chat-status { display: flex; align-items: center; gap: 5px; font-size: 0.69rem; color: #10b981; white-space: nowrap; flex-shrink: 0; }
-    .chat-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
+    .chat-header-name { font-size:14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+    .chat-header-pic  { font-size:13px; color: var(--ink-3); margin: 1px 0 0; }
+    .chat-status { display: flex; align-items: center; gap: 5px; font-size:13px; color: #0f8a63; white-space: nowrap; flex-shrink: 0; }
+    .chat-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #0f8a63; flex-shrink: 0; }
 
     .btn-back-to-list {
         display: none; /* desktop: sembunyi, mobile: tampil via media query */
         width: 32px; height: 32px; border-radius: 9px;
-        border: 1px solid var(--border); background: #f6f8f7;
+        border: 1px solid var(--border); background: #f5f7f6;
         align-items: center; justify-content: center;
-        color: var(--ink-3); font-size: 12px; cursor: pointer; flex-shrink: 0;
+        color: var(--ink-3); font-size:13px; cursor: pointer; flex-shrink: 0;
         transition: background 0.15s;
     }
     .btn-back-to-list:hover { background: var(--green-light); color: var(--green); }
@@ -124,38 +113,38 @@
         display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
     }
     .chat-messages::-webkit-scrollbar { width: 3px; }
-    .chat-messages::-webkit-scrollbar-thumb { background: #dde5e1; border-radius: 3px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: #dfe5e2; border-radius: 3px; }
 
     .message { display: flex; align-items: flex-end; gap: 7px; max-width: 72%; }
     .message.outgoing { align-self: flex-end; flex-direction: row-reverse; }
     .message.incoming { align-self: flex-start; }
     .msg-avatar { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; background: #eef2f0; color: var(--ink-3); }
     .outgoing .msg-avatar { background: var(--green-light); color: var(--green); }
-    .msg-bubble { padding: 9px 12px; border-radius: 14px; border: 1px solid #dde5e1; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .msg-bubble { padding: 9px 12px; border-radius: 14px; border: 1px solid #dfe5e2; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     .outgoing .msg-bubble { background: var(--green-light); border-color: var(--green-mid); border-bottom-right-radius: 3px; }
     .incoming .msg-bubble { border-bottom-left-radius: 3px; }
-    .msg-text { font-size: 0.84rem; color: var(--ink); line-height: 1.55; word-break: break-word; }
+    .msg-text { font-size:14px; color: var(--ink); line-height: 1.55; word-break: break-word; }
     .msg-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 4px; }
-    .msg-time { font-size: 0.62rem; color: var(--ink-4); }
+    .msg-time { font-size:13px; color: var(--ink-4); }
     .outgoing .msg-time { color: #6b9e90; }
 
-    .date-sep { text-align: center; font-size: 0.66rem; color: var(--ink-4); display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .date-sep::before, .date-sep::after { content: ''; flex: 1; height: 1px; background: #dde5e1; }
+    .date-sep { text-align: center; font-size:13px; color: var(--ink-4); display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .date-sep::before, .date-sep::after { content: ''; flex: 1; height: 1px; background: #dfe5e2; }
 
     .chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink-4); gap: 10px; padding: 20px; text-align: center; }
     .chat-empty-icon { width: 56px; height: 56px; border-radius: 16px; background: #eef2f0; color: var(--ink-4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
-    .chat-empty p { font-size: 0.8rem; margin: 0; }
-    .chat-empty small { font-size: 0.7rem; }
+    .chat-empty p { font-size:14px; margin: 0; }
+    .chat-empty small { font-size:13px; }
 
     .no-chat-selected { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink-4); gap: 12px; padding: 20px; text-align: center; }
     .no-chat-icon { width: 68px; height: 68px; border-radius: 20px; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
     .no-chat-title { font-size: 0.93rem; font-weight: 700; color: var(--ink-2); margin: 0; }
-    .no-chat-sub   { font-size: 0.76rem; color: var(--ink-4); margin: 0; }
+    .no-chat-sub   { font-size:14px; color: var(--ink-4); margin: 0; }
 
     .chat-input-bar { padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 8px; align-items: center; flex-shrink: 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-    .chat-input { flex: 1; border: 1px solid #dde5e1; border-radius: 12px; padding: 9px 14px; font-size: 16px; font-family: inherit; outline: none; resize: none; transition: border-color 0.15s, box-shadow 0.15s; line-height: 1.4; max-height: 100px; overflow-y: auto; }
+    .chat-input { flex: 1; border: 1px solid #dfe5e2; border-radius: 12px; padding: 9px 14px; font-size: 16px; font-family: inherit; outline: none; resize: none; transition: border-color 0.15s, box-shadow 0.15s; line-height: 1.4; max-height: 100px; overflow-y: auto; }
     .chat-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(8,116,86,0.1); }
-    .btn-send { background: var(--green); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; flex-shrink: 0; transition: opacity 0.15s, transform 0.1s; }
+    .btn-send { background: var(--green); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size:14px; cursor: pointer; flex-shrink: 0; transition: opacity 0.15s, transform 0.1s; }
     .btn-send:hover:not(:disabled)  { opacity: 0.88; }
     .btn-send:active:not(:disabled) { transform: scale(0.95); }
     .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -166,8 +155,6 @@
     @media (max-width: 768px) {
         html, body { overflow: hidden !important; }
 
-        /* Tampilkan hamburger */
-        .btn-hamburger { display: flex; }
 
         .topnav { padding: 0 14px; }
         .topnav-left { gap: 8px; }
@@ -188,8 +175,8 @@
         .ul-header { padding: 12px 14px; }
         .user-item { padding: 12px 14px; }
         .user-avatar { width: 44px; height: 44px; border-radius: 13px; font-size: 16px; }
-        .user-info-name { font-size: 0.86rem; }
-        .user-info-preview { font-size: 0.72rem; }
+        .user-info-name { font-size:14.5px; }
+        .user-info-preview { font-size:13px; }
 
         /* View B: chat panel — full screen, muncul dari kanan */
         .chat-panel {
@@ -213,7 +200,7 @@
     @media (max-width: 400px) {
         .message { max-width: 90%; }
         .msg-bubble { padding: 8px 10px; }
-        .msg-text { font-size: 0.82rem; }
+        .msg-text { font-size:14px; }
     }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
@@ -227,15 +214,6 @@
 
     <header class="topnav">
         <div class="topnav-left">
-            <!--
-                Hamburger: id="btnHamburger"
-                Memanggil window.openAdminSidebar() dari admin/sidebar.php.
-                Fungsi tersebut di-set oleh jQuery ready di sidebar.php,
-                maka kita gunakan onclick dengan pengecekan.
-            -->
-            <button class="btn-hamburger" id="btnHamburger" aria-label="Buka Menu" type="button">
-                <i class="fas fa-bars"></i>
-            </button>
             <div class="topnav-breadcrumb">
                 <a href="<?= base_url('admin/dashboard') ?>" style="color:var(--ink-3);text-decoration:none;">
                     <i class="fas fa-home"></i>
@@ -245,12 +223,16 @@
             </div>
         </div>
         <div class="topnav-meta">
-            <i class="fas fa-circle" style="font-size:6px;color:#10b981;margin-right:4px;"></i>
+            <i class="fas fa-circle" style="font-size:6px;color:#0f8a63;margin-right:4px;"></i>
             <?= count($users) ?> Perusahaan
         </div>
     </header>
 
     <main class="page-content">
+        <div class="page-header">
+            <h1 class="page-title">Chat dengan Perusahaan</h1>
+            <p class="page-subtitle">Pertanyaan dari perusahaan masuk ke sini.</p>
+        </div>
         <div class="chat-shell">
 
             <!-- VIEW A — Daftar Perusahaan -->
@@ -307,7 +289,6 @@
                         <p class="chat-header-name"><?= htmlspecialchars($selected_user->perusahaan) ?></p>
                         <p class="chat-header-pic">PIC: <?= htmlspecialchars($selected_user->nama) ?></p>
                     </div>
-                    <div class="chat-status">Online</div>
                 </div>
 
                 <div class="chat-messages" id="chatMessages">
@@ -336,7 +317,7 @@
                             <div class="msg-meta">
                                 <span class="msg-time"><?= date('H:i', strtotime($msg->created_at)) ?></span>
                                 <?php if($is_out && $msg->is_read_user == 1): ?>
-                                    <i class="fas fa-check-double" style="font-size:9px;color:#10b981;"></i>
+                                    <i class="fas fa-check-double" style="font-size:9px;color:#0f8a63;"></i>
                                 <?php elseif($is_out): ?>
                                     <i class="fas fa-check" style="font-size:9px;color:var(--ink-4);"></i>
                                 <?php endif; ?>
@@ -368,43 +349,6 @@
 
 <script>
 (function () {
-
-    /* ============================================================
-       HAMBURGER
-       sidebar.php menggunakan jQuery dan mendefinisikan
-       window.openAdminSidebar() di dalam $(document).ready().
-       Karena script sidebar.php dimuat SEBELUM halaman ini,
-       fungsinya sudah tersedia saat DOMContentLoaded ini jalan.
-       Kita daftarkan listener setelah DOM siap.
-    ============================================================ */
-    function initHamburger() {
-        var btn = document.getElementById('btnHamburger');
-        if (!btn) return;
-
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            /* Coba panggil fungsi global dari sidebar.php */
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-            } else {
-                /* Fallback: buka sidebar langsung jika fungsi belum tersedia */
-                var sidebar = document.getElementById('adminSidebar');
-                var overlay = document.getElementById('adminOverlay');
-                if (sidebar) sidebar.classList.add('mobile-open');
-                if (overlay) overlay.classList.add('show');
-                document.body.classList.add('body-no-scroll');
-            }
-        });
-    }
-
-    /* Jalankan setelah DOM selesai dan jQuery sidebar sudah ready */
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initHamburger);
-    } else {
-        /* DOM sudah siap (script di bawah body) */
-        initHamburger();
-    }
 
     /* ============================================================
        MOBILE CHAT: slide user-list ↔ chat panel
@@ -525,7 +469,7 @@ function makeBubble(msg) {
     if (isOut) {
         var ick = document.createElement('i');
         ick.className = msg.is_read_user == 1 ? 'fas fa-check-double' : 'fas fa-check';
-        ick.style.cssText = msg.is_read_user == 1 ? 'font-size:9px;color:#10b981;' : 'font-size:9px;color:var(--ink-4);';
+        ick.style.cssText = msg.is_read_user == 1 ? 'font-size:9px;color:#0f8a63;' : 'font-size:9px;color:var(--ink-4);';
         meta.appendChild(ick);
     }
     bubble.appendChild(text);

@@ -24,7 +24,7 @@
         }
 
         body {
-            background: #f6f8f7;
+            background: #f5f7f6;
         }
 
         .page-wrapper {
@@ -46,32 +46,13 @@
         /* ─────────────────────────────
            BURGER
         ───────────────────────────── */
-        .topnav-burger {
-            display: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f6f8f7);
-            align-items: center;
-            justify-content: center;
-            color: var(--c-text-muted);
-            font-size: 13px;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
 
-        .topnav-burger:hover {
-            background: var(--c-primary-light);
-            color: var(--c-primary);
-        }
 
         /* ─────────────────────────────
            HERO
         ───────────────────────────── */
         .officer-hero {
-            background: #1e40af;
+            background: #1c4f8f;
             border-radius: 22px;
             padding: 24px 28px;
             display: flex;
@@ -133,7 +114,7 @@
         }
 
         .oh-sub {
-            font-size: .78rem;
+            font-size:14px;
             color: rgba(255,255,255,.78);
             display: flex;
             align-items: center;
@@ -154,7 +135,7 @@
             gap: 6px;
             padding: 5px 12px;
             border-radius: 999px;
-            font-size: .7rem;
+            font-size:13px;
             font-weight: 700;
         }
 
@@ -173,7 +154,7 @@
         ───────────────────────────── */
         .surface {
             background: white;
-            border: 1px solid #dde5e1;
+            border: 1px solid #dfe5e2;
             border-radius: 18px;
             overflow: hidden;
             margin-bottom: 16px;
@@ -184,12 +165,12 @@
             align-items: center;
             gap: 10px;
             padding: 14px 20px;
-            border-bottom: 1px solid #dde5e1;
+            border-bottom: 1px solid #dfe5e2;
             background: #fff;
         }
 
         .surface-title {
-            font-size: .88rem;
+            font-size:14.5px;
             font-weight: 700;
             color: #14211c;
             display: flex;
@@ -221,11 +202,11 @@
             align-items: flex-start;
             gap: 12px;
             padding: 16px 20px;
-            border-bottom: 1px solid #dde5e1;
+            border-bottom: 1px solid #dfe5e2;
         }
 
         .form-row:nth-child(odd) {
-            border-right: 1px solid #dde5e1;
+            border-right: 1px solid #dfe5e2;
         }
 
         .form-row.full-width {
@@ -237,8 +218,8 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: #eff6ff;
-            color: #2563eb;
+            background: #e8f0fa;
+            color: #1c4f8f;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -253,19 +234,19 @@
 
         .form-label-inline {
             display: block;
-            font-size: .68rem;
+            font-size:13px;
             font-weight: 700;
 
-            color: #6b7a73;
+            color: #56645e;
             margin-bottom: 6px;
         }
 
         .form-control-clean {
             width: 100%;
-            border: 1px solid #dbe2ea;
+            border: 1px solid #dfe5e2;
             border-radius: 12px;
             padding: 10px 13px;
-            font-size: .88rem;
+            font-size:14.5px;
             font-weight: 500;
             background: white;
             color: #14211c;
@@ -274,8 +255,8 @@
 
         .form-control-clean:focus {
             outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 4px #dbeafe;
+            border-color: #1c4f8f;
+            box-shadow: 0 0 0 4px #e8f0fa;
         }
 
         .form-control-clean.mono {
@@ -284,8 +265,8 @@
 
         .field-hint {
             margin-top: 5px;
-            font-size: .7rem;
-            color: #6b7a73;
+            font-size:13px;
+            color: #56645e;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -320,22 +301,22 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: #f0fdf4;
-            color: #16a34a;
+            background: #e7f4ee;
+            color: #0f8a63;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .toggle-label {
-            font-size: .86rem;
+            font-size:14.5px;
             font-weight: 700;
             color: #14211c;
         }
 
         .toggle-desc {
-            font-size: .74rem;
-            color: #6b7a73;
+            font-size:13px;
+            color: #56645e;
             margin-top: 2px;
         }
 
@@ -375,7 +356,7 @@
         }
 
         input:checked + .slider {
-            background: #16a34a;
+            background: #0f8a63;
         }
 
         input:checked + .slider:before {
@@ -390,7 +371,7 @@
             width: 100%;
             border-radius: 12px;
             padding: 12px 16px;
-            font-size: .85rem;
+            font-size:14px;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -401,24 +382,24 @@
         }
 
         .btn-primary {
-            background: #2563eb;
+            background: #1c4f8f;
             color: white;
             border: none;
         }
 
         .btn-primary:hover {
-            background: #1d4ed8;
+            background: #1c4f8f;
             color: white;
         }
 
         .btn-secondary {
-            border: 1px solid #dbe2ea;
+            border: 1px solid #dfe5e2;
             background: white;
             color: #14211c;
         }
 
         .btn-secondary:hover {
-            background: #f6f8f7;
+            background: #f5f7f6;
             color: #14211c;
         }
 
@@ -438,8 +419,8 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            font-size: .82rem;
-            color: #6b7a73;
+            font-size:14px;
+            color: #56645e;
         }
 
         .topnav-actions {
@@ -452,7 +433,7 @@
             width: 40px;
             height: 40px;
             border-radius: 12px;
-            border: 1px solid #dbe2ea;
+            border: 1px solid #dfe5e2;
             background: white;
             display: flex;
             align-items: center;
@@ -470,9 +451,6 @@
                 padding: 0 12px !important;
             }
 
-            .topnav-burger {
-                display: flex;
-            }
 
             .topnav-breadcrumb .bc-hide {
                 display: none;
@@ -534,7 +512,7 @@
             .btn-primary,
             .btn-secondary {
                 height: 46px;
-                font-size: .9rem;
+                font-size:14.5px;
             }
         }
 
@@ -552,10 +530,6 @@
 
         <div class="topnav-breadcrumb">
 
-            <!-- Burger mobile -->
-            <button class="topnav-burger" id="adminBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
 
             <a style="color:var(--c-text-muted);text-decoration:none;">
                 <i class="fas fa-home"></i>
@@ -623,7 +597,7 @@
                 </span>
 
                 <span class="hero-badge hb-role">
-                    <i class="fas fa-shield-halved"></i>
+                    <i class="fas fa-user-shield"></i>
                     <?= $currentRole ?>
                 </span>
 
@@ -652,7 +626,7 @@
 
                         <div class="surface-header">
                             <div class="surface-title">
-                                <i class="fas fa-id-card" style="color:#2563eb;"></i>
+                                <i class="fas fa-id-card" style="color:#1c4f8f;"></i>
                                 Data Petugas
                             </div>
                         </div>
@@ -738,8 +712,8 @@
                             </div>
 
                             <div class="form-row full-width">
-                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
-                                    <i class="fas fa-shield-halved"></i>
+                                <div class="form-icon" style="background:#e8f0fa;color:#1c4f8f;">
+                                    <i class="fas fa-user-shield"></i>
                                 </div>
 
                                 <div class="form-field">
@@ -792,7 +766,7 @@
 
                         <div class="surface-header">
                             <div class="surface-title">
-                                <i class="fas fa-bolt" style="color:#f59e0b;"></i>
+                                <i class="fas fa-bolt" style="color:#b97a0a;"></i>
                                 Aksi
                             </div>
                         </div>
@@ -815,7 +789,7 @@
 
                         <div class="surface-header">
                             <div class="surface-title">
-                                <i class="fas fa-circle-info" style="color:#2563eb;"></i>
+                                <i class="fas fa-circle-info" style="color:#1c4f8f;"></i>
                                 Info Akun
                             </div>
                         </div>
@@ -831,7 +805,7 @@
                                 <div>
                                     <div class="form-label-inline">User ID</div>
 
-                                    <div style="font-size:.84rem;font-weight:700;color:#2563eb;font-family:monospace;">
+                                    <div style="font-size:14px;font-weight:700;color:#1c4f8f;font-family:monospace;">
                                         #<?= $user->id ?>
                                     </div>
                                 </div>
@@ -839,14 +813,14 @@
 
                             <div class="form-row" style="border-right:none;">
 
-                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
-                                    <i class="fas fa-shield-halved"></i>
+                                <div class="form-icon" style="background:#e8f0fa;color:#1c4f8f;">
+                                    <i class="fas fa-user-shield"></i>
                                 </div>
 
                                 <div>
                                     <div class="form-label-inline">Role Saat Ini</div>
 
-                                    <div style="font-size:.84rem;font-weight:700;color:#14211c;">
+                                    <div style="font-size:14px;font-weight:700;color:#14211c;">
                                         <?= $currentRole ?>
                                     </div>
                                 </div>
@@ -854,14 +828,14 @@
 
                             <div class="form-row" style="border-right:none;border-bottom:none;">
 
-                                <div class="form-icon" style="background:#eff6ff;color:#1e40af;">
+                                <div class="form-icon" style="background:#e8f0fa;color:#1c4f8f;">
                                     <i class="fas fa-calendar-plus"></i>
                                 </div>
 
                                 <div>
                                     <div class="form-label-inline">Terdaftar Sejak</div>
 
-                                    <div style="font-size:.84rem;font-weight:700;color:#14211c;">
+                                    <div style="font-size:14px;font-weight:700;color:#14211c;">
                                         <?= isset($user->created_at) ? date('d M Y', strtotime($user->created_at)) : '-' ?>
                                     </div>
                                 </div>
@@ -879,19 +853,6 @@
 
 <script>
 (function(){
-
-    /* ── Burger ── */
-    var burger = document.getElementById('adminBurger');
-
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-            }
-        });
-    }
 
     /* ── Sidebar collapse desktop ── */
     var sidebar = document.getElementById('adminSidebar');

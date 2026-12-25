@@ -676,7 +676,7 @@ select.form-input{
                 <div class="field">
                     <label for="security_question"><?= $this->lang->line('auth_security_question') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
-                        <i class="fas fa-shield-halved input-icon"></i>
+                        <i class="fas fa-user-shield input-icon"></i>
                         <select id="security_question" name="security_question" class="form-input" required>
                             <option value=""><?= $this->lang->line('auth_select_question') ?></option>
                             <option value="Siapa nama ibu kandung Anda?"><?= $this->lang->line('auth_sq_mother') ?></option>

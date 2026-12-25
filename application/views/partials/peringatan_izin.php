@@ -11,19 +11,19 @@ $maks  = 8;
 $lebih = count($peringatan) - $maks;
 ?>
 <style>
-    .pz-card { background:#fff; border:1px solid #fde68a; border-left:4px solid #d97706; border-radius:14px; padding:18px 20px; margin:0 0 20px; }
-    .pz-head { display:flex; align-items:center; gap:10px; font-weight:700; color:#92400e; margin-bottom:10px; }
-    .pz-head small { font-weight:500; color:#a16207; }
+    .pz-card { background:#fff; border:1px solid #efd596; border-radius:12px; padding:18px 20px; margin:0 0 20px; }
+    .pz-head { display:flex; align-items:center; gap:10px; font-weight:700; color:#7a4d00; margin-bottom:10px; }
+    .pz-head small { font-weight:500; color:#7a4d00; }
     .pz-list { list-style:none; margin:0; padding:0; }
-    .pz-list li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:9px 0; border-top:1px solid #fef3c7; font-size:.9rem; }
+    .pz-list li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:9px 0; border-top:1px solid #fdf3dc; font-size:14.5px; }
     .pz-list li:first-child { border-top:0; }
     .pz-nama { font-weight:600; color:#1f2937; text-decoration:none; }
     .pz-nama:hover { text-decoration:underline; }
-    .pz-dok { color:#6b7280; }
-    .pz-badge { margin-left:auto; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap; }
-    .pz-habis { background:#fee2e2; color:#b91c1c; }
-    .pz-dekat { background:#ffedd5; color:#c2410c; }
-    .pz-nanti { background:#fef9c3; color:#a16207; }
+    .pz-dok { color:#56645e; }
+    .pz-badge { margin-left:auto; padding:3px 10px; border-radius:999px; font-size:14px; font-weight:700; white-space:nowrap; }
+    .pz-habis { background:#fcebea; color:#a32019; }
+    .pz-dekat { background:#ffedd5; color:#7a4d00; }
+    .pz-nanti { background:#fdf3dc; color:#7a4d00; }
 </style>
 <div class="pz-card" role="region" aria-label="Dokumen TKA akan habis">
     <div class="pz-head">
@@ -48,6 +48,6 @@ $lebih = count($peringatan) - $maks;
         <?php endforeach; ?>
     </ul>
     <?php if ($lebih > 0): ?>
-    <div class="pz-dok" style="margin-top:8px;font-size:.85rem;"><?= sprintf($this->lang->line('pz_more') ?: '+ %d dokumen lainnya', $lebih) ?></div>
+    <div class="pz-dok" style="margin-top:8px;font-size:14px;"><?= sprintf($this->lang->line('pz_more') ?: '+ %d dokumen lainnya', $lebih) ?></div>
     <?php endif; ?>
 </div>

@@ -31,7 +31,7 @@
             width: 100%; padding: 7px 12px 7px 30px;
             border: 1px solid var(--c-border-strong); border-radius: var(--r-md);
             background: var(--c-surface); font-family: var(--font-body);
-            font-size: 0.78rem; color: var(--c-text); outline: none;
+            font-size:14px; color: var(--c-text); outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
         }
         .filter-input:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-glow); }
@@ -39,7 +39,7 @@
         .filter-select {
             padding: 7px 28px 7px 10px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-md); background: var(--c-surface);
-            font-family: var(--font-body); font-size: 0.78rem; color: var(--c-text);
+            font-family: var(--font-body); font-size:14px; color: var(--c-text);
             outline: none; appearance: none; cursor: pointer;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 9px center;
@@ -49,7 +49,7 @@
         .filter-date {
             padding: 7px 10px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-md); background: var(--c-surface);
-            font-family: var(--font-body); font-size: 0.78rem; color: var(--c-text);
+            font-family: var(--font-body); font-size:14px; color: var(--c-text);
             outline: none; transition: border-color 0.15s;
         }
         .filter-date:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-glow); }
@@ -57,7 +57,7 @@
             display: inline-flex; align-items: center; gap: 5px;
             padding: 7px 14px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-md); background: var(--c-surface);
-            font-family: var(--font-body); font-size: 0.75rem; font-weight: 500;
+            font-family: var(--font-body); font-size:13px; font-weight: 500;
             color: var(--c-text-mid); cursor: pointer; white-space: nowrap;
             transition: background 0.12s, color 0.12s;
         }
@@ -67,18 +67,18 @@
         .filter-active-bar {
             display: none; flex-wrap: wrap; gap: 6px; align-items: center;
             padding: 8px 20px; border-bottom: 1px solid var(--c-border);
-            background: var(--c-primary-light); font-size: 0.72rem; color: var(--c-primary);
+            background: var(--c-primary-light); font-size:13px; color: var(--c-primary);
         }
         .filter-active-bar.visible { display: flex; }
         .filter-tag {
             display: inline-flex; align-items: center; gap: 5px;
-            background: white; border: 1px solid #b2d9ce;
+            background: white; border: 1px solid #b5dccb;
             padding: 2px 8px; border-radius: 20px;
-            font-size: 0.68rem; font-weight: 600; color: var(--c-primary);
+            font-size:13px; font-weight: 600; color: var(--c-primary);
         }
         .filter-tag-remove {
             background: none; border: none; padding: 0;
-            cursor: pointer; color: var(--c-primary); font-size: 9px; line-height: 1;
+            cursor: pointer; color: var(--c-primary); font-size:13px; line-height: 1;
         }
 
         /* ── Stats row ── */
@@ -92,31 +92,31 @@
         }
         .log-stat-item:last-child { border-right: none; }
         .lsi-val { font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; color: var(--c-text); line-height: 1; margin-bottom: 3px; }
-        .lsi-lbl { font-size: 0.65rem; font-weight: 600; color: var(--c-text-muted); }
+        .lsi-lbl { font-size:13px; font-weight: 600; color: var(--c-text-muted); }
 
         /* ── Action badges ── */
         .action-badge {
             display: inline-flex; align-items: center; gap: 5px;
             padding: 3px 9px; border-radius: var(--r-sm);
-            font-size: 0.67rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             font-family: var(--font-head); letter-spacing: 0.02em; white-space: nowrap;
         }
         .action-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-        .ab-approve { background: #ecfdf5; color: #065f46; }
-        .ab-approve::before { background: #10b981; }
-        .ab-reject  { background: #fff1f2; color: #9f1239; }
-        .ab-reject::before  { background: #f43f5e; }
-        .ab-edit    { background: #eff6ff; color: #1e40af; }
-        .ab-edit::before    { background: #3b82f6; }
-        .ab-export  { background: #eff6ff; color: #1e3a8a; }
-        .ab-export::before  { background: #8b5cf6; }
+        .ab-approve { background: #e7f4ee; color: #0a6847; }
+        .ab-approve::before { background: #0f8a63; }
+        .ab-reject  { background: #fcebea; color: #a32019; }
+        .ab-reject::before  { background: #c5352c; }
+        .ab-edit    { background: #e8f0fa; color: #1c4f8f; }
+        .ab-edit::before    { background: #2f6db5; }
+        .ab-export  { background: #e8f0fa; color: #1c4f8f; }
+        .ab-export::before  { background: #2f6db5; }
         .ab-default { background: #eef2f0; color: #3d4b45; }
-        .ab-default::before { background: #8e9b95; }
+        .ab-default::before { background: #66736d; }
 
         /* ── Target pill ── */
         .target-pill {
             display: inline-flex; align-items: center; gap: 5px;
-            font-size: 0.72rem; color: var(--c-text-mid);
+            font-size:13px; color: var(--c-text-mid);
             background: var(--c-surface-2); border: 1px solid var(--c-border);
             padding: 2px 8px; border-radius: var(--r-sm);
         }
@@ -124,7 +124,7 @@
 
         /* ── IP code ── */
         .ip-code {
-            font-family: 'Courier New', monospace; font-size: 0.72rem;
+            font-family: 'Courier New', monospace; font-size:13px;
             color: var(--c-text-muted); background: var(--c-surface-2);
             border: 1px solid var(--c-border); padding: 2px 7px; border-radius: var(--r-sm);
         }
@@ -138,8 +138,8 @@
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0; font-family: var(--font-head);
         }
-        .admin-name { font-size: 0.8rem; font-weight: 600; color: var(--c-text); }
-        .admin-id   { font-size: 0.67rem; color: var(--c-text-muted); }
+        .admin-name { font-size:14px; font-weight: 600; color: var(--c-text); }
+        .admin-id   { font-size:13px; color: var(--c-text-muted); }
 
         /* ── No result ── */
         .no-result-row td { text-align: center; padding: 48px 20px !important; color: var(--c-text-muted); }
@@ -151,24 +151,24 @@
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 10px; background: var(--c-surface-2);
         }
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
         .paging-controls { display: flex; align-items: center; gap: 4px; }
         .page-btn {
             display: inline-flex; align-items: center; justify-content: center;
             min-width: 30px; height: 30px; padding: 0 8px;
             border: 1px solid var(--c-border-strong); border-radius: var(--r-sm);
             background: var(--c-surface); font-family: var(--font-body);
-            font-size: 0.75rem; font-weight: 500; color: var(--c-text-mid);
+            font-size:13px; font-weight: 500; color: var(--c-text-mid);
             cursor: pointer; transition: all 0.12s; user-select: none;
         }
         .page-btn:hover:not(:disabled):not(.active) { background: var(--c-primary-light); border-color: var(--c-primary); color: var(--c-primary); }
         .page-btn.active { background: var(--c-primary); border-color: var(--c-primary); color: white; font-weight: 700; }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--c-text-muted); }
+        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size:13px; color: var(--c-text-muted); }
         .per-page-select {
             padding: 3px 22px 3px 8px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-sm); background: var(--c-surface);
-            font-size: 0.72rem; color: var(--c-text); outline: none; appearance: none;
+            font-size:13px; color: var(--c-text); outline: none; appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
         }
@@ -178,29 +178,18 @@
             display: inline-flex; align-items: center; gap: 6px;
             padding: 7px 14px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-md); background: var(--c-surface);
-            font-family: var(--font-body); font-size: 0.78rem; font-weight: 500;
+            font-family: var(--font-body); font-size:14px; font-weight: 500;
             color: var(--c-text-mid); cursor: pointer; text-decoration: none;
             transition: background 0.12s;
         }
         .btn-refresh:hover { background: var(--c-surface-2); color: var(--c-text); }
 
-        /* ── Hamburger ── */
-        .btn-hamburger {
-            display: none;
-            width: 36px; height: 36px; border-radius: 9px;
-            border: 1px solid var(--c-border); background: var(--c-surface);
-            align-items: center; justify-content: center;
-            color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* ══════════════════════════════════════════
            MOBILE  ≤ 768px
         ══════════════════════════════════════════ */
         @media (max-width: 768px) {
 
-            .btn-hamburger { display: flex; }
 
             /* Topnav */
             .topnav { padding: 0 14px; gap: 10px; }
@@ -227,7 +216,7 @@
             .log-stats::-webkit-scrollbar { display: none; }
             .log-stat-item { flex: 0 0 auto; min-width: 80px; padding: 10px 12px; }
             .lsi-val { font-size: 1.1rem; }
-            .lsi-lbl { font-size: 0.58rem; }
+            .lsi-lbl { font-size:13px; }
 
             /* Filter bar — vertikal */
             .filter-bar {
@@ -235,10 +224,10 @@
                 padding: 12px 14px; gap: 8px;
             }
             .filter-input-wrap { min-width: 100%; }
-            .filter-input   { font-size: 0.84rem; padding: 9px 12px 9px 30px; }
-            .filter-select  { width: 100%; font-size: 0.82rem; padding: 9px 28px 9px 10px; }
-            .filter-date    { width: 100%; font-size: 0.82rem; padding: 9px 10px; }
-            .btn-reset-filter { width: 100%; justify-content: center; padding: 9px 14px; font-size: 0.8rem; }
+            .filter-input   { font-size:14px; padding: 9px 12px 9px 30px; }
+            .filter-select  { width: 100%; font-size:14px; padding: 9px 28px 9px 10px; }
+            .filter-date    { width: 100%; font-size:14px; padding: 9px 10px; }
+            .btn-reset-filter { width: 100%; justify-content: center; padding: 9px 14px; font-size:14px; }
 
             /* Filter active bar */
             .filter-active-bar { padding: 8px 14px; }
@@ -258,11 +247,11 @@
                 row-gap: 0;
                 column-gap: 10px;
                 padding: 14px;
-                border-bottom: 1px solid #f0f3f6;
+                border-bottom: 1px solid #dfe5e2;
                 transition: background .12s;
             }
             .data-table tbody tr:last-child { border-bottom: none; }
-            .data-table tbody tr:hover { background: #fafcfc; }
+            .data-table tbody tr:hover { background: #f5f7f6; }
 
             .data-table tbody td { display: block; padding: 0; border: none; }
 
@@ -276,7 +265,7 @@
             }
             /* Tambahkan waktu di bawah admin-id */
             .admin-time {
-                font-size: 0.65rem; color: var(--c-text-muted);
+                font-size:13px; color: var(--c-text-muted);
                 display: block; margin-top: 1px;
             }
 
@@ -285,14 +274,14 @@
                 grid-column: 2; grid-row: 1;
                 align-self: center; justify-self: end;
             }
-            .action-badge { font-size: 0.66rem; padding: 4px 9px; }
+            .action-badge { font-size:13px; padding: 4px 9px; }
 
             /* Kolom Deskripsi — row 2 full width */
             .data-table tbody td:nth-child(5) {
                 grid-column: 1 / -1; grid-row: 2;
-                font-size: 0.78rem; color: var(--c-text-mid); line-height: 1.55;
+                font-size:14px; color: var(--c-text-mid); line-height: 1.55;
                 padding: 7px 0 8px;
-                border-bottom: 1px dashed #edf0f4;
+                border-bottom: 1px dashed #dfe5e2;
                 margin-bottom: 8px;
             }
 
@@ -308,8 +297,8 @@
                 justify-self: end; align-self: center;
             }
 
-            .target-pill { font-size: 0.68rem; padding: 3px 8px; }
-            .ip-code     { font-size: 0.65rem; padding: 2px 6px; }
+            .target-pill { font-size:13px; padding: 3px 8px; }
+            .ip-code     { font-size:13px; padding: 2px 6px; }
 
             /* Pagination */
             .paging-wrap {
@@ -339,9 +328,6 @@
 
     <header class="topnav">
         <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-hamburger" id="btnHamburger" type="button" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <div class="topnav-breadcrumb">
                 <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;"><i class="fas fa-home"></i></a>
                 <i class="fas fa-chevron-right" style="font-size:8px;"></i>
@@ -373,12 +359,12 @@
                     <i class="fas fa-clock-rotate-left"></i>
                     Riwayat Aktivitas
                     <?php if(!empty($logs)): ?>
-                        <span style="background:var(--c-primary-light); color:var(--c-primary); padding:2px 8px; border-radius:20px; font-size:0.67rem;">
+                        <span style="background:var(--c-primary-light); color:var(--c-primary); padding:2px 8px; border-radius:20px; font-size:13px;">
                             <?= count($logs) ?> entri
                         </span>
                     <?php endif; ?>
                 </div>
-                <div style="font-size:0.72rem; color:var(--c-text-muted);" id="resultCount"></div>
+                <div style="font-size:13px; color:var(--c-text-muted);" id="resultCount"></div>
             </div>
 
             <!-- Stats row -->
@@ -402,20 +388,20 @@
                     <div class="lsi-lbl">Total</div>
                 </div>
                 <div class="log-stat-item">
-                    <div class="lsi-val" style="color:#065f46;"><?= $cnt_approve ?></div>
-                    <div class="lsi-lbl" style="color:#10b981;">Approve</div>
+                    <div class="lsi-val" style="color:#0a6847;"><?= $cnt_approve ?></div>
+                    <div class="lsi-lbl" style="color:#0f8a63;">Approve</div>
                 </div>
                 <div class="log-stat-item">
-                    <div class="lsi-val" style="color:#9f1239;"><?= $cnt_reject ?></div>
-                    <div class="lsi-lbl" style="color:#f43f5e;">Reject</div>
+                    <div class="lsi-val" style="color:#a32019;"><?= $cnt_reject ?></div>
+                    <div class="lsi-lbl" style="color:#c5352c;">Reject</div>
                 </div>
                 <div class="log-stat-item">
-                    <div class="lsi-val" style="color:#1e40af;"><?= $cnt_edit ?></div>
-                    <div class="lsi-lbl" style="color:#3b82f6;">Edit</div>
+                    <div class="lsi-val" style="color:#1c4f8f;"><?= $cnt_edit ?></div>
+                    <div class="lsi-lbl" style="color:#2f6db5;">Edit</div>
                 </div>
                 <div class="log-stat-item">
-                    <div class="lsi-val" style="color:#1e3a8a;"><?= $cnt_export ?></div>
-                    <div class="lsi-lbl" style="color:#8b5cf6;">Export</div>
+                    <div class="lsi-val" style="color:#1c4f8f;"><?= $cnt_export ?></div>
+                    <div class="lsi-lbl" style="color:#2f6db5;">Export</div>
                 </div>
             </div>
             <?php endif; ?>
@@ -441,7 +427,7 @@
 
             <!-- Active filter tags -->
             <div class="filter-active-bar" id="filterActiveBar">
-                <span style="font-size:0.68rem; font-weight:600; color:var(--c-primary);">
+                <span style="font-size:13px; font-weight:600; color:var(--c-primary);">
                     <i class="fas fa-filter" style="font-size:9px;"></i> Filter aktif:
                 </span>
                 <span id="filterTagSearch" class="filter-tag" style="display:none;">
@@ -479,8 +465,8 @@
                             <tr class="no-result-row">
                                 <td colspan="6">
                                     <div class="no-result-icon"><i class="fas fa-clock-rotate-left"></i></div>
-                                    <div style="font-size:0.88rem; font-weight:600; color:var(--c-text); margin-bottom:4px;">Belum ada aktivitas</div>
-                                    <div style="font-size:0.78rem;">Log aktivitas admin akan muncul di sini.</div>
+                                    <div style="font-size:14.5px; font-weight:600; color:var(--c-text); margin-bottom:4px;">Belum ada aktivitas</div>
+                                    <div style="font-size:14px;">Log aktivitas admin akan muncul di sini.</div>
                                 </td>
                             </tr>
                         <?php else: ?>
@@ -530,7 +516,7 @@
                                 </td>
                                 <!-- Kolom 5: Deskripsi -->
                                 <td style="max-width:280px;">
-                                    <div style="font-size:0.79rem; color:var(--c-text-mid); line-height:1.5;">
+                                    <div style="font-size:14px; color:var(--c-text-mid); line-height:1.5;">
                                         <?= htmlspecialchars($log->description) ?>
                                     </div>
                                 </td>
@@ -548,8 +534,8 @@
             <!-- No result (JS) -->
             <div id="jsNoResult" style="display:none; padding:48px 20px; text-align:center; color:var(--c-text-muted);">
                 <div class="no-result-icon" style="margin:0 auto 12px;"><i class="fas fa-magnifying-glass"></i></div>
-                <div style="font-size:0.88rem; font-weight:600; color:var(--c-text); margin-bottom:4px;">Tidak ada hasil</div>
-                <div style="font-size:0.78rem;">Coba ubah kata kunci atau filter yang digunakan.</div>
+                <div style="font-size:14.5px; font-weight:600; color:var(--c-text); margin-bottom:4px;">Tidak ada hasil</div>
+                <div style="font-size:14px;">Coba ubah kata kunci atau filter yang digunakan.</div>
             </div>
 
             <!-- Pagination -->
@@ -577,33 +563,6 @@
 </div>
 
 <script>
-/* ── Hamburger ── */
-(function () {
-    function initHamburger() {
-        var btn = document.getElementById('btnHamburger');
-        if (!btn) return;
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-            } else {
-                /* Fallback langsung */
-                var sb = document.getElementById('adminSidebar');
-                var ov = document.getElementById('adminOverlay');
-                if (sb) sb.classList.add('mobile-open');
-                if (ov) ov.classList.add('show');
-                document.body.classList.add('body-no-scroll');
-            }
-        });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initHamburger);
-    } else {
-        initHamburger();
-    }
-})();
-
 /* ── admin-time: tampil hanya di mobile ── */
 (function () {
     function syncAdminTime() {

@@ -68,8 +68,10 @@ class Approval extends MY_Controller {
             show_error($this->lang->line('approval_status_invalid'), 403);
         }
 
+        $user = $this->User_model->get_by_id($tka->user_id);
         $this->load->view('approval/detail', $this->view_data([
             'tka'    => $tka,
+            'perusahaan_nama' => $user ? $user->perusahaan : '-',
             'berkas' => $this->Berkas_model->get_by_tka($tka->id),
             'logs'   => $this->Approval_log_model->get_by_tka($tka->id),
         ]));

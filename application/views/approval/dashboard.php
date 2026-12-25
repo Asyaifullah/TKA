@@ -40,9 +40,9 @@
             width: 4px;
             border-radius: var(--r-xl) 0 0 var(--r-xl);
         }
-        .astat-pending::before  { background: #f59e0b; }
-        .astat-approve::before  { background: #10b981; }
-        .astat-reject::before   { background: #f43f5e; }
+        .astat-pending::before  { background: #b97a0a; }
+        .astat-approve::before  { background: #0f8a63; }
+        .astat-reject::before   { background: #c5352c; }
 
         .astat-icon {
             width: 46px; height: 46px;
@@ -51,13 +51,13 @@
             font-size: 18px;
             flex-shrink: 0;
         }
-        .astat-pending .astat-icon  { background: #fffbeb; color: #d97706; }
-        .astat-approve .astat-icon  { background: #ecfdf5; color: #059669; }
-        .astat-reject  .astat-icon  { background: #fff1f2; color: #e11d48; }
+        .astat-pending .astat-icon  { background: #fdf3dc; color: #b97a0a; }
+        .astat-approve .astat-icon  { background: #e7f4ee; color: #0f8a63; }
+        .astat-reject  .astat-icon  { background: #fcebea; color: #c5352c; }
 
         .astat-body {}
         .astat-label {
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -70,9 +70,9 @@
             line-height: 1;
             letter-spacing: -0.04em;
         }
-        .astat-pending .astat-value  { color: #d97706; }
-        .astat-approve .astat-value  { color: #059669; }
-        .astat-reject  .astat-value  { color: #e11d48; }
+        .astat-pending .astat-value  { color: #b97a0a; }
+        .astat-approve .astat-value  { color: #0f8a63; }
+        .astat-reject  .astat-value  { color: #c5352c; }
 
         /* ── Charts row — 60/40 split ── */
         .charts-row {
@@ -105,7 +105,7 @@
         }
         .chart-title {
             font-family: var(--font-head);
-            font-size: 0.84rem;
+            font-size:14px;
             font-weight: 700;
             color: var(--c-text);
             display: flex;
@@ -131,7 +131,7 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 600;
             color: var(--c-primary);
             background: var(--c-primary-light);
@@ -141,7 +141,7 @@
             cursor: pointer;
             transition: background 0.15s;
         }
-        .btn-refresh:hover { background: #c5e8e1; }
+        .btn-refresh:hover { background: #b5dccb; }
 
         .donut-legend {
             display: flex;
@@ -156,11 +156,11 @@
             gap: 6px;
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 600;
         }
-        .donut-pill-approve { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-        .donut-pill-reject  { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+        .donut-pill-approve { background: #e7f4ee; color: #0a6847; border: 1px solid #b5dccb; }
+        .donut-pill-reject  { background: #fcebea; color: #a32019; border: 1px solid #f0bfbb; }
         .donut-dot { width: 7px; height: 7px; border-radius: 50%; }
 
         /* ── Table ── */
@@ -181,14 +181,14 @@
         }
         .table-title {
             font-family: var(--font-head);
-            font-size: 0.84rem;
+            font-size:14px;
             font-weight: 700;
             color: var(--c-text);
             display: flex; align-items: center; gap: 8px;
         }
         .table-title i { color: var(--c-primary); font-size: 13px; }
         .table-count {
-            font-size: 0.7rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             background: var(--c-primary-light);
             color: var(--c-primary);
             padding: 3px 10px;
@@ -199,7 +199,7 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.71rem;
+            font-size:13px;
             font-weight: 700;
             color: var(--c-primary);
             background: var(--c-primary-light);
@@ -232,7 +232,7 @@
             display: inline-flex; align-items: center; gap: 6px;
             background: var(--c-primary-light);
             color: var(--c-primary);
-            font-size: 0.73rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             padding: 5px 13px; border-radius: 20px;
             border: 1px solid rgba(8,116,86,0.15);
         }
@@ -248,34 +248,12 @@
             font-size: 22px;
             margin: 0 auto 14px;
         }
-        .empty-block h4 { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; color: var(--c-text); margin-bottom: 4px; }
-        .empty-block p  { font-size: 0.78rem; }
+        .empty-block h4 { font-family: var(--font-head); font-size:14.5px; font-weight: 700; color: var(--c-text); margin-bottom: 4px; }
+        .empty-block p  { font-size:14px; }
 
         /* ── Mobile menu toggle & overlay ── */
-        .mobile-menu-toggle {
-            display: none;
-            width: 36px; height: 36px;
-            border-radius: 9px;
-            border: 1px solid #dde5e1;
-            background: #fff;
-            align-items: center; justify-content: center;
-            color: #6b7a73; font-size: 15px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
 
-        .sidebar-overlay {
-            display: none;
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 999;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-        }
-        .sidebar-overlay.show { display: block; }
 
-        .body-no-scroll { overflow: hidden !important; }
 
         /* ════════════════════════════════════════
            MOBILE STYLES (≤ 768px)
@@ -284,7 +262,6 @@
             .charts-row { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .mobile-menu-toggle { display: flex; }
 
             /* Stat cards: 3 kolom ramping */
             .approval-stats {
@@ -300,12 +277,12 @@
                 border-radius: 12px;
             }
             .astat-icon { width: 38px; height: 38px; font-size: 15px; border-radius: 8px; }
-            .astat-label { font-size: 0.62rem; }
+            .astat-label { font-size:13px; }
             .astat-value { font-size: 1.55rem; }
 
             .charts-row { gap: 12px; margin-bottom: 16px; }
             .chart-head { padding: 12px 16px; }
-            .chart-title { font-size: 0.78rem; }
+            .chart-title { font-size:14px; }
             .chart-body { padding: 14px; }
             .chart-canvas-wrap { height: 200px; }
 
@@ -326,10 +303,10 @@
                 gap: 8px;
                 margin-top: 0;
             }
-            .donut-pill { font-size: 0.75rem; padding: 5px 12px; }
+            .donut-pill { font-size:13px; padding: 5px 12px; }
 
             .table-head { padding: 12px 16px; }
-            .table-title { font-size: 0.8rem; }
+            .table-title { font-size:14px; }
 
             /* Table → Card list */
             .data-table thead { display: none; }
@@ -348,7 +325,7 @@
                 display: block;
                 padding: 0;
                 border: none;
-                font-size: 0.82rem;
+                font-size:14px;
             }
             .data-table td.cell-no { display: none; }
 
@@ -359,11 +336,11 @@
                 display: flex; align-items: center; gap: 9px;
             }
             .data-table td[data-label="Perusahaan"] .cell-name {
-                font-size: 0.86rem; font-weight: 700;
+                font-size:14.5px; font-weight: 700;
             }
 
             .data-table td[data-label="Nama TKA"] {
-                font-size: 0.78rem;
+                font-size:14px;
                 color: var(--c-text-muted);
                 margin-bottom: 4px;
                 padding-left: 41px;
@@ -380,8 +357,8 @@
                 padding-left: 41px;
                 margin-bottom: 10px;
             }
-            .cell-date-main { font-size: 0.75rem; }
-            .cell-date-sub  { font-size: 0.68rem; }
+            .cell-date-main { font-size:13px; }
+            .cell-date-sub  { font-size:13px; }
 
             .data-table td[data-label="Aksi"] {
                 padding-left: 0;
@@ -392,7 +369,7 @@
                 justify-content: center;
                 width: 100%;
                 padding: 9px 0;
-                font-size: 0.78rem;
+                font-size:14px;
                 border-radius: 8px;
             }
         }
@@ -401,7 +378,7 @@
             .approval-stats { gap: 8px; }
             .astat { padding: 12px 10px 10px; }
             .astat-value { font-size: 1.35rem; }
-            .astat-label { font-size: 0.58rem; }
+            .astat-label { font-size:13px; }
             .astat-icon { width: 32px; height: 32px; font-size: 13px; }
         }
     </style>
@@ -483,7 +460,7 @@
                     <div class="chart-canvas-wrap">
                         <canvas id="barChart"></canvas>
                     </div>
-                    <div style="text-align:center; margin-top:10px; font-size:0.68rem; color:var(--c-text-muted);">
+                    <div style="text-align:center; margin-top:10px; font-size:13px; color:var(--c-text-muted);">
                         <i class="fas fa-hand-pointer" style="font-size:9px;"></i>
                         <?= $this->lang->line('dash_appr_click_bar') ?>
                     </div>
@@ -503,15 +480,15 @@
                     </div>
                     <div class="donut-legend">
                         <span class="donut-pill donut-pill-approve">
-                            <span class="donut-dot" style="background:#10b981;"></span>
+                            <span class="donut-dot" style="background:#0f8a63;"></span>
                             <?= $this->lang->line('dash_appr_approved') ?> <?= $total_approved ?>
                         </span>
                         <span class="donut-pill donut-pill-reject">
-                            <span class="donut-dot" style="background:#f43f5e;"></span>
+                            <span class="donut-dot" style="background:#c5352c;"></span>
                             <?= $this->lang->line('dash_appr_rejected') ?> <?= $total_rejected ?>
                         </span>
                     </div>
-                    <div style="text-align:center; margin-top:8px; font-size:0.68rem; color:var(--c-text-muted);">
+                    <div style="text-align:center; margin-top:8px; font-size:13px; color:var(--c-text-muted);">
                         <i class="fas fa-hand-pointer" style="font-size:9px;"></i>
                         <?= $this->lang->line('dash_appr_click_slice') ?>
                     </div>
@@ -579,9 +556,8 @@
         </div>
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
@@ -599,9 +575,7 @@ const total     = pieData[0] + pieData[1];
     const ctx = document.getElementById('barChart')?.getContext('2d');
     if (!ctx) return;
 
-    const grad = ctx.createLinearGradient(0, 0, 0, 260);
-    grad.addColorStop(0, 'rgba(8,116,86,0.85)');
-    grad.addColorStop(1, 'rgba(8,116,86,0.45)');
+    const grad = '#087456';
 
     barChart = new Chart(ctx, {
         type: 'bar',
@@ -616,7 +590,7 @@ const total     = pieData[0] + pieData[1];
                 borderRadius: 7,
                 borderSkipped: false,
                 barPercentage: 0.6,
-                hoverBackgroundColor: '#145c44',
+                hoverBackgroundColor: '#0a6847',
             }]
         },
         options: {
@@ -625,9 +599,9 @@ const total     = pieData[0] + pieData[1];
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#0f1923',
+                    backgroundColor: '#14211c',
                     titleColor: '#fff',
-                    bodyColor: '#8e9b95',
+                    bodyColor: '#66736d',
                     padding: 10,
                     cornerRadius: 8,
                     callbacks: {
@@ -638,7 +612,7 @@ const total     = pieData[0] + pieData[1];
                     anchor: 'end',
                     align: 'top',
                     color: '#087456',
-                    font: { weight: 'bold', size: 11, family: "'DM Sans', sans-serif" },
+                    font: { weight: 'bold', size: 12, family: "'DM Sans', sans-serif" },
                     formatter: v => v > 0 ? v : ''
                 }
             },
@@ -656,16 +630,16 @@ const total     = pieData[0] + pieData[1];
                     border: { display: false },
                     ticks: {
                         precision: 0,
-                        font: { size: 10, family: "'DM Sans', sans-serif" },
-                        color: '#8e9b95'
+                        font: { size: 12, family: "'DM Sans', sans-serif" },
+                        color: '#66736d'
                     }
                 },
                 x: {
                     grid: { display: false },
                     border: { display: false },
                     ticks: {
-                        font: { size: 10, family: "'DM Sans', sans-serif" },
-                        color: '#8e9b95'
+                        font: { size: 12, family: "'DM Sans', sans-serif" },
+                        color: '#66736d'
                     }
                 }
             }
@@ -692,7 +666,7 @@ const total     = pieData[0] + pieData[1];
             c.textBaseline = 'middle';
             c.fillText(total, mx, my - 8);
             c.font = '10px "DM Sans", sans-serif';
-            c.fillStyle = '#8e9b95';
+            c.fillStyle = '#66736d';
             c.fillText('Total', mx, my + 12);
             c.restore();
         }
@@ -704,7 +678,7 @@ const total     = pieData[0] + pieData[1];
             labels: ['<?= $this->lang->line('dash_appr_approved') ?>', '<?= $this->lang->line('dash_appr_rejected') ?>'],
             datasets: [{
                 data: pieData,
-                backgroundColor: ['#10b981', '#f43f5e'],
+                backgroundColor: ['#0f8a63', '#c5352c'],
                 borderColor: 'white',
                 borderWidth: 3,
                 hoverOffset: 8,
@@ -718,9 +692,9 @@ const total     = pieData[0] + pieData[1];
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#0f1923',
+                    backgroundColor: '#14211c',
                     titleColor: '#fff',
-                    bodyColor: '#8e9b95',
+                    bodyColor: '#66736d',
                     padding: 10,
                     cornerRadius: 8,
                     callbacks: {
@@ -758,95 +732,6 @@ document.getElementById('refreshChartBtn')?.addEventListener('click', function()
         })
         .catch(e => console.warn(e))
         .finally(() => icon.classList.remove('fa-spin'));
-});
-
-/* Sidebar Collapse + Mobile Hamburger */
-$(document).ready(function() {
-
-    var $sidebar = $('#approvalSidebar');
-    var $toggleBtn = $('#approvalSidebarToggle');
-    var $toggleLabel = $toggleBtn.find('.sb-toggle-label');
-
-    function applyCollapse(isCollapsed) {
-        $sidebar.toggleClass('collapsed', isCollapsed);
-        $toggleLabel.text(isCollapsed ? 'Buka Sidebar' : 'Tutup Sidebar');
-        localStorage.setItem('approvalSidebarCollapsed', isCollapsed ? '1' : '0');
-    }
-
-    var savedState = localStorage.getItem('approvalSidebarCollapsed');
-    if (savedState === '1' && $(window).width() > 768) {
-        applyCollapse(true);
-    }
-
-    $toggleBtn.on('click', function(e) {
-        e.preventDefault();
-        var isNowCollapsed = !$sidebar.hasClass('collapsed');
-        applyCollapse(isNowCollapsed);
-    });
-
-    function ensureMobileElements() {
-        if ($(window).width() <= 768) {
-            if ($('.mobile-menu-toggle').length === 0) {
-                $('.topnav').prepend(
-                    '<button class="mobile-menu-toggle" aria-label="Buka Menu">' +
-                    '<i class="fas fa-bars"></i></button>'
-                );
-            }
-            if ($('.sidebar-overlay').length === 0) {
-                $('body').append('<div class="sidebar-overlay"></div>');
-            }
-        }
-    }
-
-    function openSidebar() {
-        $sidebar.addClass('mobile-open');
-        $('.sidebar-overlay').addClass('show');
-        $('body').addClass('body-no-scroll');
-    }
-
-    function closeSidebar() {
-        $sidebar.removeClass('mobile-open');
-        $('.sidebar-overlay').removeClass('show');
-        $('body').removeClass('body-no-scroll');
-    }
-
-    ensureMobileElements();
-
-    $(document).on('click', '.mobile-menu-toggle', function(e) {
-        e.preventDefault();
-        openSidebar();
-    });
-
-    $(document).on('click', '.sidebar-overlay', function() {
-        closeSidebar();
-    });
-
-    $(document).on('click', '.sidebar .sb-link', function() {
-        if ($(window).width() <= 768) {
-            setTimeout(closeSidebar, 150);
-        }
-    });
-
-    var resizeDebounce;
-    $(window).on('resize', function() {
-        clearTimeout(resizeDebounce);
-        resizeDebounce = setTimeout(function() {
-            if ($(window).width() > 768) {
-                closeSidebar();
-                var saved = localStorage.getItem('approvalSidebarCollapsed');
-                if (saved === '1') {
-                    $sidebar.addClass('collapsed');
-                    $toggleLabel.text('Buka Sidebar');
-                } else {
-                    $sidebar.removeClass('collapsed');
-                    $toggleLabel.text('Tutup Sidebar');
-                }
-            } else {
-                ensureMobileElements();
-            }
-        }, 200);
-    });
-
 });
 </script>
 </body>

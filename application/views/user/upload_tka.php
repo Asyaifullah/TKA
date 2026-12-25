@@ -15,7 +15,7 @@
         ================================================================ */
         .form-label {
             display: block;
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 700;
             color: var(--c-text-muted);
             letter-spacing: 0.055em;
@@ -23,14 +23,14 @@
         }
         .form-label .opt {
             font-weight: 400;
-            font-size: 0.68rem;
+            font-size:13px;
             text-transform: none;
             letter-spacing: 0;
             color: #b8c8d8;
         }
         .form-label.required::after {
             content: " *";
-            color: #f43f5e;
+            color: #c5352c;
         }
 
         .form-input {
@@ -40,7 +40,7 @@
             border-radius: var(--r-md);
             background: var(--c-surface);
             font-family: var(--font-body);
-            font-size: 0.86rem;
+            font-size:14.5px;
             color: var(--c-text);
             outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
@@ -49,13 +49,13 @@
             border-color: var(--c-primary);
             box-shadow: 0 0 0 3px var(--c-primary-glow);
         }
-        .form-input::placeholder { color: #c0ccd8; }
+        .form-input::placeholder { color:#66736d; }
 
         .field-hint {
             display: flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.7rem;
+            font-size:13px;
             color: var(--c-text-muted);
             margin-top: 5px;
         }
@@ -68,7 +68,7 @@
             align-items: center;
             gap: 10px;
             font-family: var(--font-head);
-            font-size: 0.8rem;
+            font-size:14px;
             font-weight: 700;
             color: var(--c-text);
             padding: 14px 0 12px;
@@ -82,11 +82,11 @@
             font-size: 12px;
             flex-shrink: 0;
         }
-        .sec-icon-pdf   { background: #fff1f2; color: #dc2626; }
-        .sec-icon-img   { background: #eff6ff; color: #2563eb; }
+        .sec-icon-pdf   { background: #fcebea; color: #c5352c; }
+        .sec-icon-img   { background: #e8f0fa; color: #1c4f8f; }
         .doc-section-title .sec-note {
             margin-left: auto;
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 500;
             color: var(--c-text-muted);
             background: var(--c-surface-2);
@@ -107,15 +107,15 @@
             transition: all 0.18s;
             overflow: hidden;
         }
-        .file-zone:hover { border-color: var(--c-primary); background: #f0faf6; }
+        .file-zone:hover { border-color: var(--c-primary); background: #e7f4ee; }
         .file-zone.has-file {
             border-style: solid;
             border-color: var(--c-primary);
-            background: #f0faf6;
+            background: #e7f4ee;
         }
         .file-zone.error-zone {
-            border-color: #f43f5e !important;
-            background: #fff5f5 !important;
+            border-color: #c5352c !important;
+            background: #fcebea !important;
         }
         .file-zone input[type="file"] {
             position: absolute; inset: 0;
@@ -140,8 +140,8 @@
             flex-shrink: 0;
             transition: all 0.18s;
         }
-        .fz-badge-pdf  { background: #fff1f2; color: #dc2626; border: 1px solid #fecdd3; }
-        .fz-badge-img  { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+        .fz-badge-pdf  { background: #fcebea; color: #c5352c; border: 1px solid #f0bfbb; }
+        .fz-badge-img  { background: #e8f0fa; color: #1c4f8f; border: 1px solid #bcd2ec; }
         .file-zone.has-file .fz-badge-pdf,
         .file-zone.has-file .fz-badge-img {
             background: var(--c-primary);
@@ -150,14 +150,14 @@
         }
         .file-zone.error-zone .fz-badge-pdf,
         .file-zone.error-zone .fz-badge-img {
-            background: #fee2e2;
-            color: #dc2626;
-            border-color: #fecaca;
+            background: #fcebea;
+            color: #c5352c;
+            border-color: #f0bfbb;
         }
 
         .fz-body { flex: 1; min-width: 0; }
         .fz-name {
-            font-size: 0.8rem;
+            font-size:14px;
             font-weight: 600;
             color: var(--c-text);
             white-space: nowrap;
@@ -166,7 +166,7 @@
             margin-bottom: 2px;
         }
         .fz-sub {
-            font-size: 0.67rem;
+            font-size:13px;
             color: var(--c-text-muted);
         }
         .file-zone.has-file .fz-name { color: var(--c-primary); }
@@ -179,7 +179,7 @@
             background: var(--c-primary);
             color: white;
             display: flex; align-items: center; justify-content: center;
-            font-size: 9px;
+            font-size:13px;
             flex-shrink: 0;
             opacity: 0;
             transform: scale(0);
@@ -192,8 +192,8 @@
 
         /* Error message style */
         .invalid-feedback-custom {
-            font-size: 0.7rem;
-            color: #f43f5e;
+            font-size:13px;
+            color: #c5352c;
             margin-top: 6px;
             display: flex;
             align-items: center;
@@ -243,8 +243,8 @@
             border-color: var(--c-primary);
         }
         .img-preview-wrap.error-border {
-            border-color: #f43f5e !important;
-            background: #fff5f5;
+            border-color: #c5352c !important;
+            background: #fcebea;
         }
         .img-preview-placeholder {
             display: flex;
@@ -252,7 +252,7 @@
             align-items: center;
             gap: 6px;
             color: var(--c-text-muted);
-            font-size: 0.72rem;
+            font-size:13px;
             pointer-events: none;
             z-index: 1;
         }
@@ -270,7 +270,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.68rem;
+            font-size:13px;
             color: var(--c-text-muted);
             background: var(--c-surface-2);
             border: 1px solid var(--c-border);
@@ -331,10 +331,10 @@
         .ups-dot.active { background: var(--c-primary-light); color: var(--c-primary); border: 2px solid var(--c-primary); }
         .ups-dot.idle   { background: var(--c-border); color: var(--c-text-muted); }
         .ups-label {
-            font-size: 0.73rem; font-weight: 600;
+            font-size:13px; font-weight: 600;
             line-height: 1.2;
         }
-        .ups-label .ups-num  { color: var(--c-text-muted); font-size: 0.62rem; font-weight: 700; }
+        .ups-label .ups-num  { color: var(--c-text-muted); font-size:13px; font-weight: 700; }
         .ups-label .ups-text { color: var(--c-text); }
         .ups-line {
             flex: 1; height: 2px;
@@ -352,12 +352,12 @@
             display: flex;
             gap: 10px;
             align-items: flex-start;
-            background: #fff1f2;
-            border: 1px solid #fecdd3;
+            background: #fcebea;
+            border: 1px solid #f0bfbb;
             border-radius: var(--r-md);
             padding: 12px 14px;
-            font-size: 0.8rem;
-            color: #9f1239;
+            font-size:14px;
+            color: #a32019;
             margin-bottom: 20px;
         }
 
@@ -383,7 +383,7 @@
             padding: 0 28px;
             height: 44px;
             font-family: var(--font-body);
-            font-size: 0.86rem;
+            font-size:14.5px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -392,7 +392,7 @@
             transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
             box-shadow: 0 2px 12px rgba(8,116,86,0.28);
         }
-        .btn-submit:hover { background: #145c44; transform: translateY(-1px); box-shadow: 0 5px 18px rgba(8,116,86,0.36); }
+        .btn-submit:hover { background: #0a6847; transform: translateY(-1px); box-shadow: 0 5px 18px rgba(8,116,86,0.36); }
         .btn-submit:active { transform: translateY(0); }
 
         .btn-cancel {
@@ -403,7 +403,7 @@
             padding: 0 22px;
             height: 44px;
             font-family: var(--font-body);
-            font-size: 0.86rem;
+            font-size:14.5px;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -416,13 +416,13 @@
 
         /* Upload count indicator */
         .upload-counter {
-            font-size: 0.73rem;
+            font-size:13px;
             color: var(--c-text-muted);
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .upload-counter strong { color: var(--c-primary); font-family: var(--font-head); font-size: 0.85rem; }
+        .upload-counter strong { color: var(--c-primary); font-family: var(--font-head); font-size:14px; }
 
         /* ================================================================
            RESPONSIVE
@@ -671,9 +671,8 @@
             </form>
         </div>
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
     var lang_invalid_pdf = "<?= $this->lang->line('tka_js_invalid_pdf') ?: 'Tipe file tidak diizinkan. Harap unggah file PDF (.pdf)' ?>";
@@ -847,7 +846,7 @@ document.querySelectorAll('.file-zone').forEach(function(zone){
     zone.addEventListener('dragover', function(e){
         e.preventDefault();
         this.style.borderColor = 'var(--c-primary)';
-        this.style.background  = '#e6f5ef';
+        this.style.background  = '#e7f4ee';
     });
     zone.addEventListener('dragleave', function(){
         if (!this.classList.contains('has-file') && !this.classList.contains('error-zone')) {

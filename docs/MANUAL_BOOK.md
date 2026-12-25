@@ -186,7 +186,7 @@ Klik **ID / EN** di bagian atas untuk beralih Bahasa Indonesia ↔ English.
 5. Akun aktif; silakan login.
 
 ### 5.2 Mengajukan laporan TKA baru
-1. Menu **Data TKA** → **Upload TKA Baru**.
+1. Klik menu **Ajukan TKA Baru** (atau tombol **Upload Baru** di Dashboard).
 2. Isi **Nama TKA** (sesuai paspor, huruf kapital) dan unggah dokumen:
 
 | Dokumen              | Format    | Maks.  | Wajib?   |

@@ -12,26 +12,21 @@ $home = config_item('base_url') ?: '/';
 <title><?php echo strip_tags($heading); ?> - SITLAKEB TKA</title>
 <style>
     * { box-sizing: border-box; }
-    body {
-        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-        padding: 24px; background: #f6f8f7; color: #3d4b45;
-        font: 15px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    }
-    .box { width: 100%; max-width: 480px; background: #fff; border: 1px solid #dde5e1; border-radius: 12px; padding: 36px; }
-    .brand { font-size: 13px; font-weight: 700; color: #087456; margin: 0 0 20px; }
-    h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; color: #14211c; }
-    .msg p { margin: 0 0 8px; color: #6b7a73; }
-    a.btn {
-        display: inline-flex; align-items: center; height: 44px; margin-top: 20px; padding: 0 18px;
-        border-radius: 8px; background: #087456; color: #fff; font-weight: 700; text-decoration: none;
-    }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #f5f7f6; color: #3d4b45; font: 16px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .brand { background: #0e2b22; color: #fff; padding: 20px 32px; margin: 0; font-size: 17px; font-weight: 700; }
+    .brand span { display: block; color: #c9d8d2; font-size: 14px; font-weight: 400; }
+    main { width: 100%; max-width: 640px; margin: auto; padding: 48px 32px 96px; }
+    h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; letter-spacing: -.02em; color: #14211c; }
+    .msg p { margin: 0 0 8px; }
+    a.btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 22px; border-radius: 8px; background: #087456; color: #fff; font-weight: 600; text-decoration: none; }
     a.btn:hover { background: #06583f; }
-    a.btn:focus-visible { outline: 3px solid rgba(8,116,86,.35); outline-offset: 2px; }
+    a.btn:focus-visible { outline: 3px solid #2f8f73; outline-offset: 2px; }
+    @media (max-width: 480px) { .brand { padding: 16px 20px; } main { padding: 40px 20px 72px; } h1 { font-size: 28px; } }
 </style>
 </head>
 <body>
-    <main class="box">
-        <p class="brand">SITLAKEB TKA</p>
+    <p class="brand">SITLAKEB TKA<span>Dinas Tenaga Kerja Kota Bekasi</span></p>
+    <main>
         <h1><?php echo $heading; ?></h1>
         <div class="msg"><?php echo $message; ?></div>
         <a class="btn" href="<?php echo htmlspecialchars($home, ENT_QUOTES, 'UTF-8'); ?>">Kembali ke Beranda</a>
