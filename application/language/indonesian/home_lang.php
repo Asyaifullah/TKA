@@ -2,7 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 // Teks halaman Beranda (company profile) — views/home/index.php
-$lang['home_title'] = 'Beranda — SITLAKEB TKA';
+$lang['home_title'] = 'Beranda - SITLAKEB TKA';
 $lang['home_meta_desc'] = 'Layanan pelaporan Tenaga Kerja Asing (TKA) secara online oleh Dinas Tenaga Kerja Kota Bekasi.';
 $lang['home_nav_home'] = 'Beranda';
 $lang['home_nav_about'] = 'Tentang';

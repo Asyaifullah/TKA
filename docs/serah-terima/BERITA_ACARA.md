@@ -1,6 +1,6 @@
 # BERITA ACARA SERAH TERIMA APLIKASI
 
-**SITLAKEB TKA — Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing**<br>
+**SITLAKEB TKA, Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing**<br>
 Dinas Tenaga Kerja Kota Bekasi
 
 Nomor: ........................................

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('tka_btn_complete') ?: 'Lengkapi Detail' ?> — <?= isset($tka) && is_object($tka) ? htmlspecialchars($tka->nama_tka) : 'Error' ?></title>
+    <title><?= $this->lang->line('tka_btn_complete') ?: 'Lengkapi Detail' ?> - <?= isset($tka) && is_object($tka) ? htmlspecialchars($tka->nama_tka) : 'Error' ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -338,7 +338,7 @@
         <?php if($tka->status == 'DRAFT'): ?>
         <div class="info-strip">
             <i class="fas fa-info-circle"></i>
-            <span><?= $this->lang->line('tka_complete_info') ?: '<strong>Lengkapi semua data wajib (*)</strong> — setelah disimpan, pengajuan akan otomatis masuk ke antrian verifikasi.' ?></span>
+            <span><?= $this->lang->line('tka_complete_info') ?: '<strong>Lengkapi semua data wajib (*)</strong>. Setelah disimpan, pengajuan langsung masuk antrean pemeriksaan.' ?></span>
         </div>
         <?php endif; ?>
 
@@ -414,7 +414,7 @@
                                 <div class="field">
                                     <label class="form-label required"><?= $this->lang->line('tka_gender') ?: 'Jenis Kelamin' ?></label>
                                     <select name="jenis_kelamin" class="form-select" required>
-                                        <option value="">—</option>
+                                        <option value="">-</option>
                                         <option value="Laki-laki"><?= $this->lang->line('tka_male') ?: 'Laki-laki' ?></option>
                                         <option value="Perempuan"><?= $this->lang->line('tka_female') ?: 'Perempuan' ?></option>
                                     </select>
@@ -452,7 +452,7 @@
                                     <div class="field">
                                         <label class="form-label required"><?= $this->lang->line('tka_notif_type') ?: 'Jenis' ?></label>
                                         <select name="jenis_notifikasi" class="form-select" required>
-                                            <option value="">—</option>
+                                            <option value="">-</option>
                                             <option value="Baru"><?= $this->lang->line('tka_notif_new') ?: 'Baru' ?></option>
                                             <option value="Perpanjangan"><?= $this->lang->line('tka_notif_extend') ?: 'Perpanjangan' ?></option>
                                             <option value="Jangka Pendek"><?= $this->lang->line('tka_notif_short') ?: 'Jangka Pendek' ?></option>
@@ -475,7 +475,7 @@
                                     <div class="field">
                                         <label class="form-label required"><?= $this->lang->line('tka_dkp_paid') ?: 'Lunas DKP' ?></label>
                                         <select name="lunas_dkp" class="form-select" required>
-                                            <option value="">—</option>
+                                            <option value="">-</option>
                                             <option value="Lunas"><?= $this->lang->line('tka_paid') ?: 'Lunas' ?></option>
                                             <option value="Belum Lunas"><?= $this->lang->line('tka_not_paid') ?: 'Belum Lunas' ?></option>
                                         </select>

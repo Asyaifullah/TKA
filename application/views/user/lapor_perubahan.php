@@ -7,14 +7,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  */
 $csrf_name = $this->security->get_csrf_token_name();
 $csrf_hash = $this->security->get_csrf_hash();
-$tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', strtotime($v)) : '—'; };
+$tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', strtotime($v)) : '-'; };
 ?>
 <!DOCTYPE html>
 <html lang="<?= current_lang() == 'indonesian' ? 'id' : 'en' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lapor Perubahan TKA — SITLAKEB TKA</title>
+    <title>Lapor Perubahan TKA - SITLAKEB TKA</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -90,7 +90,7 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
                             <div class="lp-field">
                                 <label for="lokasi_kerja">Lokasi kerja baru *</label>
                                 <input class="form-input" type="text" id="lokasi_kerja" name="lokasi_kerja" maxlength="100" value="<?= e($tka->lokasi_kerja ?? '') ?>">
-                                <span class="now">Sekarang: <?= e($tka->lokasi_kerja ?: '—') ?></span>
+                                <span class="now">Sekarang: <?= e($tka->lokasi_kerja ?: '-') ?></span>
                             </div>
                             <div class="lp-field">
                                 <label for="alamat_tinggal">Alamat tinggal (bila berubah)</label>
@@ -132,7 +132,7 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
                                     <input class="form-input" type="date" id="tanggal_berhenti" name="tanggal_berhenti" max="<?= date('Y-m-d', strtotime('+31 days')) ?>"></div>
                                 <div class="lp-field"><label for="alasan_berhenti">Alasan *</label>
                                     <select class="form-select" id="alasan_berhenti" name="alasan_berhenti">
-                                        <option value="">— Pilih alasan —</option>
+                                        <option value="">Pilih alasan</option>
                                         <?php foreach (Mutasi_model::ALASAN_BERHENTI as $a): ?>
                                         <option value="<?= e($a) ?>"><?= e($a) ?></option>
                                         <?php endforeach; ?>
@@ -162,8 +162,8 @@ $tgl = function ($v) { return ! empty($v) && strtotime($v) > 0 ? date('d-m-Y', s
                     <div class="surface-header"><div class="surface-title"><i class="fas fa-id-card"></i> Data Saat Ini</div></div>
                     <div class="surface-body" style="padding:6px 18px 12px;">
                         <div class="lp-kv"><span>Nama TKA</span><span><?= e($tka->nama_tka) ?></span></div>
-                        <div class="lp-kv"><span>Jabatan</span><span><?= e($tka->jabatan ?: '—') ?></span></div>
-                        <div class="lp-kv"><span>Lokasi kerja</span><span><?= e($tka->lokasi_kerja ?: '—') ?></span></div>
+                        <div class="lp-kv"><span>Jabatan</span><span><?= e($tka->jabatan ?: '-') ?></span></div>
+                        <div class="lp-kv"><span>Lokasi kerja</span><span><?= e($tka->lokasi_kerja ?: '-') ?></span></div>
                         <div class="lp-kv"><span>Paspor s/d</span><span><?= $tgl($tka->passport_expiry ?? NULL) ?></span></div>
                         <div class="lp-kv"><span>KITAS s/d</span><span><?= $tgl($tka->kitas_expiry ?? NULL) ?></span></div>
                         <div class="lp-kv"><span>Notifikasi s/d</span><span><?= $tgl($tka->notifikasi_expiry ?? NULL) ?></span></div>

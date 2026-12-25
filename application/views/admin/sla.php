@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pengaturan SLA — Admin TKA</title>
+    <title>Pengaturan SLA - Admin TKA</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -338,7 +338,7 @@
                 </div>
                 <div>
                     <div class="summary-label"><?= $cfg['short'] ?></div>
-                    <div class="summary-value" id="summary-val-<?= $lv ?>"><?= $s ? $s->sla_jam.'j' : '—' ?></div>
+                    <div class="summary-value" id="summary-val-<?= $lv ?>"><?= $s ? $s->sla_jam.'j' : '-' ?></div>
                 </div>
             </div>
             <?php endforeach; ?>
@@ -419,7 +419,7 @@
                                            value="<?= $s ? $s->reminder_jam : '' ?>"
                                            class="form-control"
                                            min="0"
-                                           placeholder="—">
+                                           placeholder="-">
                                     <span class="sla-unit">jam</span>
                                 </div>
                                 <div class="sla-hint">Kosongkan = tanpa pengingat</div>
@@ -485,7 +485,7 @@
 /* ── Live update summary ── */
 function updateSummary(level, val) {
     var valEl = document.getElementById('summary-val-' + level);
-    if (valEl) valEl.textContent = val ? val + 'j' : '—';
+    if (valEl) valEl.textContent = val ? val + 'j' : '-';
     var hint = document.getElementById('hint-' + level);
     if (hint) hint.textContent = val ? '≈ ' + (Math.round(val / 24 * 10) / 10) + ' hari kerja' : '';
 }

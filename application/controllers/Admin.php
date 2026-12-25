@@ -178,7 +178,7 @@ class Admin extends MY_Controller
         $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT), 'session_token' => NULL]);
         $this->_log('RESET_PASSWORD', 'user', $id, "Reset password perusahaan {$user->perusahaan}");
         $this->session->set_flashdata('success', 'Password <strong>' . e($user->perusahaan) . '</strong> direset. '
-            . 'Password sementara: <code>' . e($temp) . '</code> — sampaikan secara langsung/aman dan minta segera diganti.');
+            . 'Password sementara: <code>' . e($temp) . '</code>. Sampaikan langsung ke pemilik akun dan minta segera diganti.');
         redirect('admin/manage_users');
     }
 
@@ -293,7 +293,7 @@ class Admin extends MY_Controller
         $this->User_model->update_user($id, ['password' => password_hash($temp, PASSWORD_DEFAULT), 'session_token' => NULL]);
         $this->_log('RESET_OFFICER_PASSWORD', 'user', $id, "Reset password petugas {$user->nama}");
         $this->session->set_flashdata('success', 'Password <strong>' . e($user->nama) . '</strong> direset. '
-            . 'Password sementara: <code>' . e($temp) . '</code> — sampaikan secara aman dan minta segera diganti.');
+            . 'Password sementara: <code>' . e($temp) . '</code>. Sampaikan langsung ke pemilik akun dan minta segera diganti.');
         redirect('admin/manage_officers');
     }
 
@@ -422,7 +422,7 @@ class Admin extends MY_Controller
         ]));
         $this->load->library('pemberitahuan');
         $this->pemberitahuan->ke_user($tka->user_id, 'Nomor Surat Telah Ditentukan',
-            "Nomor surat untuk TKA {$tka->nama_tka} telah siap. Silakan download surat.",
+            "Nomor surat untuk TKA {$tka->nama_tka} sudah diisi. Suratnya bisa diunduh sekarang.",
             "user/detail/$tka_id", 'approval', ['wa' => TRUE]);
         $this->session->set_flashdata('success', $this->lang->line('admin_flash_letter_updated'));
         redirect('admin/semua_tka');

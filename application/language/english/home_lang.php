@@ -2,7 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 // Teks halaman Beranda (company profile) — views/home/index.php
-$lang['home_title'] = 'Home — SITLAKEB TKA';
+$lang['home_title'] = 'Home - SITLAKEB TKA';
 $lang['home_meta_desc'] = 'Online Foreign Worker (TKA) reporting service by the Bekasi City Manpower Office.';
 $lang['home_nav_home'] = 'Home';
 $lang['home_nav_about'] = 'About';

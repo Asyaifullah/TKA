@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail & Edit TKA — <?= htmlspecialchars($tka->nama_tka ?? 'Error') ?></title>
+    <title>Detail & Edit TKA - <?= htmlspecialchars($tka->nama_tka ?? 'Error') ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -388,7 +388,7 @@
                                 <div class="fgroup">
                                     <label class="fl">Jenis Kelamin <span class="req">*</span></label>
                                     <select name="jenis_kelamin" class="f-select" required>
-                                        <option value="">— Pilih —</option>
+                                        <option value="">Pilih</option>
                                         <option value="Laki-laki"  <?= ($tka->jenis_kelamin ?? '') == 'Laki-laki'  ? 'selected' : '' ?>>Laki-laki</option>
                                         <option value="Perempuan"  <?= ($tka->jenis_kelamin ?? '') == 'Perempuan'  ? 'selected' : '' ?>>Perempuan</option>
                                     </select>
@@ -493,7 +493,7 @@
                             <div class="fgroup">
                                 <label class="fl">Jenis Notifikasi <span class="req">*</span></label>
                                 <select name="jenis_notifikasi" class="f-select" required>
-                                    <option value="">— Pilih —</option>
+                                    <option value="">Pilih</option>
                                     <option value="Baru"          <?= ($tka->jenis_notifikasi ?? '') == 'Baru'          ? 'selected' : '' ?>>Baru</option>
                                     <option value="Jangka Pendek" <?= ($tka->jenis_notifikasi ?? '') == 'Jangka Pendek' ? 'selected' : '' ?>>Jangka Pendek</option>
                                     <option value="Perpanjangan"  <?= ($tka->jenis_notifikasi ?? '') == 'Perpanjangan'  ? 'selected' : '' ?>>Perpanjangan</option>
@@ -522,7 +522,7 @@
                             <div class="fgroup">
                                 <label class="fl">Status DKP <span class="req">*</span></label>
                                 <select name="lunas_dkp" class="f-select" required>
-                                    <option value="">— Pilih —</option>
+                                    <option value="">Pilih</option>
                                     <option value="Lunas"       <?= ($tka->lunas_dkp ?? '') == 'Lunas'       ? 'selected' : '' ?>>Lunas</option>
                                     <option value="Belum Lunas" <?= ($tka->lunas_dkp ?? '') == 'Belum Lunas' ? 'selected' : '' ?>>Belum Lunas</option>
                                 </select>

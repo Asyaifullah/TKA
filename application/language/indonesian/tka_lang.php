@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$lang['tka_page_title'] = 'Data TKA — SITLAKEB TKA';
+$lang['tka_page_title'] = 'Data TKA - SITLAKEB TKA';
 $lang['tka_breadcrumb'] = 'Data TKA';
 $lang['tka_upload_new'] = 'Upload Baru';
 $lang['tka_page_heading'] = 'Data Pengajuan TKA';
@@ -46,7 +46,7 @@ $lang['tka_no_match'] = 'Tidak ada data yang cocok.';
 $lang['tka_showing'] = 'Menampilkan';
 $lang['tka_of_submissions'] = 'pengajuan';
 $lang['tka_zero'] = '0 pengajuan';
-$lang['tka_upload_title'] = 'Upload TKA — SITLAKEB TKA';
+$lang['tka_upload_title'] = 'Upload TKA - SITLAKEB TKA';
 $lang['tka_upload_breadcrumb'] = 'Upload TKA Baru';
 $lang['tka_upload_heading'] = 'Upload Data TKA';
 $lang['tka_upload_subtitle'] = 'Lengkapi nama TKA dan unggah seluruh dokumen yang diperlukan';
@@ -158,7 +158,7 @@ $lang['tka_edit_data'] = 'Edit Data TKA';
 $lang['tka_back'] = 'Kembali';
 $lang['tka_back_to_list'] = 'Kembali ke daftar';
 $lang['tka_complete_detail'] = 'Lengkapi Data Detail TKA';
-$lang['tka_complete_info'] = '<strong>Lengkapi semua data wajib (*)</strong> — setelah disimpan, pengajuan akan otomatis masuk ke antrian verifikasi.';
+$lang['tka_complete_info'] = '<strong>Lengkapi semua data wajib (*)</strong>. Setelah disimpan, pengajuan langsung masuk antrean pemeriksaan.';
 $lang['tka_confirm_save_submit'] = 'Simpan data dan ajukan?';
 $lang['tka_edit_title'] = 'Edit TKA';
 $lang['tka_female'] = 'Perempuan';
@@ -174,5 +174,5 @@ $lang['tka_notif_new'] = 'Baru';
 $lang['tka_notif_extend'] = 'Perpanjangan';
 $lang['tka_notif_short'] = 'Jangka Pendek';
 $lang['tka_replace_note'] = 'Upload ulang untuk mengganti berkas lama. Kosongkan field jika tidak ingin mengubah. Maks. <strong>2 MB</strong> per PDF dan <strong>200 KB</strong> per gambar.';
-$lang['tka_select'] = '— Pilih —';
+$lang['tka_select'] = 'Pilih';
 $lang['upload_tka'] = 'Upload Pengajuan TKA';

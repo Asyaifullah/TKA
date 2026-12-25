@@ -10,7 +10,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('notif_page_title') ?: 'Notifikasi — SITLAKEB TKA' ?></title>
+    <title><?= $this->lang->line('notif_page_title') ?: 'Notifikasi - SITLAKEB TKA' ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -485,7 +485,7 @@
                                                 <i class="fas fa-check"></i> <?= $this->lang->line('notif_mark_read') ?: 'Tandai Dibaca' ?>
                                             </a>
                                         <?php else: ?>
-                                            <span style="color:var(--c-text-muted);font-size:0.8rem;">—</span>
+                                            <span style="color:var(--c-text-muted);font-size:0.8rem;">-</span>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
@@ -538,7 +538,7 @@
 
                 <!-- Pagination (desktop & mobile) -->
                 <div class="paging-wrap" id="pagingWrap">
-                    <div class="paging-info" id="pagingInfo">—</div>
+                    <div class="paging-info" id="pagingInfo">-</div>
                     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                         <div class="per-page-wrap">
                             <span><?= $this->lang->line('notif_show') ?: 'Tampilkan' ?></span>

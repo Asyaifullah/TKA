@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Bulanan TKA — <?= $bulan_nama ?> <?= $tahun ?></title>
+    <title>Laporan Bulanan TKA - <?= $bulan_nama ?> <?= $tahun ?></title>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
 
@@ -273,8 +273,8 @@
                 <td style="padding-left:6px;"><?= htmlspecialchars($t->perusahaan) ?></td>
                 <td style="padding-left:6px;"><?= htmlspecialchars($t->nama_tka) ?></td>
                 <td class="col-ctr" style="white-space:nowrap;"><?= date('d/m/Y', strtotime($t->created_at)) ?></td>
-                <td class="col-mono"><?= htmlspecialchars($t->passport_no ?? '') ?: '&mdash;' ?></td>
-                <td class="col-mono"><?= htmlspecialchars($t->kitas_no ?? '') ?: '&mdash;' ?></td>
+                <td class="col-mono"><?= htmlspecialchars($t->passport_no ?? '') ?: '-' ?></td>
+                <td class="col-mono"><?= htmlspecialchars($t->kitas_no ?? '') ?: '-' ?></td>
                 <td class="col-ctr"><span class="pill <?= $pc ?>"><?= $pl ?></span></td>
             </tr>
         <?php endforeach; ?>
@@ -338,7 +338,7 @@
     <div class="footer-wrap">
         <table class="footer-inner">
             <tr>
-                <td class="f-left">Dinas Tenaga Kerja &mdash; Kota Bekasi</td>
+                <td class="f-left">Dinas Tenaga Kerja, Kota Bekasi</td>
                 <td class="f-mid">Dokumen resmi &bull; Dicetak <?= date('d/m/Y H:i') ?></td>
                 <td class="f-right">Laporan Bulanan TKA &bull; <?= $bulan_nama ?> <?= $tahun ?></td>
             </tr>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Nomor Surat — SITLAKEB TKA Operator</title>
+    <title>Edit Nomor Surat - SITLAKEB TKA Operator</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -365,7 +365,7 @@
             <div>
                 <div class="wb-title">Nomor Surat Belum Dapat Diedit</div>
                 <div class="wb-body">
-                    Nomor surat hanya dapat diedit jika status pengajuan sudah <strong>SELESAI</strong> (telah disetujui oleh semua kepala).
+                    Nomor surat hanya dapat diedit jika status pengajuan sudah <strong>SELESAI</strong> (telah disetujui semua pejabat).
                     Status saat ini: <strong><?= e($tka->status) ?></strong>. Selesaikan proses approval terlebih dahulu.
                 </div>
             </div>
@@ -453,7 +453,7 @@
                                            <?= !$isSelesai ? 'disabled' : 'required' ?>>
                                     <div class="field-hint">
                                         <i class="fas fa-circle-info" style="font-size:9px;"></i>
-                                        Surat dari Disnaker — contoh: 005/HR/WI/I/2026
+                                        Surat dari Disnaker, contoh: 005/HR/WI/I/2026
                                     </div>
                                 </div>
                             </div>
@@ -472,7 +472,7 @@
                                            <?= !$isSelesai ? 'disabled' : 'required' ?>>
                                     <div class="field-hint">
                                         <i class="fas fa-circle-info" style="font-size:9px;"></i>
-                                        Surat dari perusahaan — contoh: 005/HR/VI/2026
+                                        Surat dari perusahaan, contoh: 005/HR/VI/2026
                                     </div>
                                 </div>
                             </div>

@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$lang['tka_page_title'] = 'TKA Data — SITLAKEB TKA';
+$lang['tka_page_title'] = 'TKA Data - SITLAKEB TKA';
 $lang['tka_breadcrumb'] = 'TKA Data';
 $lang['tka_upload_new'] = 'Upload New';
 $lang['tka_page_heading'] = 'TKA Submission Data';
@@ -46,7 +46,7 @@ $lang['tka_no_match'] = 'No matching data found.';
 $lang['tka_showing'] = 'Showing';
 $lang['tka_of_submissions'] = 'submissions';
 $lang['tka_zero'] = '0 submissions';
-$lang['tka_upload_title'] = 'Upload TKA — SITLAKEB TKA';
+$lang['tka_upload_title'] = 'Upload TKA - SITLAKEB TKA';
 $lang['tka_upload_breadcrumb'] = 'Upload New TKA';
 $lang['tka_upload_heading'] = 'Upload TKA Data';
 $lang['tka_upload_subtitle'] = 'Complete the TKA name and upload all required documents';
@@ -158,7 +158,7 @@ $lang['tka_edit_data'] = 'Edit TKA Data';
 $lang['tka_back'] = 'Back';
 $lang['tka_back_to_list'] = 'Back to list';
 $lang['tka_complete_detail'] = 'Complete Foreign Worker Details';
-$lang['tka_complete_info'] = '<strong>Fill in all required fields (*)</strong> — once saved, the submission automatically enters the review queue.';
+$lang['tka_complete_info'] = '<strong>Fill in all required fields (*)</strong>. Once saved, the submission goes straight into the review queue.';
 $lang['tka_confirm_save_submit'] = 'Save data and submit?';
 $lang['tka_edit_title'] = 'Edit Foreign Worker';
 $lang['tka_female'] = 'Female';
@@ -174,5 +174,5 @@ $lang['tka_notif_new'] = 'New';
 $lang['tka_notif_extend'] = 'Extension';
 $lang['tka_notif_short'] = 'Short Term';
 $lang['tka_replace_note'] = 'Re-upload to replace an old file. Leave empty to keep it. Max. <strong>2 MB</strong> per PDF and <strong>200 KB</strong> per image.';
-$lang['tka_select'] = '— Select —';
+$lang['tka_select'] = 'Select';
 $lang['upload_tka'] = 'Submit Foreign Worker Report';

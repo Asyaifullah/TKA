@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('dash_appr_title') ?> — <?= e($role_display) ?></title>
+    <title><?= $this->lang->line('dash_appr_title') ?> - <?= e($role_display) ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/shared.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -426,7 +426,7 @@
         <div class="topnav-actions">
             <div class="role-badge">
                 <i class="fas fa-user-check"></i>
-                <?= strtoupper($role) ?> — <?= e($role_display) ?>
+                <?= strtoupper($role) ?>, <?= e($role_display) ?>
             </div>
         </div>
     </header>

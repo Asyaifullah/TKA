@@ -16,7 +16,7 @@ $judul_periode = ($tahun ? 'Tahun ' . $tahun : 'Semua tahun') . ' · ' . ($cakup
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statistik TKA — SITLAKEB TKA</title>
+    <title>Statistik TKA - SITLAKEB TKA</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -104,7 +104,7 @@ $judul_periode = ($tahun ? 'Tahun ' . $tahun : 'Semua tahun') . ' · ' . ($cakup
         <div class="st-cards">
             <div class="st-card"><div class="lbl">TKA tercatat</div><div class="val"><?= number_format($ringkasan['total'], 0, ',', '.') ?></div></div>
             <div class="st-card"><div class="lbl">Masih bekerja</div><div class="val hijau"><?= number_format($ringkasan['aktif'], 0, ',', '.') ?></div></div>
-            <div class="st-card"><div class="lbl">Sudah berhenti</div><div class="val merah"><?= $siklus ? number_format($ringkasan['berhenti'], 0, ',', '.') : '—' ?></div></div>
+            <div class="st-card"><div class="lbl">Sudah berhenti</div><div class="val merah"><?= $siklus ? number_format($ringkasan['berhenti'], 0, ',', '.') : '-' ?></div></div>
             <div class="st-card"><div class="lbl">Perusahaan pengguna</div><div class="val"><?= number_format($ringkasan['perusahaan'], 0, ',', '.') ?></div></div>
             <div class="st-card"><div class="lbl">Negara asal</div><div class="val"><?= number_format($ringkasan['negara'], 0, ',', '.') ?></div></div>
         </div>

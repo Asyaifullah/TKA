@@ -3,7 +3,7 @@ SITLAKEB TKA
 
 **Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing (TKA)**
 
-Aplikasi web untuk pelaporan keberadaan Tenaga Kerja Asing (TKA) oleh perusahaan dan monitoring terpusat oleh Dinas Tenaga Kerja (Disnaker) Kota Bekasi. Dikembangkan sebagai proyek skripsi S1 Sistem Informasi dan meraih penghargaan dari Disnaker Kota Bekasi (Juni 2026).
+Perusahaan memakai aplikasi web ini untuk melaporkan keberadaan Tenaga Kerja Asing (TKA), dan Dinas Tenaga Kerja (Disnaker) Kota Bekasi memakainya untuk memeriksa dan memantau laporan itu. Saya membuatnya sebagai skripsi S1 Sistem Informasi. Pada Juni 2026 aplikasi ini mendapat penghargaan dari Disnaker Kota Bekasi.
 
 **Demo:** [sitlakeb-project.vercel.app](https://sitlakeb-project.vercel.app)
 
@@ -39,19 +39,19 @@ Daftar Isi
 Latar Belakang
 --------------
 
-Berdasarkan wawancara langsung dengan pihak Disnaker Kota Bekasi, pelaporan keberadaan TKA masih dilakukan dengan datang langsung ke dinas. Proses ini menyulitkan perusahaan dan membuat pemantauan data TKA tidak terpusat.
+Saat saya mewawancarai pihak Disnaker Kota Bekasi, perusahaan masih harus datang ke kantor dinas untuk melaporkan TKA. Cara ini merepotkan perusahaan, dan data TKA di dinas tidak terkumpul di satu tempat.
 
 Solusi
 ------
 
-Sistem ini memungkinkan perusahaan melapor dan mengunggah dokumen secara online, sementara Disnaker memantau dan memproses data TKA dalam satu sistem terpusat, lengkap dengan alur persetujuan berjenjang yang tercatat.
+Perusahaan melapor dan mengunggah dokumen lewat browser. Kasi, Kabid, Sekdis, dan Kadis memeriksanya berurutan di aplikasi yang sama, dan setiap keputusan tercatat.
 
-Pemantauan tidak berhenti saat surat terbit. Keaslian surat bisa diperiksa siapa pun lewat QR code, perusahaan diingatkan sebelum KITAS atau notifikasi habis, perubahan seperti pindah lokasi atau TKA pulang dilaporkan lewat aplikasi, dan pimpinan melihat statistik TKA di Kota Bekasi tanpa harus meminta rekap manual.
+Setelah surat terbit, siapa pun bisa memeriksa keasliannya dengan memindai QR code. Perusahaan mendapat pengingat sebelum KITAS atau notifikasi habis, dan melapor lewat aplikasi bila TKA pindah lokasi atau pulang. Pimpinan dinas bisa membuka statistik TKA sendiri tanpa menunggu rekap.
 
 Coba Demo
 ---------
 
-Buka [sitlakeb-project.vercel.app](https://sitlakeb-project.vercel.app) dan masuk dengan akun demo berikut. Seluruh akun dan data adalah data contoh (dummy). Akun demo ini **hanya untuk demo** dan wajib diganti/dihapus pada instalasi sungguhan.
+Buka [sitlakeb-project.vercel.app](https://sitlakeb-project.vercel.app) dan masuk dengan akun demo berikut. Semua akun dan datanya hanya contoh. Hapus atau ganti akun ini bila aplikasi dipasang untuk dipakai sungguhan.
 
 | Peran            | Email                                                          | Password   |
 | ---------------- | -------------------------------------------------------------- | ---------- |
@@ -91,13 +91,13 @@ Fitur
 - Surat keterangan PDF siap cetak (di bawah 100 KB) dengan tanda tangan Kepala Dinas; petugas juga bisa mengunduh versi Word
 
 **Setelah surat terbit**
-- **QR verifikasi** di setiap surat: dipindai dengan kamera HP untuk memastikan surat asli, dan menampilkan "tidak berlaku lagi" bila TKA sudah berhenti
-- **Pengingat masa berlaku** paspor, KITAS, dan notifikasi TKA pada H-60, H-30, H-7, dan hari-H, lewat aplikasi, email, dan WhatsApp
-- **Laporan perubahan**: pindah lokasi kerja/alamat, perpanjangan dokumen, dan TKA berhenti/pulang, lengkap dengan riwayat data lama → baru
+- QR di setiap surat untuk memeriksa keasliannya dengan kamera HP; hasilnya "tidak berlaku lagi" bila TKA sudah berhenti
+- Pengingat masa berlaku paspor, KITAS, dan notifikasi TKA pada H-60, H-30, H-7, dan hari-H, lewat aplikasi, email, dan WhatsApp
+- Laporan perubahan: pindah lokasi kerja/alamat, perpanjangan dokumen, dan TKA berhenti/pulang; data lama dan baru tersimpan di riwayat
 
 **Monitoring dan pelaporan**
 - Dashboard per peran: ringkasan pengajuan, tahapan approval, rata-rata waktu proses, tren, dan dokumen yang akan habis masa berlakunya
-- **Statistik TKA** untuk pimpinan: kebangsaan, bidang usaha, lokasi, jabatan, perusahaan, dan tren per tahun, dengan cetak PDF
+- Statistik TKA untuk pimpinan: kebangsaan, bidang usaha, lokasi, jabatan, perusahaan, dan tren per tahun, dengan cetak PDF
 - Laporan bulanan PDF (F4 landscape) dan ekspor Excel/CSV
 - Log aktivitas (audit) seluruh pengguna, termasuk perubahan data lama → baru
 
@@ -116,7 +116,7 @@ Alur Pengajuan
 4. Perusahaan memantau status pengajuan dan menerima notifikasi.
 5. Setelah selesai dan nomor surat diisi petugas, surat keterangan ber-QR dapat diunduh.
 6. Selama TKA bekerja, sistem mengingatkan sebelum dokumen habis, dan perusahaan melapor bila TKA pindah lokasi, memperpanjang dokumen, atau berhenti.
-7. Disnaker memantau seluruh data TKA secara terpusat lewat dashboard, statistik, dan laporan.
+7. Disnaker memantau data semua TKA lewat dashboard, statistik, dan laporan.
 
 Teknologi
 ---------
@@ -137,7 +137,7 @@ Teknologi
 Keamanan
 --------
 
-Diterapkan mengacu OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, dan NIST CSF:
+Acuan yang dipakai: OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, dan NIST CSF:
 
 - **Akun dan sesi:** password bcrypt, pembatasan percobaan login, satu akun satu perangkat, sesi berakhir saat menganggur 2 jam atau 8 jam sejak login, sesi langsung dicabut bila akun dinonaktifkan, peran diubah, atau password diganti.
 - **Hak akses:** peran dicek di server pada setiap halaman, pejabat hanya memproses tahapnya sendiri, perusahaan hanya bisa membuka data dan berkas miliknya.
@@ -167,7 +167,7 @@ Aplikasi berjalan di dua lingkungan dengan kode yang sama. Lingkungan lokal mema
 Tampilan Aplikasi
 -----------------
 
-> Seluruh data pada tampilan di bawah adalah data contoh (dummy). Screenshot diambil dari versi terbaru (Desember 2026).
+> Data pada gambar di bawah hanya contoh. Screenshot diambil dari versi terbaru (Desember 2026).
 
 **Halaman Login**
 
@@ -207,7 +207,7 @@ Surat keterangan dibuat otomatis setelah pengajuan selesai: kop Disnaker, data T
 
 **Verifikasi Keaslian Surat (QR)**
 
-Setiap surat memuat QR code. Saat dipindai, halaman publik ini menampilkan data surat dari sistem sehingga surat palsu atau yang sudah diubah mudah dikenali. Bila TKA sudah berhenti, statusnya berubah menjadi "Surat Tidak Berlaku Lagi".
+Setiap surat memuat QR code. Saat dipindai, halaman publik ini menampilkan data surat dari sistem jadi surat palsu atau yang isinya diubah akan ketahuan bedanya. Bila TKA sudah berhenti, statusnya berubah menjadi "Surat Tidak Berlaku Lagi".
 
 <p align="center"><img src="docs/verifikasi-surat.png" alt="Verifikasi keaslian surat" width="560"></p>
 
@@ -235,7 +235,7 @@ Admin mengisi nama dan NIP kepala dinas serta mengunggah tanda tangan yang dicet
 
 **Log Aktivitas & Audit**
 
-Rekam jejak login, perubahan data, unggah/unduh berkas, dan persetujuan, lengkap dengan pencarian, filter aksi, dan alamat IP.
+Catatan login, perubahan data, unggah/unduh berkas, dan persetujuan beserta alamat IP. Bisa dicari dan disaring per aksi.
 
 ![Log Aktivitas](docs/log-aktivitas.png)
 
@@ -339,14 +339,14 @@ Dokumen Serah Terima
 Batasan Demo
 ------------
 
-- Demo ini untuk menunjukkan alur aplikasi, bukan untuk produksi. Sistem dengan data sungguhan sebaiknya berjalan di hosting PHP konvensional dengan database dan penyimpanan yang dikelola sendiri.
+- Demo ini hanya untuk mencoba alurnya. Untuk data sungguhan, pasang aplikasi di hosting PHP konvensional dengan database dan penyimpanan yang dikelola sendiri.
 - Project Supabase paket gratis dapat tidur setelah sekitar seminggu tanpa aktivitas, sehingga unggahan gagal sampai project diaktifkan kembali.
 - Vercel membatasi ukuran satu permintaan (sekitar 4,5 MB), sehingga total berkas dalam satu pengajuan harus kecil.
 - Akses pertama setelah lama tidak dipakai bisa lebih lambat karena cold start serverless.
 - Satu akun hanya aktif di satu perangkat, sehingga akun demo yang dipakai bersamaan akan saling mengeluarkan.
 - Antivirus ClamAV tidak tersedia di Vercel. Vercel Cron hanya menjalankan pengingat masa berlaku sekali sehari; pengingat dan eskalasi SLA per tahap hanya berjalan di server dengan cron.
 - Email dan WhatsApp hanya terkirim bila `SMTP_*` dan `WA_TOKEN` diisi.
-- Seluruh data pada repository dan demo ini adalah data contoh (dummy).
+- Semua data di repository dan demo ini hanya contoh.
 
 Lisensi
 -------

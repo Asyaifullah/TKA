@@ -39,9 +39,7 @@ $fmt = function ($n) { return number_format((int) $n, 0, ',', '.'); };
 <meta name="description" content="<?= e($L('home_meta_desc')) ?>">
 <title><?= e($L('home_title')) ?></title>
 <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<?php $this->load->view('partials/aset_eksternal', ['ikon' => FALSE]); ?>
 
 <style>
 /* ========================================================
@@ -52,7 +50,7 @@ $fmt = function ($n) { return number_format((int) $n, 0, ',', '.'); };
     --green-dark:#06583f;
     --ink:#14211c;        /* teks utama, gelap kehijauan */
     --body:#3d4b45;       /* teks paragraf */
-    --muted:#6b7a73;
+    --muted:#5f6d67;
     --line:#dde5e1;
     --paper:#f6f8f7;      /* latar bagian selang-seling */
 }
@@ -214,7 +212,7 @@ footer{background:var(--ink);color:#b9c6c0;padding:28px 0;font-size:14px}
 <header class="nav">
     <div class="wrap nav-inner">
         <a href="<?= base_url() ?>" class="brand">
-            <img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi" width="36" height="36">
+            <img src="<?= base_url('assets/images/logo_kota_bekasi.webp') ?>" alt="Logo Kota Bekasi" width="36" height="36">
             <span><b>SITLAKEB TKA</b><small><?= e($site['instansi'] ?? '') ?></small></span>
         </a>
 

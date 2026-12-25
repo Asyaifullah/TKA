@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('dash_op_title') ?> — TKA App</title>
+    <title><?= $this->lang->line('dash_op_title') ?> - TKA App</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/shared.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -371,7 +371,7 @@
 
                     <!-- Pagination (shared, ditampilkan di bawah keduanya) -->
                     <div class="paging-wrap" id="recentPagingWrap">
-                        <div class="paging-info" id="recentPagingInfo">—</div>
+                        <div class="paging-info" id="recentPagingInfo">-</div>
                         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                             <div class="per-page-wrap">
                                 <span>Tampilkan</span>

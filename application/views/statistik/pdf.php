@@ -53,7 +53,7 @@ foreach ($per_tahun as $th => $jml) { $tahun_rows[] = ['label' => (string) $th, 
 <table class="kop">
     <tr>
         <td style="width:56px;"><img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt=""></td>
-        <td><div class="t1">DINAS TENAGA KERJA KOTA BEKASI</div><div class="t2">SITLAKEB TKA — Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing</div></td>
+        <td><div class="t1">DINAS TENAGA KERJA KOTA BEKASI</div><div class="t2">SITLAKEB TKA, Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing</div></td>
     </tr>
 </table>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirim Notifikasi — SITLAKEB TKA Admin</title>
+    <title>Kirim Notifikasi - SITLAKEB TKA Admin</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -360,7 +360,7 @@
                                     <i class="fas fa-building" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--c-text-muted);font-size:11px;pointer-events:none;"></i>
                                     <select name="user_id" id="user_id" class="form-input form-select"
                                             style="padding-left:32px;" required>
-                                        <option value="">— Pilih Perusahaan —</option>
+                                        <option value="">Pilih Perusahaan</option>
                                         <?php
                                         $perusahaan_list = $this->db->where('role','user')->get('users')->result();
                                         foreach($perusahaan_list as $u): ?>
@@ -553,16 +553,16 @@
 /* ── Template data ── */
 var templates = {
     1: { title: 'Surat Keterangan TKA Siap',
-         message: 'Surat keterangan untuk TKA atas nama [Nama TKA] telah selesai diproses. Silakan unduh dokumen melalui menu Data TKA.',
+         message: 'Surat keterangan untuk TKA atas nama [Nama TKA] sudah selesai. Unduh suratnya di menu Data TKA.',
          link: '/user/data_tka' },
     2: { title: 'Verifikasi TKA Berhasil',
-         message: 'Pengajuan TKA Anda telah diverifikasi dan disetujui oleh petugas. Status terkini dapat dilihat pada dashboard Anda.',
+         message: 'Pengajuan TKA Anda sudah disetujui petugas. Lihat statusnya di dashboard.',
          link: '/user/dashboard' },
     3: { title: 'Data TKA Perlu Dilengkapi',
-         message: 'Terdapat data detail TKA Anda yang belum lengkap. Harap segera lengkapi melalui menu Data TKA agar proses dapat dilanjutkan.',
+         message: 'Data detail TKA Anda belum lengkap. Lengkapi di menu Data TKA agar pengajuan bisa diproses.',
          link: '/user/data_tka' },
     4: { title: 'Pengumuman Penting dari Disnaker',
-         message: 'Terdapat pembaruan informasi dari Dinas Ketenagakerjaan Kota Bekasi. Mohon perhatikan informasi terbaru di website resmi kami.',
+         message: 'Ada informasi baru dari Dinas Tenaga Kerja Kota Bekasi. Baca selengkapnya di situs resmi dinas.',
          link: '' }
 };
 

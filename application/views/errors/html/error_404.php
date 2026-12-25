@@ -9,7 +9,7 @@ $home = config_item('base_url') ?: '/';
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title><?php echo strip_tags($heading); ?> — SITLAKEB TKA</title>
+<title><?php echo strip_tags($heading); ?> - SITLAKEB TKA</title>
 <style>
     * { box-sizing: border-box; }
     body {
