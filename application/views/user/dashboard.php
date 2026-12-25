@@ -457,7 +457,7 @@
 
                 <!-- Pagination -->
                 <div class="paging-wrap" id="pagingWrap">
-                    <div class="paging-info" id="pagingInfo">—</div>
+                    <div class="paging-info" id="pagingInfo">-</div>
                     <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                         <div class="per-page-wrap">
                             <span><?= $this->lang->line('dash_show') ?></span>

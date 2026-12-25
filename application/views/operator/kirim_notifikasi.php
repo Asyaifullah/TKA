@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirim Notifikasi — Operator SITLAKEB</title>
+    <title>Kirim Notifikasi - Operator SITLAKEB</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
     <!-- Fonts & Icons -->
@@ -444,7 +444,7 @@
                             <div class="field-wrap" id="user-select-wrapper">
                                 <label class="field-label required" for="user_id">Pilih Perusahaan</label>
                                 <select name="user_id" id="user_id" class="form-select" required>
-                                    <option value="">— Pilih Perusahaan —</option>
+                                    <option value="">Pilih Perusahaan</option>
                                     <?php
                                     $perusahaan_list = $this->db->where('role','user')->get('users')->result();
                                     foreach($perusahaan_list as $u): ?>
@@ -619,22 +619,22 @@
 var templates = {
     1: {
         title  : 'Surat Keterangan TKA Siap',
-        message: 'Surat keterangan untuk TKA atas nama [Nama TKA] telah selesai diproses. Silakan unduh dokumen di menu Data TKA.',
+        message: 'Surat keterangan untuk TKA atas nama [Nama TKA] sudah selesai. Unduh suratnya di menu Data TKA.',
         link   : '/user/data_tka'
     },
     2: {
         title  : 'Verifikasi TKA Berhasil',
-        message: 'Pengajuan TKA Anda telah diverifikasi dan disetujui oleh petugas. Status terkini dapat dilihat pada dashboard Anda.',
+        message: 'Pengajuan TKA Anda sudah disetujui petugas. Lihat statusnya di dashboard.',
         link   : '/user/dashboard'
     },
     3: {
         title  : 'Data TKA Perlu Dilengkapi',
-        message: 'Terdapat data detail TKA Anda yang belum lengkap. Harap segera lengkapi melalui menu Data TKA agar proses dapat dilanjutkan.',
+        message: 'Data detail TKA Anda belum lengkap. Lengkapi di menu Data TKA agar pengajuan bisa diproses.',
         link   : '/user/data_tka'
     },
     4: {
         title  : 'Pengumuman Penting dari Disnaker',
-        message: 'Terdapat pembaruan informasi dari Dinas Ketenagakerjaan Kota Bekasi. Mohon perhatikan informasi terbaru di website resmi kami.',
+        message: 'Ada informasi baru dari Dinas Tenaga Kerja Kota Bekasi. Baca selengkapnya di situs resmi dinas.',
         link   : ''
     }
 };

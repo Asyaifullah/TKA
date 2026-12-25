@@ -17,10 +17,9 @@ $judul = [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Verifikasi Surat — SITLAKEB TKA</title>
-<link rel="icon" href="<?= base_url('assets/images/logo_kota_bekasi.png') ?>">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<title>Verifikasi Surat - SITLAKEB TKA</title>
+<link rel="icon" href="<?= base_url('favicon.ico') ?>">
+<?php $this->load->view('partials/aset_eksternal', ['ikon' => TRUE]); ?>
 <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #f3f6f4; color: #1f2937; }
@@ -48,10 +47,10 @@ $judul = [
 <body>
 <div class="wrap">
     <div class="kop">
-        <img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi">
+        <img src="<?= base_url('assets/images/logo_kota_bekasi.webp') ?>" alt="Logo Kota Bekasi">
         <div>
             <div class="t1">Verifikasi Surat Keterangan TKA</div>
-            <div class="t2">Dinas Tenaga Kerja Kota Bekasi — SITLAKEB TKA</div>
+            <div class="t2">Dinas Tenaga Kerja Kota Bekasi, SITLAKEB TKA</div>
         </div>
     </div>
 

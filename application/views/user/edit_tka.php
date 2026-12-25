@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('tka_edit_title') ?: 'Edit TKA' ?> — <?= htmlspecialchars($tka->nama_tka) ?></title>
+    <title><?= $this->lang->line('tka_edit_title') ?: 'Edit TKA' ?> - <?= htmlspecialchars($tka->nama_tka) ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -594,7 +594,7 @@
                             <label class="fl"><?= $this->lang->line('tka_gender') ?: 'Jenis Kelamin' ?></label>
                             <select name="jenis_kelamin" class="f-select"
                                     <?= !$can_edit ? 'disabled' : '' ?>>
-                                <option value=""><?= $this->lang->line('tka_select') ?: '— Pilih —' ?></option>
+                                <option value=""><?= $this->lang->line('tka_select') ?: 'Pilih' ?></option>
                                 <option value="Laki-laki"  <?= $tka->jenis_kelamin=='Laki-laki'  ?'selected':'' ?>><?= $this->lang->line('tka_male') ?: 'Laki-laki' ?></option>
                                 <option value="Perempuan"  <?= $tka->jenis_kelamin=='Perempuan'  ?'selected':'' ?>><?= $this->lang->line('tka_female') ?: 'Perempuan' ?></option>
                             </select>
@@ -714,7 +714,7 @@
                             <label class="fl"><?= $this->lang->line('tka_notif_type') ?: 'Jenis Notifikasi' ?></label>
                             <select name="jenis_notifikasi" class="f-select"
                                     <?= !$can_edit ? 'disabled' : '' ?>>
-                                <option value=""><?= $this->lang->line('tka_select') ?: '— Pilih —' ?></option>
+                                <option value=""><?= $this->lang->line('tka_select') ?: 'Pilih' ?></option>
                                 <option value="Baru"          <?= $tka->jenis_notifikasi=='Baru'          ?'selected':'' ?>><?= $this->lang->line('tka_notif_new') ?: 'Baru' ?></option>
                                 <option value="Jangka Pendek" <?= $tka->jenis_notifikasi=='Jangka Pendek' ?'selected':'' ?>><?= $this->lang->line('tka_notif_short') ?: 'Jangka Pendek' ?></option>
                                 <option value="Perpanjangan"  <?= $tka->jenis_notifikasi=='Perpanjangan'  ?'selected':'' ?>><?= $this->lang->line('tka_notif_extend') ?: 'Perpanjangan' ?></option>
@@ -730,7 +730,7 @@
                             <label class="fl"><?= $this->lang->line('tka_dkp_paid') ?: 'Lunas DKP-TKA' ?></label>
                             <select name="lunas_dkp" class="f-select"
                                     <?= !$can_edit ? 'disabled' : '' ?>>
-                                <option value=""><?= $this->lang->line('tka_select') ?: '— Pilih —' ?></option>
+                                <option value=""><?= $this->lang->line('tka_select') ?: 'Pilih' ?></option>
                                 <option value="Lunas"       <?= $tka->lunas_dkp=='Lunas'       ?'selected':'' ?>><?= $this->lang->line('tka_paid') ?: 'Lunas' ?></option>
                                 <option value="Belum Lunas" <?= $tka->lunas_dkp=='Belum Lunas' ?'selected':'' ?>><?= $this->lang->line('tka_not_paid') ?: 'Belum Lunas' ?></option>
                             </select>

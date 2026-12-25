@@ -14,8 +14,7 @@ $subtitle   = isset($subtitle)   ? $subtitle   : $this->lang->line('auth_otp_sub
     <title><?= $this->lang->line('auth_otp_title') ?></title>
 
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<?php $this->load->view('partials/aset_eksternal', ['ikon' => TRUE]); ?>
 
     <style>
         *{
@@ -42,7 +41,7 @@ $subtitle   = isset($subtitle)   ? $subtitle   : $this->lang->line('auth_otp_sub
                     rgba(255,255,255,.52) 32%,
                     rgba(192,189,189,.84) 100%
                 ),
-                url("<?= base_url('assets/images/bg-pemerintahan2.jpg') ?>");
+                url("<?= base_url('assets/images/bg-pemerintahan2.webp') ?>");
             background-size:cover;
             background-position:center;
             background-repeat:no-repeat;
@@ -345,7 +344,7 @@ $subtitle   = isset($subtitle)   ? $subtitle   : $this->lang->line('auth_otp_sub
 
 <body>
 
-<div class="otp-page">
+<div class="otp-page" role="main">
     <div style="display:flex; flex-direction:column; gap:20px; align-items:center; z-index:2;">
         <!-- Language Switcher -->
         <div class="lang-switcher">

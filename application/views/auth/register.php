@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="<?= e($this->lang->line('auth_register_desc')) ?>">
 <title><?= $this->lang->line('auth_register_title') ?></title>
 
 <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="preload" as="image" href="<?= base_url('assets/images/bg-pemerintahan2-kecil.webp') ?>" media="(max-width: 960px)">
+<link rel="preload" as="image" href="<?= base_url('assets/images/bg-pemerintahan2.webp') ?>" media="(min-width: 960.1px)">
+<?php $this->load->view('partials/aset_eksternal', ['ikon' => TRUE]); ?>
 
 <style>
 /* ========================================================
@@ -40,7 +42,7 @@ body{
         rgba(255,255,255,.65) 35%, 
         rgba(255,255,255,.85) 100%
     ),
-    url("<?= base_url('assets/images/bg-pemerintahan2.jpg') ?>");
+    url("<?= base_url('assets/images/bg-pemerintahan2.webp') ?>");
 
     background-size:cover;
     background-position:center;
@@ -440,7 +442,7 @@ select.form-input{
             rgba(255,255,255,.80),
             rgba(255,255,255,.90)
         ),
-        url("<?= base_url('assets/images/bg-pemerintahan2.jpg') ?>");
+        url("<?= base_url('assets/images/bg-pemerintahan2-kecil.webp') ?>");
     }
     .left-section{
         max-width:100%;
@@ -515,11 +517,11 @@ select.form-input{
     <i class="fas fa-arrow-left"></i> <?= $this->lang->line('home_back_home') ?>
 </a>
 
-<div class="register-page">
+<div class="register-page" role="main">
 
     <section class="left-section">
         <div class="logo-box">
-            <a href="<?= base_url() ?>"><img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi"></a>
+            <a href="<?= base_url() ?>"><img src="<?= base_url('assets/images/logo_kota_bekasi.webp') ?>" alt="Logo Kota Bekasi"></a>
         </div>
 
         <h1 class="brand-title">
@@ -593,30 +595,30 @@ select.form-input{
                 <div class="section-title"><?= $this->lang->line('auth_company_data') ?></div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_company_name') ?> <span class="req">*</span></label>
+                    <label for="perusahaan"><?= $this->lang->line('auth_company_name') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-building input-icon"></i>
-                        <input type="text" name="perusahaan" class="form-input"
+                        <input type="text" id="perusahaan" name="perusahaan" class="form-input"
                                placeholder="<?= $this->lang->line('auth_company_placeholder') ?>"
                                value="<?= set_value('perusahaan') ?>" required>
                     </div>
                 </div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_pic_name') ?> <span class="req">*</span></label>
+                    <label for="nama"><?= $this->lang->line('auth_pic_name') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-user input-icon"></i>
-                        <input type="text" name="nama" class="form-input"
+                        <input type="text" id="nama" name="nama" class="form-input"
                                placeholder="<?= $this->lang->line('auth_pic_placeholder') ?>"
                                value="<?= set_value('nama') ?>" required>
                     </div>
                 </div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_phone_label') ?> <span class="req">*</span></label>
+                    <label for="no_hp"><?= $this->lang->line('auth_phone_label') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-phone input-icon"></i>
-                        <input type="tel" name="no_hp" class="form-input"
+                        <input type="tel" id="no_hp" name="no_hp" class="form-input"
                                placeholder="081234567890"
                                value="<?= set_value('no_hp') ?>"
                                pattern="[0-9]+"
@@ -631,10 +633,10 @@ select.form-input{
                 </div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_address_label') ?> <span class="req">*</span></label>
+                    <label for="alamat"><?= $this->lang->line('auth_address_label') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-map-marker-alt input-icon top"></i>
-                        <textarea name="alamat" class="form-input"
+                        <textarea id="alamat" name="alamat" class="form-input"
                                   placeholder="<?= $this->lang->line('auth_address_placeholder') ?>"
                                   required><?= set_value('alamat') ?></textarea>
                     </div>
@@ -643,20 +645,20 @@ select.form-input{
                 <div class="section-title"><?= $this->lang->line('auth_account_login') ?></div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_company_email') ?> <span class="req">*</span></label>
+                    <label for="email"><?= $this->lang->line('auth_company_email') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-envelope input-icon"></i>
-                        <input type="email" name="email" class="form-input"
+                        <input type="email" id="email" name="email" class="form-input"
                                placeholder="<?= $this->lang->line('auth_company_email_placeholder') ?>"
                                value="<?= set_value('email') ?>" required autocomplete="email">
                     </div>
                 </div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_password') ?> <span class="req">*</span></label>
+                    <label for="password"><?= $this->lang->line('auth_password') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-lock input-icon"></i>
-                        <input type="password" name="password" id="password" class="form-input"
+                        <input type="password" id="password" name="password" class="form-input"
                                placeholder="<?= $this->lang->line('auth_password_min') ?>"
                                required style="padding-right:44px;">
                         <button type="button" class="toggle-btn" onclick="togglePass('password', this)" aria-label="<?= $this->lang->line('auth_show_password') ?>">
@@ -672,10 +674,10 @@ select.form-input{
                 <div class="section-title"><?= $this->lang->line('auth_account_security') ?></div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_security_question') ?> <span class="req">*</span></label>
+                    <label for="security_question"><?= $this->lang->line('auth_security_question') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-shield-halved input-icon"></i>
-                        <select name="security_question" class="form-input" required>
+                        <select id="security_question" name="security_question" class="form-input" required>
                             <option value=""><?= $this->lang->line('auth_select_question') ?></option>
                             <option value="Siapa nama ibu kandung Anda?"><?= $this->lang->line('auth_sq_mother') ?></option>
                             <option value="Siapa nama hewan peliharaan pertama Anda?"><?= $this->lang->line('auth_sq_pet') ?></option>
@@ -687,10 +689,10 @@ select.form-input{
                 </div>
 
                 <div class="field">
-                    <label><?= $this->lang->line('auth_security_answer') ?> <span class="req">*</span></label>
+                    <label for="security_answer"><?= $this->lang->line('auth_security_answer') ?> <span class="req">*</span></label>
                     <div class="input-wrap">
                         <i class="fas fa-key input-icon"></i>
-                        <input type="text" name="security_answer" class="form-input"
+                        <input type="text" id="security_answer" name="security_answer" class="form-input"
                                placeholder="<?= $this->lang->line('auth_security_answer_placeholder') ?>" required>
                     </div>
                     <div class="hint">

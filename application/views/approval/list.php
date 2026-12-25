@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Pengajuan — <?= e($role_display) ?></title>
+    <title>Daftar Pengajuan - <?= e($role_display) ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
     <!-- Font -->
@@ -716,7 +716,7 @@ function sla_info($dl) {
 
             <!-- Pagination -->
             <div class="paging">
-                <div class="pg-info" id="pgInfo">—</div>
+                <div class="pg-info" id="pgInfo">-</div>
                 <div class="pg-right">
                     <div class="pg-size-wrap">
                         Tampilkan

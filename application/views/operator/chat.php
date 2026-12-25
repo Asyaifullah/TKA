@@ -86,7 +86,7 @@
 <div class="content">
     <div class="page-header">
         <h3><i class="fas fa-comments me-2" style="color:var(--primary);"></i> Chat dengan Perusahaan</h3>
-        <p>Komunikasi langsung dengan perusahaan pengguna sistem TKA.</p>
+        <p>Pertanyaan dari perusahaan masuk ke sini.</p>
     </div>
     <div class="chat-wrapper">
         <!-- DAFTAR PERUSAHAAN -->

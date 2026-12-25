@@ -1,4 +1,4 @@
-# MANUAL BOOK — SITLAKEB TKA
+# MANUAL BOOK SITLAKEB TKA
 
 **Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing (TKA)**
 Dinas Tenaga Kerja Kota Bekasi
@@ -9,44 +9,44 @@ Dinas Tenaga Kerja Kota Bekasi
 | Tanggal        | 15 Desember 2026                                        |
 | Teknologi      | PHP 8.4 + CodeIgniter 3, MySQL 8 / TiDB                 |
 | Untuk pembaca  | Pengguna, petugas dinas, dan tim teknis penerima sistem |
-| Dokumen terkait | `docs/KEAMANAN_SERVER.md` — checklist keamanan & hasil uji |
+| Dokumen terkait | `docs/KEAMANAN_SERVER.md`, checklist keamanan & hasil uji |
 
 ---
 
 ## Cara Membaca Dokumen Ini
 
-Anda tidak perlu membaca semuanya; cukup bagian yang sesuai peran Anda.
+Baca bagian yang sesuai peran Anda saja.
 
 | Bagian                                      | Untuk siapa                                                     |
 | ------------------------------------------- | --------------------------------------------------------------- |
-| **Bagian A — Mengenal Aplikasi** (Bab 1–3)  | Semua orang                                                     |
-| **Bagian B — Panduan Pengguna** (Bab 4–8)   | Perusahaan, Operator, Admin, Kasi, Kabid, Sekdis, Kadis         |
-| **Bagian C — Panduan Teknis** (Bab 9–19)    | Programmer, pengelola server, tim IT yang menerima serah terima |
+| **Bagian A: Mengenal Aplikasi** (Bab 1–3)  | Semua orang                                                     |
+| **Bagian B: Panduan Pengguna** (Bab 4–8)   | Perusahaan, Operator, Admin, Kasi, Kabid, Sekdis, Kadis         |
+| **Bagian C: Panduan Teknis** (Bab 9–19)    | Programmer, pengelola server, tim IT yang menerima serah terima |
 
 ---
 
 ## Daftar Isi
 
-**Bagian A — Mengenal Aplikasi**
+**Bagian A: Mengenal Aplikasi**
 1. Apa itu SITLAKEB TKA?
 2. Siapa saja penggunanya?
 3. Alur pengajuan dari awal sampai selesai
 
-**Bagian B — Panduan Pengguna**
+**Bagian B: Panduan Pengguna**
 4. Hal umum: masuk, keluar, lupa password, ganti bahasa
 5. Panduan Perusahaan
 6. Panduan Pejabat Persetujuan (Kasi, Kabid, Sekdis, Kadis)
 7. Panduan Operator
 8. Panduan Admin
 
-**Bagian C — Panduan Teknis**
+**Bagian C: Panduan Teknis**
 9. Arsitektur dan struktur folder
 10. Instalasi di komputer lokal
 11. Instalasi di server produksi
 12. Daftar pengaturan (.env)
 13. Database dan migrasi
 14. Tugas terjadwal (SLA dan pengingat)
-15. Keamanan — ringkasan
+15. Ringkasan keamanan
 16. Pedoman pengembangan
 17. Pemeliharaan, backup, dan pemulihan
 18. Pemecahan masalah (Troubleshooting)
@@ -55,7 +55,7 @@ Anda tidak perlu membaca semuanya; cukup bagian yang sesuai peran Anda.
 
 ---
 
-# BAGIAN A — MENGENAL APLIKASI
+# BAGIAN A: MENGENAL APLIKASI
 
 ## 1. Apa itu SITLAKEB TKA?
 
@@ -68,9 +68,9 @@ Perusahaan cukup:
 4. Menunggu persetujuan berjenjang dari pejabat Disnaker,
 5. Mengunduh **Surat Keterangan** yang sudah ditandatangani dan memuat **QR code** untuk memeriksa keasliannya.
 
-Setelah surat terbit, aplikasi tetap dipakai: perusahaan **diingatkan** sebelum paspor, KITAS, atau notifikasi habis, dan **melapor perubahan** bila TKA pindah lokasi, memperpanjang dokumen, atau berhenti bekerja.
+Setelah surat terbit, perusahaan **diingatkan** sebelum paspor, KITAS, atau notifikasi habis, dan **melapor perubahan** bila TKA pindah lokasi, memperpanjang dokumen, atau berhenti bekerja.
 
-Bagi Disnaker, semua data TKA tersimpan di satu tempat, setiap keputusan dan aktivitas tercatat (siapa, kapan, dari mana), ada pengingat otomatis bila pengajuan terlalu lama tidak diproses, dan pimpinan dapat melihat **statistik TKA** kapan saja.
+Di sisi Disnaker, data semua TKA ada di satu tempat. Aplikasi mencatat siapa yang mengambil keputusan, kapan, dan dari mana, lalu mengingatkan pejabat bila pengajuan terlalu lama belum diproses. Pimpinan bisa membuka **statistik TKA** kapan saja.
 
 > ⚠️ **Penting:** Aplikasi ini menyimpan **data pribadi** (paspor, KTP, foto, tanggal lahir) yang dilindungi UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Jangan membagikan akun, mengunduh dokumen ke komputer umum, atau mengirim berkas lewat aplikasi lain tanpa izin. Setiap kali dokumen dibuka, aplikasi mencatat siapa yang membukanya.
 
@@ -129,7 +129,7 @@ Setiap orang **hanya bisa melihat menu dan data sesuai perannya**. Perusahaan A 
 
 ---
 
-# BAGIAN B — PANDUAN PENGGUNA
+# BAGIAN B: PANDUAN PENGGUNA
 
 ## 4. Hal umum: masuk, keluar, lupa password, ganti bahasa
 
@@ -148,7 +148,7 @@ Satu akun hanya bisa aktif di **satu perangkat dalam satu waktu**. Bila Anda log
 
 > *"Akun Anda baru saja login di perangkat lain, sehingga sesi di perangkat ini diakhiri. Bila itu bukan Anda, segera ganti password."*
 
-Bila Anda menerima pesan ini padahal tidak sedang login di tempat lain, **segera ganti password** (perusahaan: menu Profil Saya; petugas: hubungi Admin). Karena aturan ini, **jangan memakai satu akun bersama-sama** oleh beberapa orang — mereka akan saling mengeluarkan.
+Bila Anda menerima pesan ini padahal tidak sedang login di tempat lain, **segera ganti password** (perusahaan: menu Profil Saya; petugas: hubungi Admin). Karena aturan ini, **jangan memakai satu akun bersama-sama**. Orang yang login belakangan akan mengeluarkan yang lain.
 
 ### 4.3 Keluar (Logout) dan batas waktu sesi
 - Klik **Logout** di menu samping. Selalu logout bila memakai komputer bersama.
@@ -180,7 +180,7 @@ Klik **ID / EN** di bagian atas untuk beralih Bahasa Indonesia ↔ English.
 
 ### 5.1 Mendaftar akun
 1. Di halaman login klik **Daftar Perusahaan**.
-2. Isi nama, email aktif, nama perusahaan, alamat, nomor HP, password, serta pertanyaan & jawaban keamanan (ingat jawabannya — dipakai saat lupa password).
+2. Isi nama, email aktif, nama perusahaan, alamat, nomor HP, password, serta pertanyaan & jawaban keamanan (ingat jawabannya, karena dipakai saat lupa password).
 3. Klik **Daftar**. Kode **OTP 6 digit** dikirim ke email Anda.
 4. Masukkan kode dalam **3 menit**. Salah 5 kali → klik **Kirim Ulang** (maksimal 3 kali per 10 menit).
 5. Akun aktif; silakan login.
@@ -300,7 +300,7 @@ Petugas belum memiliki menu ganti password sendiri. Untuk mengganti/lupa passwor
 | ---------------- | ------------------------------------------------------------------------------------------ |
 | Dashboard        | Ringkasan pengajuan, prioritas: SELESAI yang belum punya nomor surat                        |
 | Semua Pengajuan  | Melihat seluruh pengajuan dan dokumennya (hanya baca)                                       |
-| Edit Nomor Surat | Mengisi **Nomor Surat Keluar** dan **Nomor Surat Permohonan** — **hanya untuk status SELESAI** |
+| Edit Nomor Surat | Mengisi **Nomor Surat Keluar** dan **Nomor Surat Permohonan**, **hanya untuk status SELESAI** |
 | Unduh Surat      | Mengunduh surat PDF; di halaman detail tersedia juga versi Word bila surat perlu diedit     |
 | Kirim Notifikasi | Pengumuman ke satu atau semua perusahaan                                                    |
 | Chat Perusahaan  | Membalas pertanyaan perusahaan                                                              |
@@ -327,7 +327,7 @@ Setelah nomor surat diisi, perusahaan otomatis diberi notifikasi (dan WhatsApp, 
 ### 8.2 Data TKA
 - **Semua TKA**: cari, lihat detail, ubah data detail, isi nomor surat, hapus pengajuan.
 - Pengajuan **SELESAI dikunci**: tidak bisa diubah atau dihapus (percobaan dicatat di log). Ini menjaga isi surat yang sudah ditandatangani tetap sama.
-- **Ekspor** CSV/Excel (TKA dan perusahaan). File ekspor berisi data pribadi — simpan di tempat aman dan hapus bila tidak diperlukan.
+- **Ekspor** CSV/Excel (TKA dan perusahaan). File ekspor berisi data pribadi. Simpan di tempat aman dan hapus bila tidak diperlukan.
 - **Laporan Bulanan**: rekap PDF ukuran F4 landscape dengan tanda tangan Kepala Dinas.
 - **Statistik TKA**: rekap angka dan cetak PDF untuk pimpinan (6.3).
 - **Edit TKA** juga berisi tanggal berlaku **KITAS** dan **notifikasi**, dipakai untuk pengingat otomatis.
@@ -362,7 +362,7 @@ Alamat, telepon, email, jam layanan, dan peta di Beranda diatur di `application/
 
 ---
 
-# BAGIAN C — PANDUAN TEKNIS
+# BAGIAN C: PANDUAN TEKNIS
 
 ## 9. Arsitektur dan struktur folder
 
@@ -387,7 +387,7 @@ Browser ──HTTPS──► Apache (atau Vercel) ──► index.php (CodeIgnit
 
 ```
 tkaremake/
-├── .env.example          # Contoh pengaturan — salin menjadi .env
+├── .env.example          # Contoh pengaturan, salin menjadi .env
 ├── .htaccess             # Paksa HTTPS, blokir folder/file sensitif, header keamanan
 ├── index.php             # Pintu masuk aplikasi
 ├── api/index.php         # Pintu masuk khusus Vercel
@@ -470,15 +470,15 @@ tkaremake/
 1. Server Linux, Apache (`mod_rewrite`, `mod_headers`, `AllowOverride All`), PHP 8.3/8.4, MySQL 8.
 2. Unggah kode (tanpa `.env`, `vendor/`, `uploads/` lokal), lalu `composer install --no-dev --optimize-autoloader`.
 3. Buat `.env` dengan `CI_ENV=production`, `APP_URL=https://domain-anda/`, `ENCRYPTION_KEY` baru.
-4. Database: impor `database.sql` (baru) atau jalankan semua migrasi (13.2). Buat user DB khusus dengan `database/db_user_least_privilege.sql` — **jangan pakai root**.
+4. Database: impor `database.sql` (baru) atau jalankan semua migrasi (13.2). Buat user DB khusus dengan `database/db_user_least_privilege.sql`; **jangan pakai root**.
 5. Izin file: `sudo bash scripts/set-permissions.sh www-data`.
 6. **HTTPS wajib:** `sudo certbot --apache -d domain-anda`.
-7. Sembunyikan versi server (`ServerTokens Prod`, `expose_php = Off`), aktifkan firewall — langkah lengkap di `docs/KEAMANAN_SERVER.md` bagian 9.
+7. Sembunyikan versi server (`ServerTokens Prod`, `expose_php = Off`), aktifkan firewall. Langkah lengkapnya di `docs/KEAMANAN_SERVER.md` bagian 9.
 8. Pasang cron SLA & pengingat (Bab 14) dan backup harian (Bab 17).
 9. Daftarkan `https://domain-anda/health` di layanan uptime monitor.
 10. Cek hasil: `bash scripts/security-check.sh https://domain-anda/` → semua PASS.
 11. Bila di belakang proxy/load balancer, isi `PROXY_IPS`.
-12. Bila memakai **Nginx**, aturan `.htaccess` tidak berlaku — terjemahkan: tolak `/application`, `/system`, `/vendor`, `/database`, `/docs`, `/scripts`, `/uploads`, `/.env`, `/.git`, `*.sql`; arahkan URL lain ke `index.php`.
+12. Bila memakai **Nginx**, aturan `.htaccess` tidak berlaku. Pindahkan aturannya ke konfigurasi Nginx: tolak `/application`, `/system`, `/vendor`, `/database`, `/docs`, `/scripts`, `/uploads`, `/.env`, `/.git`, `*.sql`; arahkan URL lain ke `index.php`.
 
 ### 11.2 Vercel (mode demo)
 1. Database TiDB Cloud → impor `database.sql` (atau jalankan migrasi).
@@ -498,7 +498,7 @@ tkaremake/
 | Variabel          | Wajib       | Keterangan                                                           |
 | ----------------- | ----------- | -------------------------------------------------------------------- |
 | `CI_ENV`          | Ya          | `production` di server, `development` di lokal                        |
-| `APP_URL`         | Ya (server) | `https://sitlakeb.bekasikota.go.id/` — diakhiri `/`                   |
+| `APP_URL`         | Ya (server) | `https://sitlakeb.bekasikota.go.id/`, diakhiri `/`                   |
 | `ENCRYPTION_KEY`  | Ya          | 64 karakter heksadesimal acak                                         |
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` | Ya | Koneksi database; user khusus aplikasi, **bukan root** |
 | `DB_SSL`          | Tidak       | Kosong = otomatis TLS bila host bukan localhost                       |
@@ -543,7 +543,7 @@ Jalankan **berurutan**, dengan akun DBA, **setelah backup**. Semua aman dijalank
 | ---- | --- | ----- |
 | `2026_12_10_security_hardening.sql` | Tabel `rate_limits`, perbaikan kolom, indeks | Sekali |
 | `2026_12_11_audit_log.sql` | `admin_logs.admin_id` boleh kosong + indeks log | Sekali |
-| `2026_12_12_single_session.sql` | Kolom `users.session_token` | **Wajib sebelum kode versi ini dipasang** — tanpa kolom ini semua halaman login error |
+| `2026_12_12_single_session.sql` | Kolom `users.session_token` | **Wajib sebelum kode versi ini dipasang**. Tanpa kolom ini semua halaman login error |
 | `2026_12_14_verifikasi_pengingat_siklus.sql` | Kolom kode verifikasi, KITAS/notifikasi berlaku s/d, status kerja; tabel `tka_mutasi`, `pengingat_log` | Sekali. Sebelum dijalankan, fitur QR/pengingat/laporan perubahan otomatis disembunyikan |
 
 ```
@@ -590,7 +590,7 @@ Cron yang sama juga mengirim **pengingat masa berlaku** dokumen TKA. Isi `APP_UR
 
 Hanya TKA berstatus SELESAI dan masih **Aktif bekerja** yang diingatkan.
 
-## 15. Keamanan — ringkasan
+## 15. Ringkasan keamanan
 
 Mengacu **OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, NIST CSF**. Checklist lengkap per butir, status, dan hasil uji ada di **`docs/KEAMANAN_SERVER.md`**.
 
@@ -621,7 +621,7 @@ Mengacu **OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, NIST CSF**. Check
 | Situasi                          | Gunakan                                                                            |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
 | Menampilkan data di view         | `<?= e($nilai) ?>`                                                                  |
-| Query database                   | Query Builder atau binding `?` — jangan menyambung string                           |
+| Query database                   | Query Builder atau binding `?`; jangan menyambung string                           |
 | Controller yang perlu login      | `extends MY_Controller` + `$this->require_role(...)` di constructor                  |
 | Form yang mengubah data          | `method="post"` + CSRF; controller `$this->require_post()`                          |
 | Link hapus/reset/toggle          | `action_url(...)` + `$this->require_action_token()`                                 |
@@ -629,7 +629,7 @@ Mengacu **OWASP Top 10, OWASP ASVS, OWASP WSTG, ISO/IEC 27001, NIST CSF**. Check
 | Data TKA milik perusahaan        | `get_own_tka_or_404($id)`                                                           |
 | Mengubah status pengajuan        | `Tka_model::transition_status($id, $dari, $ke)`                                     |
 | Unggah berkas                    | Ikuti `User::store_upload()` (Upload + `File_scanner`)                              |
-| Link ke berkas                   | `base_url('berkas/'.$tka_id.'/'.$file)` — **bukan** `uploads/`                       |
+| Link ke berkas                   | `base_url('berkas/'.$tka_id.'/'.$file)`, **bukan** `uploads/`                       |
 | Mencatat aktivitas               | `$this->audit('KODE_AKSI', 'tka', $id, 'keterangan')`; perubahan: `audit_diff($lama, $baru)` |
 | Mengubah password akun           | `User_model::update_password()` (otomatis mengeluarkan sesi lain)                    |
 | Rahasia/konfigurasi baru         | `.env.example` + `env('NAMA')`                                                       |
@@ -684,7 +684,7 @@ Target: data hilang maks. 24 jam (RPO), aplikasi pulih maks. 4 jam (RTO).
 | Tidak bisa login padahal password benar | Terkunci 15 menit (terlalu banyak salah) atau akun dinonaktifkan |
 | Dokumen tidak bisa dibuka (404) | Berkas tidak ada, atau Anda bukan pemiliknya |
 | Unggah ditolak "PDF berisi skrip…" | Simpan ulang lewat Print to PDF, unggah lagi |
-| Unggah ditolak "Pemindai antivirus…" | `CLAMAV_REQUIRED=true` tetapi ClamAV tidak jalan — cek `systemctl status clamav-daemon` |
+| Unggah ditolak "Pemindai antivirus…" | `CLAMAV_REQUIRED=true` tetapi ClamAV tidak jalan. Cek `systemctl status clamav-daemon` |
 | Tidak bisa edit/hapus TKA | Status SELESAI dikunci (disengaja) |
 | Tombol unduh surat tidak muncul | Belum SELESAI, nomor surat belum diisi, atau TTD Kadis belum diunggah |
 | Semua URL selain beranda 404 | `mod_rewrite` / `AllowOverride All` belum aktif |
@@ -731,7 +731,7 @@ Target: data hilang maks. 24 jam (RPO), aplikasi pulih maks. 4 jam (RTO).
 | Istilah | Arti sederhana |
 | ------- | -------------- |
 | **TKA** | Tenaga Kerja Asing |
-| **RPTKA** | Rencana Penggunaan Tenaga Kerja Asing — izin dari Kemnaker |
+| **RPTKA** | Rencana Penggunaan Tenaga Kerja Asing, izin dari Kemnaker |
 | **KITAS** | Kartu Izin Tinggal Terbatas untuk orang asing |
 | **DKP-TKA** | Dana Kompensasi Penggunaan TKA |
 | **SLA** | Batas waktu maksimal sebuah tahap harus diproses |

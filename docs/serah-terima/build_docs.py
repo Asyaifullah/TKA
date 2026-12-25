@@ -130,7 +130,7 @@ def manual():
                                  ("Disusun oleh", "Agun Syaifullah")])
     head += f'<div class="toc"><h1>Daftar Isi</h1>{md_to_html(toc)}<h2>Cara Membaca Dokumen Ini</h2>{md_to_html(intro)}</div>'
     raw, full = render("manual", head + html)
-    n = number_pages(raw, OUT / "Manual_Book_SITLAKEB_TKA.pdf", "Manual Book SITLAKEB TKA — v" + versi.split()[0])
+    n = number_pages(raw, OUT / "Manual_Book_SITLAKEB_TKA.pdf", "Manual Book SITLAKEB TKA v" + versi.split()[0])
     return n, head + html
 
 def checklist():

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Chat Perusahaan — Admin</title>
+    <title>Chat Perusahaan - Admin</title>
     <meta name="csrf-token" content="<?= $this->security->get_csrf_hash() ?>">
     <meta name="csrf-name"  content="<?= $this->security->get_csrf_token_name() ?>">
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">

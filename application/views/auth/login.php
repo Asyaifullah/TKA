@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="<?= e($this->lang->line('auth_login_desc')) ?>">
 <title><?= $this->lang->line('auth_login_title') ?></title>
 
 <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="preload" as="image" href="<?= base_url('assets/images/bg-pemerintahan2-kecil.webp') ?>" media="(max-width: 960px)">
+<link rel="preload" as="image" href="<?= base_url('assets/images/bg-pemerintahan2.webp') ?>" media="(min-width: 960.1px)">
+<?php $this->load->view('partials/aset_eksternal', ['ikon' => TRUE]); ?>
 
 <style>
 /* ========================================================
@@ -40,7 +42,7 @@ body{
         rgba(255,255,255,.65) 35%, 
         rgba(255,255,255,.85) 100%
     ),
-    url("<?= base_url('assets/images/bg-pemerintahan2.jpg') ?>");
+    url("<?= base_url('assets/images/bg-pemerintahan2.webp') ?>");
 
     background-size:cover;
     background-position:center;
@@ -436,7 +438,7 @@ label{
             rgba(255,255,255,.80),
             rgba(255,255,255,.90)
         ),
-        url("<?= base_url('assets/images/bg-pemerintahan2.jpg') ?>");
+        url("<?= base_url('assets/images/bg-pemerintahan2-kecil.webp') ?>");
     }
     .left-section{
         max-width:100%;
@@ -509,11 +511,11 @@ label{
     <i class="fas fa-arrow-left"></i> <?= $this->lang->line('home_back_home') ?>
 </a>
 
-<div class="login-page">
+<div class="login-page" role="main">
 
     <section class="left-section">
         <div class="logo-box">
-            <a href="<?= base_url() ?>"><img src="<?= base_url('assets/images/logo_kota_bekasi.png') ?>" alt="Logo Kota Bekasi"></a>
+            <a href="<?= base_url() ?>"><img src="<?= base_url('assets/images/logo_kota_bekasi.webp') ?>" alt="Logo Kota Bekasi"></a>
         </div>
 
         <h1 class="brand-title">

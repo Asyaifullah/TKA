@@ -233,8 +233,8 @@ class Approval extends MY_Controller {
             // Kabar penting: juga lewat WhatsApp bila WA_TOKEN diisi
             $this->load->library('pemberitahuan');
             $this->pemberitahuan->ke_user($tka->user_id, 'Pengajuan Disetujui',
-                "Pengajuan TKA Anda (ID: {$tka->id}, {$tka->nama_tka}) telah disetujui oleh {$role_name} dan telah selesai. "
-                . 'Surat izin dapat diunduh setelah Nomor Surat ditentukan.',
+                "Pengajuan TKA Anda (ID: {$tka->id}, {$tka->nama_tka}) sudah disetujui {$role_name}, tahap terakhir persetujuan. "
+                . 'Surat keterangan bisa diunduh setelah petugas mengisi nomor surat.',
                 'user/detail/' . $tka->id, 'approval', ['wa' => TRUE]);
             return;
         }
@@ -243,7 +243,7 @@ class Approval extends MY_Controller {
         $this->Approval_log_model->insert_with_sla($tka->id, $next_level, $next_status, NULL, 'Diteruskan dari ' . $role_name);
 
         $this->Notification_model->add($tka->user_id, 'Pengajuan Diteruskan',
-            "Pengajuan TKA Anda (ID: {$tka->id}) telah disetujui oleh {$role_name} dan diteruskan ke tahap berikutnya.",
+            "Pengajuan TKA Anda (ID: {$tka->id}) sudah disetujui {$role_name} dan diteruskan ke tahap berikutnya.",
             'user/detail/' . $tka->id, 'approval');
 
         $this->Notification_model->add_to_role(ROLE_BY_LEVEL[$next_level], 'Pengajuan Menunggu Persetujuan',
@@ -254,8 +254,8 @@ class Approval extends MY_Controller {
         $this->Tka_model->reset_estimasi($tka->id);
         $this->load->library('pemberitahuan');
         $this->pemberitahuan->ke_user($tka->user_id, 'Pengajuan Ditolak',
-            "Pengajuan TKA Anda (ID: {$tka->id}, {$tka->nama_tka}) telah ditolak oleh {$this->role_display()}.\n"
-            . "Alasan: {$catatan}\nSilakan perbaiki dan kirim ulang pengajuan revisi.",
+            "Pengajuan TKA Anda (ID: {$tka->id}, {$tka->nama_tka}) ditolak oleh {$this->role_display()}.\n"
+            . "Alasan: {$catatan}\nPerbaiki sesuai alasan di atas, lalu ajukan ulang.",
             'user/detail/' . $tka->id, 'reject', ['wa' => TRUE]);
     }
 

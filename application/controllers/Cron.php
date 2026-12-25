@@ -91,15 +91,15 @@ class Cron extends CI_Controller {
             $this->Tka_model->set_overdue_flag($log->tka_id, 1);
             
             // Notifikasi ke approver
-            $msg = "Peringatan: Pengajuan TKA #{$log->tka_id} telah melewati batas waktu persetujuan!";
+            $msg = "Pengajuan TKA #{$log->tka_id} sudah melewati batas waktu persetujuan.";
             $this->notify_level($log->level, 'Melewati Batas Waktu', $msg, 'approval/detail/' . $log->tka_id, 'overdue');
             
             // Notifikasi ke user pemohon
             $tka = $this->Tka_model->get_detail_tka($log->tka_id);
             if ($tka && $tka->user_id) {
                 $nama_level = APPROVAL_LEVELS[$log->level] ?? '';
-                $msg_user = "Pengajuan TKA Anda (#{$log->tka_id}) mengalami keterlambatan pada tahap "
-                          . label_status_tka($nama_level) . ". Kami sedang menindaklanjuti.";
+                $msg_user = "Pengajuan TKA Anda (#{$log->tka_id}) terlambat diproses pada tahap "
+                          . label_status_tka($nama_level) . ".";
                 $this->Notification_model->add($tka->user_id, 'Keterlambatan Proses', $msg_user, 'user/detail/' . $log->tka_id, 'overdue');
             }
             

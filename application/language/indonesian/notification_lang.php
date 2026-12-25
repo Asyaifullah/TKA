@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$lang['notif_page_title'] = 'Notifikasi — SITLAKEB TKA';
+$lang['notif_page_title'] = 'Notifikasi - SITLAKEB TKA';
 $lang['notif_breadcrumb'] = 'Notifikasi';
 $lang['notif_mark_all_confirm'] = 'Tandai semua notifikasi sudah dibaca?';
 $lang['notif_mark_all'] = 'Tandai Semua Dibaca';

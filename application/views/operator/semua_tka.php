@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semua Pengajuan TKA — Operator SITLAKEB</title>
+    <title>Semua Pengajuan TKA - Operator SITLAKEB</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -377,7 +377,7 @@
 
             <!-- Pagination (model dashboard) -->
             <div class="paging-wrap" id="mainPagingWrap">
-                <div class="paging-info" id="mainPagingInfo">—</div>
+                <div class="paging-info" id="mainPagingInfo">-</div>
                 <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                     <div class="per-page-wrap">
                         <span>Tampilkan</span>

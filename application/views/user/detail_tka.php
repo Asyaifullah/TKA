@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('tka_detail_title') ?: 'Detail TKA' ?> — <?= htmlspecialchars($tka->nama_tka) ?></title>
+    <title><?= $this->lang->line('tka_detail_title') ?: 'Detail TKA' ?> - <?= htmlspecialchars($tka->nama_tka) ?></title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -556,31 +556,31 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_passport_no') ?: 'Nomor Passport' ?></div>
-                    <div class="info-val <?= empty($tka->passport_no) ? 'empty' : '' ?>"><?= (isset($tka->passport_no) && $tka->passport_no !== '') ? e($tka->passport_no) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->passport_no) ? 'empty' : '' ?>"><?= (isset($tka->passport_no) && $tka->passport_no !== '') ? e($tka->passport_no) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_passport_expiry') ?: 'Masa Berlaku Passport' ?></div>
                     <div class="info-val <?= empty($tka->passport_expiry) ? 'empty' : '' ?>">
-                        <?= $tka->passport_expiry ? date('d M Y', strtotime($tka->passport_expiry)) : '—' ?>
+                        <?= $tka->passport_expiry ? date('d M Y', strtotime($tka->passport_expiry)) : '-' ?>
                     </div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_kitas_no') ?: 'Nomor KITAS' ?></div>
-                    <div class="info-val <?= empty($tka->kitas_no) ? 'empty' : '' ?>"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->kitas_no) ? 'empty' : '' ?>"><?= (isset($tka->kitas_no) && $tka->kitas_no !== '') ? e($tka->kitas_no) : '-' ?></div>
                 </div>
                 <?php if (fitur_aktif('pengingat')): ?>
                 <?php foreach (['kitas_expiry' => [$this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS'], 'notifikasi_expiry' => [$this->lang->line('tka_notif_valid_until') ?: 'Notifikasi Berlaku s/d']] as $kol => $lbl): ?>
                 <div class="info-row">
                     <div class="info-key"><?= e($lbl[0]) ?></div>
                     <div class="info-val <?= empty($tka->$kol) ? 'empty' : '' ?>">
-                        <?= ! empty($tka->$kol) ? date('d M Y', strtotime($tka->$kol)) : '—' ?>
+                        <?= ! empty($tka->$kol) ? date('d M Y', strtotime($tka->$kol)) : '-' ?>
                     </div>
                 </div>
                 <?php endforeach; ?>
                 <?php endif; ?>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_stm_no') ?: 'Nomor STM' ?></div>
-                    <div class="info-val <?= empty($tka->stm_no) ? 'empty' : '' ?>"><?= (isset($tka->stm_no) && $tka->stm_no !== '') ? e($tka->stm_no) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->stm_no) ? 'empty' : '' ?>"><?= (isset($tka->stm_no) && $tka->stm_no !== '') ? e($tka->stm_no) : '-' ?></div>
                 </div>
 
                 <!-- RPTKA -->
@@ -589,12 +589,12 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_rptka_no') ?: 'Nomor RPTKA' ?></div>
-                    <div class="info-val <?= empty($tka->rptka_no) ? 'empty' : '' ?>"><?= (isset($tka->rptka_no) && $tka->rptka_no !== '') ? e($tka->rptka_no) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->rptka_no) ? 'empty' : '' ?>"><?= (isset($tka->rptka_no) && $tka->rptka_no !== '') ? e($tka->rptka_no) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_rptka_date') ?: 'Tanggal RPTKA' ?></div>
                     <div class="info-val <?= empty($tka->rptka_date) ? 'empty' : '' ?>">
-                        <?= $tka->rptka_date ? date('d M Y', strtotime($tka->rptka_date)) : '—' ?>
+                        <?= $tka->rptka_date ? date('d M Y', strtotime($tka->rptka_date)) : '-' ?>
                     </div>
                 </div>
 
@@ -604,30 +604,30 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_position') ?: 'Jabatan' ?></div>
-                    <div class="info-val <?= empty($tka->jabatan) ? 'empty' : '' ?>"><?= (isset($tka->jabatan) && $tka->jabatan !== '') ? e($tka->jabatan) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->jabatan) ? 'empty' : '' ?>"><?= (isset($tka->jabatan) && $tka->jabatan !== '') ? e($tka->jabatan) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_birthplace') ?: 'Tempat Lahir' ?></div>
-                    <div class="info-val <?= empty($tka->tempat_lahir) ? 'empty' : '' ?>"><?= (isset($tka->tempat_lahir) && $tka->tempat_lahir !== '') ? e($tka->tempat_lahir) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->tempat_lahir) ? 'empty' : '' ?>"><?= (isset($tka->tempat_lahir) && $tka->tempat_lahir !== '') ? e($tka->tempat_lahir) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_birthdate') ?: 'Tanggal Lahir' ?></div>
                     <div class="info-val <?= empty($tka->tanggal_lahir) ? 'empty' : '' ?>">
-                        <?= $tka->tanggal_lahir ? date('d M Y', strtotime($tka->tanggal_lahir)) : '—' ?>
+                        <?= $tka->tanggal_lahir ? date('d M Y', strtotime($tka->tanggal_lahir)) : '-' ?>
                     </div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_nationality') ?: 'Kebangsaan' ?></div>
-                    <div class="info-val <?= empty($tka->negara_asal) ? 'empty' : '' ?>"><?= (isset($tka->negara_asal) && $tka->negara_asal !== '') ? e($tka->negara_asal) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->negara_asal) ? 'empty' : '' ?>"><?= (isset($tka->negara_asal) && $tka->negara_asal !== '') ? e($tka->negara_asal) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_gender') ?: 'Jenis Kelamin' ?></div>
-                    <div class="info-val <?= empty($tka->jenis_kelamin) ? 'empty' : '' ?>"><?= (isset($tka->jenis_kelamin) && $tka->jenis_kelamin !== '') ? e($tka->jenis_kelamin) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->jenis_kelamin) ? 'empty' : '' ?>"><?= (isset($tka->jenis_kelamin) && $tka->jenis_kelamin !== '') ? e($tka->jenis_kelamin) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_address') ?: 'Alamat Tinggal' ?></div>
                     <div class="info-val <?= empty($tka->alamat_tinggal) ? 'empty' : '' ?>">
-                        <?= !empty($tka->alamat_tinggal) ? nl2br(htmlspecialchars($tka->alamat_tinggal)) : '—' ?>
+                        <?= !empty($tka->alamat_tinggal) ? nl2br(htmlspecialchars($tka->alamat_tinggal)) : '-' ?>
                     </div>
                 </div>
 
@@ -637,25 +637,25 @@
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_no') ?: 'Nomor Notifikasi' ?></div>
-                    <div class="info-val <?= empty($tka->notifikasi_no) ? 'empty' : '' ?>"><?= (isset($tka->notifikasi_no) && $tka->notifikasi_no !== '') ? e($tka->notifikasi_no) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->notifikasi_no) ? 'empty' : '' ?>"><?= (isset($tka->notifikasi_no) && $tka->notifikasi_no !== '') ? e($tka->notifikasi_no) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_date') ?: 'Tanggal Notifikasi' ?></div>
                     <div class="info-val <?= empty($tka->notifikasi_date) ? 'empty' : '' ?>">
-                        <?= $tka->notifikasi_date ? date('d M Y', strtotime($tka->notifikasi_date)) : '—' ?>
+                        <?= $tka->notifikasi_date ? date('d M Y', strtotime($tka->notifikasi_date)) : '-' ?>
                     </div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_type') ?: 'Jenis Notifikasi' ?></div>
-                    <div class="info-val <?= empty($tka->jenis_notifikasi) ? 'empty' : '' ?>"><?= (isset($tka->jenis_notifikasi) && $tka->jenis_notifikasi !== '') ? e($tka->jenis_notifikasi) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->jenis_notifikasi) ? 'empty' : '' ?>"><?= (isset($tka->jenis_notifikasi) && $tka->jenis_notifikasi !== '') ? e($tka->jenis_notifikasi) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_notif_expiry') ?: 'Masa Berlaku Notifikasi' ?></div>
-                    <div class="info-val <?= empty($tka->masa_berlaku_notifikasi) ? 'empty' : '' ?>"><?= (isset($tka->masa_berlaku_notifikasi) && $tka->masa_berlaku_notifikasi !== '') ? e($tka->masa_berlaku_notifikasi) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->masa_berlaku_notifikasi) ? 'empty' : '' ?>"><?= (isset($tka->masa_berlaku_notifikasi) && $tka->masa_berlaku_notifikasi !== '') ? e($tka->masa_berlaku_notifikasi) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_work_location') ?: 'Lokasi Kerja' ?></div>
-                    <div class="info-val <?= empty($tka->lokasi_kerja) ? 'empty' : '' ?>"><?= (isset($tka->lokasi_kerja) && $tka->lokasi_kerja !== '') ? e($tka->lokasi_kerja) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->lokasi_kerja) ? 'empty' : '' ?>"><?= (isset($tka->lokasi_kerja) && $tka->lokasi_kerja !== '') ? e($tka->lokasi_kerja) : '-' ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_dkp_paid') ?: 'Lunas DKP-TKA' ?></div>
@@ -671,13 +671,13 @@
                                 </span>
                             <?php endif; ?>
                         <?php else: ?>
-                            <span class="empty">—</span>
+                            <span class="empty">-</span>
                         <?php endif; ?>
                     </div>
                 </div>
                 <div class="info-row">
                     <div class="info-key"><?= $this->lang->line('tka_business_field') ?: 'Bidang Usaha' ?></div>
-                    <div class="info-val <?= empty($tka->bidang_usaha) ? 'empty' : '' ?>"><?= (isset($tka->bidang_usaha) && $tka->bidang_usaha !== '') ? e($tka->bidang_usaha) : '—' ?></div>
+                    <div class="info-val <?= empty($tka->bidang_usaha) ? 'empty' : '' ?>"><?= (isset($tka->bidang_usaha) && $tka->bidang_usaha !== '') ? e($tka->bidang_usaha) : '-' ?></div>
                 </div>
 
             </div>

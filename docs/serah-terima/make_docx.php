@@ -16,7 +16,7 @@ $w->getDocInfo()->setTitle('Manual Book SITLAKEB TKA')->setCreator('SITLAKEB TKA
 
 $sec = $w->addSection(['marginTop' => 1134, 'marginBottom' => 1134, 'marginLeft' => 1020, 'marginRight' => 1020]);
 $footer = $sec->addFooter();
-$footer->addPreserveText('Manual Book SITLAKEB TKA — v3.0     Halaman {PAGE} dari {NUMPAGES}', ['size' => 8, 'color' => '6B7280'], ['alignment' => 'right']);
+$footer->addPreserveText('Manual Book SITLAKEB TKA v3.1     Halaman {PAGE} dari {NUMPAGES}', ['size' => 8, 'color' => '6B7280'], ['alignment' => 'right']);
 
 // sampul
 $c = ['alignment' => 'center'];
@@ -29,7 +29,7 @@ $sec->addText('Sistem Informasi Pelaporan dan Monitoring Tenaga Kerja Asing', ['
 $sec->addTextBreak(2);
 $sec->addText('MANUAL BOOK', ['size' => 20, 'bold' => true], $c);
 $sec->addTextBreak(3);
-$sec->addText('Versi 3.0 (serah terima) — 11 Desember 2026', ['size' => 11], $c);
+$sec->addText('Versi 3.1 (serah terima), 15 Desember 2026', ['size' => 11], $c);
 $sec->addText('Disusun oleh Agun Syaifullah', ['size' => 11], $c);
 $sec->addPageBreak();
 

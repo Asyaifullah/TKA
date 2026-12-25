@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Manajemen Petugas — SITLAKEB TKA Admin</title>
+    <title>Manajemen Petugas - SITLAKEB TKA Admin</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -795,7 +795,7 @@
             </div>
 
             <div class="paging-wrap" id="pagingWrap">
-                <div class="paging-info" id="pagingInfo">—</div>
+                <div class="paging-info" id="pagingInfo">-</div>
                 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
                     <div style="display:flex;gap:5px;align-items:center;font-size:0.72rem;">
                         <span>Tampilkan</span>

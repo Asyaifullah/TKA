@@ -57,7 +57,7 @@
     padding: 96px 56px 56px; color: #fff;
     background:
         linear-gradient(rgba(12, 32, 25, .62), rgba(12, 32, 25, .62)),
-        url("../images/bg-pemerintahan2.jpg") center / cover no-repeat;
+        url("../images/bg-pemerintahan2.webp") center / cover no-repeat;
 }
 .left-section .logo-box img { width: 64px; height: 64px; margin: 0 0 24px; filter: none; }
 .left-section .brand-title {
@@ -240,6 +240,9 @@ select.form-input { appearance: auto; }
     .left-section {
         display: flex !important; min-height: 0;
         padding: 84px 24px 28px;
+        background-image:
+            linear-gradient(rgba(12, 32, 25, .62), rgba(12, 32, 25, .62)),
+            url("../images/bg-pemerintahan2-kecil.webp");
     }
     .left-section .logo-box { display: block; }
     .left-section .logo-box img { width: 44px; height: 44px; margin-bottom: 14px; }

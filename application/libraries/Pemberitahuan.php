@@ -104,7 +104,7 @@ class Pemberitahuan {
             . '<h2 style="color:#087456;margin-top:0;">' . e($judul) . '</h2>'
             . '<p style="line-height:1.6;">' . nl2br(e($pesan)) . '</p>'
             . $tombol
-            . '<p style="color:#888;font-size:12px;margin-top:28px;">Email otomatis dari SITLAKEB TKA — Dinas Tenaga Kerja Kota Bekasi.</p>'
+            . '<p style="color:#888;font-size:12px;margin-top:28px;">Email otomatis dari SITLAKEB TKA, Dinas Tenaga Kerja Kota Bekasi.</p>'
             . '</div></div>'
         );
         if ( ! $this->CI->email->send(FALSE)) {

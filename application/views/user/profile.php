@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->lang->line('user_profile_title') ?: 'Profil Saya' ?> — SITLAKEB TKA</title>
+    <title><?= $this->lang->line('user_profile_title') ?: 'Profil Saya' ?> - SITLAKEB TKA</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -279,7 +279,7 @@
                                        value="<?= htmlspecialchars($user->nama) ?>"
                                        placeholder="<?= $this->lang->line('user_pic_placeholder') ?: 'Nama penanggung jawab' ?>"
                                        required
-                                       oninput="document.getElementById('display-nama').textContent = this.value || '—'">
+                                       oninput="document.getElementById('display-nama').textContent = this.value || '-'">
                             </div>
                             <div class="field-group">
                                 <label class="f-label" for="no_hp"><?= $this->lang->line('user_phone') ?: 'Nomor HP' ?></label>

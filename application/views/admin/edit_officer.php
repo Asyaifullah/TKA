@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Petugas — SITLAKEB TKA Admin</title>
+    <title>Edit Petugas - SITLAKEB TKA Admin</title>
 
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
 
@@ -571,7 +571,7 @@
 
             <i class="fas fa-chevron-right" style="font-size:8px;"></i>
 
-            <strong>Edit — <?= htmlspecialchars($user->nama) ?></strong>
+            <strong>Edit <?= htmlspecialchars($user->nama) ?></strong>
         </div>
 
         <div class="topnav-actions">

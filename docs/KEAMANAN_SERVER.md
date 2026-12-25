@@ -1,4 +1,4 @@
-# Checklist Keamanan Aplikasi — SITLAKEB TKA
+# Checklist Keamanan Aplikasi SITLAKEB TKA
 
 Dokumen ini untuk tim IT / admin server dan bahan laporan serah terima.
 Status: ✅ sudah di kode · 🖥️ wajib dikerjakan di server · 🧪 diverifikasi lewat pengujian (bagian 10).
@@ -11,10 +11,10 @@ bash scripts/security-check.sh https://alamat-aplikasi/
 
 **Migrasi yang wajib dijalankan** (urut, dengan akun DBA, di database produksi):
 
-1. `database/migrations/2026_12_10_security_hardening.sql` — tabel rate limit, perbaikan skema
-2. `database/migrations/2026_12_11_audit_log.sql` — audit log untuk semua pengguna + indeks
-3. `database/migrations/2026_12_12_single_session.sql` — satu akun satu perangkat (**wajib sebelum deploy kode**)
-4. `database/migrations/2026_12_14_verifikasi_pengingat_siklus.sql` — QR verifikasi, pengingat masa berlaku, laporan perubahan (sebelum dijalankan, fitur ini otomatis disembunyikan)
+1. `database/migrations/2026_12_10_security_hardening.sql`: tabel rate limit, perbaikan skema
+2. `database/migrations/2026_12_11_audit_log.sql`: audit log untuk semua pengguna + indeks
+3. `database/migrations/2026_12_12_single_session.sql`: satu akun satu perangkat (**wajib sebelum deploy kode**)
+4. `database/migrations/2026_12_14_verifikasi_pengingat_siklus.sql`: QR verifikasi, pengingat masa berlaku, laporan perubahan (sebelum dijalankan, fitur ini otomatis disembunyikan)
 
 TiDB (demo Vercel): `tidb_2026_12_11-12.sql` lalu `tidb_2026_12_14.sql`.
 
@@ -170,7 +170,7 @@ dan bisa dilihat admin di menu **Log Aktivitas** (filter per aksi & tanggal).
 Password, OTP, dan jawaban keamanan **tidak pernah** ditulis ke log.
 
 🖥️ Retensi: simpan log minimal 1 tahun (ikut backup database). Bila tabel terlalu besar,
-arsipkan baris > 1 tahun ke tabel/file arsip — jangan dihapus tanpa persetujuan pimpinan.
+arsipkan baris > 1 tahun ke tabel/file arsip. Jangan dihapus tanpa persetujuan pimpinan.
 
 ---
 
@@ -286,7 +286,7 @@ Laragon lokal**, bukan produksi. Ke produksi cukup `security-check.sh`.
 | 10.9 | Vulnerability assessment | **OWASP ZAP** baseline + full scan dengan login tiap role: `docker run -t zaproxy/zap-stable zap-baseline.py -t https://staging/` |
 | 10.10 | Penetration testing | Pihak independen: **CSIRT/Diskominfo daerah** atau **BSSN** (instansi pemerintah), sebelum go-live resmi. Serahkan hasil di atas supaya pentest fokus ke logika bisnis approval. |
 
-Catat setiap uji: tanggal, penguji, PASS/FAIL, bukti screenshot — lampirkan di laporan serah terima.
+Catat setiap uji: tanggal, penguji, PASS/FAIL, bukti screenshot. Lampirkan di laporan serah terima.
 
 ---
 
