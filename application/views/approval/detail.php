@@ -32,7 +32,7 @@
         }
         .file-card strong {
             display: block;
-            font-size: 0.75rem;
+            font-size:13px;
             font-weight: 600;
             color: var(--c-text);
             margin-bottom: 8px;
@@ -50,7 +50,7 @@
         .detail-table td {
             padding: 10px 14px;
             border-bottom: 1px solid var(--c-border);
-            font-size: 0.82rem;
+            font-size:14px;
         }
         .detail-table th {
             background: var(--c-surface-2);
@@ -94,12 +94,12 @@
             border-radius: var(--r-md);
             padding: 10px 14px;
             margin-top: 8px;
-            font-size: 0.8rem;
+            font-size:14px;
         }
         /* Catatan box — reject (merah kiri) */
         .catatan-box.reject {
-            border-left-color: #e53e3e;
-            background: #fff1f2;
+            border-left-color: #c5352c;
+            background: #fcebea;
         }
         /* Catatan box — sistem otomatis (abu-abu dashed) */
         .catatan-box.system {
@@ -108,38 +108,15 @@
             background: transparent;
             color: var(--c-text-muted);
             font-style: italic;
-            font-size: 0.76rem;
+            font-size:14px;
         }
 
-        /* ── Mobile Menu Toggle & Overlay ── */
-        .mobile-menu-toggle {
-            display: none;
-            width: 36px; height: 36px;
-            border-radius: 9px;
-            border: 1px solid #dde5e1;
-            background: #fff;
-            align-items: center; justify-content: center;
-            color: #6b7a73; font-size: 15px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .mobile-menu-toggle:hover { background: rgba(8,116,86,0.08); color: #087456; }
-        .sidebar-overlay {
-            display: none;
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 999;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-        }
-        .sidebar-overlay.show { display: block; }
-        .body-no-scroll { overflow: hidden !important; }
+        /* ── Mobile Menu Toggle & Overlay ── */
 
         /* ── RESPONSIVE ── */
-        @media (max-width: 768px) {
-            .mobile-menu-toggle { display: flex; }
+        @media (max-width: 768px) {
             .file-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
-            .detail-table th, .detail-table td { font-size: 0.78rem; }
+            .detail-table th, .detail-table td { font-size:14px; }
             .timeline { padding-left: 16px; }
             .timeline-item { padding-left: 16px; }
         }
@@ -199,7 +176,7 @@ function is_system_log($catatan, $patterns) {
                 <div class="surface-title">
                     <i class="fas fa-user"></i> <?= htmlspecialchars($tka->nama_tka) ?>
                 </div>
-                <span class="badge badge-proses"><?= e($tka->status) ?></span>
+                <span class="badge badge-proses"><?= e(ucwords(strtolower(str_replace('_', ' ', $tka->status)))) ?></span>
             </div>
             <div class="surface-body">
                 <div style="display:flex; gap:24px; flex-wrap:wrap;">
@@ -330,7 +307,7 @@ function is_system_log($catatan, $patterns) {
                                 </div>
                                 <div>
                                     <strong style="color:var(--c-text-muted); font-weight:600;">Sistem</strong>
-                                    <span class="badge" style="margin-left:8px; background:var(--c-surface-2); color:var(--c-text-muted); border:1px solid var(--c-border); font-size:0.65rem;">INFO</span>
+                                    <span class="badge" style="margin-left:8px; background:var(--c-surface-2); color:var(--c-text-muted); border:1px solid var(--c-border); font-size:13px;">INFO</span>
                                     <br>
                                     <span class="field-hint"><?= date('d M Y H:i:s', strtotime($log->created_at)) ?></span>
                                     <?php if($log->catatan): ?>
@@ -397,7 +374,7 @@ function is_system_log($catatan, $patterns) {
                         <button type="submit" name="action" value="approve" class="btn-primary" onclick="return confirm('Approve pengajuan ini?')">
                             <i class="fas fa-check"></i> Approve
                         </button>
-                        <button type="submit" name="action" value="reject" class="btn-xs bx-delete" style="padding:9px 18px;font-size:0.82rem;" onclick="return confirm('Tolak pengajuan ini?')">
+                        <button type="submit" name="action" value="reject" class="btn-xs bx-delete" style="padding:9px 18px;font-size:14px;" onclick="return confirm('Tolak pengajuan ini?')">
                             <i class="fas fa-times"></i> Reject
                         </button>
                         <a href="<?= base_url('approval/index') ?>" class="btn-secondary">
@@ -409,98 +386,8 @@ function is_system_log($catatan, $patterns) {
         </div>
 
     </div>
+    <?php $this->load->view('footer'); ?>
 </div>
 
-<?php $this->load->view('footer'); ?>
-
-<!-- jQuery + Sidebar Mobile Script -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-$(document).ready(function() {
-    var $sidebar = $('#approvalSidebar');
-    var $toggleBtn = $('#approvalSidebarToggle');
-    var $toggleLabel = $toggleBtn.find('.sb-toggle-label');
-
-    function applyCollapse(isCollapsed) {
-        $sidebar.toggleClass('collapsed', isCollapsed);
-        $toggleLabel.text(isCollapsed ? 'Buka Sidebar' : 'Tutup Sidebar');
-        localStorage.setItem('approvalSidebarCollapsed', isCollapsed ? '1' : '0');
-    }
-
-    var savedState = localStorage.getItem('approvalSidebarCollapsed');
-    if (savedState === '1' && $(window).width() > 768) {
-        applyCollapse(true);
-    }
-
-    $toggleBtn.on('click', function(e) {
-        e.preventDefault();
-        applyCollapse(!$sidebar.hasClass('collapsed'));
-    });
-
-    // Mobile elements
-    function ensureMobileElements() {
-        if ($(window).width() <= 768) {
-            if ($('.mobile-menu-toggle').length === 0) {
-                $('.topnav').prepend(
-                    '<button class="mobile-menu-toggle" aria-label="Buka Menu">' +
-                    '<i class="fas fa-bars"></i></button>'
-                );
-            }
-            if ($('.sidebar-overlay').length === 0) {
-                $('body').append('<div class="sidebar-overlay"></div>');
-            }
-        }
-    }
-
-    function openSidebar() {
-        $sidebar.addClass('mobile-open');
-        $('.sidebar-overlay').addClass('show');
-        $('body').addClass('body-no-scroll');
-    }
-
-    function closeSidebar() {
-        $sidebar.removeClass('mobile-open');
-        $('.sidebar-overlay').removeClass('show');
-        $('body').removeClass('body-no-scroll');
-    }
-
-    ensureMobileElements();
-
-    $(document).on('click', '.mobile-menu-toggle', function(e) {
-        e.preventDefault();
-        openSidebar();
-    });
-
-    $(document).on('click', '.sidebar-overlay', function() {
-        closeSidebar();
-    });
-
-    $(document).on('click', '.sidebar .sb-link', function() {
-        if ($(window).width() <= 768) {
-            setTimeout(closeSidebar, 150);
-        }
-    });
-
-    var resizeDebounce;
-    $(window).on('resize', function() {
-        clearTimeout(resizeDebounce);
-        resizeDebounce = setTimeout(function() {
-            if ($(window).width() > 768) {
-                closeSidebar();
-                var saved = localStorage.getItem('approvalSidebarCollapsed');
-                if (saved === '1') {
-                    $sidebar.addClass('collapsed');
-                    $toggleLabel.text('Buka Sidebar');
-                } else {
-                    $sidebar.removeClass('collapsed');
-                    $toggleLabel.text('Tutup Sidebar');
-                }
-            } else {
-                ensureMobileElements();
-            }
-        }, 200);
-    });
-});
-</script>
 </body>
 </html>

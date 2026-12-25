@@ -23,7 +23,7 @@
             color: var(--c-primary);
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 700;
 
         }
@@ -58,12 +58,12 @@
         }
 
         .ico-p { background: var(--c-primary-light); color: var(--c-primary); }
-        .ico-r { background: #fef2f2; color: #dc2626; }
-        .ico-a { background: #fffbeb; color: #d97706; }
-        .ico-g { background: #f0fdf4; color: #16a34a; }
+        .ico-r { background: #fcebea; color: #c5352c; }
+        .ico-a { background: #fdf3dc; color: #b97a0a; }
+        .ico-g { background: #e7f4ee; color: #0f8a63; }
 
         .s-val { font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--c-text); }
-        .s-lbl { font-size: 0.65rem; color: var(--c-text-muted); margin-top: 3px; }
+        .s-lbl { font-size:13px; color: var(--c-text-muted); margin-top: 3px; }
 
         /* ── Main card ───────────────────────── */
         .main-card {
@@ -103,7 +103,7 @@
         }
 
         .card-top h6 {
-            font-size: 0.88rem;
+            font-size:14.5px;
             font-weight: 700;
             margin: 0;
             color: var(--c-text);
@@ -114,7 +114,7 @@
             color: var(--c-primary);
             padding: 2px 10px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 700;
         }
 
@@ -130,7 +130,7 @@
         }
 
         .chips-bar .lbl {
-            font-size: 0.65rem;
+            font-size:13px;
             color: var(--c-text-muted);
 
             margin-right: 2px;
@@ -145,7 +145,7 @@
             border-radius: 20px;
             border: 1px solid var(--c-border);
             background: var(--c-surface);
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 600;
             color: var(--c-text-muted);
             cursor: pointer;
@@ -174,7 +174,7 @@
 
         thead th {
             padding: 9px 16px;
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -194,10 +194,10 @@
 
         tbody tr:last-child td { border-bottom: none; }
 
-        .t-name { font-weight: 600; font-size: 0.82rem; color: var(--c-text); }
-        .t-sub  { font-size: 0.7rem; color: var(--c-text-muted); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
-        .t-date { font-size: 0.8rem; color: var(--c-text); }
-        .t-time { font-size: 0.68rem; color: var(--c-text-muted); margin-top: 2px; }
+        .t-name { font-weight: 600; font-size:14px; color: var(--c-text); }
+        .t-sub  { font-size:13px; color: var(--c-text-muted); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+        .t-date { font-size:14px; color: var(--c-text); }
+        .t-time { font-size:13px; color: var(--c-text-muted); margin-top: 2px; }
 
         /* ── SLA badge ───────────────────────── */
         .sla {
@@ -206,19 +206,19 @@
             gap: 5px;
             padding: 3px 10px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 600;
             white-space: nowrap;
         }
 
         .sla .dot { width: 6px; height: 6px; border-radius: 50%; }
 
-        .sla-ok   { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
-        .sla-ok   .dot { background: #16a34a; }
-        .sla-warn { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
-        .sla-warn .dot { background: #d97706; }
-        .sla-over { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-        .sla-over .dot { background: #dc2626; }
+        .sla-ok   { background: #e7f4ee; color: #0f8a63; border: 1px solid #b5dccb; }
+        .sla-ok   .dot { background: #0f8a63; }
+        .sla-warn { background: #fdf3dc; color: #b97a0a; border: 1px solid #efd596; }
+        .sla-warn .dot { background: #b97a0a; }
+        .sla-over { background: #fcebea; color: #c5352c; border: 1px solid #f0bfbb; }
+        .sla-over .dot { background: #c5352c; }
         .sla-na   { background: var(--c-surface-2); color: var(--c-text-muted); border: 1px solid var(--c-border); }
         .sla-na   .dot { background: var(--c-text-muted); }
 
@@ -232,7 +232,7 @@
             border: none;
             border-radius: var(--r-sm);
             padding: 6px 13px;
-            font-size: 0.75rem;
+            font-size:13px;
             font-weight: 600;
             font-family: var(--font-body);
             text-decoration: none;
@@ -253,8 +253,8 @@
             width: 56px;
             height: 56px;
             border-radius: 16px;
-            background: #f0fdf4;
-            color: #16a34a;
+            background: #e7f4ee;
+            color: #0f8a63;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -263,7 +263,7 @@
         }
 
         .empty h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; color: var(--c-text); }
-        .empty p  { font-size: 0.8rem; color: var(--c-text-muted); }
+        .empty p  { font-size:14px; color: var(--c-text-muted); }
 
         /* ── Pagination ──────────────────────── */
         .paging {
@@ -277,7 +277,7 @@
             gap: 8px;
         }
 
-        .pg-info { font-size: 0.7rem; color: var(--c-text-muted); }
+        .pg-info { font-size:13px; color: var(--c-text-muted); }
 
         .pg-right {
             display: flex;
@@ -290,7 +290,7 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.7rem;
+            font-size:13px;
             color: var(--c-text-muted);
         }
 
@@ -298,7 +298,7 @@
             padding: 3px 24px 3px 8px;
             border: 1px solid var(--c-border);
             border-radius: var(--r-sm);
-            font-size: 0.7rem;
+            font-size:13px;
             color: var(--c-text);
             background: var(--c-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center;
             appearance: none;
@@ -318,7 +318,7 @@
             border: 1px solid var(--c-border);
             border-radius: var(--r-sm);
             background: var(--c-surface);
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 500;
             color: var(--c-text-muted);
             cursor: pointer;
@@ -365,7 +365,7 @@
         }
 
         .pc-name {
-            font-size: 0.86rem;
+            font-size:14.5px;
             font-weight: 700;
             color: var(--c-text);
             line-height: 1.4;
@@ -375,7 +375,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.75rem;
+            font-size:13px;
             color: var(--c-text-muted);
             margin-top: 3px;
         }
@@ -389,7 +389,7 @@
         }
 
         .pc-date {
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text-muted);
         }
 
@@ -408,7 +408,7 @@
             .s-card { padding: 10px 12px; gap: 10px; }
             .s-val  { font-size: 1.1rem; }
             .chips-bar { padding: 8px 14px; gap: 5px; }
-            .chip { font-size: 0.65rem; padding: 3px 9px; }
+            .chip { font-size:13px; padding: 3px 9px; }
             .page-content { padding: 14px 12px; }
             .card-top { padding: 10px 14px; }
             .paging {
@@ -444,7 +444,7 @@
             position: absolute;
             top: -2px;
             right: -2px;
-            font-size: 0.6rem;
+            font-size:13px;
             display: none;
         }
 
@@ -467,13 +467,13 @@
             padding: 10px 16px;
             border-bottom: 1px solid #eef2f0;
             cursor: pointer;
-            font-size: 0.78rem;
+            font-size:14px;
             transition: background 0.1s;
         }
 
-        .notif-item:hover { background: #f6f8f7; }
-        .notif-item.unread { background: #eff6ff; }
-        .notif-item .time { font-size: 0.68rem; color: var(--c-text-muted); }
+        .notif-item:hover { background: #f5f7f6; }
+        .notif-item.unread { background: #e8f0fa; }
+        .notif-item .time { font-size:13px; color: var(--c-text-muted); }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
 <link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
@@ -522,16 +522,16 @@ function sla_info($dl) {
                     <span id="notifBadge" class="badge badge-danger" style="display:none;">0</span>
                 </button>
                 <div id="notifDropdown" class="notif-dropdown">
-                    <div style="padding:8px 16px; font-weight:700; font-size:0.8rem; border-bottom:1px solid var(--c-border);">
+                    <div style="padding:8px 16px; font-weight:700; font-size:14px; border-bottom:1px solid var(--c-border);">
                         Notifikasi
                     </div>
                     <div id="notifList" style="max-height:300px; overflow-y:auto;"></div>
                     <div style="padding:8px 16px; border-top:1px solid var(--c-border); text-align:center;">
-                        <a href="<?= base_url('approval/notifications') ?>" style="font-size:0.75rem;">
+                        <a href="<?= base_url('approval/notifications') ?>" style="font-size:13px;">
                             Lihat Semua
                         </a>
                         <span style="margin:0 5px;">|</span>
-                        <a href="<?= base_url('approval/mark_all_read') ?>" style="font-size:0.75rem;">
+                        <a href="<?= base_url('approval/mark_all_read') ?>" style="font-size:13px;">
                             Tandai Semua Dibaca
                         </a>
                     </div>
@@ -623,13 +623,13 @@ function sla_info($dl) {
                     <span class="dot" style="background:var(--c-primary);"></span> Semua
                 </button>
                 <button class="chip" data-f="sla-over">
-                    <span class="dot" style="background:#dc2626;"></span> Terlambat
+                    <span class="dot" style="background:#c5352c;"></span> Terlambat
                 </button>
                 <button class="chip" data-f="sla-warn">
-                    <span class="dot" style="background:#d97706;"></span> Hampir Tenggat
+                    <span class="dot" style="background:#b97a0a;"></span> Hampir Tenggat
                 </button>
                 <button class="chip" data-f="sla-ok">
-                    <span class="dot" style="background:#16a34a;"></span> Tepat Waktu
+                    <span class="dot" style="background:#0f8a63;"></span> Tepat Waktu
                 </button>
             </div>
 
@@ -735,9 +735,8 @@ function sla_info($dl) {
         </div><!-- /main-card -->
 
     </div><!-- /page-content -->
+    <?php $this->load->view('footer'); ?>
 </div><!-- /page-wrapper -->
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 /* ============================================================
@@ -878,7 +877,7 @@ function loadNotifications() {
             if (list) {
                 let html = '';
                 if (data.notifications.length === 0) {
-                    html = '<div style="padding:16px; text-align:center; color:#8e9b95;">Tidak ada notifikasi</div>';
+                    html = '<div style="padding:16px; text-align:center; color:#66736d;">Tidak ada notifikasi</div>';
                 } else {
                     data.notifications.forEach(n => {
                         html += `<div class="notif-item ${n.is_read == 0 ? 'unread' : ''}" 

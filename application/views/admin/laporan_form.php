@@ -15,31 +15,10 @@
            LAPORAN BULANAN
         ============================================================ */
 
-        /* ── Tombol hamburger (mobile only) ───────────────────── */
-        .topnav-burger {
-            display: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2);
-            align-items: center;
-            justify-content: center;
-            color: var(--c-text-muted);
-            font-size: 13px;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.15s, color 0.15s;
-        }
 
-        .topnav-burger:hover {
-            background: var(--c-primary-light);
-            color: var(--c-primary);
-        }
 
         /* Tampilkan hamburger di mobile */
         @media (max-width: 768px) {
-            .topnav-burger { display: flex; }
         }
 
         /* ── Layout utama (desktop: 2 kolom, mobile: 1 kolom) ─── */
@@ -59,7 +38,7 @@
             color: var(--c-primary);
             border-radius: 20px;
             padding: 4px 12px;
-            font-size: 0.73rem;
+            font-size:13px;
             font-weight: 700;
             transition: all 0.2s;
             white-space: nowrap;
@@ -68,7 +47,7 @@
         /* ── Quick pick buttons ───────────────────────────────── */
         .quick-picks-label {
             padding: 10px 20px 0;
-            font-size: 0.63rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -88,7 +67,7 @@
             gap: 4px;
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.69rem;
+            font-size:13px;
             font-weight: 700;
             background: var(--c-surface-2);
             color: var(--c-text-muted);
@@ -103,7 +82,7 @@
         .qpick.active {
             background: var(--c-primary-light);
             color: var(--c-primary);
-            border-color: #a7d9cf;
+            border-color: #b5dccb;
         }
 
         /* ── Form row: 2 kolom ────────────────────────────────── */
@@ -142,7 +121,7 @@
 
         .f-label-sm {
             display: block;
-            font-size: 0.65rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -153,7 +132,7 @@
         .select-clean {
             width: 100%;
             font-family: var(--font-body);
-            font-size: 0.84rem;
+            font-size:14px;
             font-weight: 500;
             color: var(--c-text);
             background: var(--c-surface);
@@ -189,7 +168,7 @@
             display: flex;
             gap: 8px;
             margin-bottom: 8px;
-            font-size: 0.78rem;
+            font-size:14px;
             color: var(--c-text-muted);
             line-height: 1.6;
         }
@@ -197,7 +176,7 @@
         .info-item:last-child { margin-bottom: 0; }
 
         .info-item i {
-            color: #10b981;
+            color: #0f8a63;
             margin-top: 3px;
             font-size: 10px;
             flex-shrink: 0;
@@ -231,7 +210,7 @@
             color: var(--c-primary);
             border-radius: 20px;
             padding: 4px 14px;
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 700;
             margin-top: 12px;
         }
@@ -284,10 +263,6 @@
     <!-- ── Topnav ───────────────────────────────────────────── -->
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Hamburger — tampil di mobile, tersembunyi di desktop -->
-            <button class="topnav-burger" id="sidebarBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
 
             <a href="<?= base_url('admin/dashboard') ?>"
                style="color:var(--c-text-muted);text-decoration:none;">
@@ -298,7 +273,7 @@
         </div>
         <div class="topnav-actions">
             <a href="<?= base_url('admin/dashboard') ?>" class="btn-secondary"
-               style="height:34px;padding:0 12px;font-size:0.78rem;">
+               style="height:34px;padding:0 12px;font-size:14px;">
                 <i class="fas fa-arrow-left"></i>
                 <span class="btn-label-desktop">Kembali</span>
             </a>
@@ -327,7 +302,7 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-calendar-days" style="color:#3b82f6;"></i>
+                            <i class="fas fa-calendar-days" style="color:#2f6db5;"></i>
                             Pilih Periode Laporan
                         </div>
                         <span class="period-preview" id="periodPreview">
@@ -374,7 +349,7 @@
                             </div>
 
                             <div class="fr-cell">
-                                <div class="form-icon" style="background:#eff6ff;color:#3b82f6;">
+                                <div class="form-icon" style="background:#e8f0fa;color:#2f6db5;">
                                     <i class="fas fa-calendar"></i>
                                 </div>
                                 <div class="form-field">
@@ -415,7 +390,7 @@
                 <div class="surface" style="margin-bottom:14px;">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-lightbulb" style="color:#f59e0b;"></i>
+                            <i class="fas fa-lightbulb" style="color:#b97a0a;"></i>
                             Panduan
                         </div>
                     </div>
@@ -509,38 +484,6 @@
             updatePreview();
         });
     });
-
-    /* ── Hamburger — buka sidebar di mobile ──────────────── */
-    var burger = document.getElementById('sidebarBurger');
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-            /* Coba hook ke fungsi sidebar yang sudah ada di shared */
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-                return;
-            }
-            /* Fallback: toggle class mobile-open pada sidebar */
-            var sidebar = document.getElementById('mainSidebar');
-            if (sidebar) {
-                sidebar.classList.toggle('mobile-open');
-                /* Buat overlay jika belum ada */
-                var overlay = document.getElementById('sidebarOverlay');
-                if (!overlay) {
-                    overlay = document.createElement('div');
-                    overlay.id = 'sidebarOverlay';
-                    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:998;';
-                    overlay.addEventListener('click', function() {
-                        sidebar.classList.remove('mobile-open');
-                        overlay.remove();
-                    });
-                    document.body.appendChild(overlay);
-                } else {
-                    overlay.remove();
-                }
-            }
-        });
-    }
 
     /* ── Sidebar toggle (desktop collapse) ──────────────── */
     var sidebarEl = document.getElementById('mainSidebar');

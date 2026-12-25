@@ -22,38 +22,40 @@ $judul = [
 <?php $this->load->view('partials/aset_eksternal', ['ikon' => TRUE]); ?>
 <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #f3f6f4; color: #1f2937; }
-    .wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
-    .kop { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
-    .kop img { width: 52px; height: 52px; }
-    .kop .t1 { font-weight: 700; font-size: 17px; color: #0b5e43; }
-    .kop .t2 { font-size: 13px; color: #6b7280; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; overflow: hidden; }
-    .status { padding: 24px; display: flex; gap: 16px; align-items: flex-start; }
-    .status i { font-size: 34px; margin-top: 2px; }
-    .status h1 { margin: 0 0 6px; font-size: 22px; }
-    .status p { margin: 0; color: #4b5563; line-height: 1.5; }
-    .ok   { background: #ecfdf3; } .ok i, .ok h1 { color: #067647; }
-    .warn { background: #fffaeb; } .warn i, .warn h1 { color: #b54708; }
-    .bad  { background: #fef3f2; } .bad i, .bad h1 { color: #b42318; }
+    body { margin: 0; font: 16px/1.6 'Plus Jakarta Sans', system-ui, sans-serif; background: #f5f7f6; color: #3d4b45; }
+    .kop { background: #0e2b22; color: #c9d8d2; }
+    .kop > div { display: flex; align-items: center; gap: 14px; max-width: 720px; margin: 0 auto; padding: 16px 20px; }
+    .kop img { width: 48px; height: 44px; object-fit: contain; }
+    .kop .t1 { color: #fff; font-weight: 700; font-size: 17px; line-height: 1.35; }
+    .kop .t2 { font-size: 14px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 56px; }
+    .card { background: #fff; border: 1px solid #dfe5e2; border-radius: 12px; overflow: hidden; }
+    .status { padding: 28px; display: flex; gap: 16px; align-items: flex-start; }
+    .status i { font-size: 32px; margin-top: 2px; }
+    .status h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; letter-spacing: -.015em; }
+    .status p { margin: 0; }
+    .ok   { background: #e7f4ee; } .ok i, .ok h1 { color: #0a6847; }
+    .warn { background: #fdf3dc; } .warn i, .warn h1 { color: #7a4d00; }
+    .bad  { background: #fcebea; } .bad i, .bad h1 { color: #a32019; }
     table { width: 100%; border-collapse: collapse; }
-    td { padding: 12px 24px; border-top: 1px solid #f0f0f0; vertical-align: top; font-size: 15px; }
-    td.k { width: 42%; color: #6b7280; }
-    td.v { font-weight: 600; }
-    .catatan { font-size: 13px; color: #6b7280; margin-top: 18px; line-height: 1.6; }
-    @media (max-width: 480px) { td { display: block; padding: 4px 20px; border: 0; } td.k { padding-top: 14px; border-top: 1px solid #f0f0f0; width: auto; } }
+    td { padding: 14px 28px; border-top: 1px solid #dfe5e2; vertical-align: top; }
+    td.k { width: 40%; color: #56645e; }
+    td.v { color: #14211c; font-weight: 600; }
+    .catatan { font-size: 15px; color: #56645e; margin: 20px 0 0; }
+    @media (max-width: 480px) { .status { padding: 20px; } td { display: block; padding: 2px 20px 14px; border: 0; } td.k { padding: 14px 20px 0; border-top: 1px solid #dfe5e2; width: auto; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-    <div class="kop">
-        <img src="<?= base_url('assets/images/logo_kota_bekasi.webp') ?>" alt="Logo Kota Bekasi">
+<header class="kop">
+    <div>
+        <img src="<?= base_url('assets/images/logo_kota_bekasi.webp') ?>" alt="Logo Kota Bekasi" width="48" height="44">
         <div>
             <div class="t1">Verifikasi Surat Keterangan TKA</div>
             <div class="t2">Dinas Tenaga Kerja Kota Bekasi, SITLAKEB TKA</div>
         </div>
     </div>
-
+</header>
+<main class="wrap">
     <div class="card">
         <div class="status <?= $judul[2] ?>">
             <i class="fa-solid <?= $judul[3] ?>" aria-hidden="true"></i>
@@ -87,6 +89,6 @@ $judul = [
         Cocokkan data di atas dengan surat yang Anda pegang. Bila ada yang berbeda (nama, nomor surat, atau perusahaan),
         surat tersebut patut diduga telah diubah. Nomor paspor dan data pribadi lain sengaja tidak ditampilkan.
     </p>
-</div>
+</main>
 </body>
 </html>

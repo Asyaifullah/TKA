@@ -23,9 +23,9 @@
             margin-bottom: 20px;
             position: relative; overflow: hidden;
         }
-        .tka-hero.hero-proses  { background: #1e40af; }
+        .tka-hero.hero-proses  { background: #1c4f8f; }
         .tka-hero.hero-selesai { background: var(--c-primary); }
-        .tka-hero.hero-ditolak { background: #9f1239; }
+        .tka-hero.hero-ditolak { background: #a32019; }
         .tka-hero.hero-draft   { background: #3d4b45; }
         .tka-hero::before {
             content: ''; position: absolute; top: -40px; right: -40px;
@@ -50,7 +50,7 @@
             color: white; margin-bottom: 3px; letter-spacing: -0.01em;
         }
         .tka-hero-info .th-sub {
-            font-size: 0.78rem; color: rgba(255,255,255,0.75);
+            font-size:14px; color: rgba(255,255,255,0.75);
             display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
         }
         .tka-hero-info .th-sub i { font-size: 10px; }
@@ -58,13 +58,13 @@
         .hero-badge {
             display: inline-flex; align-items: center; gap: 5px;
             padding: 4px 12px; border-radius: 20px;
-            font-size: 0.7rem; font-weight: 700; font-family: var(--font-head);
+            font-size:13px; font-weight: 700; font-family: var(--font-head);
         }
-        .hb-proses  { background: #bfdbfe; color: #1e3a8a; }
-        .hb-selesai { background: #4ade80; color: #06583f; }
-        .hb-ditolak { background: #fca5a5; color: #7f1d1d; }
+        .hb-proses  { background: #bcd2ec; color: #1c4f8f; }
+        .hb-selesai { background: #0f8a63; color: #06583f; }
+        .hb-ditolak { background: #f0bfbb; color: #a32019; }
         .hb-draft   { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); }
-        .hb-date    { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.8); font-size: 0.68rem; }
+        .hb-date    { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.8); font-size:13px; }
 
         /* ── Progress / Timeline ── */
         .approval-track {
@@ -81,7 +81,7 @@
             background: var(--c-border); z-index: 0;
         }
         .track-step.ts-done:not(:last-child)::after  { background: var(--c-primary); }
-        .track-step.ts-active:not(:last-child)::after { background: linear-gradient(to right, #3b82f6, var(--c-border)); }
+        .track-step.ts-active:not(:last-child)::after { background: linear-gradient(to right, #2f6db5, var(--c-border)); }
 
         .ts-dot {
             width: 28px; height: 28px; border-radius: 50%;
@@ -90,19 +90,19 @@
             border: 2px solid transparent;
         }
         .ts-dot.td-done   { background: var(--c-primary); color: white; border-color: var(--c-primary); }
-        .ts-dot.td-active { background: #3b82f6; color: white; border-color: #3b82f6; }
+        .ts-dot.td-active { background: #2f6db5; color: white; border-color: #2f6db5; }
         .ts-dot.td-wait   { background: white; color: var(--c-text-muted); border-color: var(--c-border); }
-        .ts-dot.td-reject { background: #f43f5e; color: white; border-color: #f43f5e; }
+        .ts-dot.td-reject { background: #c5352c; color: white; border-color: #c5352c; }
 
         .ts-label {
-            margin-top: 8px; font-size: 0.68rem; font-weight: 700;
+            margin-top: 8px; font-size:13px; font-weight: 700;
             font-family: var(--font-head); text-align: center; line-height: 1.3;
         }
         .ts-label.tl-done   { color: var(--c-primary); }
-        .ts-label.tl-active { color: #3b82f6; }
+        .ts-label.tl-active { color: #2f6db5; }
         .ts-label.tl-wait   { color: var(--c-text-muted); }
-        .ts-label.tl-reject { color: #f43f5e; }
-        .ts-sublabel { font-size: 0.63rem; color: var(--c-text-muted); margin-top: 2px; text-align: center; }
+        .ts-label.tl-reject { color: #c5352c; }
+        .ts-sublabel { font-size:13px; color: var(--c-text-muted); margin-top: 2px; text-align: center; }
 
         /* ── Info grid ── */
         .info-grid {
@@ -129,10 +129,10 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 11px; flex-shrink: 0; margin-top: 1px;
         }
-        .info-label { font-size: 0.65rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 2px; }
-        .info-value { font-size: 0.82rem; font-weight: 500; color: var(--c-text); line-height: 1.5; }
-        .info-value.mono { font-family: 'Courier New', monospace; font-size: 0.78rem; color: var(--c-primary); }
-        .info-value.empty { color: var(--c-text-muted); font-style: italic; font-size: 0.78rem; }
+        .info-label { font-size:13px; font-weight: 700; color: var(--c-text-muted); margin-bottom: 2px; }
+        .info-value { font-size:14px; font-weight: 500; color: var(--c-text); line-height: 1.5; }
+        .info-value.mono { font-family: 'Courier New', monospace; font-size:14px; color: var(--c-primary); }
+        .info-value.empty { color: var(--c-text-muted); font-style: italic; font-size:14px; }
 
         /* ── Dokumen grid ── */
         .doc-grid {
@@ -149,26 +149,26 @@
         }
         .doc-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: var(--c-primary); }
         .doc-preview {
-            height: 90px; background: #f6f8f7;
+            height: 90px; background: #f5f7f6;
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem; color: #c9d4cf; overflow: hidden;
+            font-size: 1.8rem; color:#66736d; overflow: hidden;
         }
         .doc-preview img { width: 100%; height: 100%; object-fit: cover; }
-        .doc-preview.dp-pdf  { color: #ef4444; }
+        .doc-preview.dp-pdf  { color: #c5352c; }
         .doc-preview.dp-img  { padding: 0; }
-        .doc-preview.dp-none { color: #dde5e1; }
+        .doc-preview.dp-none { color: #dfe5e2; }
         .doc-footer {
             padding: 8px 10px; border-top: 1px solid var(--c-border);
             background: white;
         }
-        .doc-name { font-size: 0.68rem; font-weight: 700; color: var(--c-text); margin-bottom: 4px; font-family: var(--font-head); }
+        .doc-name { font-size:13px; font-weight: 700; color: var(--c-text); margin-bottom: 4px; font-family: var(--font-head); }
         .doc-link {
             display: inline-flex; align-items: center; gap: 4px;
-            font-size: 0.65rem; font-weight: 600; font-family: var(--font-head);
+            font-size:13px; font-weight: 600; font-family: var(--font-head);
             color: var(--c-primary); text-decoration: none;
         }
         .doc-link:hover { text-decoration: underline; }
-        .doc-none { font-size: 0.65rem; color: var(--c-text-muted); font-style: italic; }
+        .doc-none { font-size:13px; color: var(--c-text-muted); font-style: italic; }
 
         /* ── Log timeline (dengan tiga tipe: sistem, approve, reject) ── */
         .log-list { padding: 0 22px 18px; }
@@ -184,27 +184,27 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 11px;
         }
-        .ld-approve { background: #dcfce7; color: #15803d; }
-        .ld-reject  { background: #fee2e2; color: #b91c1c; }
-        .ld-system  { background: #dde5e1; color: #3d4b45; }
+        .ld-approve { background: #e7f4ee; color: #0a6847; }
+        .ld-reject  { background: #fcebea; color: #a32019; }
+        .ld-system  { background: #dfe5e2; color: #3d4b45; }
         .log-line   { flex: 1; width: 2px; background: var(--c-border); margin-top: 4px; }
         .log-item:last-child .log-line { display: none; }
         .log-body { flex: 1; padding-top: 3px; }
         .log-role {
-            font-family: var(--font-head); font-size: 0.8rem; font-weight: 700;
+            font-family: var(--font-head); font-size:14px; font-weight: 700;
             color: var(--c-text); margin-bottom: 3px;
             display: flex; align-items: center; gap: 8px;
         }
         .log-badge {
             display: inline-flex; align-items: center; gap: 4px;
             padding: 2px 8px; border-radius: 20px;
-            font-size: 0.65rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
         }
-        .lb-approve { background: #dcfce7; color: #15803d; }
-        .lb-reject  { background: #fee2e2; color: #b91c1c; }
-        .lb-system  { background: #dde5e1; color: #3d4b45; }
-        .log-time { font-size: 0.7rem; color: var(--c-text-muted); margin-bottom: 4px; }
-        .log-note { font-size: 0.78rem; color: var(--c-text); background: var(--c-bg); border-radius: var(--r-sm); padding: 6px 10px; border-left: 2px solid var(--c-border); margin-top: 4px; }
+        .lb-approve { background: #e7f4ee; color: #0a6847; }
+        .lb-reject  { background: #fcebea; color: #a32019; }
+        .lb-system  { background: #dfe5e2; color: #3d4b45; }
+        .log-time { font-size:13px; color: var(--c-text-muted); margin-bottom: 4px; }
+        .log-note { font-size:14px; color: var(--c-text); background: var(--c-bg); border-radius: var(--r-sm); padding: 6px 10px; border-left: 2px solid var(--c-border); margin-top: 4px; }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
 <link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>">
@@ -283,7 +283,7 @@
             </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 300px; gap:20px; align-items:start;">
+        <div class="dua-kolom">
 
         <!-- LEFT -->
         <div>
@@ -292,7 +292,7 @@
             <div class="surface" style="margin-bottom:20px;">
                 <div class="surface-header">
                     <div class="surface-title">
-                        <i class="fas fa-route" style="color:#3b82f6;"></i>
+                        <i class="fas fa-route" style="color:#2f6db5;"></i>
                         Tahapan Approval
                     </div>
                 </div>
@@ -393,9 +393,9 @@
             <div class="surface" style="margin-bottom:20px;">
                 <div class="surface-header">
                     <div class="surface-title">
-                        <i class="fas fa-folder-open" style="color:#f59e0b;"></i>
+                        <i class="fas fa-folder-open" style="color:#b97a0a;"></i>
                         Dokumen yang Diupload
-                        <span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:20px;font-size:0.67rem;">
+                        <span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:20px;font-size:13px;">
                             <?= count(array_filter(array_map(function($f) use($berkas){ return isset($berkas->$f) && $berkas->$f; }, array_keys($fileFields)))) ?> / <?= count($fileFields) ?> file
                         </span>
                     </div>
@@ -414,7 +414,7 @@
                             <?php elseif($file): ?>
                                 <i class="fas fa-file-pdf"></i>
                             <?php else: ?>
-                                <i class="fas fa-file-circle-xmark"></i>
+                                <i class="fas fa-ban"></i>
                             <?php endif; ?>
                         </div>
                         <div class="doc-footer">
@@ -439,10 +439,10 @@
             <div class="surface">
                 <div class="surface-header">
                     <div class="surface-title">
-                        <i class="fas fa-clock-rotate-left" style="color:#1e40af;"></i>
+                        <i class="fas fa-clock-rotate-left" style="color:#1c4f8f;"></i>
                         Riwayat Approval
                         <?php if(!empty($logs)): ?>
-                            <span style="background:#eff6ff;color:#1e40af;padding:2px 8px;border-radius:20px;font-size:0.67rem;"><?= count($logs) ?> entri</span>
+                            <span style="background:#e8f0fa;color:#1c4f8f;padding:2px 8px;border-radius:20px;font-size:13px;"><?= count($logs) ?> entri</span>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -485,7 +485,7 @@
                             <div class="log-role">
                                 <?= e(ucfirst($log->role ?? 'Sistem')) ?>
                                 <span class="log-badge <?= $badgeClass ?>">
-                                    <i class="fas <?= $badgeIcon ?>" style="font-size:9px;"></i>
+                                    <i class="fas <?= $badgeIcon ?>" style="font-size:13px;"></i>
                                     <?= $badgeText ?>
                                 </span>
                             </div>
@@ -521,7 +521,7 @@
             <div class="surface" style="margin-bottom:16px;">
                 <div class="surface-header">
                     <div class="surface-title">
-                        <i class="fas fa-bolt" style="color:#f59e0b;"></i>
+                        <i class="fas fa-bolt" style="color:#b97a0a;"></i>
                         Aksi Cepat
                     </div>
                 </div>
@@ -561,27 +561,27 @@
             <div class="surface">
                 <div class="surface-header">
                     <div class="surface-title">
-                        <i class="fas fa-circle-info" style="color:#3b82f6;"></i>
+                        <i class="fas fa-circle-info" style="color:#2f6db5;"></i>
                         Info Singkat
                     </div>
                 </div>
                 <div style="padding:0;">
                     <div class="info-row" style="border-right:none;">
-                        <div class="info-icon" style="background:#eff6ff;color:#3b82f6;"><i class="fas fa-id-badge"></i></div>
+                        <div class="info-icon" style="background:#e8f0fa;color:#2f6db5;"><i class="fas fa-id-badge"></i></div>
                         <div>
                             <div class="info-label">ID Pengajuan</div>
                             <div class="info-value mono">#<?= $tka->id ?></div>
                         </div>
                     </div>
                     <div class="info-row" style="border-right:none;">
-                        <div class="info-icon" style="background:#eff6ff;color:#1e40af;"><i class="fas fa-building"></i></div>
+                        <div class="info-icon" style="background:#e8f0fa;color:#1c4f8f;"><i class="fas fa-building"></i></div>
                         <div>
                             <div class="info-label">Perusahaan</div>
                             <div class="info-value"><?= htmlspecialchars($perusahaan_nama) ?></div>
                         </div>
                     </div>
                     <div class="info-row" style="border-right:none;">
-                        <div class="info-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-calendar-plus"></i></div>
+                        <div class="info-icon" style="background:#fdf3dc;color:#b97a0a;"><i class="fas fa-calendar-plus"></i></div>
                         <div>
                             <div class="info-label">Tanggal Pengajuan</div>
                             <div class="info-value"><?= date('d M Y', strtotime($tka->created_at)) ?></div>
@@ -606,7 +606,7 @@
                     </div>
                     <?php else: ?>
                     <div class="info-row" style="border-right:none;border-bottom:none;">
-                        <div class="info-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-hashtag"></i></div>
+                        <div class="info-icon" style="background:#fdf3dc;color:#b97a0a;"><i class="fas fa-hashtag"></i></div>
                         <div>
                             <div class="info-label">Nomor Surat</div>
                             <div class="info-value empty">Belum diisi</div>

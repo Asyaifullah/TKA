@@ -15,19 +15,6 @@
         .page-content { flex: 1 0 auto; }
         footer, .site-footer { flex-shrink: 0; }
 
-        /* ── Burger (mobile only) ── */
-        .topnav-burger {
-            display: none;
-            width: 34px; height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f6f8f7);
-            align-items: center; justify-content: center;
-            color: var(--c-text-muted); font-size: 13px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .topnav-burger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* ── Company hero ── */
         .company-hero {
@@ -66,7 +53,7 @@
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .company-hero-info .ch-pic {
-            font-size: 0.78rem; color: rgba(255,255,255,0.75);
+            font-size:14px; color: rgba(255,255,255,0.75);
             display: flex; align-items: center; gap: 6px;
         }
         .company-hero-info .ch-pic i { font-size: 10px; }
@@ -77,12 +64,12 @@
         .hero-badge {
             display: inline-flex; align-items: center; gap: 5px;
             padding: 4px 12px; border-radius: 20px;
-            font-size: 0.7rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             font-family: var(--font-head); white-space: nowrap;
         }
-        .hb-aktif    { background: #4ade80; color: #06583f; }
-        .hb-nonaktif { background: #f87171; color: #7f1d1d; }
-        .hb-stat     { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); font-size: 0.68rem; }
+        .hb-aktif    { background: #0f8a63; color: #06583f; }
+        .hb-nonaktif { background: #f87171; color: #a32019; }
+        .hb-stat     { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.9); font-size:13px; }
 
         /* ── Info grid ── */
         .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
@@ -100,22 +87,22 @@
             font-size: 12px; flex-shrink: 0; margin-top: 1px;
         }
         .info-label {
-            font-size: 0.67rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
 
             color: var(--c-text-muted); margin-bottom: 3px;
         }
-        .info-value { font-size: 0.84rem; font-weight: 500; color: var(--c-text); line-height: 1.5; }
-        .info-value.mono { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--c-primary); }
+        .info-value { font-size:14px; font-weight: 500; color: var(--c-text); line-height: 1.5; }
+        .info-value.mono { font-family: 'Courier New', monospace; font-size:14px; color: var(--c-primary); }
 
         /* ── Stats mini ── */
         .stats-mini { display: flex; border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
         .sm-item { flex: 1; padding: 14px 16px; text-align: center; border-right: 1px solid var(--c-border); }
         .sm-item:last-child { border-right: none; }
         .sm-val { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; color: var(--c-text); line-height: 1; margin-bottom: 3px; }
-        .sm-lbl { font-size: 0.65rem; font-weight: 600; color: var(--c-text-muted); }
-        .sm-item.sc-proses  .sm-val { color: #1e40af; }
-        .sm-item.sc-selesai .sm-val { color: #065f46; }
-        .sm-item.sc-ditolak .sm-val { color: #9f1239; }
+        .sm-lbl { font-size:13px; font-weight: 600; color: var(--c-text-muted); }
+        .sm-item.sc-proses  .sm-val { color: #1c4f8f; }
+        .sm-item.sc-selesai .sm-val { color: #0a6847; }
+        .sm-item.sc-ditolak .sm-val { color: #a32019; }
 
         /* ── Layout grid ── */
         .two-col-layout {
@@ -136,12 +123,12 @@
             display: flex; justify-content: space-between;
             align-items: flex-start; gap: 10px; margin-bottom: 6px;
         }
-        .tka-card-name { font-size: 0.86rem; font-weight: 600; color: var(--c-text); }
+        .tka-card-name { font-size:14.5px; font-weight: 600; color: var(--c-text); }
         .tka-card-meta {
             display: flex; align-items: center;
             justify-content: space-between; gap: 8px;
         }
-        .tka-card-date { font-size: 0.71rem; color: var(--c-text-muted); display: flex; align-items: center; gap: 4px; }
+        .tka-card-date { font-size:13px; color: var(--c-text-muted); display: flex; align-items: center; gap: 4px; }
 
         /* ─────────────────────────────────────
            RESPONSIVE MOBILE (≤ 768px)
@@ -149,7 +136,6 @@
         @media (max-width: 768px) {
 
     .topnav { padding: 0 12px !important; }
-    .topnav-burger { display: flex; }
     .topnav-breadcrumb .bc-hide { display: none; }
 
     .page-content { padding: 12px !important; }
@@ -162,18 +148,18 @@
     .company-avatar { width: 46px; height: 46px; font-size: 1.1rem; border-radius: 12px; }
     .company-hero-info { flex: 1; min-width: 0; }
     .company-hero-info .ch-name { font-size: 0.92rem; }
-    .company-hero-info .ch-pic  { font-size: 0.71rem; }
+    .company-hero-info .ch-pic  { font-size:13px; }
     .company-hero-badges {
         flex: 0 0 100%;
         flex-direction: row; flex-wrap: wrap;
         align-items: center; gap: 6px;
     }
-    .hero-badge { font-size: 0.64rem; padding: 3px 10px; }
+    .hero-badge { font-size:13px; padding: 3px 10px; }
 
     /* ── Surface ── */
     .surface        { border-radius: 14px !important; }
     .surface-header { padding: 12px 16px !important; }
-    .surface-title  { font-size: 0.84rem !important; }
+    .surface-title  { font-size:14px !important; }
 
     /* ── Layout: 1 kolom ── */
     .two-col-layout {
@@ -192,14 +178,14 @@
         width: 100% !important;
         justify-content: center !important;
         padding: 12px 14px !important;
-        font-size: 0.85rem !important;
+        font-size:14px !important;
         border-radius: 12px !important;
     }
     .surface-body .btn-xs {
         width: 100% !important;
         justify-content: center !important;
         padding: 11px 14px !important;
-        font-size: 0.82rem !important;
+        font-size:14px !important;
         border-radius: 10px !important;
         display: flex !important;
     }
@@ -214,15 +200,15 @@
     .info-row:last-child    { border-bottom: none !important; }
     .info-row[style*="grid-column"] { grid-column: 1 !important; }
     .info-icon  { width: 28px !important; height: 28px !important; font-size: 11px !important; }
-    .info-label { font-size: 0.62rem !important; }
-    .info-value { font-size: 0.81rem !important; }
-    .info-value.mono { font-size: 0.78rem !important; }
+    .info-label { font-size:13px !important; }
+    .info-value { font-size:14px !important; }
+    .info-value.mono { font-size:14px !important; }
 
     /* ── Stats mini ── */
     .stats-mini { }
     .sm-item    { padding: 10px 6px; }
     .sm-val     { font-size: 1.15rem; }
-    .sm-lbl     { font-size: 0.58rem; }
+    .sm-lbl     { font-size:13px; }
 
     /* ── Tabel → card list ── */
     .tbl-desktop    { display: none !important; }
@@ -230,8 +216,8 @@
 
     /* card item lebih bersih */
     .tka-card-item  { padding: 12px 16px; }
-    .tka-card-name  { font-size: 0.84rem; }
-    .tka-card-date  { font-size: 0.69rem; }
+    .tka-card-name  { font-size:14px; }
+    .tka-card-date  { font-size:13px; }
 
     /* Info akun di dalam .col-right */
     .col-right .surface + .surface { margin-top: 12px !important; }
@@ -241,7 +227,7 @@
         .page-content   { padding: 10px !important; }
         .company-hero   { padding: 13px 12px; }
         .sm-val         { font-size: 1rem; }
-        .sm-lbl         { font-size: 0.55rem; }
+        .sm-lbl         { font-size:13px; }
     }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
@@ -255,10 +241,6 @@
 
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Burger mobile -->
-            <button class="topnav-burger" id="adminBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;">
                 <i class="fas fa-home"></i>
             </a>
@@ -370,7 +352,7 @@
                             <i class="fas fa-layer-group"></i>
                             Daftar Pengajuan TKA
                             <?php if($total > 0): ?>
-                            <span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:20px;font-size:0.67rem;"><?= $total ?></span>
+                            <span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:20px;font-size:13px;"><?= $total ?></span>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -386,7 +368,7 @@
 
                     <?php if(empty($tka_list)): ?>
                         <div class="empty-state">
-                            <div class="empty-state-icon"><i class="fas fa-file-circle-xmark"></i></div>
+                            <div class="empty-state-icon"><i class="fas fa-ban"></i></div>
                             <h4>Belum Ada Pengajuan</h4>
                             <p>Perusahaan ini belum memiliki pengajuan TKA.</p>
                         </div>
@@ -406,10 +388,10 @@
                                 </thead>
                                 <tbody>
                                     <?php $no = 1; foreach($tka_list as $t):
-                                        if(in_array($t->status, $proses_statuses)) { $bClass='badge-proses'; $bLabel='Proses'; $bDot='#3b82f6'; }
-                                        elseif($t->status=='SELESAI') { $bClass='badge-selesai'; $bLabel='Selesai'; $bDot='#10b981'; }
-                                        elseif($t->status=='DITOLAK') { $bClass='badge-ditolak'; $bLabel='Ditolak'; $bDot='#f43f5e'; }
-                                        else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#8e9b95'; }
+                                        if(in_array($t->status, $proses_statuses)) { $bClass='badge-proses'; $bLabel='Proses'; $bDot='#2f6db5'; }
+                                        elseif($t->status=='SELESAI') { $bClass='badge-selesai'; $bLabel='Selesai'; $bDot='#0f8a63'; }
+                                        elseif($t->status=='DITOLAK') { $bClass='badge-ditolak'; $bLabel='Ditolak'; $bDot='#c5352c'; }
+                                        else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#66736d'; }
                                     ?>
                                     <tr>
                                         <td class="cell-no"><?= $no++ ?></td>
@@ -438,10 +420,10 @@
                         <!-- MOBILE: card list -->
                         <div class="tka-card-list">
                             <?php $no2 = 1; foreach($tka_list as $t):
-                                if(in_array($t->status, $proses_statuses)) { $bClass='badge-proses'; $bLabel='Proses'; $bDot='#3b82f6'; }
-                                elseif($t->status=='SELESAI') { $bClass='badge-selesai'; $bLabel='Selesai'; $bDot='#10b981'; }
-                                elseif($t->status=='DITOLAK') { $bClass='badge-ditolak'; $bLabel='Ditolak'; $bDot='#f43f5e'; }
-                                else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#8e9b95'; }
+                                if(in_array($t->status, $proses_statuses)) { $bClass='badge-proses'; $bLabel='Proses'; $bDot='#2f6db5'; }
+                                elseif($t->status=='SELESAI') { $bClass='badge-selesai'; $bLabel='Selesai'; $bDot='#0f8a63'; }
+                                elseif($t->status=='DITOLAK') { $bClass='badge-ditolak'; $bLabel='Ditolak'; $bDot='#c5352c'; }
+                                else { $bClass='badge-draft'; $bLabel='Draft'; $bDot='#66736d'; }
                             ?>
                             <div class="tka-card-item">
                                 <div class="tka-card-top">
@@ -478,7 +460,7 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-bolt" style="color:#f59e0b;"></i>
+                            <i class="fas fa-bolt" style="color:#b97a0a;"></i>
                             Aksi Cepat
                         </div>
                     </div>
@@ -492,7 +474,7 @@
                         </a>
 
                         <div style="margin-top:4px;padding-top:12px;border-top:1px solid var(--c-border);">
-                            <div style="font-size:0.68rem;font-weight:700;color:var(--c-text-muted);margin-bottom:8px;">Status Akun</div>
+                            <div style="font-size:13px;font-weight:700;color:var(--c-text-muted);margin-bottom:8px;">Status Akun</div>
                             <?php if($user->is_active == 1): ?>
                                 <a href="<?= action_url('admin/toggle_status/'.$user->id) ?>"
                                    class="btn-xs bx-delete"
@@ -516,20 +498,20 @@
                 <div class="surface" style="margin-top:16px;">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-circle-info" style="color:#3b82f6;"></i>
+                            <i class="fas fa-circle-info" style="color:#2f6db5;"></i>
                             Info Akun
                         </div>
                     </div>
                     <div style="padding:0;">
                         <div class="info-row" style="border-right:none;">
-                            <div class="info-icon" style="background:#eff6ff;color:#3b82f6;"><i class="fas fa-id-badge"></i></div>
+                            <div class="info-icon" style="background:#e8f0fa;color:#2f6db5;"><i class="fas fa-id-badge"></i></div>
                             <div>
                                 <div class="info-label">User ID</div>
                                 <div class="info-value mono">#<?= $user->id ?></div>
                             </div>
                         </div>
                         <div class="info-row" style="border-right:none;border-bottom:none;">
-                            <div class="info-icon" style="background:#eff6ff;color:#1e40af;"><i class="fas fa-calendar-plus"></i></div>
+                            <div class="info-icon" style="background:#e8f0fa;color:#1c4f8f;"><i class="fas fa-calendar-plus"></i></div>
                             <div>
                                 <div class="info-label">Terdaftar Sejak</div>
                                 <div class="info-value"><?= isset($user->created_at) ? date('d M Y', strtotime($user->created_at)) : '-' ?></div>
@@ -547,17 +529,5 @@
     <?php $this->load->view('footer'); ?>
 </div>
 
-<script>
-(function(){
-    /* ── Burger ── */
-    var burger = document.getElementById('adminBurger');
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') window.openAdminSidebar();
-        });
-    }
-})();
-</script>
 </body>
 </html>

@@ -39,7 +39,7 @@
         .chip {
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size:13px;
             font-weight: 600;
             border: 1px solid var(--c-border);
             background: var(--c-surface);
@@ -74,7 +74,7 @@
             border-radius: var(--r-md);
             background: var(--c-surface);
             font-family: var(--font-body);
-            font-size: 0.78rem;
+            font-size:14px;
             color: var(--c-text);
             outline: none;
             width: 220px;
@@ -93,11 +93,11 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: #dcfce7;
-            color: #15803d;
+            background: #e7f4ee;
+            color: #0a6847;
             padding: 3px 10px;
             border-radius: 20px;
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -110,7 +110,7 @@
             color: var(--c-text-muted);
             padding: 3px 10px;
             border-radius: 20px;
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -120,7 +120,7 @@
             height: 6px;
             border-radius: 50%;
             display: inline-block;
-            background: #15803d;
+            background: #0a6847;
         }
 
         /* ── Pagination ───────────────────────────────────────── */
@@ -135,7 +135,7 @@
             background: var(--c-surface-2);
         }
 
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
 
         .paging-controls {
             display: flex;
@@ -154,7 +154,7 @@
             border-radius: var(--r-sm);
             background: var(--c-surface);
             font-family: var(--font-body);
-            font-size: 0.75rem;
+            font-size:13px;
             font-weight: 500;
             color: var(--c-text-muted);
             cursor: pointer;
@@ -181,7 +181,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text-muted);
         }
 
@@ -190,7 +190,7 @@
             border: 1px solid var(--c-border);
             border-radius: var(--r-sm);
             background: var(--c-surface);
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text);
             outline: none;
             appearance: none;
@@ -206,7 +206,7 @@
             padding: 40px 20px;
             text-align: center;
             color: var(--c-text-muted);
-            font-size: 0.82rem;
+            font-size:14px;
         }
 
         .no-result i {
@@ -223,15 +223,15 @@
             gap: 10px;
             padding: 11px 14px;
             border-radius: var(--r-md);
-            font-size: 0.84rem;
+            font-size:14px;
             margin-bottom: 16px;
             line-height: 1.5;
         }
 
         .alert-success-c {
-            background: #f0fdf4;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
+            background: #e7f4ee;
+            border: 1px solid #b5dccb;
+            color: #0a6847;
         }
 
         /* ══════════════════════════════════════════════════════
@@ -276,7 +276,7 @@
             .topnav-actions .btn-primary {
                 height: 32px;
                 padding: 0 10px;
-                font-size: 0.78rem;
+                font-size:14px;
             }
         }
 
@@ -292,7 +292,7 @@
         .notif-card:last-child { border-bottom: none; }
 
         .notif-card.is-unread {
-            background: #f8fff9;
+            background: #e7f4ee;
             padding-left: 13px;
         }
 
@@ -304,7 +304,7 @@
         }
 
         .notif-card-title {
-            font-size: 0.86rem;
+            font-size:14.5px;
             font-weight: 700;
             color: var(--c-text);
             line-height: 1.4;
@@ -312,7 +312,7 @@
         }
 
         .notif-card-msg {
-            font-size: 0.8rem;
+            font-size:14px;
             color: var(--c-text-muted);
             line-height: 1.6;
         }
@@ -327,7 +327,7 @@
         }
 
         .notif-card-time {
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text-muted);
         }
 
@@ -391,12 +391,12 @@
                     <i class="fas fa-bell"></i>
                     <?= $this->lang->line('notif_history') ?: 'Riwayat Notifikasi' ?>
                     <?php if(!empty($notifications)): ?>
-                        <span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:20px;font-size:0.68rem;">
+                        <span style="background:var(--c-primary-light);color:var(--c-primary);padding:2px 8px;border-radius:20px;font-size:13px;">
                             <?= count($notifications) ?>
                         </span>
                     <?php endif; ?>
                     <?php if($unread_count > 0): ?>
-                        <span style="background:#fef2f2;color:#dc2626;padding:2px 8px;border-radius:20px;font-size:0.68rem;">
+                        <span style="background:#fcebea;color:#c5352c;padding:2px 8px;border-radius:20px;font-size:13px;">
                             <?= $unread_count ?> <?= $this->lang->line('notif_unread_count') ?: 'Belum Dibaca' ?>
                         </span>
                     <?php endif; ?>
@@ -417,9 +417,9 @@
                 <!-- Filter bar: chips + search -->
                 <div class="filter-bar">
                     <div class="filter-chips">
-                        <div class="chip active" data-filter="all"><?= $this->lang->line('notif_filter_all') ?: 'Semua' ?></div>
-                        <div class="chip" data-filter="unread"><?= $this->lang->line('notif_filter_unread') ?: 'Belum Dibaca' ?></div>
-                        <div class="chip" data-filter="read"><?= $this->lang->line('notif_filter_read') ?: 'Sudah Dibaca' ?></div>
+                        <button type="button" class="chip active" data-filter="all"><?= $this->lang->line('notif_filter_all') ?: 'Semua' ?></button>
+                        <button type="button" class="chip" data-filter="unread"><?= $this->lang->line('notif_filter_unread') ?: 'Belum Dibaca' ?></button>
+                        <button type="button" class="chip" data-filter="read"><?= $this->lang->line('notif_filter_read') ?: 'Sudah Dibaca' ?></button>
                     </div>
                     <div class="search-wrap">
                         <i class="fas fa-search search-icon"></i>
@@ -464,12 +464,12 @@
                                     </td>
 
                                     <td>
-                                        <strong style="font-size:0.83rem;">
+                                        <strong style="font-size:14px;">
                                             <?= htmlspecialchars($n->title) ?>
                                         </strong>
                                     </td>
 
-                                    <td style="max-width:320px;font-size:0.82rem;color:var(--c-text-muted);">
+                                    <td style="max-width:320px;font-size:14px;color:var(--c-text-muted);">
                                         <?= htmlspecialchars($n->message) ?>
                                     </td>
 
@@ -485,7 +485,7 @@
                                                 <i class="fas fa-check"></i> <?= $this->lang->line('notif_mark_read') ?: 'Tandai Dibaca' ?>
                                             </a>
                                         <?php else: ?>
-                                            <span style="color:var(--c-text-muted);font-size:0.8rem;">-</span>
+                                            <span style="color:var(--c-text-muted);font-size:14px;">-</span>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
@@ -565,9 +565,8 @@
         </div><!-- /surface -->
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 /* ============================================================

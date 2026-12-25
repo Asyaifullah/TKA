@@ -15,19 +15,6 @@
         .page-content { flex: 1; }
         .site-footer  { flex-shrink: 0; }
 
-        /* ── Burger (mobile only) ── */
-        .topnav-burger {
-            display: none;
-            width: 34px; height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f6f8f7);
-            align-items: center; justify-content: center;
-            color: var(--c-text-muted); font-size: 13px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .topnav-burger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* ── Page hero ── */
         .page-hero {
@@ -53,7 +40,7 @@
         }
         .page-hero-info { z-index: 1; }
         .page-hero-title { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 2px; }
-        .page-hero-sub   { font-size: 0.74rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+        .page-hero-sub   { font-size:13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
 
         /* ── Two-column layout ── */
         .notif-grid {
@@ -81,7 +68,7 @@
             padding: 9px 16px;
             border: 1.5px solid var(--c-border);
             border-radius: 10px;
-            cursor: pointer; font-size: 0.82rem; font-weight: 500;
+            cursor: pointer; font-size:14px; font-weight: 500;
             color: var(--c-text-muted);
             transition: border-color .15s, background .15s, color .15s;
             flex: 1; min-width: 140px;
@@ -116,19 +103,19 @@
             background: var(--c-primary-light);
         }
         .preview-label {
-            font-size: 0.62rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
 
             color: var(--c-text-muted);
             margin-bottom: 10px;
             display: flex; align-items: center; gap: 6px;
         }
-        .preview-empty { font-size: 0.78rem; color: var(--c-text-muted); font-style: italic; text-align: center; padding: 8px 0; }
+        .preview-empty { font-size:14px; color: var(--c-text-muted); font-style: italic; text-align: center; padding: 8px 0; }
         .preview-notif-card { background: white; border: 1px solid var(--c-border); border-radius: var(--r-md); padding: 12px 14px; display: none; }
         .preview-notif-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         .preview-notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); flex-shrink: 0; }
-        .preview-notif-title { font-family: var(--font-head); font-size: 0.82rem; font-weight: 700; color: var(--c-text); }
-        .preview-notif-msg  { font-size: 0.76rem; color: var(--c-text-mid); line-height: 1.55; padding-left: 16px; }
-        .preview-notif-time { font-size: 0.66rem; color: var(--c-text-muted); padding-left: 16px; margin-top: 6px; }
+        .preview-notif-title { font-family: var(--font-head); font-size:14px; font-weight: 700; color: var(--c-text); }
+        .preview-notif-msg  { font-size:14px; color: var(--c-text-mid); line-height: 1.55; padding-left: 16px; }
+        .preview-notif-time { font-size:13px; color: var(--c-text-muted); padding-left: 16px; margin-top: 6px; }
 
         /* ── Template cards ── */
         .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -143,49 +130,49 @@
         .tpl-card:hover { border-color: var(--c-primary); background: var(--c-primary-light); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
         .tpl-card.active { border-color: var(--c-primary); background: var(--c-primary-light); box-shadow: 0 0 0 3px var(--c-primary-glow); }
         .tpl-icon { width: 32px; height: 32px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
-        .ti-green  { background:#dcfce7; color:#15803d; }
-        .ti-blue   { background:#dbeafe; color:#1d4ed8; }
-        .ti-amber  { background:#fef3c7; color:#b45309; }
+        .ti-green  { background:#e7f4ee; color:#0a6847; }
+        .ti-blue   { background:#e8f0fa; color:#1c4f8f; }
+        .ti-amber  { background:#fdf3dc; color:#7a4d00; }
         .ti-slate  { background:#eef2f0; color:#3d4b45; }
         .tpl-body  { flex: 1; min-width: 0; }
-        .tpl-title { font-size: 0.75rem; font-weight: 700; color: var(--c-text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-head); }
-        .tpl-desc  { font-size: 0.67rem; color: var(--c-text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .tpl-title { font-size:13px; font-weight: 700; color: var(--c-text); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-head); }
+        .tpl-desc  { font-size:13px; color: var(--c-text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .tpl-radio { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--c-border-strong); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; transition: all .15s; }
         .tpl-card.active .tpl-radio { background: var(--c-primary); border-color: var(--c-primary); }
         .tpl-card.active .tpl-radio::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: white; }
 
         .tpl-selected-box { margin-top: 14px; background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: 12px 14px; display: none; }
         .tpl-selected-box.visible { display: block; }
-        .tsl-mini-label { font-size: 0.6rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 6px; }
-        .tsl-title { font-size: 0.78rem; font-weight: 700; color: var(--c-text); margin-bottom: 3px; }
-        .tsl-msg   { font-size: 0.72rem; color: var(--c-text-mid); line-height: 1.5; }
-        .tsl-clear { font-size: 0.68rem; color: var(--c-text-muted); background: none; border: none; padding: 0; cursor: pointer; margin-top: 8px; display: flex; align-items: center; gap: 4px; transition: color .12s; }
-        .tsl-clear:hover { color: #e53e3e; }
+        .tsl-mini-label { font-size:13px; font-weight: 700; color: var(--c-text-muted); margin-bottom: 6px; }
+        .tsl-title { font-size:14px; font-weight: 700; color: var(--c-text); margin-bottom: 3px; }
+        .tsl-msg   { font-size:13px; color: var(--c-text-mid); line-height: 1.5; }
+        .tsl-clear { font-size:13px; color: var(--c-text-muted); background: none; border: none; padding: 0; cursor: pointer; margin-top: 8px; display: flex; align-items: center; gap: 4px; transition: color .12s; }
+        .tsl-clear:hover { color: #c5352c; }
 
         /* ── Char counter ── */
-        .char-counter { font-size: 0.68rem; color: var(--c-text-muted); text-align: right; margin-top: 3px; }
-        .char-counter.warn { color: #f59e0b; }
-        .char-counter.over { color: #ef4444; }
+        .char-counter { font-size:13px; color: var(--c-text-muted); text-align: right; margin-top: 3px; }
+        .char-counter.warn { color: #b97a0a; }
+        .char-counter.over { color: #c5352c; }
 
         /* ── Flash alert ── */
-        .flash-alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: var(--r-md); margin-bottom: 20px; font-size: 0.8rem; }
-        .flash-success { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
-        .flash-error   { background:#fff1f2; border:1px solid #fecdd3; color:#9f1239; }
+        .flash-alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: var(--r-md); margin-bottom: 20px; font-size:14px; }
+        .flash-success { background:#e7f4ee; border:1px solid #b5dccb; color:#0a6847; }
+        .flash-error   { background:#fcebea; border:1px solid #f0bfbb; color:#a32019; }
         .flash-alert i { font-size: 12px; margin-top: 1px; flex-shrink: 0; }
-        .flash-close { margin-left: auto; background: none; border: none; cursor: pointer; color: inherit; opacity: 0.6; font-size: 12px; padding: 0; flex-shrink: 0; }
+        .flash-close { margin-left: auto; background: none; border: none; cursor: pointer; color: inherit; opacity: 0.6; font-size:13px; padding: 0; flex-shrink: 0; }
         .flash-close:hover { opacity: 1; }
 
         /* ── Form actions ── */
         .form-actions { display: flex; align-items: center; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--c-border); flex-wrap: wrap; }
-        .btn-ghost { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--c-text-muted); border: 1px solid var(--c-border-strong); padding: 9px 16px; border-radius: var(--r-md); font-size: 0.8rem; font-weight: 500; font-family: var(--font-body); cursor: pointer; transition: background .12s, color .12s; }
+        .btn-ghost { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--c-text-muted); border: 1px solid var(--c-border-strong); padding: 9px 16px; border-radius: var(--r-md); font-size:14px; font-weight: 500; font-family: var(--font-body); cursor: pointer; transition: background .12s, color .12s; }
         .btn-ghost:hover { background: var(--c-surface-2); color: var(--c-text); }
 
         /* ── Tips ── */
         .tips-box { background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: 16px 18px; margin-top: 16px; }
-        .tips-title { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-        .tip-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.72rem; color: var(--c-text-mid); line-height: 1.5; margin-bottom: 8px; }
+        .tips-title { font-family: var(--font-head); font-size:13px; font-weight: 700; color: var(--c-text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        .tip-item { display: flex; align-items: flex-start; gap: 8px; font-size:13px; color: var(--c-text-mid); line-height: 1.5; margin-bottom: 8px; }
         .tip-item:last-child { margin-bottom: 0; }
-        .tip-bullet { width: 16px; height: 16px; border-radius: 50%; background: var(--c-primary-light); color: var(--c-primary); font-size: 8px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+        .tip-bullet { width: 16px; height: 16px; border-radius: 50%; background: var(--c-primary-light); color: var(--c-primary); font-size:13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 
         /* ─────────────────────────────────────────
            RESPONSIVE MOBILE (≤ 768px)
@@ -199,7 +186,6 @@
         @media (max-width: 768px) {
             /* topnav */
             .topnav { padding: 0 12px !important; }
-            .topnav-burger { display: flex; }
 
             /* page content */
             .page-content { padding: 12px !important; }
@@ -207,11 +193,11 @@
             /* hero */
             .page-hero { padding: 16px; border-radius: 14px; margin-bottom: 14px; gap: 12px; }
             .page-hero-icon  { width: 42px; height: 42px; font-size: 1.1rem; border-radius: 12px; }
-            .page-hero-title { font-size: 0.9rem; }
-            .page-hero-sub   { font-size: 0.72rem; }
+            .page-hero-title { font-size:14.5px; }
+            .page-hero-sub   { font-size:13px; }
 
             /* flash */
-            .flash-alert { font-size: 0.78rem; padding: 11px 14px; }
+            .flash-alert { font-size:14px; padding: 11px 14px; }
 
             /* surface */
             .surface { border-radius: 14px !important; }
@@ -220,17 +206,17 @@
 
             /* mode radio */
             .mode-radio-group { gap: 10px; }
-            .mode-radio-label { padding: 9px 12px; font-size: 0.79rem; min-width: 0; }
+            .mode-radio-label { padding: 9px 12px; font-size:14px; min-width: 0; }
 
             /* form inputs: 16px cegah zoom iOS */
             .form-input { font-size: 16px !important; }
             textarea.form-input { min-height: 90px !important; }
 
             /* field label */
-            .field-label { font-size: 0.72rem !important; }
+            .field-label { font-size:13px !important; }
 
             /* char counter */
-            .char-counter { font-size: 0.65rem; }
+            .char-counter { font-size:13px; }
 
             /* preview panel */
             .preview-panel { padding: 12px 14px; margin-top: 14px; }
@@ -239,12 +225,12 @@
             .tpl-grid { gap: 7px; }
             .tpl-card { padding: 10px 10px; gap: 8px; }
             .tpl-icon { width: 28px; height: 28px; font-size: 11px; }
-            .tpl-title { font-size: 0.72rem; }
-            .tpl-desc  { font-size: 0.63rem; }
+            .tpl-title { font-size:13px; }
+            .tpl-desc  { font-size:13px; }
 
             /* tips box */
             .tips-box { padding: 14px 16px; margin-top: 12px; }
-            .tip-item { font-size: 0.7rem; }
+            .tip-item { font-size:13px; }
 
             /* form actions: full width */
             .form-actions { flex-direction: column; gap: 8px; padding-top: 16px; margin-top: 18px; }
@@ -253,7 +239,7 @@
                 width: 100% !important;
                 justify-content: center !important;
                 height: 46px !important;
-                font-size: 0.9rem !important;
+                font-size:14.5px !important;
                 border-radius: 12px !important;
             }
         }
@@ -275,10 +261,6 @@
 
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Burger mobile -->
-            <button class="topnav-burger" id="adminBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;">
                 <i class="fas fa-home"></i>
             </a>
@@ -399,7 +381,7 @@
                             <div class="field-wrap">
                                 <label class="field-label">
                                     Link Tujuan
-                                    <span style="font-weight:400;color:var(--c-text-muted);font-size:0.7rem;">(opsional)</span>
+                                    <span style="font-weight:400;color:var(--c-text-muted);font-size:13px;">(opsional)</span>
                                 </label>
                                 <div style="position:relative;">
                                     <i class="fas fa-link" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--c-text-muted);font-size:11px;pointer-events:none;"></i>
@@ -448,16 +430,16 @@
                     <div class="surface">
                         <div class="surface-header">
                             <div class="surface-title">
-                                <i class="fas fa-bolt" style="color:#f59e0b;"></i>
+                                <i class="fas fa-bolt" style="color:#b97a0a;"></i>
                                 Template Cepat
                             </div>
-                            <span style="font-size:0.68rem;color:var(--c-text-muted);">Klik untuk mengisi</span>
+                            <span style="font-size:13px;color:var(--c-text-muted);">Klik untuk mengisi</span>
                         </div>
                         <div class="surface-body" style="padding:14px 16px;">
 
                             <div class="tpl-grid">
                                 <button type="button" class="tpl-card" onclick="fillTemplate(1, this)">
-                                    <div class="tpl-icon ti-green"><i class="fas fa-file-circle-check"></i></div>
+                                    <div class="tpl-icon ti-green"><i class="fas fa-file-lines"></i></div>
                                     <div class="tpl-body">
                                         <div class="tpl-title">Surat Selesai</div>
                                         <div class="tpl-desc">Surat keterangan TKA siap diunduh.</div>
@@ -508,7 +490,7 @@
 
                     <!-- Tips -->
                     <div class="tips-box">
-                        <div class="tips-title"><i class="fas fa-lightbulb" style="color:#f59e0b;"></i> Tips Penulisan</div>
+                        <div class="tips-title"><i class="fas fa-lightbulb" style="color:#b97a0a;"></i> Tips Penulisan</div>
                         <div class="tip-item">
                             <div class="tip-bullet">1</div>
                             <span>Gunakan judul yang jelas dan ringkas, maksimal 80 karakter.</span>
@@ -541,13 +523,6 @@
 <script>
 /* ── Burger ── */
 (function(){
-    var burger = document.getElementById('adminBurger');
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') window.openAdminSidebar();
-        });
-    }
 })();
 
 /* ── Template data ── */

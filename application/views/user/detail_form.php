@@ -20,7 +20,7 @@
             border-radius: 10px !important;
             background: #ffffff !important;
             font-family: var(--font-body) !important;
-            font-size: 0.84rem !important;
+            font-size:14px !important;
             color: var(--c-text) !important;
             outline: none;
             box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
@@ -47,23 +47,23 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.72rem;
+            font-size:13px;
             font-weight: 600;
             color: #3d4b45;
 
             margin-bottom: 6px;
         }
         .form-label .opt {
-            font-weight: 400; font-size: 0.68rem;
+            font-weight: 400; font-size:13px;
             text-transform: none; letter-spacing: 0;
-            color: #8e9b95; margin-left: 2px;
+            color: #66736d; margin-left: 2px;
         }
         .form-label.required::after {
-            content: "*"; color: #ef4444;
+            content: "*"; color: #c5352c;
             margin-left: 2px; font-size: 0.8rem;
         }
         .form-text {
-            font-size: 0.68rem; color: #6b7a73;
+            font-size:13px; color: #56645e;
             margin-top: 5px; display: flex;
             align-items: center; gap: 4px;
         }
@@ -85,40 +85,40 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #6b7a73;
-            font-size: 0.7rem;
+            color: #56645e;
+            font-size:13px;
             font-weight: 700;
 
         }
         .section-divider::before,
         .section-divider::after {
             content: ""; flex: 1;
-            height: 1px; background: #dde5e1;
+            height: 1px; background: #dfe5e2;
         }
 
         /* ── Section icon ── */
         .section-icon {
             width: 36px; height: 36px;
             border-radius: 10px;
-            background: #ecfdf5; color: #0f766e;
+            background: #e7f4ee; color: #0f766e;
             display: flex; align-items: center; justify-content: center;
             font-size: 14px; margin-right: 10px;
         }
 
         /* ── Info strip ── */
         .info-strip {
-            background: #f0f9ff;
-            border: 1px solid #bae6fd;
+            background: #e8f0fa;
+            border: 1px solid #bcd2ec;
             border-radius: 12px;
             padding: 14px 18px;
-            font-size: 0.82rem;
+            font-size:14px;
             color: #0c4a6e;
             margin-bottom: 24px;
             display: flex;
             gap: 12px;
             align-items: flex-start;
         }
-        .info-strip i { color: #0ea5e9; margin-top: 2px; }
+        .info-strip i { color: #2f6db5; margin-top: 2px; }
 
         /* ── Action bar (sticky bottom) ── */
         .action-bar {
@@ -128,7 +128,7 @@
             background: rgba(255,255,255,0.95);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid #dde5e1;
+            border-top: 1px solid #dfe5e2;
             padding: 14px 28px;
             display: flex;
             align-items: center;
@@ -143,14 +143,14 @@
             border-radius: 40px;
             padding: 0 28px; height: 44px;
             font-family: var(--font-body);
-            font-size: 0.86rem; font-weight: 600;
+            font-size:14.5px; font-weight: 600;
             cursor: pointer;
             display: inline-flex; align-items: center; gap: 8px;
             transition: all 0.2s ease;
             box-shadow: 0 4px 14px rgba(8,116,86,0.3);
         }
         .btn-save:hover {
-            background: #145c44;
+            background: #0a6847;
             transform: translateY(-1px);
             box-shadow: 0 8px 20px rgba(8,116,86,0.35);
         }
@@ -161,14 +161,14 @@
             border-radius: 40px;
             padding: 0 24px; height: 44px;
             font-family: var(--font-body);
-            font-size: 0.86rem; font-weight: 600;
+            font-size:14.5px; font-weight: 600;
             cursor: pointer; text-decoration: none;
             display: inline-flex; align-items: center; gap: 8px;
             transition: all 0.2s ease;
         }
         .btn-lewati:hover {
-            background: #f6f8f7;
-            border-color: #8e9b95;
+            background: #f5f7f6;
+            border-color: #66736d;
             color: #14211c; text-decoration: none;
         }
 
@@ -201,18 +201,18 @@
                 margin-bottom: 14px !important;
             }
             .page-header-row h2 { font-size: 1rem !important; }
-            .page-header-row .back-link { font-size: 0.75rem !important; }
+            .page-header-row .back-link { font-size:13px !important; }
 
             /* surface */
             .surface { border-radius: 16px !important; }
             .surface-header { padding: 14px 16px !important; }
-            .surface-title  { font-size: 0.88rem !important; }
+            .surface-title  { font-size:14.5px !important; }
             .surf-body      { padding: 16px !important; }
 
             /* info strip */
             .info-strip {
                 padding: 12px 14px !important;
-                font-size: 0.78rem !important;
+                font-size:14px !important;
                 border-radius: 12px !important;
                 margin-bottom: 14px !important;
                 gap: 10px !important;
@@ -242,12 +242,12 @@
             .form-select { font-size: 16px !important; padding: 10px 12px !important; }
 
             /* labels */
-            .form-label { font-size: 0.68rem !important; margin-bottom: 5px !important; }
-            .form-text  { font-size: 0.65rem !important; }
+            .form-label { font-size:13px !important; margin-bottom: 5px !important; }
+            .form-text  { font-size:13px !important; }
 
             /* section divider */
             .section-divider {
-                font-size: 0.65rem !important;
+                font-size:13px !important;
                 margin: 14px 0 2px !important;
             }
 
@@ -263,7 +263,7 @@
                 width: 100% !important;
                 justify-content: center !important;
                 height: 48px !important;
-                font-size: 0.9rem !important;
+                font-size:14.5px !important;
                 border-radius: 14px !important;
             }
             .btn-save { order: 1; }
@@ -299,10 +299,10 @@
     <main class="page-content">
 
         <?php if(!isset($tka) || !is_object($tka)): ?>
-            <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:14px 18px;font-size:0.84rem;color:#9f1239;">
+            <div style="background:#fcebea;border:1px solid #f0bfbb;border-radius:12px;padding:14px 18px;font-size:14px;color:#a32019;">
                 <i class="fas fa-exclamation-triangle me-2"></i>
                 <?= $this->lang->line('tka_not_found') ?: 'Data TKA tidak ditemukan.' ?>
-                <a href="<?= base_url('user/data_tka') ?>" style="color:#9f1239;font-weight:700;margin-left:6px;">← <?= $this->lang->line('tka_back') ?: 'Kembali' ?></a>
+                <a href="<?= base_url('user/data_tka') ?>" style="color:#a32019;font-weight:700;margin-left:6px;">← <?= $this->lang->line('tka_back') ?: 'Kembali' ?></a>
             </div>
         <?php else: ?>
 
@@ -314,22 +314,22 @@
                     <?= $this->lang->line('tka_complete_detail') ?: 'Lengkapi Data Detail TKA' ?>
                 </h2>
                 <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
-                    <span style="background:#ecfdf5;color:#0f766e;padding:3px 12px;border-radius:20px;font-size:0.73rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;">
+                    <span style="background:#e7f4ee;color:#0f766e;padding:3px 12px;border-radius:20px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;">
                         <i class="fas fa-user-tie" style="font-size:9px;"></i><?= htmlspecialchars($tka->nama_tka) ?>
                     </span>
                     <?php if($tka->status == 'DRAFT'): ?>
-                    <span style="background:#eef2f0;color:#3d4b45;padding:3px 12px;border-radius:20px;font-size:0.73rem;font-weight:700;">Draft</span>
+                    <span style="background:#eef2f0;color:#3d4b45;padding:3px 12px;border-radius:20px;font-size:13px;font-weight:700;">Draft</span>
                     <?php endif; ?>
                 </div>
             </div>
-            <a href="<?= base_url('user/data_tka') ?>" class="back-link" style="color:#6b7a73;font-size:0.78rem;text-decoration:none;display:flex;align-items:center;gap:5px;">
+            <a href="<?= base_url('user/data_tka') ?>" class="back-link" style="color:#56645e;font-size:14px;text-decoration:none;display:flex;align-items:center;gap:5px;">
                 <i class="fas fa-arrow-left"></i> <?= $this->lang->line('tka_back_to_list') ?: 'Kembali ke daftar' ?>
             </a>
         </div>
 
         <!-- Flash error -->
         <?php if($this->session->flashdata('error')): ?>
-            <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:12px 16px;font-size:0.82rem;color:#9f1239;margin-bottom:18px;">
+            <div style="background:#fcebea;border:1px solid #f0bfbb;border-radius:12px;padding:12px 16px;font-size:14px;color:#a32019;margin-bottom:18px;">
                 <i class="fas fa-exclamation-circle me-1"></i><?= $this->session->flashdata('error') ?>
             </div>
         <?php endif; ?>
@@ -374,7 +374,7 @@
                             <div class="field">
                                 <label class="form-label"><?= $this->lang->line('tka_kitas_expiry') ?: 'Masa Berlaku KITAS' ?></label>
                                 <input type="date" name="kitas_expiry" class="form-control">
-                                <small class="text-muted" style="display:block;font-size:.75rem;margin-top:4px;"><?= $this->lang->line('tka_expiry_hint') ?: 'Untuk pengingat otomatis sebelum habis' ?></small>
+                                <small class="text-muted" style="display:block;font-size:13px;margin-top:4px;"><?= $this->lang->line('tka_expiry_hint') ?: 'Untuk pengingat otomatis sebelum habis' ?></small>
                             </div>
                             <?php endif; ?>
                             <div class="field">
@@ -506,9 +506,8 @@
 
         <?php endif; ?>
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 (function(){
@@ -537,7 +536,7 @@
         var kosong = [];
         fields.forEach(function(field){
             field.style.borderColor = '';
-            if(!field.value.trim()){ kosong.push(field); field.style.borderColor = '#ef4444'; }
+            if(!field.value.trim()){ kosong.push(field); field.style.borderColor = '#c5352c'; }
         });
         if(kosong.length > 0){
             kosong[0].scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -43,7 +43,7 @@
             border: 1px solid var(--c-border);
             border-radius: var(--r-md);
             cursor: pointer;
-            font-size: 0.875rem;
+            font-size:14.5px;
             font-weight: 500;
             transition: border-color 0.15s, background 0.15s;
             user-select: none;
@@ -116,7 +116,7 @@
 
         .tpl-name {
             display: block;
-            font-size: 0.8rem;
+            font-size:14px;
             font-weight: 600;
             color: var(--c-text);
             line-height: 1.3;
@@ -124,7 +124,7 @@
 
         .tpl-desc {
             display: block;
-            font-size: 0.7rem;
+            font-size:13px;
             color: var(--c-text-muted);
             margin-top: 2px;
             line-height: 1.4;
@@ -140,9 +140,9 @@
         }
 
         .preview-empty {
-            color: #c9d4cf;
+            color:#66736d;
             font-style: italic;
-            font-size: 0.82rem;
+            font-size:14px;
             text-align: center;
             padding: 6px 0;
         }
@@ -152,11 +152,11 @@
             font-weight: 700;
             color: var(--c-text);
             margin-bottom: 6px;
-            font-size: 0.9rem;
+            font-size:14.5px;
         }
 
         .preview-msg {
-            font-size: 0.8rem;
+            font-size:14px;
             color: var(--c-text-muted);
             line-height: 1.6;
         }
@@ -178,20 +178,20 @@
 
         .tpl-selected-info strong {
             display: block;
-            font-size: 0.8rem;
+            font-size:14px;
             font-weight: 600;
             margin-bottom: 2px;
         }
 
         .tpl-selected-info p {
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text-muted);
             line-height: 1.4;
         }
 
         /* --- Char Counter ----------------------------------------- */
         .char-count {
-            font-size: 0.72rem;
+            font-size:13px;
             color: var(--c-text-muted);
             text-align: right;
             margin-top: 4px;
@@ -219,7 +219,7 @@
             background: var(--c-surface-2);
             border-right: 1px solid var(--c-border);
             color: var(--c-text-muted);
-            font-size: 0.85rem;
+            font-size:14px;
             flex-shrink: 0;
         }
 
@@ -247,7 +247,7 @@
             border: 1px solid var(--c-border);
             border-radius: 6px;
             background: transparent;
-            font-size: 0.72rem;
+            font-size:13px;
             cursor: pointer;
             color: var(--c-text-muted);
             display: inline-flex;
@@ -291,11 +291,11 @@
             }
 
             .tpl-name {
-                font-size: 0.75rem;
+                font-size:13px;
             }
 
             .tpl-desc {
-                font-size: 0.68rem;
+                font-size:13px;
             }
 
             /* Tombol Aksi: vertikal → horizontal di mobile */
@@ -316,7 +316,7 @@
 
             .radio-card {
                 padding: 10px 10px;
-                font-size: 0.82rem;
+                font-size:14px;
             }
 
             /* Surface body padding sedikit dikurangi */
@@ -330,7 +330,7 @@
             }
 
             .page-subtitle {
-                font-size: 0.8rem;
+                font-size:14px;
             }
 
             /* Preview box min-height lebih kecil */
@@ -391,7 +391,7 @@
 
         <!-- Flash Messages -->
         <?php if($this->session->flashdata('success')): ?>
-        <div class="alert-form" style="background:#f0fdf4; border:1px solid #a7f3d0; color:#065f46; margin-bottom:16px;">
+        <div class="alert-form" style="background:#e7f4ee; border:1px solid #b5dccb; color:#0a6847; margin-bottom:16px;">
             <i class="fas fa-circle-check"></i> <?= $this->session->flashdata('success') ?>
         </div>
         <?php endif; ?>
@@ -530,8 +530,8 @@
                                 <!-- Surat Selesai -->
                                 <button type="button" class="tpl-card" id="tpl-1"
                                         onclick="fillTemplate(1, this)">
-                                    <div class="tpl-icon" style="background:#f0fdf4;">
-                                        <i class="fas fa-file-circle-check" style="color:#10b981;"></i>
+                                    <div class="tpl-icon" style="background:#e7f4ee;">
+                                        <i class="fas fa-file-lines" style="color:#0f8a63;"></i>
                                     </div>
                                     <span class="tpl-name">Surat Selesai</span>
                                     <span class="tpl-desc">Surat TKA siap diunduh.</span>
@@ -540,8 +540,8 @@
                                 <!-- Verifikasi -->
                                 <button type="button" class="tpl-card" id="tpl-2"
                                         onclick="fillTemplate(2, this)">
-                                    <div class="tpl-icon" style="background:#eff6ff;">
-                                        <i class="fas fa-circle-check" style="color:#3b82f6;"></i>
+                                    <div class="tpl-icon" style="background:#e8f0fa;">
+                                        <i class="fas fa-circle-check" style="color:#2f6db5;"></i>
                                     </div>
                                     <span class="tpl-name">Verifikasi</span>
                                     <span class="tpl-desc">Pengajuan disetujui.</span>
@@ -550,8 +550,8 @@
                                 <!-- Perlu Dilengkapi -->
                                 <button type="button" class="tpl-card" id="tpl-3"
                                         onclick="fillTemplate(3, this)">
-                                    <div class="tpl-icon" style="background:#fffbeb;">
-                                        <i class="fas fa-triangle-exclamation" style="color:#d97706;"></i>
+                                    <div class="tpl-icon" style="background:#fdf3dc;">
+                                        <i class="fas fa-triangle-exclamation" style="color:#b97a0a;"></i>
                                     </div>
                                     <span class="tpl-name">Perlu Dilengkapi</span>
                                     <span class="tpl-desc">Minta kelengkapan data.</span>

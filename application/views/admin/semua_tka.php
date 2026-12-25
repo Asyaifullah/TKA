@@ -37,7 +37,7 @@
         .search-wrap .s-clear {
             position: absolute; right: 9px; top: 50%;
             transform: translateY(-50%);
-            color: var(--c-text-muted); font-size: 9px;
+            color: var(--c-text-muted); font-size:13px;
             cursor: pointer; display: none;
             background: var(--c-border); border: none; border-radius: 50%;
             width: 18px; height: 18px;
@@ -50,28 +50,28 @@
         .search-input {
             width: 100%;
             font-family: var(--font-body, 'DM Sans', sans-serif);
-            font-size: 0.82rem; font-weight: 500;
-            color: var(--c-text); background: var(--c-bg, #f6f8f7);
+            font-size:14px; font-weight: 500;
+            color: var(--c-text); background: var(--c-bg, #f5f7f6);
             border: 1px solid var(--c-border); border-radius: var(--r-sm);
             padding: 7px 32px; outline: none;
             transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
         }
         .search-input:focus { background: #fff; border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-light); }
-        .search-input::placeholder { color: #c9d4cf; }
+        .search-input::placeholder { color:#66736d; }
 
         /* ── Filter pills ── */
         .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .fpill {
             display: inline-flex; align-items: center; gap: 4px;
             padding: 4px 10px; border-radius: 20px;
-            font-family: var(--font-head); font-size: 0.68rem; font-weight: 700;
+            font-family: var(--font-head); font-size:13px; font-weight: 700;
             border: 1px solid transparent; cursor: pointer;
             transition: all 0.15s; user-select: none;
         }
-        .fpill-all     { background: var(--c-primary-light); color: var(--c-primary); border-color: #a7d9cf; }
-        .fpill-proses  { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
-        .fpill-selesai { background: #dcfce7; color: #15803d; border-color: #a7f3d0; }
-        .fpill-ditolak { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+        .fpill-all     { background: var(--c-primary-light); color: var(--c-primary); border-color: #b5dccb; }
+        .fpill-proses  { background: #e8f0fa; color: #1c4f8f; border-color: #bcd2ec; }
+        .fpill-selesai { background: #e7f4ee; color: #0a6847; border-color: #b5dccb; }
+        .fpill-ditolak { background: #fcebea; color: #a32019; border-color: #f0bfbb; }
         .fpill-draft   { background: #eef2f0; color: #3d4b45; border-color: #c9d4cf; }
         .fpill.active  { box-shadow: 0 0 0 2px currentColor; }
         .fpill:not(.active) { opacity: 0.55; }
@@ -80,25 +80,25 @@
         /* ── Export button ── */
         .btn-export {
             display: inline-flex; align-items: center; gap: 6px;
-            background: #ecfdf5; color: #065f46;
-            border: 1px solid #a7f3d0; border-radius: var(--r-sm);
+            background: #e7f4ee; color: #0a6847;
+            border: 1px solid #b5dccb; border-radius: var(--r-sm);
             padding: 7px 14px; font-family: var(--font-head);
-            font-size: 0.75rem; font-weight: 700;
+            font-size:13px; font-weight: 700;
             text-decoration: none; white-space: nowrap;
             transition: background 0.15s, border-color 0.15s;
         }
-        .btn-export:hover { background: #d1fae5; border-color: #6ee7b7; color: #06583f; }
+        .btn-export:hover { background: #e7f4ee; border-color: #b5dccb; color: #06583f; }
         .btn-export i { font-size: 11px; }
 
         /* ── Counter ── */
-        .tbl-counter { font-size: 0.75rem; color: var(--c-text-muted); white-space: nowrap; }
+        .tbl-counter { font-size:13px; color: var(--c-text-muted); white-space: nowrap; }
         .tbl-counter strong { color: var(--c-text); }
 
         /* ── Table ── */
         .data-table { width: 100%; border-collapse: collapse; }
         .data-table thead th {
-            background: #fafcff; color: var(--c-text-muted);
-            font-size: 0.68rem; font-weight: 700;
+            background: #f5f7f6; color: var(--c-text-muted);
+            font-size:13px; font-weight: 700;
 
             padding: 11px 16px; border-bottom: 1px solid var(--c-border);
             white-space: nowrap; text-align: left;
@@ -106,10 +106,10 @@
         .data-table tbody td {
             padding: 12px 16px; vertical-align: middle;
             border-bottom: 1px solid #eef2f0;
-            font-size: 0.83rem; color: var(--c-text);
+            font-size:14px; color: var(--c-text);
         }
         .data-table tbody tr:last-child td { border-bottom: none; }
-        .data-table tbody tr:hover td { background: #f8fffe; }
+        .data-table tbody tr:hover td { background: #e7f4ee; }
 
         /* ── Company cell ── */
         .co-cell { display: flex; align-items: center; gap: 9px; }
@@ -119,51 +119,51 @@
             font-family: var(--font-head); font-size: 0.68rem; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;        }
-        .co-name { font-weight: 600; font-size: 0.83rem; color: var(--c-text); }
-        .tka-name { font-size: 0.83rem; color: var(--c-text); font-weight: 500; }
+        .co-name { font-weight: 600; font-size:14px; color: var(--c-text); }
+        .tka-name { font-size:14px; color: var(--c-text); font-weight: 500; }
 
         /* ── Badge status ── */
         .badge {
             display: inline-flex; align-items: center; gap: 5px;
             padding: 3px 10px; border-radius: 20px;
-            font-size: 0.68rem; font-weight: 700; font-family: var(--font-head);
+            font-size:13px; font-weight: 700; font-family: var(--font-head);
         }
         .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
         .badge-draft   { background: #eef2f0; color: #3d4b45; }
-        .badge-proses  { background: #e0f2fe; color: #0369a1; }
-        .badge-selesai { background: #dcfce7; color: #15803d; }
-        .badge-ditolak { background: #fee2e2; color: #b91c1c; }
+        .badge-proses  { background: #e8f0fa; color: #1c4f8f; }
+        .badge-selesai { background: #e7f4ee; color: #0a6847; }
+        .badge-ditolak { background: #fcebea; color: #a32019; }
 
         /* ── Action buttons ── */
         .act-btn {
             display: inline-flex; align-items: center; justify-content: center;
             width: 28px; height: 28px; border-radius: 6px; border: 1px solid;
-            font-size: 11px; text-decoration: none;
+            font-size:13px; text-decoration: none;
             transition: background 0.15s, border-color 0.15s, transform 0.1s;
             flex-shrink: 0; cursor: pointer;
         }
         .act-btn-text {
             display: inline-flex; align-items: center; gap: 4px;
             height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid;
-            font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+            font-family: var(--font-head); font-size:13px; font-weight: 700;
             text-decoration: none; white-space: nowrap;
             transition: background 0.15s, border-color 0.15s, transform 0.1s;
         }
         .act-btn:hover, .act-btn-text:hover { transform: translateY(-1px); text-decoration: none; }
-        .ab-detail   { background: #eef2f0; color: #3d4b45; border-color: #dde5e1; }
-        .ab-detail:hover   { background: var(--c-primary-light); border-color: #a7d9cf; color: var(--c-primary); }
-        .ab-edit     { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-        .ab-edit:hover     { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-        .ab-delete   { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
-        .ab-delete:hover   { background: #ffe4e6; border-color: #fda4af; color: #9f1239; }
-        .ab-download { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-        .ab-download:hover { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
-        .ab-nomor    { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
-        .ab-nomor:hover    { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+        .ab-detail   { background: #eef2f0; color: #3d4b45; border-color: #dfe5e2; }
+        .ab-detail:hover   { background: var(--c-primary-light); border-color: #b5dccb; color: var(--c-primary); }
+        .ab-edit     { background: #fdf3dc; color: #7a4d00; border-color: #efd596; }
+        .ab-edit:hover     { background: #fdf3dc; border-color: #efd596; color: #7a4d00; }
+        .ab-delete   { background: #fcebea; color: #a32019; border-color: #f0bfbb; }
+        .ab-delete:hover   { background: #fcebea; border-color: #f0bfbb; color: #a32019; }
+        .ab-download { background: #e7f4ee; color: #0a6847; border-color: #b5dccb; }
+        .ab-download:hover { background: #e7f4ee; border-color: #b5dccb; color: #0a6847; }
+        .ab-nomor    { background: #e8f0fa; color: #1c4f8f; border-color: #bcd2ec; }
+        .ab-nomor:hover    { background: #e8f0fa; border-color: #bcd2ec; color: #1c4f8f; }
 
         /* ── Date cell ── */
-        .cell-date-main { font-size: 0.81rem; color: var(--c-text); }
-        .cell-date-sub  { font-size: 0.7rem; color: var(--c-text-muted); margin-top: 1px; }
+        .cell-date-main { font-size:14px; color: var(--c-text); }
+        .cell-date-sub  { font-size:13px; color: var(--c-text-muted); margin-top: 1px; }
 
         /* ── Pagination ── */
         .paging-wrap {
@@ -171,43 +171,33 @@
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 10px; background: var(--c-surface-2);
         }
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
         .paging-controls { display: flex; align-items: center; gap: 4px; }
         .page-btn {
             display: inline-flex; align-items: center; justify-content: center;
             min-width: 30px; height: 30px; padding: 0 8px;
             border: 1px solid var(--c-border-strong); border-radius: var(--r-sm);
             background: var(--c-surface); font-family: var(--font-body);
-            font-size: 0.75rem; font-weight: 500; color: var(--c-text-mid);
+            font-size:13px; font-weight: 500; color: var(--c-text-mid);
             cursor: pointer; transition: all 0.12s; user-select: none;
         }
         .page-btn:hover:not(:disabled):not(.active) { background: var(--c-primary-light); border-color: var(--c-primary); color: var(--c-primary); }
         .page-btn.active { background: var(--c-primary); border-color: var(--c-primary); color: white; font-weight: 700; }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--c-text-muted); }
+        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size:13px; color: var(--c-text-muted); }
         .per-page-select {
             padding: 3px 22px 3px 8px; border: 1px solid var(--c-border-strong);
             border-radius: var(--r-sm); background: var(--c-surface);
-            font-size: 0.72rem; color: var(--c-text); outline: none; appearance: none;
+            font-size:13px; color: var(--c-text); outline: none; appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
         }
 
         .no-result-cell { padding: 48px 20px !important; text-align: center; }
-        .no-result-cell .nri { font-size: 2rem; color: #c9d4cf; margin-bottom: 10px; }
-        .no-result-cell p { font-size: 0.84rem; color: var(--c-text-muted); margin: 0; }
-        mark.hl { background: #fef9c3; color: #92400e; border-radius: 2px; padding: 0 1px; }
+        .no-result-cell .nri { font-size: 2rem; color:#66736d; margin-bottom: 10px; }
+        .no-result-cell p { font-size:14px; color: var(--c-text-muted); margin: 0; }
+        mark.hl { background: #fdf3dc; color: #7a4d00; border-radius: 2px; padding: 0 1px; }
 
-        /* ── Hamburger ── */
-        .btn-hamburger {
-            display: none;
-            width: 36px; height: 36px; border-radius: 9px;
-            border: 1px solid var(--c-border); background: var(--c-surface);
-            align-items: center; justify-content: center;
-            color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* mobile-meta — default sembunyi */
         .mobile-meta { display: none; }
@@ -217,7 +207,6 @@
         ══════════════════════════════════════════ */
         @media (max-width: 768px) {
 
-            .btn-hamburger { display: flex; }
 
             /* Topnav */
             .topnav { padding: 0 14px; gap: 10px; }
@@ -237,9 +226,9 @@
             .toolbar-left  { flex-direction: column; align-items: stretch; gap: 8px; }
             .toolbar-right { width: 100%; }
             .search-wrap   { max-width: 100%; }
-            .search-input  { font-size: 0.84rem; padding: 9px 32px; }
-            .tbl-counter   { font-size: 0.72rem; text-align: right; }
-            .btn-export    { width: 100%; justify-content: center; padding: 9px 14px; font-size: 0.8rem; }
+            .search-input  { font-size:14px; padding: 9px 32px; }
+            .tbl-counter   { font-size:13px; text-align: right; }
+            .btn-export    { width: 100%; justify-content: center; padding: 9px 14px; font-size:14px; }
 
             /* ── Toolbar baris 2: filter pills — scroll horizontal ── */
             .filter-bar-wrap {
@@ -250,7 +239,7 @@
             }
             .filter-bar-wrap::-webkit-scrollbar { display: none; }
             .filter-pills { flex-wrap: nowrap; gap: 7px; }
-            .fpill { white-space: nowrap; font-size: 0.7rem; padding: 5px 11px; }
+            .fpill { white-space: nowrap; font-size:13px; padding: 5px 11px; }
 
             /* ── Table → Card list ── */
             .data-table thead { display: none; }
@@ -259,12 +248,12 @@
             .data-table tbody tr {
                 display: block;
                 padding: 14px;
-                border-bottom: 1px solid #f0f3f6;
+                border-bottom: 1px solid #dfe5e2;
                 background: var(--c-surface);
                 transition: background .12s;
             }
             .data-table tbody tr:last-child { border-bottom: none; }
-            .data-table tbody tr:hover { background: #fafcfc; }
+            .data-table tbody tr:hover { background: #f5f7f6; }
 
             .data-table tbody td { display: block; padding: 0; border: none; }
 
@@ -279,7 +268,7 @@
                 display: flex; align-items: center; flex-wrap: wrap;
                 gap: 7px; margin-bottom: 8px;
             }
-            .mobile-meta .tka-name { font-size: 0.8rem; flex: 1; min-width: 0; }
+            .mobile-meta .tka-name { font-size:14px; flex: 1; min-width: 0; }
 
             /* Sembunyikan kolom TKA & Status (sudah di mobile-meta) */
             .data-table tbody td[data-label="TKA"],
@@ -288,7 +277,7 @@
             /* ── Zona 2: Tanggal — inline tipis ── */
             .data-table tbody td[data-label="Tanggal"] {
                 display: flex; align-items: center; gap: 7px;
-                font-size: 0.75rem; color: var(--c-text-muted);
+                font-size:13px; color: var(--c-text-muted);
                 margin-bottom: 10px; padding: 0;
             }
             .data-table tbody td[data-label="Tanggal"]::before {
@@ -296,25 +285,25 @@
                 font-family: 'Font Awesome 6 Free'; font-weight: 400;
                 font-size: 10px; color: var(--c-text-muted); flex-shrink: 0;
             }
-            .cell-date-main { font-size: 0.75rem; display: inline; }
-            .cell-date-sub  { font-size: 0.72rem; display: inline; margin-top: 0; margin-left: 3px; }
+            .cell-date-main { font-size:13px; display: inline; }
+            .cell-date-sub  { font-size:13px; display: inline; margin-top: 0; margin-left: 3px; }
 
             /* ── Zona 3: Aksi — full-width strip ── */
             .data-table tbody td[data-label="Aksi"] { padding: 0; }
             .act-strip-mobile {
                 display: flex; gap: 7px;
                 padding-top: 10px;
-                border-top: 1px dashed #edf0f4;
+                border-top: 1px dashed #dfe5e2;
             }
             .act-strip-mobile .act-btn,
             .act-strip-mobile .act-btn-text {
                 flex: 1; width: auto; height: 34px;
-                border-radius: 7px; font-size: 11px;
+                border-radius: 7px; font-size:13px;
                 justify-content: center; gap: 5px;
                 padding: 0 8px;
             }
             .act-strip-mobile .abl {
-                font-size: 0.67rem; font-weight: 700;
+                font-size:13px; font-weight: 700;
                 font-family: var(--font-head); white-space: nowrap;
             }
             /* Desktop strip — sembunyikan di mobile */
@@ -335,7 +324,7 @@
         @media (max-width: 420px) {
             .act-strip-mobile .abl { display: none; }
             .act-strip-mobile .act-btn,
-            .act-strip-mobile .act-btn-text { font-size: 13px; padding: 0; }
+            .act-strip-mobile .act-btn-text { font-size:14px; padding: 0; }
         }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
@@ -349,9 +338,6 @@
 
     <header class="topnav">
         <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-hamburger" id="btnHamburger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <div class="topnav-breadcrumb">
                 <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;"><i class="fas fa-home"></i></a>
                 <i class="fas fa-chevron-right" style="font-size:8px;"></i>
@@ -377,11 +363,11 @@
         <!-- Page heading -->
         <div class="page-heading-wrap" style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
             <div>
-                <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--c-text);margin-bottom:3px;">
+                <div class="page-title">
                     <i class="fas fa-file-alt" style="color:var(--c-primary);margin-right:8px;"></i>
                     Seluruh Pengajuan TKA
                 </div>
-                <div style="font-size:0.78rem;color:var(--c-text-muted);">
+                <div class="page-subtitle">
                     Total <strong><?= $total ?></strong> pengajuan terdaftar
                 </div>
             </div>
@@ -413,23 +399,23 @@
 
             <!-- Filter pills baris -->
             <div class="filter-bar-wrap" style="padding:10px 20px; border-bottom:1px solid var(--c-border); display:flex; align-items:center; gap:8px;">
-                <span style="font-size:0.68rem;font-weight:700;color:var(--c-text-muted);flex-shrink:0;">Filter:</span>
+                <span style="font-size:13px;font-weight:700;color:var(--c-text-muted);flex-shrink:0;">Filter:</span>
                 <div class="filter-pills">
-                    <span class="fpill fpill-all active" data-filter="all">
+                    <button type="button" class="fpill fpill-all active" data-filter="all">
                         <i class="fas fa-layer-group" style="font-size:9px;"></i> Semua (<?= $total ?>)
-                    </span>
-                    <span class="fpill fpill-proses" data-filter="proses">
+                    </button>
+                    <button type="button" class="fpill fpill-proses" data-filter="proses">
                         <i class="fas fa-spinner" style="font-size:9px;"></i> Proses (<?= $cProses ?>)
-                    </span>
-                    <span class="fpill fpill-selesai" data-filter="selesai">
+                    </button>
+                    <button type="button" class="fpill fpill-selesai" data-filter="selesai">
                         <i class="fas fa-check-circle" style="font-size:9px;"></i> Selesai (<?= $cSelesai ?>)
-                    </span>
-                    <span class="fpill fpill-ditolak" data-filter="ditolak">
+                    </button>
+                    <button type="button" class="fpill fpill-ditolak" data-filter="ditolak">
                         <i class="fas fa-times-circle" style="font-size:9px;"></i> Ditolak (<?= $cDitolak ?>)
-                    </span>
-                    <span class="fpill fpill-draft" data-filter="draft">
+                    </button>
+                    <button type="button" class="fpill fpill-draft" data-filter="draft">
                         <i class="fas fa-pen-fancy" style="font-size:9px;"></i> Draft (<?= $cDraft ?>)
-                    </span>
+                    </button>
                 </div>
             </div>
 
@@ -450,14 +436,14 @@
                         <?php $no = 1; foreach($all_tka as $t):
                             $coInit = strtoupper(substr($t->perusahaan, 0, 2));
                             if(in_array($t->status, $prosesStatuses)) {
-                                $bClass = 'badge-proses'; $bLabel = 'Proses'; $bDot = '#3b82f6'; $filterKey = 'proses';
+                                $bClass = 'badge-proses'; $bLabel = 'Proses'; $bDot = '#2f6db5'; $filterKey = 'proses';
                             } elseif($t->status == 'SELESAI') {
-                                $bClass = 'badge-selesai'; $bLabel = 'Selesai'; $bDot = '#10b981'; $filterKey = 'selesai';
-                                if (($t->status_kerja ?? 'AKTIF') === 'BERHENTI') { $bClass = 'badge-draft'; $bLabel = 'Selesai · Berhenti'; $bDot = '#9f1239'; }
+                                $bClass = 'badge-selesai'; $bLabel = 'Selesai'; $bDot = '#0f8a63'; $filterKey = 'selesai';
+                                if (($t->status_kerja ?? 'AKTIF') === 'BERHENTI') { $bClass = 'badge-draft'; $bLabel = 'Selesai · Berhenti'; $bDot = '#a32019'; }
                             } elseif($t->status == 'DITOLAK') {
-                                $bClass = 'badge-ditolak'; $bLabel = 'Ditolak'; $bDot = '#f43f5e'; $filterKey = 'ditolak';
+                                $bClass = 'badge-ditolak'; $bLabel = 'Ditolak'; $bDot = '#c5352c'; $filterKey = 'ditolak';
                             } else {
-                                $bClass = 'badge-draft'; $bLabel = 'Draft'; $bDot = '#8e9b95'; $filterKey = 'draft';
+                                $bClass = 'badge-draft'; $bLabel = 'Draft'; $bDot = '#66736d'; $filterKey = 'draft';
                             }
                             $tanggal = date('d M Y', strtotime($t->created_at));
                             $jam     = date('H:i', strtotime($t->created_at));
@@ -466,7 +452,7 @@
                             data-status="<?= $filterKey ?>">
 
                             <!-- # -->
-                            <td class="col-no" style="text-align:center;font-size:0.75rem;color:var(--c-text-muted);"><?= $no++ ?></td>
+                            <td class="col-no" style="text-align:center;font-size:13px;color:var(--c-text-muted);"><?= $no++ ?></td>
 
                             <!-- Perusahaan -->
                             <td data-label="Perusahaan">
@@ -557,7 +543,7 @@
                         <?php if(empty($all_tka)): ?>
                         <tr>
                             <td colspan="6" class="no-result-cell">
-                                <div class="nri"><i class="fas fa-file-circle-xmark"></i></div>
+                                <div class="nri"><i class="fas fa-ban"></i></div>
                                 <p>Belum ada pengajuan TKA.</p>
                             </td>
                         </tr>
@@ -568,8 +554,8 @@
 
             <!-- No result (JS) -->
             <div id="jsNoResult" style="display:none;padding:48px 20px;text-align:center;">
-                <div style="font-size:2rem;color:#c9d4cf;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
-                <p id="jsNoResultMsg" style="font-size:0.84rem;color:var(--c-text-muted);margin:0;"></p>
+                <div style="font-size:2rem;color:#66736d;margin-bottom:10px;"><i class="fas fa-magnifying-glass"></i></div>
+                <p id="jsNoResultMsg" style="font-size:14px;color:var(--c-text-muted);margin:0;"></p>
             </div>
 
             <!-- Pagination -->
@@ -598,11 +584,6 @@
 
 <script>
 (function () {
-
-    /* ── Hamburger ── */
-    document.getElementById('btnHamburger')?.addEventListener('click', function () {
-        if (typeof window.openAdminSidebar === 'function') window.openAdminSidebar();
-    });
 
     /* ── Sinkronisasi desktop vs mobile ── */
     function syncView() {

@@ -46,7 +46,7 @@
             font-size: 1.25rem; font-weight: 800;
             color: white; margin-bottom: 4px; letter-spacing: -0.02em;
         }
-        .greeting-text p { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin: 0; }
+        .greeting-text p { font-size:14px; color: rgba(255,255,255,0.75); margin: 0; }
         .greeting-badge {
             background: rgba(255,255,255,0.15);
             border: 1px solid rgba(255,255,255,0.2);
@@ -59,7 +59,7 @@
             font-family: var(--font-head);
             font-size: 1.4rem; font-weight: 800; line-height: 1;
         }
-        .greeting-badge .gb-month { font-size: 0.7rem; opacity: 0.8; margin-top: 2px; }
+        .greeting-badge .gb-month { font-size:13px; opacity: 0.8; margin-top: 2px; }
 
         /* ── Pagination ── */
         .paging-wrap {
@@ -69,14 +69,14 @@
             align-items: center; flex-wrap: wrap; gap: 10px;
             background: var(--c-surface-2);
         }
-        .paging-info { font-size: 0.72rem; color: var(--c-text-muted); }
+        .paging-info { font-size:13px; color: var(--c-text-muted); }
         .paging-controls { display: flex; align-items: center; gap: 4px; }
         .page-btn {
             display: inline-flex; align-items: center; justify-content: center;
             min-width: 30px; height: 30px; padding: 0 8px;
             border: 1px solid var(--c-border-strong);
             border-radius: var(--r-sm); background: var(--c-surface);
-            font-family: var(--font-body); font-size: 0.75rem; font-weight: 500;
+            font-family: var(--font-body); font-size:13px; font-weight: 500;
             color: var(--c-text-mid); cursor: pointer;
             transition: background 0.12s, border-color 0.12s, color 0.12s;
             user-select: none;
@@ -87,11 +87,11 @@
         }
         .page-btn.active { background: var(--c-primary); border-color: var(--c-primary); color: white; font-weight: 700; }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--c-text-muted); }
+        .per-page-wrap { display: flex; align-items: center; gap: 6px; font-size:13px; color: var(--c-text-muted); }
         .per-page-select {
             padding: 3px 22px 3px 8px;
             border: 1px solid var(--c-border-strong); border-radius: var(--r-sm);
-            background: var(--c-surface); font-size: 0.72rem; color: var(--c-text);
+            background: var(--c-surface); font-size:13px; color: var(--c-text);
             outline: none; appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
@@ -101,7 +101,7 @@
         .empty-state { padding: 40px; text-align: center; }
         .empty-state-icon { font-size: 2.5rem; color: var(--c-text-muted); margin-bottom: 12px; }
         .empty-state h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-        .empty-state p { font-size: 0.8rem; color: var(--c-text-muted); }
+        .empty-state p { font-size:14px; color: var(--c-text-muted); }
 
         /* ── Mobile card list ── */
         .tka-card-list { display: none; }
@@ -116,7 +116,7 @@
             margin-bottom: 8px;
         }
         .tka-card-name {
-            font-size: 0.9rem; font-weight: 600;
+            font-size:14.5px; font-weight: 600;
             color: var(--c-text); line-height: 1.3;
         }
         .tka-card-row2 {
@@ -128,7 +128,7 @@
             display: flex; flex-direction: column; gap: 3px;
         }
         .tka-card-date {
-            font-size: 0.72rem; color: var(--c-text-muted);
+            font-size:13px; color: var(--c-text-muted);
             display: flex; align-items: center; gap: 4px;
         }
         .tka-card-progress { margin-top: 1px; }
@@ -149,10 +149,10 @@
                 gap: 12px;
             }
             .greeting-text h2 { font-size: 1rem; margin-bottom: 3px; }
-            .greeting-text p  { font-size: 0.73rem; }
+            .greeting-text p  { font-size:13px; }
             .greeting-badge { padding: 8px 12px; }
             .greeting-badge .gb-date  { font-size: 1.15rem; }
-            .greeting-badge .gb-month { font-size: 0.65rem; }
+            .greeting-badge .gb-month { font-size:13px; }
 
             /* info banner */
             .info-banner {
@@ -161,9 +161,9 @@
                 gap: 12px !important;
                 margin-bottom: 14px !important;
             }
-            .info-banner-body h6 { font-size: 0.82rem !important; margin-bottom: 6px !important; }
+            .info-banner-body h6 { font-size:14px !important; margin-bottom: 6px !important; }
             .info-banner ul { padding-left: 14px; margin-bottom: 0; }
-            .info-banner ul li { font-size: 0.75rem; line-height: 1.5; margin-bottom: 3px; }
+            .info-banner ul li { font-size:13px; line-height: 1.5; margin-bottom: 3px; }
             .info-banner-icon { font-size: 1rem !important; }
 
             /* stat grid: 2x2 */
@@ -176,7 +176,7 @@
                 padding: 14px !important;
                 border-radius: 16px !important;
             }
-            .stat-label { font-size: 0.7rem !important; }
+            .stat-label { font-size:13px !important; }
             .stat-value { font-size: 1.5rem !important; }
             .stat-icon  { width: 30px !important; height: 30px !important; font-size: 0.8rem !important; }
             .stat-top   { margin-bottom: 8px !important; }
@@ -188,12 +188,12 @@
                 flex-wrap: wrap !important;
                 gap: 8px !important;
             }
-            .surface-title { font-size: 0.88rem !important; }
+            .surface-title { font-size:14.5px !important; }
             .surface-header .btn-primary {
                 width: 100% !important;
                 justify-content: center !important;
                 padding: 11px 14px !important;
-                font-size: 0.83rem !important;
+                font-size:14px !important;
                 border-radius: 12px !important;
             }
 
@@ -210,8 +210,8 @@
                 border-radius: 0 0 16px 16px;
             }
             .paging-controls { flex-wrap: wrap; }
-            .page-btn { min-width: 32px; height: 32px; font-size: 0.72rem; }
-            .per-page-wrap { font-size: 0.72rem; }
+            .page-btn { min-width: 32px; height: 32px; font-size:13px; }
+            .per-page-wrap { font-size:13px; }
         }
 
         @media (max-width: 400px) {
@@ -323,7 +323,7 @@
 
             <?php if(empty($tka)): ?>
                 <div class="empty-state">
-                    <!--<div class="empty-state-icon"><i class="fas fa-file-circle-plus"></i></div>-->
+                    <!--<div class="empty-state-icon"><i class="fas fa-square-plus"></i></div>-->
                     <h4><?= $this->lang->line('dash_no_tka_data') ?></h4>
                     <p><?= $this->lang->line('dash_no_tka_message') ?></p>
                     <!--<a href="<?= base_url('user/upload') ?>" class="btn-primary" style="margin-top:12px;">
@@ -347,11 +347,11 @@
                         </thead>
                         <tbody>
                             <?php $no = 1; foreach($tka as $t):
-                                if($t->status == 'DRAFT')                                                                        { $sb = 'badge-draft';   $bd = '#8e9b95'; $st = $this->lang->line('dash_draft'); }
-                                elseif(in_array($t->status, ['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) { $sb = 'badge-proses';  $bd = '#3b82f6'; $st = $this->lang->line('dash_process'); }
-                                elseif($t->status == 'SELESAI')                                                                  { $sb = 'badge-selesai'; $bd = '#10b981'; $st = $this->lang->line('dash_completed'); }
-                                elseif($t->status == 'DITOLAK')                                                                  { $sb = 'badge-ditolak'; $bd = '#f43f5e'; $st = $this->lang->line('dash_rejected'); }
-                                else                                                                                             { $sb = 'badge-draft';   $bd = '#8e9b95'; $st = $t->status; }
+                                if($t->status == 'DRAFT')                                                                        { $sb = 'badge-draft';   $bd = '#66736d'; $st = $this->lang->line('dash_draft'); }
+                                elseif(in_array($t->status, ['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) { $sb = 'badge-proses';  $bd = '#2f6db5'; $st = $this->lang->line('dash_process'); }
+                                elseif($t->status == 'SELESAI')                                                                  { $sb = 'badge-selesai'; $bd = '#0f8a63'; $st = $this->lang->line('dash_completed'); }
+                                elseif($t->status == 'DITOLAK')                                                                  { $sb = 'badge-ditolak'; $bd = '#c5352c'; $st = $this->lang->line('dash_rejected'); }
+                                else                                                                                             { $sb = 'badge-draft';   $bd = '#66736d'; $st = $t->status; }
 
                                 $pp_label = ['DRAFT'=>$this->lang->line('dash_incomplete'),'MENUNGGU_KASI'=>$this->lang->line('dash_verify_kasi'),'MENUNGGU_KABID'=>$this->lang->line('dash_verify_kabid'),'MENUNGGU_SEKDIS'=>$this->lang->line('dash_verify_sekdis'),'MENUNGGU_KADIS'=>$this->lang->line('dash_verify_kadis'),'SELESAI'=>$this->lang->line('dash_letter_publish'),'DITOLAK'=>$this->lang->line('dash_rejected')];
                                 $pl = $pp_label[$t->status] ?? $t->status;
@@ -401,11 +401,11 @@
                 <!-- ── MOBILE: card list ── -->
                 <div class="tka-card-list" id="mobileCardList">
                     <?php foreach($tka as $t):
-                        if($t->status=='DRAFT')                                                                        { $sb='badge-draft';   $bd='#8e9b95'; $st=$this->lang->line('dash_draft'); }
-                        elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) { $sb='badge-proses';  $bd='#3b82f6'; $st=$this->lang->line('dash_process'); }
-                        elseif($t->status=='SELESAI')                                                                  { $sb='badge-selesai'; $bd='#10b981'; $st=$this->lang->line('dash_completed'); }
-                        elseif($t->status=='DITOLAK')                                                                  { $sb='badge-ditolak'; $bd='#f43f5e'; $st=$this->lang->line('dash_rejected'); }
-                        else                                                                                           { $sb='badge-draft';   $bd='#8e9b95'; $st=$t->status; }
+                        if($t->status=='DRAFT')                                                                        { $sb='badge-draft';   $bd='#66736d'; $st=$this->lang->line('dash_draft'); }
+                        elseif(in_array($t->status,['MENUNGGU_KASI','MENUNGGU_KABID','MENUNGGU_SEKDIS','MENUNGGU_KADIS'])) { $sb='badge-proses';  $bd='#2f6db5'; $st=$this->lang->line('dash_process'); }
+                        elseif($t->status=='SELESAI')                                                                  { $sb='badge-selesai'; $bd='#0f8a63'; $st=$this->lang->line('dash_completed'); }
+                        elseif($t->status=='DITOLAK')                                                                  { $sb='badge-ditolak'; $bd='#c5352c'; $st=$this->lang->line('dash_rejected'); }
+                        else                                                                                           { $sb='badge-draft';   $bd='#66736d'; $st=$t->status; }
 
                         $pp_label = ['DRAFT'=>$this->lang->line('dash_incomplete'),'MENUNGGU_KASI'=>$this->lang->line('dash_verify_kasi'),'MENUNGGU_KABID'=>$this->lang->line('dash_verify_kabid'),'MENUNGGU_SEKDIS'=>$this->lang->line('dash_verify_sekdis'),'MENUNGGU_KADIS'=>$this->lang->line('dash_verify_kadis'),'SELESAI'=>$this->lang->line('dash_letter_publish'),'DITOLAK'=>$this->lang->line('dash_rejected')];
                         $pl = $pp_label[$t->status] ?? $t->status;
@@ -477,9 +477,8 @@
         </div>
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
@@ -559,9 +558,9 @@ $(document).ready(function(){
         tableRows.forEach(function(r,i){ r.style.display = (i>=start&&i<end)?'':'none'; });
         mobileCards.forEach(function(c,i){ c.style.display = (i>=start&&i<end)?'':'none'; });
 
-        var template = lang_dash_showing_of;
-        template = template.replace('{start}', start+1).replace('{end}', end).replace('{total}', total);
-        infoEl.innerHTML = total > 0 ? template : lang_dash_zero_submissions;
+        infoEl.textContent = total > 0
+            ? lang_dash_showing_of + ' ' + (start+1) + '–' + end + ' / ' + total
+            : lang_dash_zero_submissions;
         renderCtrl(totalPages);
     }
 

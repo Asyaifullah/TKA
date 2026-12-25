@@ -88,7 +88,7 @@
         .chat-header-info { flex: 1; min-width: 0; }
         .chat-header-info h5 {
             margin: 0;
-            font-size: 0.88rem;
+            font-size:14.5px;
             font-weight: 700;
             color: #fff;
             white-space: nowrap;
@@ -98,7 +98,7 @@
 
         .chat-header-info p {
             margin: 0;
-            font-size: 0.68rem;
+            font-size:13px;
             color: rgba(255,255,255,0.72);
         }
 
@@ -106,7 +106,7 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.68rem;
+            font-size:13px;
             color: rgba(255,255,255,0.85);
             flex-shrink: 0;
         }
@@ -114,7 +114,7 @@
         .online-dot {
             width: 7px;
             height: 7px;
-            background: #4ade80;
+            background: #0f8a63;
             border-radius: 50%;
             animation: pulse 2s infinite;
         }
@@ -131,7 +131,7 @@
             overflow-y: auto;
             overflow-x: hidden;
             padding: 16px 18px;
-            background: var(--c-surface-2, #f6f8f7);
+            background: var(--c-surface-2, #f5f7f6);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -166,7 +166,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.62rem;
+            font-size:13px;
             flex-shrink: 0;
         }
 
@@ -178,7 +178,7 @@
         .msg-bubble {
             padding: 9px 13px;
             border-radius: 14px;
-            font-size: 0.84rem;
+            font-size:14px;
             line-height: 1.55;
             word-break: break-word;
             border: 1px solid transparent;
@@ -202,7 +202,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.6rem;
+            font-size:13px;
             color: var(--c-text-muted);
             margin-top: 3px;
         }
@@ -214,7 +214,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.64rem;
+            font-size:13px;
             color: var(--c-text-muted);
             flex-shrink: 0;
         }
@@ -239,7 +239,7 @@
         }
 
         .chat-empty i { font-size: 1.8rem; opacity: 0.2; }
-        .chat-empty p { font-size: 0.78rem; margin: 0; }
+        .chat-empty p { font-size:14px; margin: 0; }
 
         /* ── Typing dots ────────────────────────────────────────── */
         .typing {
@@ -277,7 +277,7 @@
         .sending-ind {
             display: none;
             align-self: flex-end;
-            font-size: 0.64rem;
+            font-size:13px;
             color: var(--c-text-muted);
             font-style: italic;
             flex-shrink: 0;
@@ -308,7 +308,7 @@
             font-family: var(--font-body);
             font-size: 16px; /* ← cegah iOS zoom */
             color: var(--c-text);
-            background: var(--c-surface-2, #f6f8f7);
+            background: var(--c-surface-2, #f5f7f6);
             outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
             resize: none;
@@ -334,7 +334,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.85rem;
+            font-size:14px;
             cursor: pointer;
             flex-shrink: 0;
             transition: opacity 0.15s, transform 0.1s;
@@ -350,12 +350,12 @@
             bottom: 80px;
             left: 50%;
             transform: translateX(-50%);
-            background: #fff1f2;
-            border: 1px solid #fecdd3;
-            color: #9f1239;
+            background: #fcebea;
+            border: 1px solid #f0bfbb;
+            color: #a32019;
             padding: 7px 16px;
             border-radius: 20px;
-            font-size: 0.76rem;
+            font-size:14px;
             font-weight: 500;
             box-shadow: 0 4px 16px rgba(0,0,0,0.1);
             z-index: 9999;
@@ -408,7 +408,7 @@
 
         @media (max-width: 400px) {
             .msg { max-width: 90%; }
-            .msg-bubble { font-size: 0.82rem; padding: 8px 11px; }
+            .msg-bubble { font-size:14px; padding: 8px 11px; }
         }
     </style>
 <!-- Design system: dimuat terakhir agar menyeragamkan tampilan -->
@@ -447,9 +447,6 @@
                 <div class="chat-header-info">
                     <h5><?= $this->lang->line('chat_admin_name') ?: 'Admin Support' ?></h5>
                     <p><?= $this->lang->line('chat_admin_dept') ?: 'Dinas Tenaga Kerja Kota Bekasi' ?></p>
-                </div>
-                <div class="online-badge">
-                    <span class="online-dot"></span> <?= $this->lang->line('chat_online') ?: 'Online' ?>
                 </div>
             </div>
 

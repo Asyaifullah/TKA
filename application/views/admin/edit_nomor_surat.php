@@ -17,7 +17,7 @@
 
         /* ── Hero ── */
         .doc-hero {
-            background: #1e40af;
+            background: #1c4f8f;
             border-radius: var(--r-xl); padding: 24px 28px;
             display: flex; align-items: center; gap: 20px;
             margin-bottom: 20px; position: relative; overflow: hidden;
@@ -27,19 +27,19 @@
         .doc-hero-icon { width: 64px; height: 64px; border-radius: var(--r-lg); background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: white; flex-shrink: 0; z-index: 1; }
         .doc-hero-info { flex: 1; z-index: 1; }
         .doc-hero-info .dh-name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 3px; letter-spacing: -0.01em; }
-        .doc-hero-info .dh-sub  { font-size: 0.78rem; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 6px; }
+        .doc-hero-info .dh-sub  { font-size:14px; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 6px; }
         .doc-hero-info .dh-sub i { font-size: 10px; }
         .doc-hero-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1; }
-        .hero-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; font-family: var(--font-head); }
-        .hb-selesai { background: #4ade80; color: #06583f; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size:13px; font-weight: 700; font-family: var(--font-head); }
+        .hb-selesai { background: #0f8a63; color: #06583f; }
         .hb-locked  { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); }
         .hb-mode    { background: rgba(255,255,255,0.22); color: white; }
 
         /* ── Warning banner ── */
-        .warn-banner { display: flex; align-items: flex-start; gap: 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--r-lg); padding: 16px 20px; margin-bottom: 20px; }
-        .warn-banner .wb-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: var(--r-sm); background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; }
-        .warn-banner .wb-title { font-family: var(--font-head); font-size: 0.84rem; font-weight: 700; color: #92400e; margin-bottom: 4px; }
-        .warn-banner .wb-body  { font-size: 0.8rem; color: #78350f; line-height: 1.6; }
+        .warn-banner { display: flex; align-items: flex-start; gap: 14px; background: #fdf3dc; border: 1px solid #efd596; border-radius: var(--r-lg); padding: 16px 20px; margin-bottom: 20px; }
+        .warn-banner .wb-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: var(--r-sm); background: #fdf3dc; color: #b97a0a; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; }
+        .warn-banner .wb-title { font-family: var(--font-head); font-size:14px; font-weight: 700; color: #7a4d00; margin-bottom: 4px; }
+        .warn-banner .wb-body  { font-size:14px; color: #7a4d00; line-height: 1.6; }
         .warn-banner .wb-body strong { font-weight: 700; }
 
         /* ── 2-col layout ── */
@@ -52,39 +52,35 @@
         .form-row:last-child,
         .form-row:nth-last-child(2):nth-child(odd) { border-bottom: none; }
         .form-row.full-width { grid-column: 1 / -1; border-right: none; }
-        .form-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: #eff6ff; color: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 6px; }
-        .form-icon.locked { background: #eef2f0; color: #8e9b95; }
+        .form-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: #e8f0fa; color: #2f6db5; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 6px; }
+        .form-icon.locked { background: #eef2f0; color: #66736d; }
         .form-field { flex: 1; }
-        .form-label-inline { font-size: 0.67rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 5px; display: block; }
-        .form-control-clean { width: 100%; font-family: 'Courier New', monospace; font-size: 0.84rem; font-weight: 500; color: var(--c-primary); background: var(--c-surface, #fff); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: 7px 11px; transition: border-color 0.18s, box-shadow 0.18s; outline: none; }
-        .form-control-clean:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px #eff6ff; }
-        .form-control-clean:disabled { background: #f6f8f7; color: #8e9b95; cursor: not-allowed; }
-        .field-hint { font-size: 0.69rem; color: var(--c-text-muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+        .form-label-inline { font-size:13px; font-weight: 700; color: var(--c-text-muted); margin-bottom: 5px; display: block; }
+        .form-control-clean { width: 100%; font-family: 'Courier New', monospace; font-size:14px; font-weight: 500; color: var(--c-primary); background: var(--c-surface, #fff); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: 7px 11px; transition: border-color 0.18s, box-shadow 0.18s; outline: none; }
+        .form-control-clean:focus { border-color: #2f6db5; box-shadow: 0 0 0 3px #e8f0fa; }
+        .form-control-clean:disabled { background: #f5f7f6; color: #66736d; cursor: not-allowed; }
+        .field-hint { font-size:13px; color: var(--c-text-muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
 
         /* ── Info rows ── */
         .info-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--c-border); }
         .info-row:last-child { border-bottom: none; }
         .info-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--c-primary-light); color: var(--c-primary); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
-        .info-label { font-size: 0.67rem; font-weight: 700; color: var(--c-text-muted); margin-bottom: 3px; }
-        .info-value { font-size: 0.84rem; font-weight: 500; color: var(--c-text); }
+        .info-label { font-size:13px; font-weight: 700; color: var(--c-text-muted); margin-bottom: 3px; }
+        .info-value { font-size:14px; font-weight: 500; color: var(--c-text); }
 
         /* ── Status inline ── */
-        .sts-inline { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; font-family: var(--font-head); }
+        .sts-inline { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; font-size:13px; font-weight: 700; font-family: var(--font-head); }
         .sts-inline::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
-        .sts-selesai { background: #dcfce7; color: #15803d; }
-        .sts-selesai::before { background: #10b981; }
-        .sts-lainnya { background: #fef3c7; color: #92400e; }
-        .sts-lainnya::before { background: #f59e0b; }
+        .sts-selesai { background: #e7f4ee; color: #0a6847; }
+        .sts-selesai::before { background: #0f8a63; }
+        .sts-lainnya { background: #fdf3dc; color: #7a4d00; }
+        .sts-lainnya::before { background: #b97a0a; }
 
-        /* ── Hamburger ── */
-        .btn-hamburger { display: none; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--c-border); background: var(--c-surface); align-items: center; justify-content: center; color: #6b7a73; font-size: 15px; cursor: pointer; flex-shrink: 0; transition: background .15s, color .15s; }
-        .btn-hamburger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* ══════════════════════════════════════════
            MOBILE  ≤ 768px
         ══════════════════════════════════════════ */
         @media (max-width: 768px) {
-            .btn-hamburger { display: flex; }
             .topnav { padding: 0 14px; gap: 10px; }
             /* Sembunyikan breadcrumb tengah, tampilkan hanya halaman aktif */
             .topnav-breadcrumb a:not(:last-child),
@@ -95,13 +91,13 @@
             .doc-hero { padding: 16px 18px; gap: 14px; margin-bottom: 14px; }
             .doc-hero-icon { width: 48px; height: 48px; font-size: 1.2rem; }
             .doc-hero-info .dh-name { font-size: 0.92rem; }
-            .doc-hero-info .dh-sub  { font-size: 0.72rem; }
-            .hero-badge { font-size: 0.65rem; padding: 3px 9px; }
+            .doc-hero-info .dh-sub  { font-size:13px; }
+            .hero-badge { font-size:13px; padding: 3px 9px; }
 
             /* Warning banner */
             .warn-banner { padding: 12px 14px; gap: 10px; margin-bottom: 14px; }
-            .warn-banner .wb-title { font-size: 0.8rem; }
-            .warn-banner .wb-body  { font-size: 0.75rem; }
+            .warn-banner .wb-title { font-size:14px; }
+            .warn-banner .wb-body  { font-size:13px; }
 
             /* 2-col grid → 1 col, aksi naik ke atas */
             .main-grid {
@@ -122,8 +118,8 @@
             .form-row { border-right: none !important; padding: 12px 14px; }
             .form-row:last-child { border-bottom: none; }
             .form-row.full-width { border-right: none; }
-            .form-control-clean { font-size: 0.82rem; padding: 9px 11px; }
-            .field-hint { font-size: 0.67rem; }
+            .form-control-clean { font-size:14px; padding: 9px 11px; }
+            .field-hint { font-size:13px; }
 
             /* Info rows */
             .info-row { padding: 11px 14px; }
@@ -140,9 +136,6 @@
 
     <header class="topnav">
         <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-hamburger" id="btnHamburger" type="button" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <div class="topnav-breadcrumb">
                 <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;"><i class="fas fa-home"></i></a>
                 <i class="fas fa-chevron-right" style="font-size:8px;"></i>
@@ -203,7 +196,7 @@
                 <div class="surface" style="margin-bottom:16px;">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-circle-info" style="color:#3b82f6;"></i>
+                            <i class="fas fa-circle-info" style="color:#2f6db5;"></i>
                             Info Pengajuan
                         </div>
                     </div>
@@ -242,10 +235,10 @@
                 <div class="surface">
                     <div class="surface-header">
                         <div class="surface-title">
-                            <i class="fas fa-hashtag" style="color:#3b82f6;"></i>
+                            <i class="fas fa-hashtag" style="color:#2f6db5;"></i>
                             Nomor Surat
                             <?php if(!$isSelesai): ?>
-                                <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:20px;font-size:0.67rem;font-weight:600;">
+                                <span style="background:#fdf3dc;color:#7a4d00;padding:2px 8px;border-radius:20px;font-size:13px;font-weight:600;">
                                     <i class="fas fa-lock" style="font-size:9px;"></i> Terkunci
                                 </span>
                             <?php endif; ?>
@@ -288,7 +281,7 @@
             <div>
                 <div class="surface">
                     <div class="surface-header">
-                        <div class="surface-title"><i class="fas fa-bolt" style="color:#f59e0b;"></i> Aksi</div>
+                        <div class="surface-title"><i class="fas fa-bolt" style="color:#b97a0a;"></i> Aksi</div>
                     </div>
                     <div class="surface-body-actions" style="padding:16px; display:flex; flex-direction:column; gap:8px;">
                         <?php if($isSelesai): ?>
@@ -309,20 +302,20 @@
 
                 <div class="surface" style="margin-top:14px;">
                     <div class="surface-header">
-                        <div class="surface-title"><i class="fas fa-lightbulb" style="color:#f59e0b;"></i> Panduan</div>
+                        <div class="surface-title"><i class="fas fa-lightbulb" style="color:#b97a0a;"></i> Panduan</div>
                     </div>
                     <div style="padding:14px 18px;">
-                        <div style="font-size:0.78rem;color:var(--c-text-muted);line-height:1.7;">
+                        <div style="font-size:14px;color:var(--c-text-muted);line-height:1.7;">
                             <div style="display:flex;gap:8px;margin-bottom:8px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span>Nomor surat <strong>hanya bisa diedit</strong> setelah status <strong>SELESAI</strong>.</span>
                             </div>
                             <div style="display:flex;gap:8px;margin-bottom:8px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span><strong>Surat Keluar</strong> adalah nomor resmi dari Disnaker.</span>
                             </div>
                             <div style="display:flex;gap:8px;">
-                                <i class="fas fa-circle-check" style="color:#10b981;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
+                                <i class="fas fa-circle-check" style="color:#0f8a63;margin-top:3px;font-size:10px;flex-shrink:0;"></i>
                                 <span><strong>Surat Permohonan</strong> adalah nomor dari perusahaan.</span>
                             </div>
                         </div>
@@ -336,27 +329,5 @@
     <?php $this->load->view('footer'); ?>
 </div>
 
-<script>
-(function () {
-    function initHamburger() {
-        var btn = document.getElementById('btnHamburger');
-        if (!btn) return;
-        btn.addEventListener('click', function (e) {
-            e.preventDefault(); e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-            } else {
-                var sb = document.getElementById('adminSidebar');
-                var ov = document.getElementById('adminOverlay');
-                if (sb) sb.classList.add('mobile-open');
-                if (ov) ov.classList.add('show');
-                document.body.classList.add('body-no-scroll');
-            }
-        });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHamburger);
-    else initHamburger();
-})();
-</script>
 </body>
 </html>

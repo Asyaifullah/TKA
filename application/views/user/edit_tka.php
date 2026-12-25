@@ -52,7 +52,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.76rem;
+            font-size:14px;
             color: var(--c-text-muted);
             margin-top: 3px;
             flex-wrap: wrap;
@@ -65,13 +65,13 @@
             gap: 4px;
             padding: 2px 9px;
             border-radius: 20px;
-            font-size: 0.66rem;
+            font-size:13px;
             font-weight: 700;
 
         }
 
-        .s-draft   { background: #fef3c7; color: #92400e; }
-        .s-waiting { background: #dbeafe; color: #1e3a8a; }
+        .s-draft   { background: #fdf3dc; color: #7a4d00; }
+        .s-waiting { background: #e8f0fa; color: #1c4f8f; }
         .s-other   { background: var(--c-surface-2); color: var(--c-text-muted); }
 
         /* ── Flash / alert ────────────────────────────────────── */
@@ -80,7 +80,7 @@
             align-items: flex-start;
             gap: 9px;
             border-radius: var(--r-md);
-            font-size: 0.82rem;
+            font-size:14px;
             padding: 11px 14px;
             margin-bottom: 12px;
             line-height: 1.5;
@@ -88,10 +88,10 @@
 
         .flash i { margin-top: 1px; flex-shrink: 0; }
 
-        .flash-err  { background: #fff5f5; border: 1px solid #feb2b2; color: #822727; }
-        .flash-ok   { background: #f0fff4; border: 1px solid #9ae6b4; color: #1a5c35; }
+        .flash-err  { background: #fcebea; border: 1px solid #f0bfbb; color: #822727; }
+        .flash-ok   { background: #e7f4ee; border: 1px solid #9ae6b4; color: #1a5c35; }
         .flash-info { background: #ebf8ff; border: 1px solid #90cdf4; color: #1a3c6b; }
-        .flash-warn { background: #fffbeb; border: 1px solid #f6e05e; color: #7a5000; }
+        .flash-warn { background: #fdf3dc; border: 1px solid #f6e05e; color: #7a5000; }
 
         .flash-reject {
             flex-direction: column;
@@ -137,7 +137,7 @@
         }
 
         .surface-title {
-            font-size: 0.86rem;
+            font-size:14.5px;
             font-weight: 700;
             color: var(--c-text);
             margin: 0;
@@ -150,7 +150,7 @@
             display: flex;
             align-items: center;
             gap: 7px;
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-primary);
@@ -177,14 +177,14 @@
 
         .fl {
             display: block;
-            font-size: 0.71rem;
+            font-size:13px;
             font-weight: 600;
 
             color: var(--c-text-muted);
             margin-bottom: 5px;
         }
 
-        .fl .req { color: #e53e3e; }
+        .fl .req { color: #c5352c; }
 
         /* ── Input / select / textarea ────────────────────────── */
         .f-input,
@@ -195,7 +195,7 @@
             border-radius: var(--r-md);
             padding: 9px 12px;
             font-family: var(--font-body);
-            font-size: 0.875rem;
+            font-size:14.5px;
             color: var(--c-text);
             background: var(--c-surface);
             outline: none;
@@ -264,7 +264,7 @@
 
         .file-item.is-error {
             border-color: #fc8181;
-            background: #fff5f5;
+            background: #fcebea;
         }
 
         .file-item.is-ok {
@@ -273,7 +273,7 @@
         }
 
         .file-item-label {
-            font-size: 0.68rem;
+            font-size:13px;
             font-weight: 700;
 
             color: var(--c-text-muted);
@@ -288,7 +288,7 @@
 
         .file-item input[type="file"] {
             width: 100%;
-            font-size: 0.78rem;
+            font-size:14px;
             color: var(--c-text);
             background: none;
             border: none;
@@ -300,7 +300,7 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.7rem;
+            font-size:13px;
             color: var(--c-text-muted);
             margin-top: 5px;
             word-break: break-all;
@@ -312,8 +312,8 @@
             display: none;
             align-items: center;
             gap: 5px;
-            font-size: 0.7rem;
-            color: #e53e3e;
+            font-size:13px;
+            color: #c5352c;
             margin-top: 4px;
         }
 
@@ -336,13 +336,13 @@
         }
 
         .img-preview span {
-            font-size: 0.68rem;
+            font-size:13px;
             color: var(--c-text-muted);
         }
 
         /* ── Keterangan file size di atas upload ──────────────── */
         .upload-note {
-            font-size: 0.78rem;
+            font-size:14px;
             color: var(--c-text-muted);
             margin-bottom: 16px;
             line-height: 1.5;
@@ -360,7 +360,7 @@
             padding: 0 20px;
             height: 40px;
             font-family: var(--font-body);
-            font-size: 0.85rem;
+            font-size:14px;
             font-weight: 600;
             cursor: pointer;
             transition: opacity 0.15s, transform 0.1s;
@@ -381,7 +381,7 @@
             padding: 0 18px;
             height: 40px;
             font-family: var(--font-body);
-            font-size: 0.84rem;
+            font-size:14px;
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
@@ -488,7 +488,7 @@
                 <div class="tka-sub">
                     <span class="s-badge s-<?= $bc ?>">
                         <i class="fas fa-circle" style="font-size:5px;"></i>
-                        <?= $status ?>
+                        <?= e(ucwords(strtolower(str_replace('_', ' ', $status)))) ?>
                     </span>
                     <?= $this->lang->line('tka_edit_data') ?: 'Edit Data TKA' ?>
                 </div>
@@ -872,9 +872,8 @@
         </div>
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 /* ============================================================

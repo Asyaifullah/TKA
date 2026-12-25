@@ -11,19 +11,6 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/shared.css') ?>">
     <style>
 
-        /* ── Burger (mobile only, di dalam topnav) ── */
-        .topnav-burger {
-            display: none;
-            width: 34px; height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--c-border);
-            background: var(--c-surface-2, #f6f8f7);
-            align-items: center; justify-content: center;
-            color: var(--c-text-muted); font-size: 13px;
-            cursor: pointer; flex-shrink: 0;
-            transition: background .15s, color .15s;
-        }
-        .topnav-burger:hover { background: var(--c-primary-light); color: var(--c-primary); }
 
         /* ── Input ── */
         .form-control {
@@ -31,7 +18,7 @@
             border-radius: var(--r-md) !important;
             background: var(--c-surface) !important;
             font-family: var(--font-body) !important;
-            font-size: 0.83rem !important;
+            font-size:14px !important;
             color: var(--c-text) !important;
             box-shadow: none !important;
             transition: border-color 0.15s, box-shadow 0.15s;
@@ -42,7 +29,7 @@
             box-shadow: 0 0 0 3px var(--c-primary-glow) !important;
             background: #fff !important;
         }
-        .form-control::placeholder { color: #c0ccd8; }
+        .form-control::placeholder { color:#66736d; }
 
         /* ── Page hero ── */
         .page-hero {
@@ -68,7 +55,7 @@
         }
         .page-hero-info { z-index: 1; }
         .page-hero-title { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 2px; }
-        .page-hero-sub   { font-size: 0.74rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+        .page-hero-sub   { font-size:13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
 
         /* ── Summary cards ── */
         .sla-summary {
@@ -90,18 +77,18 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 14px; flex-shrink: 0;
         }
-        .summary-label { font-size: 0.68rem; color: var(--c-text-muted); font-weight: 600; }
+        .summary-label { font-size:13px; color: var(--c-text-muted); font-weight: 600; }
         .summary-value { font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--c-text); }
 
         /* ── Info strip ── */
         .info-strip {
             display: flex; gap: 10px; align-items: flex-start;
             border-radius: var(--r-md); padding: 12px 16px;
-            font-size: 0.79rem; margin-bottom: 16px;
+            font-size:14px; margin-bottom: 16px;
         }
-        .info-strip.success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
-        .info-strip.danger  { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
-        .info-strip.info    { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+        .info-strip.success { background: #e7f4ee; border: 1px solid #b5dccb; color: #0a6847; }
+        .info-strip.danger  { background: #fcebea; border: 1px solid #f0bfbb; color: #a32019; }
+        .info-strip.info    { background: #e8f0fa; border: 1px solid #bcd2ec; color: #1c4f8f; }
 
         /* ── SLA cards ── */
         .sla-cards { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; }
@@ -128,23 +115,23 @@
             font-family: var(--font-head); flex-shrink: 0;
         }
         .level-badge .lv-num  { font-size: 1.1rem; font-weight: 800; line-height: 1; }
-        .level-badge .lv-text { font-size: 0.52rem; font-weight: 700; opacity: 0.75; }
-        .lv-1 { background: #fff7ed; color: #c2410c; }
-        .lv-2 { background: #eff6ff; color: #1e40af; }
-        .lv-3 { background: #eff6ff; color: #1e3a8a; }
-        .lv-4 { background: #ecfdf5; color: #065f46; }
+        .level-badge .lv-text { font-size:13px; font-weight: 700; opacity: 0.75; }
+        .lv-1 { background: #fdf3dc; color: #7a4d00; }
+        .lv-2 { background: #e8f0fa; color: #1c4f8f; }
+        .lv-3 { background: #e8f0fa; color: #1c4f8f; }
+        .lv-4 { background: #e7f4ee; color: #0a6847; }
 
         /* Role info */
-        .role-info .role-name { font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; color: var(--c-text); margin-bottom: 2px; }
-        .role-info .role-desc { font-size: 0.68rem; color: var(--c-text-muted); }
+        .role-info .role-name { font-family: var(--font-head); font-size:14.5px; font-weight: 700; color: var(--c-text); margin-bottom: 2px; }
+        .role-info .role-desc { font-size:13px; color: var(--c-text-muted); }
 
         /* Input group */
         .sla-field-wrap { display: flex; flex-direction: column; gap: 4px; }
-        .sla-field-label { font-size: 0.68rem; font-weight: 700; color: var(--c-text-muted); }
+        .sla-field-label { font-size:13px; font-weight: 700; color: var(--c-text-muted); }
         .sla-input-row { display: flex; align-items: center; gap: 8px; }
         .sla-input-row .form-control { width: 100px; text-align: center; font-weight: 600; }
-        .sla-unit { font-size: 0.72rem; color: var(--c-text-muted); white-space: nowrap; }
-        .sla-hint { font-size: 0.67rem; color: var(--c-text-muted); margin-top: 3px; }
+        .sla-unit { font-size:13px; color: var(--c-text-muted); white-space: nowrap; }
+        .sla-hint { font-size:13px; color: var(--c-text-muted); margin-top: 3px; }
 
         /* Form footer */
         .form-footer {
@@ -154,7 +141,7 @@
             border-top: 1px solid var(--c-border);
             background: var(--c-surface-2);
         }
-        .form-footer-note { font-size: 0.72rem; color: var(--c-text-muted); display: flex; align-items: center; gap: 6px; }
+        .form-footer-note { font-size:13px; color: var(--c-text-muted); display: flex; align-items: center; gap: 6px; }
 
         /* Legend */
         .legend-row {
@@ -163,7 +150,7 @@
             border-top: 1px solid var(--c-border);
             background: var(--c-surface-2);
         }
-        .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.73rem; color: var(--c-text-muted); }
+        .legend-item { display: flex; align-items: center; gap: 7px; font-size:13px; color: var(--c-text-muted); }
         .legend-dot  { width: 8px; height: 8px; border-radius: 50%; }
 
         /* ──────────────────────────────────────
@@ -173,7 +160,6 @@
 
             /* topnav */
             .topnav { padding: 0 12px !important; }
-            .topnav-burger { display: flex; }
             /* sembunyikan breadcrumb tengah agar tidak overflow */
             .topnav-breadcrumb .bc-mid { display: none; }
 
@@ -183,23 +169,23 @@
             /* hero */
             .page-hero { padding: 16px; border-radius: 14px; margin-bottom: 14px; gap: 12px; }
             .page-hero-icon  { width: 42px; height: 42px; font-size: 1.1rem; border-radius: 12px; }
-            .page-hero-title { font-size: 0.9rem; }
-            .page-hero-sub   { font-size: 0.72rem; }
+            .page-hero-title { font-size:14.5px; }
+            .page-hero-sub   { font-size:13px; }
 
             /* info strip */
-            .info-strip { font-size: 0.76rem; padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; }
+            .info-strip { font-size:14px; padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; }
 
             /* summary: 2x2 */
             .sla-summary { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
             .summary-card { padding: 12px 14px; border-radius: 14px; gap: 10px; }
             .summary-icon { width: 34px; height: 34px; font-size: 13px; }
-            .summary-label { font-size: 0.64rem; }
+            .summary-label { font-size:13px; }
             .summary-value { font-size: 0.92rem; }
 
             /* surface */
             .surface { border-radius: 14px !important; }
             .surface-header { padding: 12px 16px !important; }
-            .surface-title  { font-size: 0.82rem !important; }
+            .surface-title  { font-size:14px !important; }
 
             /* sla cards: 2 kolom (badge + info) di atas, input di bawah */
             .sla-cards { padding: 14px 14px; gap: 10px; }
@@ -217,8 +203,8 @@
 
             /* role-info: baris 1 kol 2 */
             .role-info { grid-column: 2; grid-row: 1; }
-            .role-info .role-name { font-size: 0.83rem !important; }
-            .role-info .role-desc { font-size: 0.65rem !important; }
+            .role-info .role-name { font-size:14px !important; }
+            .role-info .role-desc { font-size:13px !important; }
 
             /* inputs: baris 2, full width, flex row */
             .sla-inputs-row {
@@ -229,25 +215,25 @@
                 flex-wrap: wrap !important;
             }
             .sla-field-wrap { flex: 1; min-width: 120px; }
-            .sla-field-label { font-size: 0.65rem !important; }
+            .sla-field-label { font-size:13px !important; }
             .sla-input-row .form-control { width: 80px !important; font-size: 16px !important; }
-            .sla-hint { font-size: 0.63rem !important; }
+            .sla-hint { font-size:13px !important; }
 
             /* form footer: stack vertikal */
             .form-footer { flex-direction: column; align-items: stretch; padding: 14px 16px; gap: 10px; }
-            .form-footer-note { font-size: 0.7rem; }
+            .form-footer-note { font-size:13px; }
             .form-footer .btn-group { display: flex; gap: 8px; }
             .btn-primary, .btn-secondary {
                 flex: 1 !important;
                 justify-content: center !important;
                 height: 44px !important;
-                font-size: 0.86rem !important;
+                font-size:14.5px !important;
                 border-radius: 12px !important;
             }
 
             /* legend */
             .legend-row { padding: 12px 16px; gap: 12px; }
-            .legend-item { font-size: 0.7rem; }
+            .legend-item { font-size:13px; }
             .legend-item:last-child { margin-left: 0 !important; }
         }
 
@@ -268,10 +254,6 @@
 
     <header class="topnav">
         <div class="topnav-breadcrumb">
-            <!-- Burger terintegrasi di topnav, mobile only -->
-            <button class="topnav-burger" id="adminBurger" aria-label="Buka Menu">
-                <i class="fas fa-bars"></i>
-            </button>
             <a href="<?= base_url('dashboard') ?>" style="color:var(--c-text-muted);text-decoration:none;">
                 <i class="fas fa-home"></i>
             </a>
@@ -319,10 +301,10 @@
 
         <?php
         $level_config = [
-            1 => ['name'=>'Kepala Seksi',    'short'=>'Kasi',   'icon'=>'fa-user-check',  'cls'=>'lv-1', 'bg'=>'#fff7ed', 'color'=>'#c2410c'],
-            2 => ['name'=>'Kepala Bidang',   'short'=>'Kabid',  'icon'=>'fa-user-tie',    'cls'=>'lv-2', 'bg'=>'#eff6ff', 'color'=>'#1e40af'],
-            3 => ['name'=>'Sekretaris Dinas','short'=>'Sekdis', 'icon'=>'fa-user-shield', 'cls'=>'lv-3', 'bg'=>'#eff6ff', 'color'=>'#1e3a8a'],
-            4 => ['name'=>'Kepala Dinas',    'short'=>'Kadis',  'icon'=>'fa-user-crown',  'cls'=>'lv-4', 'bg'=>'#ecfdf5', 'color'=>'#065f46'],
+            1 => ['name'=>'Kepala Seksi',    'short'=>'Kasi',   'icon'=>'fa-user-check',  'cls'=>'lv-1', 'bg'=>'#fdf3dc', 'color'=>'#7a4d00'],
+            2 => ['name'=>'Kepala Bidang',   'short'=>'Kabid',  'icon'=>'fa-user-tie',    'cls'=>'lv-2', 'bg'=>'#e8f0fa', 'color'=>'#1c4f8f'],
+            3 => ['name'=>'Sekretaris Dinas','short'=>'Sekdis', 'icon'=>'fa-user-shield', 'cls'=>'lv-3', 'bg'=>'#e8f0fa', 'color'=>'#1c4f8f'],
+            4 => ['name'=>'Kepala Dinas',    'short'=>'Kadis',  'icon'=>'fa-user-tie',  'cls'=>'lv-4', 'bg'=>'#e7f4ee', 'color'=>'#0a6847'],
         ];
         $sla_map = [];
         foreach($sla_list as $s) $sla_map[$s->level] = $s;
@@ -338,7 +320,7 @@
                 </div>
                 <div>
                     <div class="summary-label"><?= $cfg['short'] ?></div>
-                    <div class="summary-value" id="summary-val-<?= $lv ?>"><?= $s ? $s->sla_jam.'j' : '-' ?></div>
+                    <div class="summary-value" id="summary-val-<?= $lv ?>"><?= $s ? $s->sla_jam.' jam' : '-' ?></div>
                 </div>
             </div>
             <?php endforeach; ?>
@@ -351,8 +333,8 @@
                     <i class="fas fa-sliders-h"></i>
                     Konfigurasi per Level
                 </div>
-                <span style="font-size:0.72rem;color:var(--c-text-muted);">
-                    <i class="fas fa-circle" style="font-size:7px;color:#10b981;"></i>
+                <span style="font-size:13px;color:var(--c-text-muted);">
+                    <i class="fas fa-circle" style="font-size:7px;color:#0f8a63;"></i>
                     Berlaku untuk pengajuan berikutnya
                 </span>
             </div>
@@ -375,7 +357,7 @@
                         <!-- Role info -->
                         <div class="role-info">
                             <div class="role-name">
-                                <i class="fas <?= $cfg['icon'] ?>" style="font-size:11px;margin-right:5px;opacity:0.6;"></i>
+                                <i class="fas <?= $cfg['icon'] ?>" style="font-size:13px;margin-right:5px;opacity:0.6;"></i>
                                 <?= $cfg['name'] ?>
                             </div>
                             <div class="role-desc">Level <?= $lv ?> dari 4 tahap persetujuan</div>
@@ -451,10 +433,6 @@
 
             <!-- Legend -->
             <div class="legend-row">
-                <div class="legend-item"><div class="legend-dot" style="background:#c2410c;"></div> Kasi</div>
-                <div class="legend-item"><div class="legend-dot" style="background:#1e40af;"></div> Kabid</div>
-                <div class="legend-item"><div class="legend-dot" style="background:#1e3a8a;"></div> Sekdis</div>
-                <div class="legend-item"><div class="legend-dot" style="background:#065f46;"></div> Kadis</div>
                 <div class="legend-item" style="margin-left:auto;">
                     <i class="fas fa-info-circle" style="font-size:10px;color:var(--c-text-muted);"></i>
                     1 hari kerja = 8 jam
@@ -464,28 +442,18 @@
         </div><!-- /surface -->
 
     </main>
+    <?php $this->load->view('footer'); ?>
 </div>
-
-<?php $this->load->view('footer'); ?>
 
 <script>
 /* ── Burger: panggil fungsi dari sidebar ── */
 (function(){
-    var burger = document.getElementById('adminBurger');
-    if (burger) {
-        burger.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (typeof window.openAdminSidebar === 'function') {
-                window.openAdminSidebar();
-            }
-        });
-    }
 })();
 
 /* ── Live update summary ── */
 function updateSummary(level, val) {
     var valEl = document.getElementById('summary-val-' + level);
-    if (valEl) valEl.textContent = val ? val + 'j' : '-';
+    if (valEl) valEl.textContent = val ? val + ' jam' : '-';
     var hint = document.getElementById('hint-' + level);
     if (hint) hint.textContent = val ? '≈ ' + (Math.round(val / 24 * 10) / 10) + ' hari kerja' : '';
 }

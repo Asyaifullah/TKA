@@ -169,6 +169,12 @@ Tampilan Aplikasi
 
 > Data pada gambar di bawah hanya contoh. Screenshot diambil dari versi terbaru (Desember 2026).
 
+**Beranda**
+
+Halaman depan menjelaskan layanan, urutan pejabat yang memeriksa, langkah pengajuan, dokumen yang perlu disiapkan, dan kontak dinas.
+
+![Beranda](docs/beranda.png)
+
 **Halaman Login**
 
 Perusahaan dan petugas masuk dari halaman yang sama, dengan pilihan bahasa Indonesia dan English. Perusahaan baru bisa mendaftar dari sini.

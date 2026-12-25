@@ -393,6 +393,8 @@ class Admin extends MY_Controller
     public function edit_nomor_surat(int $tka_id): void
     {
         $data['tka'] = $this->_get_tka_or_404($tka_id);
+        $user = $this->User_model->get_by_id($data['tka']->user_id);
+        $data['tka']->perusahaan = $user ? $user->perusahaan : '-';
         $this->load->view('admin/edit_nomor_surat', $data);
     }
 
